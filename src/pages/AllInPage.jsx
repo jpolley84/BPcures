@@ -44,7 +44,7 @@ const PRICE = '$7,500';
 const DEPOSIT = '$500';
 const BALANCE = '$7,000';
 const CORE_VALUE = '$23,197';   // sum of STACK
-const TOTAL_VALUE = '$35,197';  // CORE_VALUE + the bonuses
+const TOTAL_VALUE = '$37,697';  // CORE_VALUE + the bonuses (2026-11-10: +$2,500, monthly check-ups replace the single $500 session)
 
 // ⚠️ Live scarcity claim, rendered to customers three times. Keep it true.
 const SPOTS = 4; // Joel, 2026-09-27: 4 open spots
@@ -65,15 +65,17 @@ const TIERS = [
     priceNote: `Start today for ${'$500'}. Balance on your schedule.`,
     tag: 'The full program',
     featured: true,
-    blurb: 'The full 90 days, the whole offer stack, and a year with us.',
+    // 2026-11-10 Grand Slam rebuild (Joel: "lets make these changes"): sell the promise, not the stack.
+    blurb: "In 90 days you walk into your doctor's office with a 90-day log, habits you like, and a plan you both can read. Two nurses beside you the whole way, alongside your doctor, never instead of.",
     yes: [
       '90 days of weekly coaching + live Q&A',
       'All three phases and the Easy-Fit System',
       'Exclusive access to the expert team',
+      'Your doctor in the loop: a doctor printout of your 90-day log',
       'Monthly one-on-one check-up sessions', // Joel, 2026-11-10: was a single 1:1 session
       'One year of access',
       'Every bonus: Healing Circle, Know Your Labs, Two For One, Skin + Hair',
-      'The 90-day money-back guarantee',
+      'The 90-Day Log Guarantee',
     ],
     no: [],
     cta: 'Save My Spot · $500',
@@ -91,26 +93,32 @@ const TIERS = [
     book: 'https://calendly.com/braveworksrn/coaching-fit-call?utm_source=bpquiz&utm_medium=allin&utm_content=healcation',
     name: 'The Healcation',
     price: '$21,000',
-    priceNote: 'By application. Book a call to see if it fits you.',
+    priceNote: 'By application, for people who want us close for a year and can travel for three days.',
     tag: 'In person, with us',
     featured: false,
-    blurb: 'Everything in the Accelerator, plus 3 days in person with Joel and Annie at a healing retreat.',
+    blurb: 'Three days in person with Joel and Annie at a healing retreat, then a year of private monthly check-ups. Your plan is built on you, by hand, and kept with you every month.',
     yes: [
       'Everything in the Life Change Accelerator',
-      '3 days in person at a retreat with Joel and Annie',
-      'Hands-on natural healing and spa-like treatments to rest and restore your body',
+      '3 days and 2 nights at a retreat with Joel and Annie',
+      'Your health review in person on day one',
+      'Hands-on natural care: hydrotherapy, massage, and simple plant-based meals we cook together',
       'Teaching in small, simple pieces, never too much at once',
-      'Time to slow down, reset, and go home with a plan you can keep',
+      'A written plan you take home',
+      '12 private monthly one-on-one calls with Joel and Annie, booked the day you enroll',
+      'Bring a plus-one to the retreat at no charge',
     ],
     no: [],
     cta: 'Book a call to apply',
-    fine: 'No payment today. We share the dates, the place, and everything included on your call.',
+    fine: 'No payment today. We share the dates and the place on your call. The 90-Day Log Guarantee covers the coaching; the retreat is non-refundable once booked.',
   },
 ];
 
 
 // 2026-09-24 call, verbatim, confirmed for publication 09-27.
-const GUARANTEE = 'This is a 90-day program. We guarantee your results in those 90 days, or your money back.';
+// 2026-11-10 (Joel adopted the Grand Slam rebuild): the old line promised "results"
+// while the fine print promised no medical result, so a careful buyer trusted neither.
+const GUARANTEE_NAME = 'The 90-Day Log Guarantee';
+const GUARANTEE = 'Do the work for 90 days: log your readings, come to the calls, and follow your plan. If you do not have habits you can keep and a log your doctor can read, we refund your balance.';
 
 const PHASES = [
   {
@@ -249,7 +257,7 @@ const BONUSES = [
   ['Know Your Labs', '$2,000', 'Understand your numbers and know the stronger questions to ask your doctor.'],
   ['Two For One', '$2,000', 'Bring your spouse or a family member at no extra cost.'],
   ['Fast action: Skin + Hair Regimen', '$500', 'Make your own natural skin and hair products with Annie, and learn how to sell what you make.'],
-  ['Fast action: One-on-one session', '$500', 'Everyone gets one. Personal eyes on your situation.'],
+  ['Monthly one-on-one check-ups', '$3,000', 'A private check-up every month for the year, 12 in all. Personal eyes on your numbers and your plan.'],
 ];
 
 const FAQ = [
@@ -409,6 +417,12 @@ const CSS = `
 .lca .bonus-value{color:#E7D28C;font-weight:900;font-size:.88rem;margin-bottom:8px;font-family:Arial,sans-serif}
 .lca .bonus p{font-size:.95rem}
 
+/* the three faucets (2026-11-10) */
+.lca .faucets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.lca .faucet{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);text-align:center}
+.lca .faucet h3{font-size:1.3rem;color:var(--navy-2)}
+.lca .faucet p{margin-top:8px;font-size:.98rem}
+@media (max-width:820px){ .lca .faucets{grid-template-columns:1fr} }
 /* guarantee + faq */
 .lca .guarantee-box{border:1px solid var(--gold);border-radius:var(--radius);padding:40px;background:#FFFCF4;text-align:center;box-shadow:var(--shadow)}
 .lca .guarantee-box .seal{width:60px;height:60px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;margin:0 auto 16px;font-size:1.5rem;font-weight:900}
@@ -754,6 +768,34 @@ export default function AllInPage() {
         </div>
       </section>
 
+      {/* 2026-11-10 Grand Slam rebuild: the mechanism in one picture, above the
+          price. The buyer who sees why the number moves believes it can move. */}
+      <section className="soft">
+        <div className="wrap">
+          <div className="center">
+            <div className="eyebrow">Why your number keeps climbing</div>
+            <h2>Three faucets. One sink.</h2>
+            <p className="lead">
+              Picture three faucets pouring into one sink: Stress, Sugar, and Sodium. The cuff only
+              reads how full the sink is. Pills can lower the water for a while, but the faucets keep
+              running. We find the faucet pouring the most for you and turn it down first.
+            </p>
+          </div>
+          <div className="faucets">
+            {[
+              ['Stress', 'Stress hormones squeeze your blood vessels and keep your body on alert.'],
+              ['Sugar', 'High insulin tells your kidneys to hold on to salt and water.'],
+              ['Sodium', 'Hidden salt in packaged food holds water in your blood.'],
+            ].map(([name, body]) => (
+              <div className="faucet" key={name}>
+                <h3>{name}</h3>
+                <p>{body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="checkout" className="white">
         <div className="wrap" id="tiers">
           <div className="center">
@@ -843,6 +885,7 @@ export default function AllInPage() {
             <div className="seal">✓</div>
             <h2>Give Us 90 Days.</h2>
             <div className="eyebrow" style={{ marginTop: 8 }}>Life Change Accelerator only</div>
+            <div className="eyebrow" style={{ marginTop: 8 }}>{GUARANTEE_NAME}</div>
             <p className="guarantee-quote">{GUARANTEE}</p>
             <p>
               Come in. Follow your plan. Show up for the coaching. Ask for help when you need it.
@@ -850,7 +893,8 @@ export default function AllInPage() {
             </p>
             <p><strong>You do the work. We will do ours.</strong></p>
             <div className="guarantee-fine">
-              This guarantee does not promise a specific medical result and does not replace
+              The deposit is non-refundable. This guarantee is about the work and the log, so it does
+              not promise a specific medical result and does not replace
               individualized medical care. Individual outcomes vary. Never stop or change prescribed
               medication without your prescribing clinician.
             </div>
