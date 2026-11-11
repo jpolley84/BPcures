@@ -677,7 +677,7 @@ async function isTeaSession(session) {
 // globally unique for the sale (a Checkout Session id from the webhook, or a
 // PaymentIntent id from the one-click charge, which never gets a
 // checkout.session.completed event of its own).
-export async function recordTeaSale({ dedupeId, email, name, items, amountCents, isSubscription, address, source, blend = 'steady', deviceDistinctId = null, teaArm = null, affiliate = null }) {
+export async function recordTeaSale({ dedupeId, email, name, items, amountCents, isSubscription, address, source, blend = 'steady', deviceDistinctId = null, teaArm = null, affiliate = null, affiliateBaseCents = null }) {
   const customerEmail = email || '';
   const emailKey = String(customerEmail).trim().toLowerCase();
   const isSatin = blend === 'satin';
@@ -746,9 +746,10 @@ export async function recordTeaSale({ dedupeId, email, name, items, amountCents,
         at: record.at,
         sessionId: dedupeId,
         items: sizedItems.map((i) => ({ name: i.name, qty: i.qty || 1 })),
-        amountCents: record.amountCents,
+        amountCents: affiliateBaseCents ?? record.amountCents, // tea only, no shipping
+        paidCents: record.amountCents, // what the buyer paid, shipping included
         pct: AFFILIATES[affiliate].pct,
-        commissionCents: commissionCents(record.amountCents, affiliate),
+        commissionCents: commissionCents(affiliateBaseCents ?? record.amountCents, affiliate),
         firstName: firstNameOf(record.name),
         state: record.address.state,
       }));
@@ -871,6 +872,8 @@ async function processTeaPurchase(session, blend = 'steady') {
     deviceDistinctId: session.metadata?.ph_distinct_id || null,
     teaArm: session.metadata?.tea_arm || null,
     affiliate: session.metadata?.affiliate || null,
+    // Commission is on the tea, never on postage: subtotal excludes shipping.
+    affiliateBaseCents: session.amount_subtotal ?? null,
   });
 }
 

@@ -14,6 +14,7 @@
 
 import Stripe from 'stripe';
 import { AFFILIATES, AFFILIATE_TEA_TIERS } from './_affiliates.js';
+import { quoteShipping } from './_shipping-quote.js';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 const PM_CONFIG_CARD_NO_LINK = process.env.STRIPE_PM_CONFIG_CARD_ONLY || 'pmc_1U4LDUHseZnO3rRZx9nEqowD';
@@ -46,6 +47,16 @@ export default async function handler(req, res) {
   const tier = AFFILIATE_TEA_TIERS[body.tier];
   if (!aff || !tier) return res.status(400).json({ error: 'bad_request', message: 'Please refresh the page and try again.' });
 
+  // 2026-11-11: shipping priced from the buyer's country (and ZIP in the US)
+  // BEFORE the checkout opens. Stripe retired server-side shipping updates for
+  // embedded Checkout, so the checkout is created with this one exact rate and
+  // locked to that one country.
+  const ship = quoteShipping({ tier: body.tier, country: body.country, zip: body.zip });
+  if (body.quote_only) {
+    return ship.error ? res.status(422).json({ error: 'no_quote', message: ship.error }) : res.status(200).json(ship);
+  }
+  if (ship.error) return res.status(422).json({ error: 'no_quote', message: ship.error });
+
   try {
     if (!(await variantAvailable(tier.shopifyVariant))) {
       return res.status(410).json({ error: 'sold_out', message: 'This bag is sold out right now. Please check back soon.' });
@@ -70,6 +81,9 @@ export default async function handler(req, res) {
     offer: `tea-150-${body.tier}`,
     affiliate: slug,
     affiliate_pct: String(aff.pct),
+    ship_country: ship.country,
+    ship_cents: String(ship.cents),
+    ...(ship.country === 'US' ? { ship_zip3: String(body.zip).trim().slice(0, 3) } : {}),
     ...(phDid ? { ph_distinct_id: phDid } : {}),
     ...utmMeta,
   };
@@ -85,13 +99,13 @@ export default async function handler(req, res) {
       }],
       metadata,
       payment_intent_data: { metadata },
-      shipping_address_collection: { allowed_countries: ['US'] },
+      shipping_address_collection: { allowed_countries: [ship.country] },
       shipping_options: [{
         shipping_rate_data: {
           type: 'fixed_amount',
-          fixed_amount: { amount: 0, currency: 'usd' },
-          display_name: 'Free shipping',
-          delivery_estimate: { minimum: { unit: 'business_day', value: 5 }, maximum: { unit: 'business_day', value: 7 } },
+          fixed_amount: { amount: ship.cents, currency: 'usd' },
+          display_name: ship.service,
+          delivery_estimate: { minimum: { unit: 'business_day', value: ship.days[0] }, maximum: { unit: 'business_day', value: ship.days[1] } },
         },
       }],
       customer_creation: 'always',

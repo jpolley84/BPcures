@@ -45,12 +45,18 @@ export default async function handler(req, res) {
         const ch = s.payment_intent && s.payment_intent.latest_charge;
         const refunded = ch && typeof ch === 'object' ? ch.amount_refunded || 0 : 0;
         o.refundedCents = refunded;
-        o.status = refunded >= o.amountCents ? 'refunded' : refunded > 0 ? 'part refunded' : 'paid';
+        const paid = o.paidCents || o.amountCents;
+        o.status = refunded >= paid ? 'refunded' : refunded > 0 ? 'part refunded' : 'paid';
       } catch {
         o.status = 'paid';
         o.refundedCents = 0;
       }
-      const net = Math.max(0, o.amountCents - (o.refundedCents || 0));
+      // amountCents is the tea only (no shipping). A refund comes off the
+      // whole payment, so take the same share off the tea.
+      const paidAll = o.paidCents || o.amountCents;
+      const keep = paidAll > 0 ? Math.max(0, 1 - (o.refundedCents || 0) / paidAll) : 0;
+      const net = Math.round(o.amountCents * keep);
+      o.netCents = net;
       o.commissionCents = Math.round(net * (o.pct || aff.pct) / 100);
       delete o.sessionId;
     }));
@@ -59,7 +65,7 @@ export default async function handler(req, res) {
 
   const totals = orders.reduce((t, o) => {
     if (o.status !== 'refunded') t.orders += 1;
-    t.salesCents += Math.max(0, o.amountCents - (o.refundedCents || 0));
+    t.salesCents += o.netCents;
     t.commissionCents += o.commissionCents;
     return t;
   }, { orders: 0, salesCents: 0, commissionCents: 0 });

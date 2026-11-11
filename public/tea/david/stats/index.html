@@ -50,7 +50,7 @@
     .then(function(r){ if (!r.ok) throw new Error(r.status === 404 ? 'This link does not work. Ask Joel to send it again.' : 'Could not load your sales. Try again in a minute.'); return r.json(); })
     .then(function(d){
       document.getElementById('title').textContent = d.name.split(' ')[0] + "'s Steady sales";
-      sub.textContent = 'You earn ' + d.pct + ' percent of every sale from your link. Refunded orders earn nothing. This page updates the moment an order is paid.';
+      sub.textContent = 'You earn ' + d.pct + ' percent of the tea price on every sale from your link. Shipping is not counted. Refunded orders earn nothing. This page updates the moment an order is paid.';
       var html = '<div class="cards">' +
         '<div class="card"><div class="n">' + d.totals.orders + '</div><div class="l">Orders</div></div>' +
         '<div class="card"><div class="n">' + $(d.totals.salesCents) + '</div><div class="l">Sales</div></div>' +
@@ -60,7 +60,7 @@
       if (!d.orders.length) {
         html += '<div class="empty">No orders yet. Share your link and your first sale will show up here.</div>';
       } else {
-        html += '<table><thead><tr><th>Date</th><th>Order</th><th class="hide-sm">Buyer</th><th class="r">Paid</th><th class="r">You earn</th></tr></thead><tbody>';
+        html += '<table><thead><tr><th>Date</th><th>Order</th><th class="hide-sm">Buyer</th><th class="r">Tea sale</th><th class="r">You earn</th></tr></thead><tbody>';
         d.orders.forEach(function(o){
           var date = new Date(o.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
           var item = (o.items || []).map(function(i){ return esc(i.name); }).join(', ');
