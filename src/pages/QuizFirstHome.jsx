@@ -61,6 +61,16 @@ const HOME_TEST_VERSION = 'squeeze-100-2026-11-11';
 // `squeeze_fields` splits the email-only window in PostHog. To undo, restore
 // the name input from the commit before "CRO round 04".
 const SQUEEZE_FIELDS = 'email-only-2026-11-11';
+// 2026-11-11 (CRO round 07): one line of proof under the form. The home had
+// none, and 80% of visitors leave on this screen (2,251 visitors, 453 quiz
+// starts, PostHog 10-23 to 11-11). The quote answers the doubt a cold visitor
+// brings to an email box ("is this another pitch?") in a viewer's own words.
+// Consent: testimonials/CONSENT-LOG.md, Long Monie, consented 2026-08-07
+// ("Sure, u can use my comment, no name please"). So: NO NAME, words only;
+// "u" tidied to "you" is allowed, no other word may change. No health claim,
+// so no "Results not typical" tag is needed. `proof_line` splits the window in
+// PostHog. To undo, delete the <figure className="qfh-proof"> block.
+const PROOF_LINE = 'infomercial-quote-2026-11-11';
 function pickArm() {
   try {
     if (new URLSearchParams(window.location.search).get('sq') === '0') return 'quizfirst';
@@ -78,7 +88,7 @@ export default function QuizFirstHome() {
 
   useEffect(() => {
     track('quizfirst_landing_viewed', { page: 'home', version: 'quizfirst-home-2026-08-27', home_arm: arm });
-    track('home_variant_viewed', { variant: arm, page: 'quizfirst-home', home_arm: arm, home_test: HOME_TEST_VERSION, squeeze_fields: SQUEEZE_FIELDS });
+    track('home_variant_viewed', { variant: arm, page: 'quizfirst-home', home_arm: arm, home_test: HOME_TEST_VERSION, squeeze_fields: SQUEEZE_FIELDS, proof_line: PROOF_LINE });
   }, [arm]);
 
   async function submitSqueeze(e) {
@@ -103,7 +113,7 @@ export default function QuizFirstHome() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ firstName: '', email, source: 'quiz-squeeze', tags }),
     }).catch(() => null);
-    track('squeeze_email_submitted', { page: 'home', home_arm: 'squeeze', squeeze_fields: SQUEEZE_FIELDS });
+    track('squeeze_email_submitted', { page: 'home', home_arm: 'squeeze', squeeze_fields: SQUEEZE_FIELDS, proof_line: PROOF_LINE });
     navigate('/quiz?sq=1');
   }
 
@@ -182,6 +192,18 @@ export default function QuizFirstHome() {
           flex-shrink:0;width:var(--dot);height:var(--dot);border-radius:50%;
           border:1.5px solid var(--line,#D8CFBD);display:inline-flex;align-items:center;
           justify-content:center;font-size:0.72rem;font-weight:700;color:var(--sage-deep,#2E3A30);
+        }
+        .qfh-proof{
+          margin:0 0 calc(var(--u)*0.85);padding:0 0 0 calc(var(--u)*0.8);
+          border-left:3px solid var(--clay,#B85A36);
+        }
+        .qfh-proof blockquote{
+          margin:0;font-family:'Fraunces',Georgia,serif;font-style:italic;
+          font-size:calc(var(--sub)*1.02);line-height:1.45;color:var(--ink,#121110);
+        }
+        .qfh-proof figcaption{
+          margin-top:calc(var(--u)*0.3);font-size:var(--fine);font-weight:600;
+          letter-spacing:0.04em;color:var(--muted,#7A7061);
         }
         .qfh-bio{display:flex;align-items:center;gap:0.75rem;margin-bottom:calc(var(--u)*0.7);}
         .qfh-bio img{
@@ -296,6 +318,15 @@ export default function QuizFirstHome() {
           </div>
         </div>
         )}
+
+        {/* ── Proof (CRO round 07; consent and rules at PROOF_LINE) ── */}
+        <figure className="qfh-proof">
+          <blockquote>
+            &ldquo;Thank you for sharing that information by getting to the point and not
+            tricking viewers into an online infomercial.&rdquo;
+          </blockquote>
+          <figcaption>A viewer on Facebook</figcaption>
+        </figure>
 
         {/* ── Who is asking ─────────────────────────────────────── */}
         <div className="qfh-bio">
