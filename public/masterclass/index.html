@@ -9,7 +9,15 @@
 <!-- 2026-11-08 (Joel): v10 editorial page, live class Monday, November 9, 7 PM ET.
        The form posts to bpquiz.com/api/masterclass-register (source
        masterclass-4-hidden-mistakes), which saves the seat and emails the Zoom link.
-       Same file on bpquiz.com, changemylifechallenge.com, and restoreherhormones.com. -->
+       Same file on bpquiz.com, changemylifechallenge.com, and restoreherhormones.com.
+       2026-11-11 (CRO round 09): that class is over, so on bpquiz.com this page is a
+       waitlist. Only the date and the form block changed; every other word is as Joel
+       and Annie approved it. After the class ended (2026-11-10 01:30 UTC), 84 people
+       viewed this page and 9 saved a seat for the passed class, each sent a Zoom email
+       for it (PostHog, 2026-11-11). The form now posts to /api/masterclass-waitlist
+       (KV set waitlist:masterclass), which stores the email and sends nothing. When
+       Joel sets the next date, revert the CRO round 09 commit and update the date.
+       The copies on the other two hosts live in their own repos and are unchanged. -->
   <title>4 Hidden Health Mistakes | Live Masterclass | Brave Works RN</title>
   <link rel="icon" href="https://bpquiz.com/favicon.svg"/>
 <style>
@@ -51,13 +59,14 @@
     .field-wrap{margin-bottom:11px}
     .field-wrap.wide{grid-column:1/-1}
     label{display:block;font-size:12px;font-weight:750;margin-bottom:5px;color:var(--navy)}
-    .field{width:100%;height:43px;border:1px solid #c7d7e4;padding:9px 12px;border-radius:2px;background:white;color:var(--navy);font:inherit;font-size:14px;outline:none;transition:border .15s,box-shadow .15s}
+    .field{width:100%;height:46px;border:1px solid #c7d7e4;padding:9px 12px;border-radius:2px;background:white;color:var(--navy);font:inherit;font-size:14px;outline:none;transition:border .15s,box-shadow .15s}
     .field::placeholder{color:#7d8e9f}
     .field:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b9915238}
     .consent-heading{font-size:12px;font-weight:800;color:var(--navy);margin:2px 0 7px}
     .checkbox-line{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start;cursor:pointer;margin:0;color:var(--copy);font-size:11px;line-height:1.45;font-weight:400}
     .checkbox-line input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--navy)}
     .consent-small{color:var(--muted);font-size:10px;line-height:1.4;margin:6px 0 14px 28px}
+    .consent-small.waitlist-note{font-size:12px;margin:10px 0 0;text-align:center}
     .cta{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:2px;padding:13px 22px;text-align:center;text-decoration:none;font-family:var(--sans);font-size:13px;font-weight:850;line-height:1.35;letter-spacing:.09em;min-height:48px;cursor:pointer;transition:background .15s,transform .15s}
     .cta:hover{background:#214669;transform:translateY(-1px)}
     .cta:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
@@ -172,7 +181,7 @@
 <div class="announcement">A <strong>90-MINUTE LIVE MASTERCLASS</strong> LED BY A NURSE FOR WOMEN READY TO BECOME THE CEO OF THEIR HEALTH AND TAKE BACK THEIR FUTURE</div>
 <header class="wrap nav">
 <a class="wordmark" href="#top">BRAVE WORKS <em>RN</em></a>
-<span class="nav-meta">LIVE • MONDAY, NOVEMBER 9</span>
+<span class="nav-meta">LIVE • NEXT DATE COMING SOON</span>
 </header>
 <main>
 <section aria-labelledby="main-heading" class="hero" id="top">
@@ -184,21 +193,17 @@
 <p class="hero-hint">(Hint: It's not just about eating better, exercising more, or taking another supplement.)</p>
 </div>
 <aside aria-label="Masterclass registration" class="form-panel" id="register">
-<h2 class="form-date">Monday, November 9</h2>
-<p class="form-time">7:00–8:30 PM EST / 6:00–7:30 PM CST</p>
-<p class="form-time-secondary">5:00–6:30 PM MST / 4:00–5:30 PM PST</p>
+<h2 class="form-date">The next class date is coming soon</h2>
+<p class="form-time">Free. Live on Zoom. 90 minutes.</p>
+<p class="form-time-secondary">Join the waitlist and we will email you the date as soon as it is set.</p>
 <div class="no-replay">LIVE • NO REPLAY</div>
 <form class="signup-form" method="post" novalidate>
 <div class="form-fields">
-<div class="field-wrap"><label for="first-name">First Name</label><input autocomplete="given-name" class="field" id="first-name" name="first_name" placeholder="Your first name" required="" type="text"/></div>
-<div class="field-wrap"><label for="last-name">Last Name</label><input autocomplete="family-name" class="field" id="last-name" name="last_name" placeholder="Your last name" required="" type="text"/></div>
 <div class="field-wrap wide"><label for="email">Email</label><input autocomplete="email" class="field" id="email" name="email" placeholder="Your best email" required="" type="email"/></div>
-<div class="field-wrap wide"><label for="phone">Phone</label><input autocomplete="tel" class="field" id="phone" name="phone" placeholder="Your best phone number" required="" type="tel"/></div>
+<div class="field-wrap wide"><label for="first-name">First name (optional)</label><input autocomplete="given-name" class="field" id="first-name" name="first_name" placeholder="Your first name" type="text"/></div>
 </div>
-<p class="consent-heading">Receive Email &amp; Marketing Communications from Brave Works RN</p>
-<label class="checkbox-line" for="marketing-consent"><input id="marketing-consent" name="marketing_consent" type="checkbox" value="yes"/><span>I agree to receive marketing emails and SMS communications from Brave Works RN and understand I can unsubscribe or opt out at any time.</span></label>
-<p class="consent-small">Optional. Not required to register. Message and data rates may apply.</p>
-<button class="cta full" type="submit" data-btn>SAVE MY SEAT <span aria-hidden="true">→</span></button>
+<button class="cta full" type="submit" data-btn>EMAIL ME THE DATE <span aria-hidden="true">→</span></button>
+<p class="consent-small waitlist-note">We email you the date from Brave Works RN. Unsubscribe any time.</p>
 <p aria-live="polite" class="form-status" role="status"></p>
 </form>
 </aside>
@@ -267,7 +272,7 @@
 <li>Understand why more effort hasn't been enough.</li>
 <li>Avoid the costly cycles that keep you starting over.</li>
 </ul>
-<div style="margin-top:29px"><a class="cta" href="#register">SAVE MY SEAT <span aria-hidden="true">→</span></a></div>
+<div style="margin-top:29px"><a class="cta" href="#register">GET THE NEXT DATE <span aria-hidden="true">→</span></a></div>
 </div>
 </section>
 <section class="section" id="fit">
@@ -343,15 +348,16 @@
 </section>
 </main>
 <section aria-label="Register for the masterclass" class="closing">
-<div class="wrap"><div class="rule"></div><h2>You’ve built a great life. There’s more ahead. Become The CEO Of Your Health.</h2><a class="cta" href="#register">SAVE MY SEAT <span aria-hidden="true">→</span></a></div>
+<div class="wrap"><div class="rule"></div><h2>You’ve built a great life. There’s more ahead. Become The CEO Of Your Health.</h2><a class="cta" href="#register">GET THE NEXT DATE <span aria-hidden="true">→</span></a></div>
 </section>
 <footer><div class="wrap"><p>This masterclass is for education only, not a diagnosis or individualized medical treatment. Never stop or change prescribed medications without your healthcare professional. For new or severe symptoms, seek prompt medical care.</p><p>© Brave Works RN · <a href="https://bpquiz.com" rel="noopener" target="_blank">BPQuiz.com</a></p></div></footer>
-<div class="mobile-cta"><a class="cta" href="#register">SAVE MY SEAT <span aria-hidden="true">→</span></a></div>
+<div class="mobile-cta"><a class="cta" href="#register">GET THE NEXT DATE <span aria-hidden="true">→</span></a></div>
 <script>
-  /* Saves the seat at bpquiz.com, which emails the Zoom link. The API answers
-     this page on bpquiz.com, changemylifechallenge.com and restoreherhormones.com. */
+  /* 2026-11-11 (CRO round 09): saves the email to the waitlist on this host
+     (KV set waitlist:masterclass). It sends nothing. A relative URL, so a
+     preview deploy posts to its own API and never to production. */
   (function(){
-    var API = 'https://bpquiz.com/api/masterclass-register';
+    var API = '/api/masterclass-waitlist';
     function getUtm(){
       try{
         var u = new URLSearchParams(location.search), utm = {};
@@ -366,26 +372,23 @@
         var btn = form.querySelector('[data-btn]');
         var show = function(msg, ok){ status.textContent = msg; status.classList.add('visible'); status.classList.toggle('ok', !!ok); };
         if(!form.reportValidity()) return;
-        btn.disabled = true; var label = btn.innerHTML; btn.textContent = 'Saving your seat...';
+        btn.disabled = true; var label = btn.innerHTML; btn.textContent = 'Saving your spot...';
         try{
           var res = await fetch(API, {
             method:'POST', headers:{'Content-Type':'application/json'},
             body: JSON.stringify({
-              name: (form.first_name.value + ' ' + form.last_name.value).trim(),
+              name: form.first_name.value.trim(),
               email: form.email.value,
-              phone: form.phone.value,
-              marketing_consent: form.marketing_consent.checked,
-              source: 'masterclass-4-hidden-mistakes',
-              site: location.hostname,
+              source: 'masterclass-v10-waitlist',
               utm: getUtm()
             })
           });
           var data = await res.json().catch(function(){ return {}; });
           if(res.ok && data.ok){
-            try{ window.posthog && posthog.capture('masterclass_register',{page:'masterclass-4-hidden-mistakes', site:location.hostname, already:!!data.already}); }catch(e){}
-            try{ window.bwPixelLead && window.bwPixelLead({ content_name: 'masterclass' }); }catch(e){}
-            form.querySelectorAll('.form-fields,.consent-heading,.checkbox-line,.consent-small,[data-btn]').forEach(function(el){ el.style.display='none'; });
-            show('You are in. Check your email for your Zoom link. See you Monday, November 9 at 7 PM Eastern.', true);
+            try{ window.posthog && posthog.capture('masterclass_waitlist_joined',{page:'masterclass-4-hidden-mistakes', site:location.hostname, already:!!data.already, mc_form:'waitlist-2026-11-11'}); }catch(e){}
+            try{ window.bwPixelLead && window.bwPixelLead({ content_name: 'masterclass-waitlist' }); }catch(e){}
+            form.querySelectorAll('.form-fields,.consent-small,[data-btn]').forEach(function(el){ el.style.display='none'; });
+            show(data.already ? 'You are already on the list. We will email you the date of the next class.' : 'You are on the list. We will email you the date of the next class.', true);
           }else{
             show((data && data.error) || 'Something went wrong. Please try again.');
             btn.disabled = false; btn.innerHTML = label;
@@ -401,7 +404,7 @@
 <script>
   !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
   posthog.init('phc_tyPhu6kt2jmfzhBPBjttdp3crfxNY4JdsZBoKa7SRgzS',{api_host:'https://us.i.posthog.com'});
-  posthog.register({variant:'v10-editorial'});
+  posthog.register({variant:'v10-editorial', mc_form:'waitlist-2026-11-11'});
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/pixels.js"></script>
