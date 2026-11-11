@@ -1,6 +1,7 @@
 // Drive headless Chrome over CDP: take the quiz, reach the kit card, screenshot it.
 // usage: node kitshot.mjs <baseUrl> <outPng> <width> <height> [mobile|desktop] [top]
 // "top" keeps the card top (headline and first paragraph) in view instead of the in-card button.
+// Env KITSHOT_OPT=<n> taps option n on every question (round 13: 3 = Midnight Drift, 4 = Stillness).
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -45,7 +46,8 @@ try {
       const btns = [...document.querySelectorAll('button')];
       const next = btns.find(b => /^(Next|See My Results)/.test(b.textContent.trim()));
       const opts = btns.filter(b => b !== next && !/Back/.test(b.textContent));
-      if (opts[0]) opts[0].click();
+      const o = opts[${Number(process.env.KITSHOT_OPT || 0)}] || opts[0];
+      if (o) o.click();
       return next ? 'multi' : 'tap';
     })()`);
     if (state === 'gate') break;
@@ -72,7 +74,8 @@ try {
     const bb = btn.getBoundingClientRect();
     if (!${JSON.stringify(process.argv[7] === 'top')} && bb.bottom > window.innerHeight - 110) window.scrollBy(0, bb.bottom - (window.innerHeight - 110));
     const r = btn ? btn.getBoundingClientRect() : null;
-    return { found: true, btnTop: r && Math.round(r.top), btnBottom: r && Math.round(r.bottom), scrollW: document.documentElement.scrollWidth };
+    const items = [...h.closest('div').querySelectorAll('li')].map((li) => li.textContent.trim());
+    return { found: true, items, btnTop: r && Math.round(r.top), btnBottom: r && Math.round(r.bottom), scrollW: document.documentElement.scrollWidth };
   })()`);
   await sleep(800);
   const shot = await send('Page.captureScreenshot', { format: 'png' });

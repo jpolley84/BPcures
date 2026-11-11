@@ -19,6 +19,16 @@ import { KIT_STACK_TOTAL, KIT_PRICE } from '../data/kitStack.js';
 // split the window. To undo, revert the round 05 commit.
 const KIT_CARD_VERSION = 'value-anchor-2026-11-11';
 
+// 2026-11-11 (CRO round 13): a Midnight Drift or Stillness viewer was told
+// "start there" while the checklist named only stress, sugar and sodium. Since
+// round 11 the $17 ships her own set first (api/_kit-manifest.js
+// modulesForTier), so the card now names it as the first row. These two
+// triggers are 604 of 1,139 quiz results and 74 of 148 kit checkout clicks
+// (PostHog 10-12 to 11-11). Kit events carry kit_set so PostHog can split the
+// window. To undo, revert the round 13 commit.
+const EXTRA_TRIGGER_SET = new Set(['sleep', 'stillness']);
+const KIT_SET_VERSION = 'trigger-set-row-2026-11-11';
+
 // ---- The 5 triggers -------------------------------------------------------
 export const TRIGGERS = {
   stress: {
@@ -489,7 +499,7 @@ export default function TriggerQuizPage() {
 
   function declineOffer() {
     const t = TRIGGERS[winner] || TRIGGERS.stress;
-    track('kit_offer_declined', { quiz: 'triggers', trigger: t.slug, funnel_version: 'annie-v2', kit_card: KIT_CARD_VERSION });
+    track('kit_offer_declined', { quiz: 'triggers', trigger: t.slug, funnel_version: 'annie-v2', kit_card: KIT_CARD_VERSION, kit_set: KIT_SET_VERSION });
     setPhase('declined');
   }
 
@@ -503,6 +513,7 @@ export default function TriggerQuizPage() {
       placement, // 'top' | 'bottom' | 'sticky' — 2026-07-17 friction fix, measure which CTA converts
       after_tea: teaOpened, // 2026-11-11 round 02: kit click after a tea click
       kit_card: KIT_CARD_VERSION, // 2026-11-11 round 05: value anchor on the card
+      kit_set: KIT_SET_VERSION, // 2026-11-11 round 13: her own set named on the card
     });
     navigate(`/pay?tier=corner&corner=${t.slug}`);
   }
@@ -899,13 +910,28 @@ export default function TriggerQuizPage() {
                 walk in with notes for your doctor. That is what this is for.
               </p>
               <p style={{ fontSize: '0.95rem', lineHeight: 1.6, color: 'var(--ink-soft, #2B2824)', margin: '0 0 0.9rem' }}>
-                Your loudest trigger is {t.name.replace('The ', 'the ')}, so start
-                there. But you get <strong>every part of the kit</strong>, because
-                stress, sugar and sodium feed each other, and fixing one while the
-                other two run loose is why nothing has held so far.
+                {EXTRA_TRIGGER_SET.has(t.slug) ? (
+                  <>
+                    Your loudest trigger is {t.name.replace('The ', 'the ')}, so you
+                    start with its own set, first in the list below. And you
+                    get <strong>every part of the kit</strong>, because stress, sugar
+                    and sodium feed each other, and fixing one while the other two
+                    run loose is why nothing has held so far.
+                  </>
+                ) : (
+                  <>
+                    Your loudest trigger is {t.name.replace('The ', 'the ')}, so start
+                    there. But you get <strong>every part of the kit</strong>, because
+                    stress, sugar and sodium feed each other, and fixing one while the
+                    other two run loose is why nothing has held so far.
+                  </>
+                )}
               </p>
               <ul style={{ listStyle: 'none', margin: '0 0 1.1rem', padding: 0 }}>
                 {[
+                  ...(EXTRA_TRIGGER_SET.has(t.slug)
+                    ? [`Your ${t.name.replace('The ', '')} set, first: its own 10-day plan, Herb Formulary, and doctor sheet`]
+                    : []),
                   'All three corners: stress, sugar and sodium, each with its own 10-day plan',
                   'The Herb Formulary for all of them: dose, why it helps, the cautions',
                   'The Freedom Finale, the phase that ties the three together',
