@@ -120,3 +120,40 @@ No words were added; the only text removed is the name box and its error. No com
 - Drip emails. With a name: `Hi Test,` → without: `Hi there,` (for example `api/_tier-lead-emails.js` line 162).
 To undo, restore the name input from the commit before `73cada3`.
 **Commit.** 73cada3
+
+## Round 05: the results kit card states the $209 value and the cost of saying no above the $17 button (2026-11-11)
+**Why.** The kit card on the results page asked for $17 without ever saying what the kit is worth. The buyer first saw a value only after the click, on `/pay`, which lists eleven documents worth $209. Since tea went first, 7 of 103 results viewers clicked the kit (6.8%), down from 41 of 219 (18.7%) when the kit came first (PostHog 11-09 to 11-11 and 10-28 to 11-07, `PHASE0.md`). Gem 17 (Myron: price is the result of value stated plainly; name the cost of saying no) and gem 16 (price shows on offer screens only, after the value). Expected effect: more kit clicks per kit-card viewer, because the $17 now sits under a $209 anchor and the same two numbers meet her again on `/pay`. Joel has no anchor test of his own, so the size of the lift is unknown. Judge it on `checkout_clicked` where `kit_card = value-anchor-2026-11-11`, against kit-card views (`quiz_tea_declined` plus `quiz_tea_clicked`). The tradeoff: the in-card button sits about 220 px lower on a phone. The sticky bar keeps "Get the Complete Kit, $17" on screen the whole time.
+**What changed.** `src/pages/TriggerQuizPage.jsx` only.
+1. A small white box between the four checklist rows and the in-card button. Row 1: "Real value of the eleven documents" and `$209`. Row 2, in bold clay: "You pay today" and `$17`. Under them: "Saying no costs nothing today. It also means more of what you are doing now, and that is what brought you to this quiz."
+2. Both numbers come from `src/data/kitStack.js` (`KIT_STACK_TOTAL`, `KIT_PRICE`), so they cannot drift from `/pay`. The labels are the words `/pay` uses. No strikethrough, per the 2026-07-26 rule in `PayPage.jsx`.
+3. The in-card button reads from `KIT_PRICE` and still renders "Get the Complete Kit, $17".
+4. The fine print under the button changes from "One time $17 for the whole thing. Yours right away. No subscription, nothing else to buy." to "One payment. Yours right away. No subscription, nothing else to buy." The box above it now states the price.
+5. `checkout_clicked` and `kit_offer_declined` carry a new property `kit_card: 'value-anchor-2026-11-11'`.
+6. The "watching it come down at home" line (backlog R4) is unchanged. It is Joel's copy and its own item.
+Compliance: the five greps from `vault-feedback/implement.md` on the new words returned 0 hits each (NEWSTART foods and practices; cure, treat, lower-your-blood-pressure, and medication claims; venture names; the Triangle order; em dashes). The new words make no promise about blood pressure and say nothing about medication.
+**Before / after.** screenshots/r05-kitvalue-before-mobile.png → screenshots/r05-kitvalue-after-mobile.png, and screenshots/r05-kitvalue-before-desktop.png → screenshots/r05-kitvalue-after-desktop.png. Each shot is the kit card after "No thanks, not the tea", scrolled so the in-card button sits just above the sticky bar. Headless Chrome cannot tap, so a small CDP (Chrome DevTools Protocol) script answered the 7 questions, filled the gate, and tapped the tea decline. The script is `cro-rounds/tools/kitshot.mjs`, so later rounds can reuse it. Before is round 04's preview; after is this round's.
+**Verified on https://bpquiz-5zawi6y7z-joels-projects-48352ae4.vercel.app** (first pass on https://bpquiz-ez0barypi-joels-projects-48352ae4.vercel.app, before the label fix).
+1. Squeeze path (`?sq=1`), phone 375x812, cleared storage: `delivered@resend.dev` in the squeeze lands on `/quiz?sq=1` at Question 1 of 7. After 7 questions the gate shows "First name (optional)" empty with the email prefilled; `Test Buyer` typed in. The result reads "Your number one trigger is The Sugar Surge." with "Get Steady tea, $60" first. "No thanks, not the tea" shows the kit card with the new box.
+2. First pass: on a 375 px phone "You pay today, one time" wrapped onto two lines and the box stood 234 px tall. The label is now "You pay today", the same as `/pay`, and the box is 205 px: row 1 is 53 px (the label wraps once), row 2 is 42 px, and the cost line is 85 px.
+3. Quiz-first path (`?sq=0`), phone: Question 1 shows 5 answers. Tap C goes to `/quiz?p=sodium` at Question 2 of 7, and the home key stays `null`. The result is The Sodium Trap, tea first. The kit card shows the box, and its label still reads "While that lands in your inbox".
+4. Kit card buttons: in-card "Get the Complete Kit, $17" is 83 px tall, the kit "No thanks" is 53 px, and the sticky "Get the Complete Kit, $17" is 57 px. All are 44 px or more. "No thanks" shows "No problem at all. One more free thing." with "Join the next masterclass →". "Actually, let me see the kit again" brings the card back. The in-card button then goes to `/pay?tier=corner&corner=sodium` on the preview.
+5. Message match on `/pay` (preview): it shows the same "Real value of the eleven documents $209" and "You pay today $17". Its Stripe form shows "Checkout is briefly unavailable", which is expected without Production keys.
+6. Phone: scroll width 375 (no sideways scroll). Desktop 1440x900 (headless): scroll width 1440, each row on one line, and the box, button, and fine print above the sticky bar.
+7. Sabbath: `/?sabbath=force` stays open with the squeeze form and the 2026-10-27 headline. `/case-review?sabbath=force` shows "Closed for the Sabbath". `/quiz` is not in `SELLING_PATHS` and did not change.
+8. Console, errors only: two 500s from the preview APIs and "lead-magnet capture failed after retry". Both are expected, because the keys are on Production only.
+9. `npm run build` passes, with 10 prerendered routes and 0 failures. `npx eslint src/pages/TriggerQuizPage.jsx` reports 1 error, `react-refresh/only-export-components` at line 23 (`export const TRIGGERS`). Round 02 found the same error on the base commit; it moved from line 17 to 23 because of the new import and constant.
+**Not verified.**
+1. PostHog receipt of `kit_card`: previews have no PostHog key.
+2. The Stripe form on `/pay` and the purchase after it: preview keys are missing, and production checkout stays unloaded on purpose.
+3. The lift itself: needs the post-deploy window.
+4. The kit card after a tea click (round 02's path). The box sits inside the same card and renders on both paths, but this round tapped only the tea decline, to keep Shopify sessions clean.
+**Found, not fixed.**
+1. `/pay` sells "Your Sodium Reset Kit", with stack rows "Your 10-Day Reset Plan, built for your trigger" and "Your Herb Guide for that trigger". Since 2026-08-29 the $17 delivers the complete kit (`api/_kit-manifest.js`), which is what the results card says. Folded into backlog P1.
+2. `/pay` shows a "30-day Feel-It-or-Free promise" and says that if you do not feel a difference, your money comes back. That guarantees a felt result, against gem 18, and its 30 days clash with the 60 days `PHASE0.md` records for `/pay`. It is refund terms, so it goes to Joel (backlog "Joel's calls" item 5).
+**Joel reads this before deploy.** No email copy changes. A buyer on the results page now reads these new words on the kit card, above the $17 button:
+- "Real value of the eleven documents" `$209`
+- "You pay today" `$17`
+- "Saying no costs nothing today. It also means more of what you are doing now, and that is what brought you to this quiz."
+- Fine print before: "One time $17 for the whole thing. Yours right away. No subscription, nothing else to buy." After: "One payment. Yours right away. No subscription, nothing else to buy."
+The $209 is the same sum `/pay` already shows. No price changed. To undo, revert `e7c2518`.
+**Commit.** e7c2518
