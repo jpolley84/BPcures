@@ -368,10 +368,13 @@ export default function WelcomePage() {
   return (
     <section style={{ maxWidth: 900, margin: '0 auto', padding: 'clamp(1.5rem, 4vw, 3rem) 1.25rem' }}>
       {/* ---- Warm confirm header ---- */}
-      <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-        <TriangleVisual size={110} showLabels={false} emphasis={corner || undefined} />
+      {/* Round 14: 1.5rem gap and an 88 px triangle (was 2.5rem and 110 px) so the
+          "Open my ... now" button sits fully above the 812 px fold on a 375 px phone. */}
+      <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
+        <TriangleVisual size={88} showLabels={false} emphasis={corner || undefined} />
         <div style={{ ...KICKER, marginTop: '1rem' }}>
-          <CheckCircle2 size={14} style={{ verticalAlign: 'middle', marginRight: '0.4rem' }} aria-hidden />
+          {/* inline-block: index.css sets svg { display: block }, which dropped this tick onto its own line at the left edge. */}
+          <CheckCircle2 size={14} style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '0.4rem' }} aria-hidden />
           {justUpgraded ? 'Upgrade unlocked' : 'Purchase confirmed'}
         </div>
         <h1 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', margin: '0.6rem auto 0.4rem', color: 'var(--ink, #121110)', maxWidth: '20ch' }}>
@@ -382,12 +385,12 @@ export default function WelcomePage() {
             ? 'The rest of your kit is open. Everything new is unlocked below, and it is on its way to your email too.'
             : heroLine}
         </p>
-        {/* 2026-11-08 (Joel): every thank-you page gets the one-click "join the next masterclass" button. */}
-        <MasterclassNextButton page="kit-welcome" />
-        <p style={{ ...SMALL, maxWidth: '58ch', margin: '0.75rem auto 0' }}>
-          First, thank you. You did the thing most people never do, you went after the cause instead of
-          just the number. Everything unlocked below is yours to keep.
-        </p>
+        {/* CRO round 14 (2026-11-11): the masterclass form moved from here to right
+            under the "Your kit" card, and the second thank-you paragraph ("First,
+            thank you. You did the thing most people never do ...") is cut. On a
+            375 px phone the form filled the first screen and "Your kit" began
+            below the 812 px fold, so a buyer who had just paid saw a free-class
+            form before her downloads. */}
       </div>
 
       {/* ---- Primary one-file download (the buyer's owned-tier bundle) ---- */}
@@ -428,6 +431,10 @@ export default function WelcomePage() {
           </p>
         )}
       </div>
+
+      {/* 2026-11-08 (Joel): every thank-you page gets the one-click "join the next masterclass" button.
+          Round 14 puts it right after her kit download, so the download comes first. */}
+      <MasterclassNextButton page="kit-welcome" style={{ margin: '1.25rem auto 0', maxWidth: 720 }} />
 
       {/* ---- Skool community trial: FIRST thing after the downloads, all tiers ---- */}
       {showSkool && (
