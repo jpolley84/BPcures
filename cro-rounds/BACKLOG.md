@@ -1,0 +1,42 @@
+# BACKLOG: candidate changes, scored and ranked
+
+**Score = leak × evidence ÷ effort.** **Bar = 4.0.** When the top open item scores below 4.0, the rounds stop.
+
+- **Leak (1-5):** 5 = home exit (80% of about 3,400 visitors a month leave on screen one). 4 = the results-to-kit step or every buyer's post-purchase screen. 3 = a few dozen high-intent people a month. 2 = small. 1 = cosmetic.
+- **Evidence (1-5):** 5 = Joel's numbers plus expert agreement. 4 = Joel's numbers or a hard fact (Stripe, code, a live page). 3 = expert consensus. 2 = one expert or thin data. 1 = opinion.
+- **Effort (1-5):** 1 = one file, under an hour. 2 = two or three files. 3 = a new flow or API path. 4 = several systems. 5 = a new system.
+
+Numbers come from `PHASE0.md` unless a row says otherwise. Gem numbers refer to `GEMS.md`.
+
+## Ranked
+
+| Rank | ID | Change | Step | Leak | Evid | Effort | Score | Gems | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | H1 | End the home A/B: ship the squeeze arm to 100% of `/` (hardcode `pickArm()`, keep `?sq=0` as a manual override for testing). Squeeze 16.8% emails per visitor vs 13.2%, z ≈ 2.4, kit buyers 4 vs 3. | Home | 5 | 4 | 1 | **20.0** | 1, 5 | open |
+| 2 | R1 | Keep the loop open after a tea click: the Shopify link opens in a new tab and the results page moves on to the next step, so a buyer who comes back still sees the $17 kit. Today a tea click ends the funnel; kit clicks per viewer fell from 18.7% to 6.8% since tea went first. Works inside Joel's 11-08 order; flag the yes-path change for Joel. | Results | 4 | 3 | 1 | **12.0** | 10, 11 | open |
+| 3 | H2 | Remove the home top bar "Join the free live masterclass ... Save your seat". It sends every visitor to a class dated Monday, November 9, 2026, which has passed (live page checked 2026-11-11). Second action on the screen; 8 people clicked it 11-10 to 11-11. | Home | 3 | 4 | 1 | **12.0** | 3, 15, 21 | open |
+| 4 | H3 | Squeeze form asks for the email only (drop the first-name field). 83% leave at the squeeze. Check first what reads `firstName` (`/api/capture-lead`, the result gate prefill, `lead-magnet.js` greeting) and keep a safe fallback. | Home | 5 | 2 | 1 | **10.0** | 3, 24 | open |
+| 5 | R2 | Kit card on the results page states value before the $17: show the stack values from `src/data/kitStack.js` (the same "$X value" lines /pay already shows) and the cost of staying the same. | Results | 4 | 2 | 1 | **8.0** | 16, 17 | open |
+| 6 | E1 | Replace the retired $47 kit link in the six email modules (`api/_drip-emails.js`, `_tier-1-emails.js`, `_tier-2-emails.js`, `_tier-3-emails.js`, `_tier-4-emails.js`, `_tier-lead-emails.js`) with a live offer. Stripe: 51 sessions, 0 paid in 30 days, for a kit the $17 already includes. First find which sends still run. Email text: Joel reads it verbatim before deploy. | Email | 3 | 5 | 2 | **7.5** | 15, 22 | open |
+| 7 | H4 | One proof line on the home page from a testimonial with a consent record. If no consented quote exists, mark this item blocked and take the next. | Home | 5 | 3 | 2 | **7.5** | 20 | open |
+| 8 | O1 | /oto: replace the "The 100 g pouch is sold out" first screen with a tea offer a buyer can take, inside Joel's 10-21 order (tea primary, free class on a no). No new price and no new charge path; the 150 g bag at its live price is fine. Stripe: 0 tea one-clicks in 30 days; 15 viewers, 1 accept click since 10-21. | /oto | 4 | 5 | 3 | **6.7** | 12, 13, 14, 15 | open |
+| 9 | T1 | `/welcome`: replace "Shop Steady, $48" (a Stripe Payment Link for the sold-out 100 g pouch) with the live tea offer, and use one guarantee length that matches the product page. | Thank-you | 3 | 4 | 2 | **6.0** | 15, 18 | open |
+| 10 | P1 | /pay message match: the results page sells "The Complete BP Reset. All of it." and /pay says "Finally Get Ahead Of the Stress Spike ...". One promise, same words, top of the page. 23 of 173 kit sessions paid (13.3%). The embedded Stripe form cannot be tested on a preview. | Checkout | 4 | 2 | 2 | **4.0** | 8, 19 | open |
+| 11 | Q2 | Quiz copy bugs: Q7 says "Pick ALL that fit you, then tap Next" on a single-answer question with a "See My Results" button; Q3 option F has no letter. | Quiz | 1 | 4 | 1 | **4.0** | 6 | open |
+| 12 | Q1 | Squeeze-arm buyers skip the second email ask at the result gate (send the stored email straight to `/api/lead-magnet`). Only 2 of 150 finishers drop there today. | Quiz gate | 2 | 3 | 2 | 3.0 | 6 | below bar |
+| 13 | H5 | Desktop home starts the quiz at 9% vs 27% on phones. Cause unknown; needs session replays first. | Home | 2 | 2 | 3 | 1.3 | 24 | below bar |
+
+## Joel's calls, not rounds
+
+These need Joel. No round touches them.
+
+1. **Results order.** Kit checkout clicks per results viewer: 18.7% (10-28 to 11-07, kit first) vs 6.8% (11-09 to 11-11, tea first). Kit buys: 9 vs 1. Three days of data; Shopify tea sales from the quiz are not attributed. Keep tea first, or put the kit back first?
+2. **Home headline** ("More pills. Same high numbers. Find the cause.") is Joel's 2026-10-27 ruling. Rounds keep it.
+3. **`/welcome` gives away every download with no purchase.** The 41 MB complete-kit zip and 22 PDFs return 200 to anyone with the URL. This is access, not conversion.
+4. **Preview env vars.** Stripe, PostHog, KV, and Resend keys are on Production only, so preview APIs return 500. Rounds verify every screen on the preview and verify API paths by reading code. Adding Preview-scope env vars in Vercel would let rounds test the gate email, `/pay`, and `/oto` end to end.
+5. **Tea guarantee length.** 30 days (results page, confirmation email) vs 60 days (/oto, /pay). Use whatever the live hormoneteas.com product page states; if it states none, Joel picks.
+6. **The retired $47 Payment Link** stays active by Joel's 2026-10-22 ruling. Old emails in inboxes keep reaching it after E1.
+
+## Re-rank log
+
+Each round appends one line: `Round NN: <what changed in the scores and why>`.
