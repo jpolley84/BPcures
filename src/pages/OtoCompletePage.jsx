@@ -32,6 +32,15 @@
 // A dashboard filtered on offer='tea' sees the primary slot from this date;
 // offer='masterclass' returns after going flat on 2026-08-26.
 //
+// 2026-11-11 (CRO round 08): a tap on the tea shop button ("Get Steady tea,
+// $60", the sold-out state) opens Shopify in a new tab, and this tab now moves
+// on to the free-seat step (view 'tea-shop', placement 'after-shop') instead
+// of sitting on the same offer. Same idea as round 02 on the results page:
+// keep the loop open, because nothing after a Shopify click can be measured.
+// Joel's 10-21 order holds: tea first, the free class after. /welcome gets
+// ?tea=opened, which keeps its second-chance tea block. Every oto_* event
+// carries oto_tea = OTO_TEA_VERSION so PostHog can split the window.
+//
 // Copy rules: 3rd grade language, ZERO em dashes, no clinical claims, no
 // former-price claims. The class is named by day and time only, never by a
 // title: /masterclass sometimes carries a one-time event in the same Monday
@@ -65,6 +74,9 @@ function classCovers(hasOrderEmail) {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// CRO round 08 (see the header note). Rides on every oto_* event.
+const OTO_TEA_VERSION = 'shop-60-moves-on-2026-11-11';
+
 const serif = { fontFamily: "'Fraunces', Georgia, serif", fontWeight: 550 };
 const EM = { fontStyle: 'italic', color: 'var(--clay, #B85A36)' };
 
@@ -94,6 +106,7 @@ const GHOST_LINK = {
   cursor: 'pointer',
   font: 'inherit',
   fontSize: '0.9rem',
+  minHeight: 44, // round 08: phone tap target
 };
 
 const CARD = {
@@ -139,14 +152,14 @@ export default function OtoCompletePage() {
   const [seat, setSeat] = useState('idle'); // idle | saving | saved | already | failed
   const [seatError, setSeatError] = useState('');
 
-  const baseProps = { funnel_version: 'annie-v2', ...(corner ? { corner } : {}) };
+  const baseProps = { funnel_version: 'annie-v2', oto_tea: OTO_TEA_VERSION, ...(corner ? { corner } : {}) };
 
   // teaOutcome tells /welcome whether to show its second-chance tea block.
   // 'taken' hides it (the buyer owns the pouch; re-offering it is how a
   // revisit after the 24 h idempotency key could charge twice).
   const welcomeUrl = (teaOutcome) =>
     `/welcome?tier=corner${corner ? `&corner=${encodeURIComponent(corner)}` : ''}${sessionId ? `&session_id=${encodeURIComponent(sessionId)}` : ''}${teaOutcome ? `&tea=${teaOutcome}` : ''}`;
-  const outcomeFor = (placement) => (placement === 'post-accept' ? 'taken' : 'declined');
+  const outcomeFor = (placement) => (placement === 'post-accept' ? 'taken' : placement === 'after-shop' ? 'opened' : 'declined');
 
   useEffect(() => {
     // No session means this page was reached out of flow. Send them to
@@ -162,6 +175,14 @@ export default function OtoCompletePage() {
   // ── Tea (primary) ──────────────────────────────────────────────────────
   function onTeaAcceptClick(step) {
     track('oto_accept_clicked', { ...baseProps, offer: 'tea', placement: 'primary', step });
+    if (step === 'shopify_150g') {
+      // The shop opens in a new tab (the link's own default action, which
+      // runs first: hence the beat). This tab moves on to the free seat.
+      setTimeout(() => {
+        setView('tea-shop');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }, 150);
+    }
   }
 
   function onTeaAccepted() {
@@ -233,7 +254,7 @@ export default function OtoCompletePage() {
   // The free-seat block, shared by the downsell and post-accept states. The
   // post-accept version is the smaller block.
   function classBlock(placement) {
-    const small = placement === 'post-accept';
+    const small = placement === 'post-accept' || placement === 'after-shop';
     const settled = seat === 'saved' || seat === 'already' || seat === 'waitlisted';
     const saving = seat === 'saving';
     return (
@@ -380,6 +401,20 @@ export default function OtoCompletePage() {
                 : 'Type your email, tap once, and the Zoom link lands in your inbox.'}
             </p>
             {classBlock('downsell')}
+          </>
+        )}
+
+        {view === 'tea-shop' && (
+          <>
+            <p style={KICKER}>Your tea shop is open in a new tab</p>
+            <h1 style={H1}>
+              Finish your <em style={EM}>Steady</em> order in that tab. Your downloads wait right here.
+            </h1>
+            <p style={INTRO}>
+              Take your time in the tea shop. When you come back, your downloads
+              are one tap away. First, one free thing.
+            </p>
+            {classBlock('after-shop')}
           </>
         )}
 

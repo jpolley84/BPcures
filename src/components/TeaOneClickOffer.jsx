@@ -36,6 +36,20 @@
 // same 150 g path: fail closed, like middleware.js, never the unguarded $48
 // Payment Link for pouches nobody can confirm are on the shelf.
 //
+// 2026-11-11 (CRO round 08): the pouches have been gone since 2026-10-27, so
+// every /oto buyer read "The 100 g pouch is sold out" as the first line of the
+// offer, under an unpriced "Shop Steady 150 g" button and a second link to the
+// same shop. Stripe: 0 tea one-clicks in 30 days; PostHog: 15 /oto tea
+// viewers, 1 accept click since 10-21. Now the sold-out state is a plain
+// offer: "Get Steady tea, $60" (the live hormoneteas.com price and the same
+// words as the results page), one line of fine print, and no "sold out" line
+// unless the stock ran out mid-order (410 / 503, where "nothing was charged"
+// matters). The "See everything about Steady" link hides in that state (it
+// lands on the same Shopify page). Stock that cannot be confirmed (no session,
+// a failed or 404 lookup, a missing count) now reads as sold out, the same
+// fail-closed rule api/get-checkout-session.js and middleware.js use, so the
+// $48 Payment Link only shows when pouches are confirmed on the shelf.
+//
 // Compliance: no clinical claims, ZERO em-dashes in visible copy. Ingredient
 // and guarantee copy match public/tea/index.html (twelve botanicals, daily
 // cup, 60-day money-back guarantee), checked 2026-10-21.
@@ -50,6 +64,9 @@ const TEA_48_LINK = 'https://buy.stripe.com/eVq5kD8k30rk63h6NjfnO1z'; // fallbac
 const TEA_PAGE = 'https://bpquiz.com/tea/?utm_source=post-purchase&utm_medium=upsell&utm_campaign=tea';
 // Where the 150 g bag lives once the 100 g pouches are gone.
 const SHOPIFY_150 = 'https://hormoneteas.com/products/steady?utm_source=post-purchase&utm_medium=upsell&utm_campaign=tea';
+// The live Shopify price, as the results page states it (TriggerQuizPage.jsx
+// TeaFirstOffer, Joel 2026-11-08). Not a new price: change both together.
+const SHOP_PRICE_LABEL = '$60';
 
 const WRAP = {
   background: 'var(--paper-warm, #F3EEE4)',
@@ -112,7 +129,8 @@ export default function TeaOneClickOffer({
 }) {
   const [hasSavedCard, setHasSavedCard] = useState(null); // null = checking
   const [soldOut, setSoldOut] = useState(false);
-  const [stockNote, setStockNote] = useState('The 100 g pouch is sold out. The 150 g bag ships from our tea shop.');
+  // Empty unless the stock ran out mid-order (410 / 503 below).
+  const [stockNote, setStockNote] = useState('');
   const [showForm, setShowForm] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
@@ -125,6 +143,7 @@ export default function TeaOneClickOffer({
     let cancelled = false;
     if (!sessionId) {
       setHasSavedCard(false);
+      setSoldOut(true); // stock unknown: fail closed to the tea shop
       if (onSession) onSession(null);
       return;
     }
@@ -136,9 +155,10 @@ export default function TeaOneClickOffer({
         if (onSession) onSession(data && data.ok ? data : null);
         if (cancelled) return;
         setHasSavedCard(Boolean(data.has_saved_card));
-        // 0 = the 100 g pouches are gone; null/undefined = the read failed,
-        // treated as in stock (api/tea-one-click.js is the real guard, 410).
-        if (typeof data.legacy_tea_left === 'number' && data.legacy_tea_left <= 0) setSoldOut(true);
+        // Only a count above 0 opens the 100 g pouch. 0, a missing count, or a
+        // 404 body all go to the tea shop (fail closed, round 08). The server
+        // already reports a failed KV read as 0.
+        if (!(typeof data.legacy_tea_left === 'number' && data.legacy_tea_left > 0)) setSoldOut(true);
         if (data.first_name && !fields.name) {
           setFields((f) => ({ ...f, name: data.first_name }));
         }
@@ -147,6 +167,7 @@ export default function TeaOneClickOffer({
         if (onSession) onSession(null);
         if (cancelled) return;
         setHasSavedCard(false);
+        setSoldOut(true); // lookup failed: stock unknown, fail closed
       });
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -200,6 +221,7 @@ export default function TeaOneClickOffer({
         // sold_out: the last 100 g pouch went while they typed. Nothing was
         // charged. Show the 150 g bag instead.
         fail('sold_out');
+        setStockNote('The last 100 g pouch sold while you typed. Nothing was charged. The same Steady ships from our tea shop.');
         setSoldOut(true);
         setShowForm(false);
         return;
@@ -268,12 +290,17 @@ export default function TeaOneClickOffer({
 
       {soldOut && (
         <>
-          <p style={{ ...BODY, margin: '0 0 0.8rem', fontSize: '0.88rem' }}>
-            {stockNote}
-          </p>
-          <a href={SHOPIFY_150} target="_blank" rel="noopener noreferrer" style={{ ...BTN, textDecoration: 'none' }} onClick={() => step('shopify_150g')}>
-            Shop Steady 150 g <ArrowRight size={15} />
+          {stockNote && (
+            <p style={{ ...BODY, margin: '0 0 0.8rem', fontSize: '0.88rem' }}>
+              {stockNote}
+            </p>
+          )}
+          <a href={SHOPIFY_150} target="_blank" rel="noopener noreferrer" style={{ ...BTN, textDecoration: 'none', width: '100%', justifyContent: 'center', boxSizing: 'border-box', minHeight: 48 }} onClick={() => step('shopify_150g')}>
+            Get Steady tea, {SHOP_PRICE_LABEL} <ArrowRight size={15} />
           </a>
+          <p style={{ textAlign: 'center', fontSize: '0.8rem', color: 'var(--muted, #7A7A7A)', margin: '0.55rem 0 0' }}>
+            A 1-month pouch from our tea shop. It opens in a new tab.
+          </p>
         </>
       )}
 
@@ -312,15 +339,17 @@ export default function TeaOneClickOffer({
 
       {error && <p role="alert" style={ERROR}>{error}</p>}
 
+      {!soldOut && (
       <div style={{ marginTop: '0.9rem' }}>
         <a href={TEA_PAGE} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.82rem', color: 'var(--muted, #7A7A7A)', textDecoration: 'underline' }}>
           See everything about Steady, including the 90-Day option &rarr;
         </a>
       </div>
+      )}
 
       {onDecline && (
         <p style={{ textAlign: 'center', margin: '1.1rem 0 0' }}>
-          <button type="button" onClick={onDecline} disabled={submitting} style={GHOST}>
+          <button type="button" onClick={onDecline} disabled={submitting} style={{ ...GHOST, minHeight: 44 }}>
             {declineLabel || 'No thanks'}
           </button>
         </p>
