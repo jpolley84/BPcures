@@ -188,6 +188,10 @@
       "schedule": "30 8 * * *"
     },
     {
+      "path": "/api/onboarding-cron",
+      "schedule": "0 14 * * *"
+    },
+    {
       "path": "/api/birthday-broadcast?cron=1&list=joel&email=14",
       "schedule": "15 4 22 9 *"
     },

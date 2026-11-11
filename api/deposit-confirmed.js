@@ -14,7 +14,9 @@
 import Stripe from 'stripe';
 import { kv } from '@vercel/kv';
 import { PROGRAMS } from './create-deposit-payment-intent.js';
-import { generateCoachingAgreementPDF } from './_coaching-agreement.js';
+// 2026-11-11: the agreement, the plus-one intake and the follow-ups moved to
+// Claudette (api/_buyer-onboarding.js). Joel's welcome stays his voice.
+import { enrollBuyer } from './_buyer-onboarding.js';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 const NOTIFY_TO = 'braveworksrn@gmail.com';
@@ -93,6 +95,12 @@ COPY['life-change-accelerator'] = {
 // link-wrapping list so they render as real anchors. Each URL sits on its own
 // line in the copy, never next to a period (a trailing period once ate the
 // route and sent people to the homepage).
+// deposit-confirmed program -> Claudette onboarding tier (api/_buyer-onboarding.js).
+const ONBOARD_TIER = {
+  'life-change-activated': 'activated2000',
+  'life-change-accelerator': 'accelerator7500',
+};
+
 const PLUS_ONE_LINKS = [
   'https://calendly.com/braveworksrn/60min',
   'https://bpquiz.com/downloads/joel-lab-hacks.pdf',
@@ -100,8 +108,8 @@ const PLUS_ONE_LINKS = [
 ];
 
 // The buyer-welcome copy, text and HTML. Pure (no network), so it can be
-// render-tested. `agreementAttached` is true only when the PDF built.
-export function buildBuyerWelcome({ C, md, agreementAttached = false }) {
+// render-tested. The agreement itself now comes from Claudette (2026-11-11).
+export function buildBuyerWelcome({ C, md }) {
   const first = (md.first_name || '').trim() || 'Friend';
   const paidFull = md.kind === 'full';
   const withPlusOne = paidFull && !!C.plusOne;
@@ -135,9 +143,7 @@ export function buildBuyerWelcome({ C, md, agreementAttached = false }) {
       '2. Their email address',
       '3. The best mobile number for them',
       '',
-      agreementAttached
-        ? 'Reply to this email with those three lines. There is also a space for them on the last page of your agreement, so you can write them there instead.'
-        : 'Reply to this email with those three lines.',
+      'Claudette, my assistant, is emailing you a one-minute link to sign your agreement, and there is a place for those three lines right on it. Or reply to this email with them.',
       '',
       'Think about who comes to mind first. Usually it is the person you have been quietly worried about.',
       '',
@@ -158,14 +164,12 @@ export function buildBuyerWelcome({ C, md, agreementAttached = false }) {
       'Restore Your Glow and the Skin and Hair regimen you make yourself with Annie are the other two. I will write to you about each one.',
       '',
     );
-    if (agreementAttached) {
-      lines.push(
-        'YOUR AGREEMENT IS ATTACHED',
-        '',
-        `Six pages, already filled in with your name, your ${C.tuition} paid in full, and a zero balance. Read it through, especially the Important Health Notice. Then sign the last page, take a photo of it with your phone, and reply to this email with the photo. That is the whole process.`,
-        '',
-      );
-    }
+    lines.push(
+      'YOUR AGREEMENT',
+      '',
+      `Claudette sends it in a separate email, already filled in with your name, your ${C.tuition} paid in full, and a zero balance. Read it through, especially the Important Health Notice, then sign it at the link she gives you. One minute, and you get a signed copy back.`,
+      '',
+    );
     // nextSteps ends with the "One thing I want you to hear" closer. The Skool
     // paragraph goes between the Wednesday-call block and that closer.
     const closer = C.nextSteps[C.nextSteps.length - 1];
@@ -277,27 +281,7 @@ export default async function handler(req, res) {
       const paidFull = md.kind === 'full';
       const withPlusOne = paidFull && !!C.plusOne;
 
-      // The coaching agreement rides along only for the health programs that
-      // are paid in full. Its own try/catch: a PDF failure must not swallow the
-      // email or 500 the handler, because the money is already taken. When it
-      // fails, the copy below does not claim the agreement is attached.
-      let agreementPdf = null;
-      if (withPlusOne) {
-        try {
-          agreementPdf = await generateCoachingAgreementPDF({
-            name: [md.first_name, md.last_name].filter(Boolean).join(' ').trim(),
-            email: md.email,
-            paid: C.tuition,
-            balance: '$0',
-            tier: C.agreementTier,
-          });
-        } catch (err) {
-          agreementPdf = null;
-          console.error(`deposit-confirmed: coaching agreement PDF failed for ${md.email} (${md.first_name || ''} ${md.last_name || ''}, ${pi.id}); welcome sent WITHOUT it, send the agreement by hand`, err.message);
-        }
-      }
-
-      const { text, html: body, subject } = buildBuyerWelcome({ C, md, agreementAttached: !!agreementPdf });
+      const { text, html: body, subject } = buildBuyerWelcome({ C, md });
       await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
@@ -308,9 +292,24 @@ export default async function handler(req, res) {
           subject,
           text,
           html: body,
-          ...(agreementPdf ? { attachments: [{ filename: 'BraveWorks-Coaching-Agreement.pdf', content: agreementPdf.toString('base64') }] } : {}),
         }),
       }).catch((e) => console.error('deposit-confirmed buyer welcome failed', e.message));
+
+      // Claudette's onboarding (2026-11-11): what they own, the agreement with
+      // its sign link, the plus one on paid in full, the follow-ups. MIYM is the
+      // coaches' offer: no agreement tier, no plus one, so it is skipped.
+      const onboardTier = ONBOARD_TIER[md.program];
+      if (onboardTier) {
+        try {
+          await enrollBuyer({
+            email: md.email, first: md.first_name || '', last: md.last_name || '', phone: md.phone || '',
+            tier: onboardTier, paidInFull, amountCents: pi.amount,
+            source: 'deposit-confirmed', sourceId: pi.id,
+          });
+        } catch (err) {
+          console.error('deposit-confirmed: Claudette onboarding failed; run api/onboard-enroll.js by hand', md.email, err.message);
+        }
+      }
     }
     return res.status(200).json({ ok: true, status: pi.status, kind: md.kind, program: md.program });
   } catch (err) {

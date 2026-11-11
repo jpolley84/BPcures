@@ -77,6 +77,19 @@ export const TIER_PRICES = {
     installments: [{ n: 3, amount: 649 }],
     upgradeFee: 7500, // every Sprint dollar is credited toward this
   },
+  // 2026-11-11: The Healcation, $21,000, sold by application off /allin since
+  // 2026-11-10. Three days and two nights in person plus twelve private monthly
+  // calls; the plus one comes with it. The $3,000 deposit product is NOT built
+  // yet (memory project_allin_healcation_tier_2026-11-10); until Joel sets the
+  // deposit, the signature page offers paid in full or "as agreed in writing".
+  healcation: {
+    name: 'The Healcation',
+    weeks: 52,
+    fee: 21000,
+    deposit: 3000,
+    balance: 18000,
+    installments: [],
+  },
 };
 
 const usd = (n) => '$' + Number(n).toLocaleString('en-US');
@@ -142,6 +155,15 @@ function compensationFor(tier) {
       `Payment plans are priced above the pay-in-full amount. ${FAIL_TAIL}`,
     ]];
   }
+  if (tier === 'healcation') {
+    return ['Compensation', [
+      lead,
+      [full,
+       `Deposit of ${usd(P.deposit)} to reserve Client${A}s place and the retreat dates. The deposit is non-refundable once the retreat is booked. It is credited toward the program fee, and the remaining ${usd(P.balance)} balance is settled in full before the retreat begins, on the date written on the signature page.`,
+       `Deposit paid as above, with the remaining balance paid on the schedule agreed in writing on the signature page, all before the retreat begins.`],
+      FAIL_TAIL,
+    ]];
+  }
   throw new Error(`coaching agreement: unknown tier '${tier}'`);
 }
 
@@ -161,6 +183,9 @@ function circleOneFor(tier) {
   if (tier === 'activated') {
     const [p2, p4] = P.installments;
     return `1.  Full ${usd(P.fee)}     2.  ${usd(P.deposit)} dep + ${usd(P.balance)}     3.  Dep + ${x(p2)}     4.  Dep + ${x(p4)}`;
+  }
+  if (tier === 'healcation') {
+    return `1.  Full ${usd(P.fee)}     2.  ${usd(P.deposit)} dep + ${usd(P.balance)} before the retreat     3.  Dep + balance as written`;
   }
   const [s3] = P.installments;
   return `1.  Full ${usd(P.fee)}     2.  ${usd(P.deposit)} dep + ${usd(P.balance)}     3.  ${usd(P.deposit)} dep + ${x(s3)}`;
@@ -216,6 +241,33 @@ const ACTIVATED_OVERRIDES = {
     ['The ' + usd(200) + ' deposit is non-refundable once paid.',
      'Amounts paid beyond the deposit are refundable on a pro rata basis for weeks of the Coaching Program not yet delivered, on Client' + A + 's written request. A week is treated as delivered once its scheduled group coaching session has taken place.',
      'Any outstanding balance for weeks already delivered remains payable in accordance with the schedule on the signature page.',
+     'Client agrees to contact BraveWorks RN to resolve any billing concern before disputing a charge with their bank or card issuer.'],
+  ]],
+};
+
+// The Healcation clauses (2026-11-11). Mirrors the /allin Healcation card as
+// rebuilt 2026-11-10: three days and two nights in person with both Coaches,
+// a day-one review, hydrotherapy and massage, plant-based meals cooked
+// together, a written plan, twelve private monthly calls over the following
+// year, and the plus one at the retreat. Dates and place are set in writing
+// on the signature page; the retreat is non-refundable once booked.
+const HEALCATION_OVERRIDES = {
+  'Scope of Services': ['Scope of Services', [
+    'BraveWorks RN shall provide Client with The Healcation (the "Coaching Program"). The Coaching Program includes:',
+    ['A three (3) day, two (2) night in-person retreat with both Coaches, on the dates and at the place stated on the signature page, including a day-one health review, hydrotherapy and massage sessions, and plant-based meals prepared together.',
+     'A personalized written plan prepared from the assessment Client completes and the day-one review.',
+     'Twelve (12) private video coaching sessions, one (1) each month for the twelve (12) months following the retreat, scheduled with Client at enrollment.',
+     'Community and materials access for twelve (12) months.',
+     'One (1) additional participant of Client' + A + 's choosing at the retreat and in the Coaching Program, at no further charge, as set out under Additional Participant.'],
+    'Travel to and from the retreat is Client' + A + 's own responsibility unless the signature page states otherwise. The Coaching Program does not include medical care, diagnosis, prescription, or any instruction to start, stop or change a medication. Client' + A + 's prescriber remains responsible for Client' + A + 's medical treatment.',
+  ]],
+  'Term of Agreement': ['Term of Agreement', [
+    'This Agreement begins on the Effective Date and remains in force for twelve (12) months after the retreat, comprising the retreat and the twelve (12) monthly private sessions that follow, unless earlier terminated under the terms of this Agreement.',
+  ]],
+  'Refund Policy': ['Refund Policy', [
+    ['The deposit is non-refundable once the retreat dates are booked.',
+     'Once the retreat has taken place, the retreat portion of the program fee is non-refundable. Where Client ends the Coaching Program early in writing, the portion of the fee attributable to monthly sessions not yet delivered is refundable on a pro rata basis.',
+     'Any outstanding balance remains payable in accordance with the schedule on the signature page.',
      'Client agrees to contact BraveWorks RN to resolve any billing concern before disputing a charge with their bank or card issuer.'],
   ]],
 };
@@ -303,6 +355,7 @@ function sectionsFor(tier) {
     if (s[0] === 'Compensation') return compensationFor(tier);
     if (tier === 'sprint' && s[0] in SPRINT_OVERRIDES) return SPRINT_OVERRIDES[s[0]];
     if (tier === 'activated' && s[0] in ACTIVATED_OVERRIDES) return ACTIVATED_OVERRIDES[s[0]];
+    if (tier === 'healcation' && s[0] in HEALCATION_OVERRIDES) return HEALCATION_OVERRIDES[s[0]];
     return s;
   }).filter(Boolean);
 }

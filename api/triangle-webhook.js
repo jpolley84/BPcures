@@ -35,7 +35,9 @@ import { markPurchase } from './_dupe-guard.js';
 import { pouchGramsOf, withPouchSize } from './_pouch-size.js';
 import { AFFILIATES, commissionCents } from './_affiliates.js';
 import { ZOOM_MAIN, assertLiveRoom } from '../scripts/_zoom-rooms.mjs';
-import { generateCoachingAgreementPDF, resolveAgreementTier, agreementFillFor } from './_coaching-agreement.js';
+// 2026-11-11: Claudette's buyer onboarding (deliverables, agreement + sign
+// link, plus one, follow-ups). Called once per purchase after Joel's welcome.
+import { enrollBuyer } from './_buyer-onboarding.js';
 
 assertLiveRoom(ZOOM_MAIN);
 // PARKED 2026-10-05 (Joel): the Q&A Clarity Call is REMOVED from the welcome
@@ -1461,7 +1463,7 @@ function bday42JoelLine(plan, amountCents) {
   return `BIRTHDAY 42% BALANCE ${n} x ${usd(amountCents)} MONTHLY (${usd(n * amountCents)} on top of the deposit; auto-capped after the ${n}th charge).`;
 }
 
-async function sendAllInConfirmation({ email, firstName, plan, amountCents = null, agreementPdf = null, promo = null, fasttrack = false }) {
+async function sendAllInConfirmation({ email, firstName, plan, amountCents = null, promo = null, fasttrack = false }) {
   const name = firstName ? escAllIn(firstName) : 'there';
   const unsubToken = signUnsubToken({ email });
   const unsubUrl = `${SITE_URL}/api/triangle-unsubscribe?token=${unsubToken}`;
@@ -1532,9 +1534,7 @@ async function sendAllInConfirmation({ email, firstName, plan, amountCents = nul
 <p>${planLine}</p>
 <p style="margin:1.2rem 0 0.4rem;font-weight:700;">Your three first steps</p>
 <ol style="margin:0 0 1.2rem;padding-left:1.2rem;">
-<li style="margin:0 0 0.6rem;">${agreementPdf
-    ? '<strong>Sign your coaching agreement</strong> — it is attached to this email (BraveWorks-Coaching-Agreement.pdf). Sign the last page and reply with it, or bring it to your 1:1.'
-    : '<strong>Sign your coaching agreement</strong> — we will send your personalized agreement in a separate email. Sign the last page and reply with it, or bring it to your 1:1.'}</li>
+<li style="margin:0 0 0.6rem;"><strong>Sign your coaching agreement.</strong> Claudette, my assistant, is sending it to you in a separate email with a one-minute link to sign it online.</li>
 <li style="margin:0 0 0.6rem;"><strong>Take your assessment:</strong> <a href="https://bpquiz.com/accelerator-assessment" style="color:#B93C20;font-weight:700;">bpquiz.com/accelerator-assessment</a> &mdash; this is the one thing we need back before your 1:1.</li>
 <li style="margin:0;"><strong>Book your 1:1 with both of us:</strong> reply to this email with two times that work and we will lock one in.</li>
 </ol>
@@ -1552,9 +1552,7 @@ Prioritizing your health, on purpose, ahead of everything competing for that spo
 ${planLine}
 
 YOUR THREE FIRST STEPS
-1. ${agreementPdf
-    ? 'Sign your coaching agreement — it is attached to this email (BraveWorks-Coaching-Agreement.pdf). Sign the last page and reply with it, or bring it to your 1:1.'
-    : 'Sign your coaching agreement — we will send your personalized agreement in a separate email. Sign the last page and reply with it, or bring it to your 1:1.'}
+1. Sign your coaching agreement. Claudette, my assistant, is sending it to you in a separate email with a one-minute link to sign it online.
 2. Take your assessment: https://bpquiz.com/accelerator-assessment — this is the one thing we need back before your 1:1.
 3. Book your 1:1 with both of us: reply to this email with two times that work and we will lock one in.
 
@@ -1578,9 +1576,6 @@ BraveWorks RN / BPQuiz.com`;
       'List-Unsubscribe': `<${unsubUrl}>`,
       'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
     },
-    ...(agreementPdf
-      ? { attachments: [{ filename: 'BraveWorks-Coaching-Agreement.pdf', content: agreementPdf.toString('base64') }] }
-      : {}),
   });
 }
 
@@ -1636,6 +1631,22 @@ Next step: build their personalized assessment/intake and start their onboarding
     console.error('stripe-webhook: failed to send all-in Joel alert', err.message);
   }
 }
+
+// Stripe all-in plan -> Claudette onboarding tier. paidInFull unlocks the plus
+// one, the 1:1 and the bonuses on the health programs (Joel, 2026-11-03).
+const ALLIN_ONBOARD = {
+  full: { tier: 'accelerator7500', paidInFull: true },
+  deposit: { tier: 'accelerator7500', paidInFull: false },
+  'balance-full': { tier: 'accelerator7500', paidInFull: true },
+  'balance-6pay': { tier: 'accelerator7500', paidInFull: false },
+  'balance-9pay': { tier: 'accelerator7500', paidInFull: false },
+  'balance-12pay': { tier: 'accelerator7500', paidInFull: false },
+  'balance-14pay': { tier: 'accelerator7500', paidInFull: false },
+  sprint: { tier: 'sprint1997', paidInFull: true },
+  'sprint-deposit': { tier: 'sprint1997', paidInFull: false },
+  'sprint-balance-full': { tier: 'sprint1997', paidInFull: true },
+  'sprint-balance-3pay': { tier: 'sprint1997', paidInFull: false },
+};
 
 // The full All-In workflow: idempotent per session, records a bwbp: marker,
 // caps the bi-weekly plan subscription at 6 charges, sends the buyer
@@ -1786,71 +1797,14 @@ async function processAllIn(session, plan = 'full') {
   // ── Buyer confirmation (skip if a prior attempt of this session sent it) ──
   let delivered = Boolean(progress.confirmationSentAt);
   if (!delivered) {
-    // Personalized coaching agreement, attached to the welcome email. The
-    // welcome email NEVER waits on the PDF: any generation failure (or a plan
-    // with no fill) logs and sends without it.
-    //
-    // 2026-10-07: the agreement is rendered for the TIER the plan belongs to
-    // ($7,500 Accelerator, $1,997 Accelerator, or the $1,997 Sprint), resolved
-    // from the plan name and the Stripe amount. Before this every plan got the
-    // $7,500 text: Yvonne Wint (sprint-deposit) holds a $7,500 agreement with a
-    // $200/$1,797 signature page. The $7,500 text is now used on a guess ONLY
-    // when the plan or amount is unrecognised, and that guess is logged.
-    let agreementPdf = null;
-    let agreementFill = null;
+    // 2026-11-11: the coaching agreement no longer rides on this email. Claudette
+    // sends it (enrollBuyer below) with a sign link, and her cron chases the
+    // signature. Joel's welcome stays his voice only.
     try {
-      const { tier: agreementTier, fallback: agreementFallback } = resolveAgreementTier(plan, allInAmountCents);
-      if (agreementFallback) {
-        console.warn(
-          `stripe-webhook: all-in plan '${plan}' (amount ${allInAmountCents}) has no agreement tier mapping — ` +
-          'falling back to the $7,500 Accelerator agreement; check the document before she signs',
-          session.id
-        );
-      }
-      agreementFill = agreementFillFor(plan, agreementTier, allInAmountCents);
-      if (agreementFill) {
-        agreementPdf = await generateCoachingAgreementPDF({
-          name: customerName || '',
-          email: customerEmail,
-          paid: agreementFill.paid,
-          balance: agreementFill.balance,
-          tier: agreementTier,
-        });
-      } else {
-        console.error(`stripe-webhook: no agreement fill for all-in plan '${plan}' — welcome email sent WITHOUT the coaching agreement; send it by hand`, session.id);
-      }
-    } catch (err) {
-      agreementPdf = null;
-      console.error('stripe-webhook: coaching agreement PDF generation failed — welcome email sent WITHOUT it; send it by hand', err.message);
-    }
-    try {
-      await sendAllInConfirmation({ email: customerEmail, firstName, plan, amountCents: allInAmountCents, agreementPdf, promo: session.metadata?.promo || null, fasttrack: session.metadata?.fasttrack === '1' });
+      await sendAllInConfirmation({ email: customerEmail, firstName, plan, amountCents: allInAmountCents, promo: session.metadata?.promo || null, fasttrack: session.metadata?.fasttrack === '1' });
       delivered = true;
       progress.confirmationSentAt = new Date().toISOString();
       try { await kv.set(doneKey, progress, DONE_TTL); } catch { /* non-fatal */ }
-      // 2026-10-04. Record on the buyer's own record whether an agreement
-      // actually left with the welcome email, and if not, why not.
-      //
-      // Rahab Sullivan paid $1,795 on 2026-09-01, one day before auto-attach
-      // shipped. When she filed chargebacks on 2026-10-03 the single hole in
-      // an otherwise strong evidence file was that we held no agreement from
-      // her, and nothing in the system said so. The console.error above was
-      // the only trace and nobody reads those. scripts/agreement-audit.mjs
-      // reads these two fields; without them every row says "unrecorded".
-      try {
-        const rec = await kv.get(`bwbp:allin:${emailKey}`);
-        if (rec) {
-          await kv.set(`bwbp:allin:${emailKey}`, {
-            ...rec,
-            agreementSentAt: agreementPdf ? new Date().toISOString() : null,
-            agreementMissingReason: agreementPdf
-              ? null
-              : (agreementFill ? 'pdf_generation_failed' : `no_fill_for_plan:${plan}`),
-          });
-        }
-      } catch (err) {
-        console.error('stripe-webhook: could not stamp agreement status on the coaching record', emailKey, err.message);
-      }
     } catch (err) {
       console.error('stripe-webhook: all-in confirmation send failed', err.message);
     }
@@ -1858,6 +1812,35 @@ async function processAllIn(session, plan = 'full') {
 
   // ── Alert Joel (always) ──
   await alertJoelAllIn({ sessionId: session.id, email: customerEmail, name: customerName, plan, amountCents: allInAmountCents, promo: session.metadata?.promo || null, fasttrack: session.metadata?.fasttrack === '1' });
+
+  // ── Claudette's onboarding (2026-11-11) ──
+  // Everything the buyer owns, the agreement with a sign link, the plus one on
+  // paid in full, and the unsigned follow-ups. Idempotent on session.id. The
+  // legacy $1,997-era plans are not sold and would get the $7,500 agreement
+  // text, so they are skipped on purpose and logged.
+  if (!progress.onboardedAt) {
+    const onboard = ALLIN_ONBOARD[plan];
+    if (!onboard) {
+      console.warn(`stripe-webhook: all-in plan '${plan}' has no Claudette onboarding mapping; onboard by hand (api/onboard-enroll.js)`, session.id);
+    } else {
+      try {
+        await enrollBuyer({
+          email: customerEmail,
+          first: firstName,
+          last: String(customerName || '').trim().split(/\s+/).slice(1).join(' '),
+          phone: session.customer_details?.phone || '',
+          tier: onboard.tier,
+          paidInFull: onboard.paidInFull,
+          amountCents: allInAmountCents,
+          source: 'triangle-webhook:all-in',
+          sourceId: session.id,
+        });
+        progress.onboardedAt = new Date().toISOString();
+      } catch (err) {
+        console.error('stripe-webhook: Claudette onboarding failed; run api/onboard-enroll.js by hand', customerEmail, err.message);
+      }
+    }
+  }
 
   progress.completedAt = new Date().toISOString();
   try { await kv.set(doneKey, progress, DONE_TTL); } catch { /* non-fatal */ }
@@ -2457,6 +2440,21 @@ async function processCheckoutCompleted(event) {
     } catch (err) {
       console.error('triangle-webhook: cuff buyer confirmation failed', err.message);
     }
+    // 2026-11-11: Claudette's onboarding (classroom door, Wednesday calls, the
+    // Family Pass ask, day-3 check). Idempotent on session.id.
+    if (customerEmail) {
+      try {
+        const nm = String(session.customer_details?.name || '').trim().split(/\s+/);
+        await enrollBuyer({
+          email: customerEmail, first: nm[0] || '', last: nm.slice(1).join(' '),
+          phone: session.customer_details?.phone || '',
+          tier: 'cuff297', paidInFull: !cuffSplit, amountCents: session.amount_total ?? null,
+          source: 'triangle-webhook:cuff', sourceId: session.id,
+        });
+      } catch (err) {
+        console.error('triangle-webhook: Claudette cuff onboarding failed; run api/onboard-enroll.js by hand', customerEmail, err.message);
+      }
+    }
     return { action: 'cuff-course', amount: session.amount_total };
   }
 
@@ -2832,6 +2830,17 @@ async function processCheckoutCompleted(event) {
     await kv.set(kitDoneKey, { deliveredAt: new Date().toISOString(), tier }, { ex: 60 * 60 * 24 * 30 });
   } catch (err) {
     console.warn('stripe-webhook: kitdone write failed (retry may re-send once)', err.message);
+  }
+
+  // 2026-11-11: Claudette's day-1 "did your kit open?" check. No email at
+  // purchase (the delivery above is the purchase email). Non-fatal.
+  try {
+    await enrollBuyer({
+      email: customerEmail, first: buyerFirstName, tier: 'kit17', paidInFull: true,
+      amountCents, source: 'triangle-webhook:kit', sourceId: session.id,
+    });
+  } catch (err) {
+    console.warn('stripe-webhook: Claudette kit onboarding failed (non-fatal)', customerEmail, err.message);
   }
 
   // ── Revenue attribution (PostHog) ──
