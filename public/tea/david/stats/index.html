@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your Steady sales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#2C2A26; --muted:#7A6A55; --line:#E2D6C2; --cream:#FBF8F1; --ruby:#B0463A; --sage:#5c7a5c; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--cream); color:var(--ink); font-family:Montserrat,system-ui,sans-serif; }
+  .wrap{ max-width:760px; margin:0 auto; padding:28px 16px 60px; }
+  h1{ font-family:'Cormorant Garamond',serif; font-size:34px; margin:0 0 4px; }
+  .sub{ color:var(--muted); font-size:14px; margin-bottom:22px; line-height:1.5; }
+  .cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:22px; }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .card .n{ font-size:26px; font-weight:700; }
+  .card .l{ font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-top:2px; }
+  .card.money .n{ color:var(--sage); }
+  .link{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:22px; font-size:14px; }
+  .link code{ display:block; margin-top:6px; font-size:15px; word-break:break-all; color:var(--ruby); }
+  .link button{ margin-top:10px; border:0; background:var(--ink); color:#fff; border-radius:8px; padding:9px 14px; font-weight:600; cursor:pointer; font-family:inherit; }
+  table{ width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:14px; }
+  th, td{ text-align:left; padding:10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th{ font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); background:#FDFBF6; }
+  td.r, th.r{ text-align:right; white-space:nowrap; }
+  .refunded{ color:var(--muted); text-decoration:line-through; }
+  .empty{ background:#fff; border:1px dashed var(--line); border-radius:12px; padding:24px; text-align:center; color:var(--muted); }
+  .err{ color:var(--ruby); }
+  @media (max-width:560px){ .cards{ grid-template-columns:1fr; } .hide-sm{ display:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title">Your Steady sales</h1>
+  <div class="sub" id="sub">Loading...</div>
+  <div id="app"></div>
+</div>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var key = p.get('key') || '';
+  var app = document.getElementById('app'), sub = document.getElementById('sub');
+  function $(c){ return '$' + (c / 100).toFixed(2); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+  if (!key) { sub.innerHTML = '<span class="err">This page needs your private link. Ask Joel to send it again.</span>'; return; }
+  fetch('/api/affiliate-stats?a=david-chitate&key=' + encodeURIComponent(key))
+    .then(function(r){ if (!r.ok) throw new Error(r.status === 404 ? 'This link does not work. Ask Joel to send it again.' : 'Could not load your sales. Try again in a minute.'); return r.json(); })
+    .then(function(d){
+      document.getElementById('title').textContent = d.name.split(' ')[0] + "'s Steady sales";
+      sub.textContent = 'You earn ' + d.pct + ' percent of every sale from your link. Refunded orders earn nothing. This page updates the moment an order is paid.';
+      var html = '<div class="cards">' +
+        '<div class="card"><div class="n">' + d.totals.orders + '</div><div class="l">Orders</div></div>' +
+        '<div class="card"><div class="n">' + $(d.totals.salesCents) + '</div><div class="l">Sales</div></div>' +
+        '<div class="card money"><div class="n">' + $(d.totals.commissionCents) + '</div><div class="l">Your ' + d.pct + '%</div></div>' +
+        '</div>' +
+        '<div class="link">Your link to share:<code id="mylink">' + esc(d.page) + '</code><button type="button" id="copy">Copy link</button></div>';
+      if (!d.orders.length) {
+        html += '<div class="empty">No orders yet. Share your link and your first sale will show up here.</div>';
+      } else {
+        html += '<table><thead><tr><th>Date</th><th>Order</th><th class="hide-sm">Buyer</th><th class="r">Paid</th><th class="r">You earn</th></tr></thead><tbody>';
+        d.orders.forEach(function(o){
+          var date = new Date(o.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+          var item = (o.items || []).map(function(i){ return esc(i.name); }).join(', ');
+          var cls = o.status === 'refunded' ? ' class="refunded"' : '';
+          html += '<tr' + cls + '><td>' + date + '</td><td>' + item + (o.status !== 'paid' ? ' <b>(' + esc(o.status) + ')</b>' : '') + '</td>' +
+            '<td class="hide-sm">' + esc(o.firstName) + (o.state ? ', ' + esc(o.state) : '') + '</td>' +
+            '<td class="r">' + $(o.amountCents) + '</td><td class="r">' + $(o.commissionCents) + '</td></tr>';
+        });
+        html += '</tbody></table>';
+      }
+      app.innerHTML = html;
+      var btn = document.getElementById('copy');
+      btn.addEventListener('click', function(){
+        try { navigator.clipboard.writeText(d.page); btn.textContent = 'Copied'; } catch (e) {}
+      });
+    })
+    .catch(function(e){ sub.innerHTML = '<span class="err">' + esc(e.message) + '</span>'; });
+})();
+</script>
+</body>
+</html>

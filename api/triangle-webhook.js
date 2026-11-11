@@ -33,6 +33,7 @@ import { signUnsubToken } from './triangle-unsubscribe.js';
 import { capturePurchase } from './_triangle-posthog.js';
 import { markPurchase } from './_dupe-guard.js';
 import { pouchGramsOf, withPouchSize } from './_pouch-size.js';
+import { AFFILIATES, commissionCents } from './_affiliates.js';
 import { ZOOM_MAIN, assertLiveRoom } from '../scripts/_zoom-rooms.mjs';
 import { generateCoachingAgreementPDF, resolveAgreementTier, agreementFillFor } from './_coaching-agreement.js';
 
@@ -676,7 +677,7 @@ async function isTeaSession(session) {
 // globally unique for the sale (a Checkout Session id from the webhook, or a
 // PaymentIntent id from the one-click charge, which never gets a
 // checkout.session.completed event of its own).
-export async function recordTeaSale({ dedupeId, email, name, items, amountCents, isSubscription, address, source, blend = 'steady', deviceDistinctId = null, teaArm = null }) {
+export async function recordTeaSale({ dedupeId, email, name, items, amountCents, isSubscription, address, source, blend = 'steady', deviceDistinctId = null, teaArm = null, affiliate = null }) {
   const customerEmail = email || '';
   const emailKey = String(customerEmail).trim().toLowerCase();
   const isSatin = blend === 'satin';
@@ -697,6 +698,7 @@ export async function recordTeaSale({ dedupeId, email, name, items, amountCents,
     sessionId: dedupeId,
     blend, // 'steady' | 'satin' — the nightly digest marks each order by blend
     teaArm, // '/tea' split arm behind the sale, or null if it never went through /tea
+    affiliate: affiliate || null, // 2026-11-10: affiliate slug (api/_affiliates.js) or null
     // 2026-08-31: pouch size, resolved once and written down. 3-pouch product
     // names never stated it, so a packer had to infer size from the price. That
     // inference failed once and cost three 150 g bags on a 100 g order.
@@ -732,6 +734,27 @@ export async function recordTeaSale({ dedupeId, email, name, items, amountCents,
     await kv.set(`tea:order:${dedupeId}`, { ...record, fulfilled: false, fulfilledAt: null });
   } catch (err) {
     console.error('recordTeaSale: tea order ledger write failed', err.message);
+  }
+
+  // 2026-11-10: affiliate sale (David Chitate's /tea/david page). One row per
+  // sale in affiliate:<slug>:orders, no TTL; api/affiliate-stats.js reads it
+  // and checks Stripe for refunds. No buyer email or address in this row:
+  // the affiliate's page shows it.
+  if (affiliate && AFFILIATES[affiliate]) {
+    try {
+      await kv.rpush(`affiliate:${affiliate}:orders`, JSON.stringify({
+        at: record.at,
+        sessionId: dedupeId,
+        items: sizedItems.map((i) => ({ name: i.name, qty: i.qty || 1 })),
+        amountCents: record.amountCents,
+        pct: AFFILIATES[affiliate].pct,
+        commissionCents: commissionCents(record.amountCents, affiliate),
+        firstName: firstNameOf(record.name),
+        state: record.address.state,
+      }));
+    } catch (err) {
+      console.error('recordTeaSale: affiliate ledger write failed', affiliate, err.message);
+    }
   }
 
   // 2026-10-20: 100 g sell-through counter (middleware.js routes /tea on it).
@@ -847,6 +870,7 @@ async function processTeaPurchase(session, blend = 'steady') {
     blend,
     deviceDistinctId: session.metadata?.ph_distinct_id || null,
     teaArm: session.metadata?.tea_arm || null,
+    affiliate: session.metadata?.affiliate || null,
   });
 }
 
