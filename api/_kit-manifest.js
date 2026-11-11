@@ -401,7 +401,15 @@ export function modulesForTier(tier, corner, scores) {
 
   let core;
   if (t === 'complete') {
+    // 2026-11-11 (CRO round 11): a Midnight Drift or Stillness buyer gets
+    // THEIR trigger's set first, then the Triangle and the Finale. Since
+    // 2026-08-29 the $17 maps to 'complete', which shipped the Triangle only,
+    // so these buyers (74 of 148 kit checkout clicks 10-12 to 11-11, PostHog
+    // checkout_clicked by corner) paid for a plan that skipped the trigger the
+    // results card told them to start with. TO REVERT: drop the extraSet line.
+    const extraSet = EXTRA_TRIGGERS.includes(corner) ? cornerSet(corner) : [];
     core = [
+      ...extraSet,
       ...ALL_CORNERS.flatMap((c) => cornerSet(c)),
       MODULES['freedom-finale'],
     ];
@@ -449,7 +457,11 @@ function stableCorners(corners) {
 // pointed at a missing file.
 export function bundleNameForTier(tier, corner, scores) {
   const t = normalizeTier(tier);
-  if (t === 'complete') return 'bundle-complete.zip';
+  if (t === 'complete') {
+    // 2026-11-11 (CRO round 11): the extra-trigger buyer's zip holds her set
+    // too, so the one-file download matches the list (see modulesForTier).
+    return EXTRA_TRIGGERS.includes(corner) ? `bundle-complete-${corner}.zip` : 'bundle-complete.zip';
+  }
   if (t === 'top2') {
     const pair = stableCorners(topTwoCorners(scores, corner));
     return `bundle-top2-${pair[0]}-${pair[1]}.zip`;
@@ -493,6 +505,10 @@ export function allBundleSpecs() {
   }
   // complete: one bundle
   specs.push({ tier: 'complete', corner: null, scores: null, file: 'bundle-complete.zip' });
+  // complete + an extra trigger: her trigger set, then the whole complete kit
+  for (const c of EXTRA_TRIGGERS) {
+    specs.push({ tier: 'complete', corner: c, scores: null, file: `bundle-complete-${c}.zip` });
+  }
   return specs;
 }
 

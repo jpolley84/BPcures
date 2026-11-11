@@ -68,9 +68,11 @@ const VALID_TIERS = new Set(['corner', 'tea-48', 'tea-120']);
 // ALL_CORNERS.
 const VALID_CORNERS = new Set(['stress', 'sugar', 'sodium', 'sleep', 'stillness']);
 const TEA_TIERS = new Set(['tea-48', 'tea-120']);
-// The corners the complete bundle ships a set for (api/_kit-manifest.js
-// ALL_CORNERS). Used by the round 10 hero line.
-const TRIANGLE = new Set(['stress', 'sugar', 'sodium']);
+// The triggers the $17 delivery ships a set for. Used by the round 10 hero
+// line and the "Starts with" pill. Round 11 (2026-11-11): modulesForTier() in
+// api/_kit-manifest.js now adds the Midnight Drift or Stillness set to the
+// complete kit, so all five quiz triggers get the "start there" line.
+const SET_CORNERS = VALID_CORNERS;
 
 // 2026-07-26: ?src= names the funnel that sent this buyer to the register.
 // ALLOWLISTED, never echoed raw: /pay takes an arbitrary ?src= from anyone on
@@ -459,11 +461,10 @@ export default function PayPage() {
                 margin: '0 auto 0.6rem',
               }}
             >
-              {/* Only the three Triangle corners ship a set in the complete
-                  bundle (ALL_CORNERS in api/_kit-manifest.js), so the "start
-                  there" line names only those. A Midnight Drift or Stillness
-                  buyer gets the plain line. */}
-              {TRIANGLE.has(corner)
+              {/* Round 10 showed this for the three Triangle corners only.
+                  Round 11: the delivery now ships every trigger's set, so a
+                  Midnight Drift or Stillness buyer gets it too. */}
+              {SET_CORNERS.has(corner)
                 ? `Your loudest trigger is ${meta.triggerName.replace('The ', 'the ')}, so you start there. `
                 : ''}
               You get every part of the kit: all three corners, the Freedom Finale, and
@@ -508,7 +509,7 @@ export default function PayPage() {
             color: 'var(--ink-soft, #2B2824)',
           }}
         >
-          {isKit && TRIANGLE.has(corner) && (
+          {isKit && SET_CORNERS.has(corner) && (
             <span
               style={{
                 display: 'inline-block',

@@ -230,7 +230,7 @@ const FINALE = MODULES['freedom-finale'];
 // Corner Reset). Level 2 = EVERYTHING else in the complete kit: the other two
 // corners, the Freedom Finale, and every remaining bonus, unlocked together for
 // the $30 difference (total $47, the complete price).
-function buildLevels(ordered, knewCorner, corner, ownedTier) {
+function buildLevels(ordered, knewCorner, corner) {
   const cornerBonuses = bonusesForTier('corner');
   const completeBonuses = bonusesForTier('complete');
   const bonusDelta = (higher, lower) => {
@@ -238,13 +238,14 @@ function buildLevels(ordered, knewCorner, corner, ownedTier) {
     return higher.filter((b) => !lowerFiles.has(b.file));
   };
 
-  // 2026-07-16: a sleep/stillness CORNER buyer's level 1 is THEIR trigger
-  // set, and the complete upgrade adds the whole Triangle (all three corner
-  // sets + Finale) rather than "the other two corners". Gated on the corner
-  // tier: a complete-tier buyer owns the Triangle, not the extra trigger, so
-  // showing the trigger set as unlocked would promise files that tier does
-  // not deliver.
-  const isExtra = EXTRA_TRIGGER_SET.has(corner) && ownedTier === 'corner';
+  // 2026-07-16: a sleep/stillness buyer's level 1 is THEIR trigger set, and
+  // level 2 is the whole Triangle (all three corner sets + Finale) rather than
+  // "the other two corners".
+  // 2026-11-11 (CRO round 11): no longer gated on the corner tier. Every $17
+  // buyer normalizes to 'complete', and modulesForTier() now ships the extra
+  // trigger's set with the complete kit, so a Midnight Drift or Stillness buyer
+  // sees her own set first instead of a Sodium set she did not score into.
+  const isExtra = EXTRA_TRIGGER_SET.has(corner);
   const c1 = isExtra ? corner : ordered[0];
   const rest = isExtra ? [...ALL_TRIANGLE] : [ordered[1], ordered[2]];
 
@@ -252,6 +253,7 @@ function buildLevels(ordered, knewCorner, corner, ownedTier) {
     {
       tier: 'corner',
       level: 1,
+      ...(isExtra ? { heading: `Start here: your ${cornerLabel(c1)} set` } : {}),
       teaser: knewCorner
         ? `Your ${cornerLabel(c1)} ${isExtra ? 'trigger' : 'corner'}, worked first.`
         : 'Your loudest corner, worked first.',
@@ -261,6 +263,7 @@ function buildLevels(ordered, knewCorner, corner, ownedTier) {
     {
       tier: 'complete',
       level: 2,
+      ...(isExtra ? { heading: 'Then the full BP Triangle' } : {}),
       teaser: isExtra
         ? 'The full BP Triangle: your Stress, Sugar, and Sodium corners plus the Freedom Finale, so the three everyday drivers cannot quietly pull your number back.'
         : knewCorner
@@ -327,7 +330,7 @@ export default function WelcomePage() {
   // idempotency key in api/tea-one-click.js expires, charge it twice on a
   // revisit). ?tea=declined keeps the second-chance block below.
   const teaOutcome = params.get('tea') || '';
-  const { corner: quizCorner, scores } = useMemo(readQuiz, []);
+  const { corner: quizCorner, scores } = useMemo(() => readQuiz(), []);
   const corner = VALID_CORNERS_SET.has(urlCorner) ? urlCorner : quizCorner;
   const knewCorner = Boolean(corner);
 
@@ -341,9 +344,10 @@ export default function WelcomePage() {
 
   const ordered = useMemo(() => orderedCorners(scores, corner), [scores, corner]);
   const levels = useMemo(
-    () => buildLevels(ordered, knewCorner, corner, ownedTier),
-    [ordered, knewCorner, corner, ownedTier],
+    () => buildLevels(ordered, knewCorner, corner),
+    [ordered, knewCorner, corner],
   );
+  const extraTrigger = EXTRA_TRIGGER_SET.has(corner) ? corner : null;
 
   const base = SITE_URL();
   const fileUrl = (file) => `${base}/downloads/${file}`;
@@ -354,7 +358,9 @@ export default function WelcomePage() {
   const bundleLabel = bundleLabelForTier(tier);
 
   const heroLine = isComplete
-    ? 'Your full Triangle is yours. Every corner, plus the Freedom Finale, is ready below.'
+    ? extraTrigger
+      ? `Your ${cornerLabel(extraTrigger)} set is first, then the full Triangle and the Freedom Finale. Everything is ready below.`
+      : 'Your full Triangle is yours. Every corner, plus the Freedom Finale, is ready below.'
     : isTop2
       ? 'Your two loudest corners are yours. Both full sets are ready below, and the rest of the Triangle is one click away.'
       : 'Your reset is yours. Your corner is ready below, and the rest of your kit is one click away.';
@@ -474,9 +480,9 @@ export default function WelcomePage() {
             <CheckCircle2 size={20} strokeWidth={1.9} />
           </span>
           <p style={{ margin: 0, color: 'var(--ink-soft, #2B2824)', fontSize: 'var(--step--1, 0.82rem)', lineHeight: 1.6 }}>
-            You have the full Triangle, all three corners and the Freedom Finale, with nothing held
-            back. Thank you for going all the way. Start at your loudest corner, give it the first ten
-            days, then walk the next, and the next.
+            {extraTrigger
+              ? `You have your ${cornerLabel(extraTrigger)} set, the full Triangle, and the Freedom Finale, with nothing held back. Thank you for going all the way. Start with your ${cornerLabel(extraTrigger)} set, give it the first ten days, then walk the Triangle one corner at a time.`
+              : 'You have the full Triangle, all three corners and the Freedom Finale, with nothing held back. Thank you for going all the way. Start at your loudest corner, give it the first ten days, then walk the next, and the next.'}
           </p>
         </div>
       )}
@@ -571,7 +577,7 @@ export default function WelcomePage() {
 // shown LOCKED behind an "Unlock now to get the rest of the kit" button that
 // states the real add-on price plainly.
 function TierSection({ level, owned, upgrade, fileUrl }) {
-  const heading = LEVEL_HEADING[level.tier] || 'Your kit';
+  const heading = level.heading || LEVEL_HEADING[level.tier] || 'Your kit';
   const rows = [...level.modules, ...level.bonuses].filter(Boolean);
   const borderTop = owned ? '4px solid var(--clay, #B85A36)' : '4px solid var(--line, #D8CFBD)';
   const upgradeLine = upgrade
