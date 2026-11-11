@@ -199,36 +199,12 @@ export default function QuizFirstHome() {
           .qfh{--u:0.62rem;--h1:clamp(1.2rem,4.2vw,1.6rem);--q:clamp(0.98rem,3.6vw,1.12rem);
                --sub:0.8rem;--opt:0.84rem;--fine:0.68rem;--photo:36px;--dot:22px;}
         }
-        /* Cleanse banner: one line, tappable, never taller than it needs to be.
-           Sized in the same --u rhythm so the short-viewport rules shrink it
-           along with everything else and the quiz stays above the fold. */
-        /* .qfh is a centring flex row. A banner added as a sibling would become
-           a second COLUMN, so the axis turns vertical here: the bar sits on top
-           at full width, and margin:auto keeps the quiz block centred in the
-           space that is left. */
+        /* The axis is vertical so .qfh-body (photo + quiz) fills the full
+           height at full width, and margin:auto keeps the quiz block centred
+           in it. The top bar that once sat above it was removed in CRO round
+           03 (2026-11-11). */
         .qfh{flex-direction:column; align-items:stretch;}
         .qfh-wrap{margin:auto;}
-        .qfh-banner{
-          flex:0 0 auto;
-          display:flex; align-items:center; justify-content:center; gap:8px;
-          width:100%; box-sizing:border-box; padding:9px 14px; min-height:40px;
-          background:#082825; color:#fff; text-decoration:none;
-          font-size:0.82rem; line-height:1.25; text-align:center;
-        }
-        .qfh-banner:hover{background:#0c352f;}
-        .qfh-banner-tag{
-          flex:0 0 auto; background:#E87522; color:#111; border-radius:999px;
-          padding:2px 8px; font-size:0.66rem; font-weight:900; letter-spacing:.06em;
-          text-transform:uppercase;
-        }
-        .qfh-banner-txt strong{color:#FFD8A8;}
-        .qfh-banner-arrow{flex:0 0 auto; color:#E87522; font-weight:900;}
-        @media (max-height:740px){ .qfh-banner{min-height:34px;padding:6px 12px;font-size:0.76rem;} }
-        @media (max-width:430px){
-          .qfh-banner{gap:6px;padding:7px 10px;font-size:0.72rem;}
-          .qfh-banner-tag{font-size:0.6rem;padding:2px 6px;}
-        }
-        @media (pointer:coarse){ .qfh-banner{min-height:44px;} }
 
         /* Body row under the banner: photo column + quiz. The photo shows
            only when the screen is wide enough to hold both side by side. */
@@ -254,23 +230,15 @@ export default function QuizFirstHome() {
         .qfh-go:disabled{opacity:.7;cursor:default;}
       `}</style>
 
-      {/* 2026-10-27 (Joel): the bar now points at the masterclass instead of
-          the 10-day detox (/cleanse, 2026-09-25). No date on the bar on
-          purpose: Joel chose to link /masterclass as is. It is a plain <a>,
-          not a <Link>: /masterclass is a static page served outside this SPA,
-          so client-side routing would 404 it. */}
-      <a
-        className="qfh-banner"
-        href="/masterclass"
-        onClick={() => track('home_masterclass_banner_clicked', { page: 'home', to: '/masterclass' })}
-      >
-        <span className="qfh-banner-tag">Free</span>
-        <span className="qfh-banner-txt">
-          Join the <strong>free live masterclass</strong> with Joel &amp; Annie, RNs. Save your seat
-        </span>
-        <span aria-hidden="true" className="qfh-banner-arrow">&rarr;</span>
-      </a>
-
+      {/* 2026-11-11 (CRO round 03): the top bar is gone. Since 2026-10-27 it
+          sent every visitor to /masterclass, which still sells "Monday,
+          November 9, 7 PM ET", a class that has passed. It was also a second
+          action above the squeeze form (8 people clicked it on 11-10 to
+          11-11, per cro-rounds/BACKLOG.md). The free class still reaches every
+          quiz finisher as the last results step. To bring the bar back once
+          a new date is set, restore it from git (the commit before "CRO round
+          03"); it was a plain <a href="/masterclass">, not a <Link>, because
+          /masterclass is a static page outside this SPA. */}
       <div className="qfh-body">
       {/* 2026-10-27 (Joel): his newer photo, large, down one side. Desktop
           only; on a phone it would push the quiz below the fold, so phones
