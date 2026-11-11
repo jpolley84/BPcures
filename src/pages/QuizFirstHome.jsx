@@ -52,6 +52,15 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 // To restart the test, restore the 50/50 pickArm from git (commit before
 // "CRO round 01").
 const HOME_TEST_VERSION = 'squeeze-100-2026-11-11';
+// 2026-11-11 (CRO round 04): the squeeze asks for the email only. 83% of
+// squeeze visitors left without giving one (914 of 1,099, PostHog 10-23 to
+// 11-11), and the first-name box was a second field before the one thing we
+// need. Nothing breaks without it: /api/capture-lead stores firstName '' and
+// later fills it from the result gate, which still offers "First name
+// (optional)"; every email greets "Hey there," / "Friend," when it is empty.
+// `squeeze_fields` splits the email-only window in PostHog. To undo, restore
+// the name input from the commit before "CRO round 04".
+const SQUEEZE_FIELDS = 'email-only-2026-11-11';
 function pickArm() {
   try {
     if (new URLSearchParams(window.location.search).get('sq') === '0') return 'quizfirst';
@@ -63,25 +72,22 @@ export default function QuizFirstHome() {
   const navigate = useNavigate();
   const q1 = QUESTIONS[0];
   const [arm] = useState(pickArm);
-  const [sqName, setSqName] = useState('');
   const [sqEmail, setSqEmail] = useState('');
   const [sqError, setSqError] = useState('');
   const [sqBusy, setSqBusy] = useState(false);
 
   useEffect(() => {
     track('quizfirst_landing_viewed', { page: 'home', version: 'quizfirst-home-2026-08-27', home_arm: arm });
-    track('home_variant_viewed', { variant: arm, page: 'quizfirst-home', home_arm: arm, home_test: HOME_TEST_VERSION });
+    track('home_variant_viewed', { variant: arm, page: 'quizfirst-home', home_arm: arm, home_test: HOME_TEST_VERSION, squeeze_fields: SQUEEZE_FIELDS });
   }, [arm]);
 
   async function submitSqueeze(e) {
     e.preventDefault();
     const email = sqEmail.trim();
-    const name = sqName.trim();
-    if (!name) { setSqError('Please enter your first name.'); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setSqError('Please enter a valid email.'); return; }
     setSqError('');
     setSqBusy(true);
-    try { localStorage.setItem('bwbp_squeeze', JSON.stringify({ name, email })); } catch { /* private mode */ }
+    try { localStorage.setItem('bwbp_squeeze', JSON.stringify({ name: '', email })); } catch { /* private mode */ }
     try { localStorage.setItem('bwbp_lead_email', email); } catch { /* private mode */ }
     let tags = ['quiz-squeeze'];
     try {
@@ -95,9 +101,9 @@ export default function QuizFirstHome() {
     await fetch('/api/capture-lead', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ firstName: name, email, source: 'quiz-squeeze', tags }),
+      body: JSON.stringify({ firstName: '', email, source: 'quiz-squeeze', tags }),
     }).catch(() => null);
-    track('squeeze_email_submitted', { page: 'home', home_arm: 'squeeze' });
+    track('squeeze_email_submitted', { page: 'home', home_arm: 'squeeze', squeeze_fields: SQUEEZE_FIELDS });
     navigate('/quiz?sq=1');
   }
 
@@ -270,8 +276,7 @@ export default function QuizFirstHome() {
             <div className="qfh-kicker">Start the free quiz</div>
             <h2>Where should we send your results?</h2>
             <div className="qfh-options">
-              <input className="qfh-input" type="text" name="name" autoComplete="given-name" placeholder="First name" aria-label="First name" maxLength={80} value={sqName} onChange={(e) => setSqName(e.target.value)} />
-              <input className="qfh-input" type="email" name="email" autoComplete="email" placeholder="Your best email" aria-label="Email address" maxLength={120} value={sqEmail} onChange={(e) => setSqEmail(e.target.value)} />
+              <input className="qfh-input" type="email" name="email" inputMode="email" autoComplete="email" placeholder="Your best email" aria-label="Email address" maxLength={120} value={sqEmail} onChange={(e) => setSqEmail(e.target.value)} />
               {sqError && <p role="alert" style={{ margin: 0, color: '#A3262A', fontSize: '0.85rem' }}>{sqError}</p>}
               <button type="submit" className="qfh-go" disabled={sqBusy}>{sqBusy ? 'Starting…' : 'Start my free quiz →'}</button>
               <p style={{ margin: 0, fontSize: 'var(--fine)', color: 'var(--muted,#7A7061)', textAlign: 'center' }}>We never share your email. Unsubscribe anytime.</p>
