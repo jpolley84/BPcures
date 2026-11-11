@@ -88,3 +88,35 @@ No words were added, so no compliance pass was needed. The headline is unchanged
 **Found, not fixed (new backlog M1).** `/masterclass` itself still sells the passed Monday, November 9 class, and its success message says "See you Monday, November 9 at 7 PM Eastern." Emails and other pages still link to it. A waitlist version of the page exists in git (`3c37e30`).
 **Joel reads this before deploy.** Nothing a person receives changes. One flag: you pointed this bar at `/masterclass` on 2026-10-27. It is gone because the page it opens sells a class that has passed. When you set the next class date, restore the bar from the commit before `9ed3d35`, or tell a round to.
 **Commit.** 9ed3d35
+
+## Round 04: the home squeeze asks for the email only (2026-11-11)
+**Why.** Since round 01 every home visitor gets the squeeze form, and 83% of squeeze visitors left without giving an email: 914 of 1,099 (PostHog 10-23 to 11-11, `PHASE0.md`). The form asked for two things, a first name and then the email, and refused to go on without the name ("Please enter your first name."). We need only the email: the results email, the drip, and the class one-click all run on it, and every email already greets "Hey there," or "Friend," when the name is blank (`api/lead-magnet.js` lines 81, 329, and 870 to 872; `api/_tier-lead-emails.js` line 162). Gem 3 (one clear action per screen; removing something counts), gem 24 (phone first: one less box to tap and type on a 375 px screen), and gem 6 (do not ask for more than you need before the value). Expected effect: more squeeze submits per home visitor than the 16.8% baseline. Joel has no field-count number of his own, so the size of the lift is unknown; judge it on `squeeze_email_submitted` ÷ `home_variant_viewed` where `squeeze_fields = email-only-2026-11-11`, and on revenue per visitor against the $0.30 kill line (gem 1). The tradeoff: fewer first names on file. The result gate still offers "First name (optional)", and `api/lead-magnet.js` line 704 writes that name onto the lead record, so names keep coming from anyone who types one there.
+**What changed.** `src/pages/QuizFirstHome.jsx` only.
+1. The "First name" input, its state, and the "Please enter your first name." check are gone. The form is one email box (now `inputMode="email"` for the phone keyboard) and the "Start my free quiz →" button.
+2. `/api/capture-lead` gets `firstName: ''`. The endpoint already accepts that (`clean()` returns `''`), and on a later capture it fills a blank name (`existing.firstName || normFirst`).
+3. `localStorage.bwbp_squeeze` saves `{ name: '', email }`, so the result gate prefills the email and leaves "First name (optional)" empty. `MasterclassNextButton.jsx` already handles a blank name.
+4. `home_variant_viewed` and `squeeze_email_submitted` carry a new property `squeeze_fields: 'email-only-2026-11-11'`, so PostHog can split the email-only window. `home_test` is unchanged, so round 01's query still works.
+5. A dated comment above the constant holds the numbers and how to undo it.
+No words were added; the only text removed is the name box and its error. No compliance pass was needed. The headline is unchanged (Joel's 2026-10-27 ruling).
+**Before / after.** screenshots/r04-emailonly-before-mobile.png → screenshots/r04-emailonly-after-mobile.png, and screenshots/r04-emailonly-before-desktop.png → screenshots/r04-emailonly-after-desktop.png. Before is round 03's preview; after is this round's. Headless Chrome crops the mobile shots at the right edge (its minimum window width); the built-in browser at 375x812 showed the full layout.
+**Verified on https://bpquiz-6z3v0wgog-joels-projects-48352ae4.vercel.app.**
+1. Home `/`, phone 375x812, cleared storage: the form holds 1 input (type `email`, `inputMode` `email`, placeholder "Your best email", 46 px tall) and the button (46 px). Button bottom 491 px (517 px in round 03) and disclaimer bottom 678 px (704 px), both above the 812 px fold. Scroll width 375 (no sideways scroll). Links: `/privacy` 200, `/terms` 200, nothing else.
+2. An empty submit and a `bad-email` submit both show "Please enter a valid email." and stay on the page.
+3. Squeeze path: `delivered@resend.dev` lands on `/quiz?sq=1` at Question 1 of 7. Storage: `bwbp_squeeze` = `{"name":"","email":"delivered@resend.dev"}`, `bwbp_lead_email` set. `/api/capture-lead` was called (500 on the preview, expected). 7 questions; the gate shows "First name (optional)" empty and the email prefilled. With `Test Buyer` typed in, the result reads "Your number one trigger is The Stress Spike." with both "Get Steady tea, $60" links (`target=_blank`). "No thanks, not the tea" shows "The Complete BP Reset. All of it."; its "No thanks" shows "No problem at all. One more free thing." with "Join the next masterclass →". Joel's order holds.
+4. Quiz-first path (`?sq=0`), phone: Question 1 with 5 answers (52.7 px, 52.7 px, 52.7 px, 52.7 px, 44 px tall). Tap A goes to `/quiz?p=stress` at Question 2 of 7; the home key stays `null`. Gate submitted with the name left blank: the result is The Stress Spike, tea first, and no "undefined" or "null," shows on the page.
+5. Sabbath: `/?sabbath=force` stays open with the one-field form. `/case-review?sabbath=force` shows "Closed for the Sabbath".
+6. Desktop 1024x768 (pane) and 1440x900 (headless): scroll width 1024, one input, button bottom 490 px, disclaimer bottom 624 px of 768.
+7. Console, errors only: 500s from the preview APIs and "lead-magnet capture failed after retry". Both are expected, because the keys are on Production only.
+8. `npm run build` passes, with 10 prerendered routes and 0 failures. `npx eslint src/pages/QuizFirstHome.jsx` reports 0 problems.
+**Not verified.**
+1. `/api/capture-lead` writing a lead with a blank first name, and the gate email: preview APIs return 500. Read in code: `clean('')` returns `''`, and the record is written the same way.
+2. The emails a nameless lead receives: read in code, not sent. See below.
+3. PostHog receipt of `squeeze_fields`: previews have no PostHog key.
+4. The lift itself: needs the post-deploy window.
+**Joel reads this before deploy.** No email copy changes. One effect on what people receive: a squeeze lead who leaves "First name (optional)" blank at the result gate now gets the no-name versions that already exist in code. Today the squeeze forces a name, so they rarely go out from this path.
+- Results email subject. With a name: `Here's your result, Test` → without: `The trigger driving your numbers up` (`api/lead-magnet.js` lines 870 to 872).
+- Results email first line. With a name: `Hey Test,` → without: `Hey there,` (`api/lead-magnet.js` line 81).
+- Tips email greeting. With a name: `Test,` → without: `Friend,` (`api/lead-magnet.js` line 329).
+- Drip emails. With a name: `Hi Test,` → without: `Hi there,` (for example `api/_tier-lead-emails.js` line 162).
+To undo, restore the name input from the commit before `73cada3`.
+**Commit.** 73cada3
