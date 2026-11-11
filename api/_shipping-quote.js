@@ -6,13 +6,14 @@
 // by the country's USPS price group. Rates live in _usps-rates.js (generated
 // from USPS Notice 123, effective 2026-10-04).
 //
-// ⚠️ SHIP_OZ is the PACKED weight (tea + pouch + mailer). These are estimates
-// until Joel weighs a packed order: 150 g of tea is 5.3 oz on its own. If a
-// real packed weight crosses a tier, change it here; nothing else moves.
+// SHIP_OZ is the PACKED weight (tea + pouch + mailer). Joel weighed them
+// 2026-11-11: one bag 0.63 lb (10.1 oz), 90-day 3-pack 1.63 lb (26.1 oz).
+// If packaging changes and a weight crosses a USPS tier, change it here;
+// nothing else moves.
 
 import { GA, FC, FC_TIERS, COUNTRY_GROUP, ZONES, ZONES5 } from './_usps-rates.js';
 
-export const SHIP_OZ = { one: 10, three: 26 };
+export const SHIP_OZ = { one: 10.1, three: 26.1 };
 
 // Countries Stripe or US sanctions will not let us ship to, even though USPS lists them.
 const BLOCKED = new Set(['CU', 'IR', 'KP', 'SY', 'RU', 'BY']);
