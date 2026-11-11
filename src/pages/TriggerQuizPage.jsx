@@ -159,7 +159,16 @@ function teaUrl(trigger, placement) {
   return `https://hormoneteas.com/products/steady?utm_source=bpquiz&utm_medium=quiz&utm_campaign=quiz-results-tea&utm_content=${encodeURIComponent(`${trigger}-${placement}`)}`;
 }
 
-function TeaFirstOffer({ trigger, onDecline }) {
+// 2026-11-11 (CRO round 02): a tea click used to send her off to Shopify in
+// the same tab, which ended the funnel. Kit checkout clicks per results viewer
+// fell from 18.7% (10-28 to 11-07, kit first) to 6.8% (11-09 to 11-11, tea
+// first), PostHog. The tea now opens in a new tab and this page moves on to
+// the kit, so a buyer who comes back still sees the next step. Joel's order
+// (tea, then kit, then class) is unchanged. The state change waits a beat so
+// the link's own default action (open the new tab) always runs first.
+const teaLinkProps = { target: '_blank', rel: 'noopener' };
+
+function TeaFirstOffer({ trigger, onDecline, onTeaClick }) {
   return (
     <div
       style={{
@@ -180,7 +189,8 @@ function TeaFirstOffer({ trigger, onDecline }) {
       </p>
       <a
         href={teaUrl(trigger, 'card')}
-        onClick={() => track('quiz_tea_clicked', { trigger, placement: 'card', funnel_version: 'annie-v2' })}
+        {...teaLinkProps}
+        onClick={() => onTeaClick('card')}
         style={{ ...primaryBtn, textDecoration: 'none', boxSizing: 'border-box' }}
       >
         Get Steady tea, $60 <ArrowRight size={18} />
@@ -265,6 +275,11 @@ export default function TriggerQuizPage() {
   // 2026-11-08 (Joel): after the quiz, tea first; on no, the $17 kit; on no,
   // the free masterclass (the 'declined' phase carries the one-click seat).
   const [offerStep, setOfferStep] = useState('tea'); // tea | kit
+  // true once she tapped the tea link (it opens in a new tab): the kit step
+  // then opens with a "your tea is open in a new tab" note instead of the
+  // decline framing, and kit clicks carry after_tea so PostHog can split them.
+  const [teaOpened, setTeaOpened] = useState(false);
+  const kitTopRef = useRef(null);
   // Pending tap-to-advance timer, so unmount/rapid taps cannot fire it twice.
   const advanceRef = useRef(null);
   // 2026-08-27: with tap-to-advance, a ?p= prefill is a REAL answer to Q1 (she
@@ -480,8 +495,26 @@ export default function TriggerQuizPage() {
       corner: t.slug,
       funnel_version: 'annie-v2',
       placement, // 'top' | 'bottom' | 'sticky' — 2026-07-17 friction fix, measure which CTA converts
+      after_tea: teaOpened, // 2026-11-11 round 02: kit click after a tea click
     });
     navigate(`/pay?tier=corner&corner=${t.slug}`);
+  }
+
+  // Tea opens in a new tab (teaLinkProps); this tab moves on to the kit so the
+  // loop stays open when she comes back. Deferred so the link's default action
+  // runs before the tea link unmounts.
+  function teaClicked(placement) {
+    const tr = TRIGGERS[winner] || TRIGGERS.stress;
+    track('quiz_tea_clicked', { trigger: tr.slug, placement, opens: 'new-tab', funnel_version: 'annie-v2' });
+    setTimeout(() => {
+      setTeaOpened(true);
+      setOfferStep('kit');
+      setTimeout(() => {
+        // 'instant': the page CSS sets scroll-behavior smooth, and a smooth
+        // scroll stalls in a background tab, which this tab now is.
+        if (kitTopRef.current) kitTopRef.current.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }, 50);
+    }, 150);
   }
 
   const t = winner ? TRIGGERS[winner] : null;
@@ -777,6 +810,7 @@ export default function TriggerQuizPage() {
             {offerStep === 'tea' && (
               <TeaFirstOffer
                 trigger={t.slug}
+                onTeaClick={teaClicked}
                 onDecline={() => {
                   track('quiz_tea_declined', { trigger: t.slug, funnel_version: 'annie-v2' });
                   setOfferStep('kit');
@@ -786,6 +820,24 @@ export default function TriggerQuizPage() {
             )}
 
             {offerStep === 'kit' && (<>
+            <div ref={kitTopRef} style={{ scrollMarginTop: 12 }} />
+            {teaOpened && (
+              <div
+                style={{
+                  background: 'var(--cream, #FBF8F1)',
+                  borderLeft: '3px solid var(--clay, #B85A36)',
+                  borderRadius: 8,
+                  padding: '0.9rem 1rem',
+                  margin: '0 0 1rem',
+                }}
+              >
+                <div style={{ ...labelStyle, marginBottom: '0.35rem' }}>Your tea is open in a new tab</div>
+                <p style={{ fontSize: '0.93rem', lineHeight: 1.6, color: 'var(--ink, #121110)', margin: 0 }}>
+                  Finish your Steady order there whenever you are ready. One cup a day is
+                  one step. Here is the whole plan for {t.name.replace('The ', 'the ')}.
+                </p>
+              </div>
+            )}
             <div
               style={{
                 background: 'var(--paper-warm, #EFE8DB)',
@@ -795,7 +847,9 @@ export default function TriggerQuizPage() {
                 marginBottom: '1rem',
               }}
             >
-              <div style={{ ...labelStyle, marginBottom: '0.7rem' }}>While that lands in your inbox</div>
+              <div style={{ ...labelStyle, marginBottom: '0.7rem' }}>
+                {teaOpened ? 'The rest of your plan' : 'While that lands in your inbox'}
+              </div>
               {/* 2026-07-22 (Joel): the kit poster shows on the landing page and
                   then she never saw it again, so the offer arrived with nothing
                   to look at. Same vault image, back at the moment of the ask. */}
@@ -985,7 +1039,8 @@ export default function TriggerQuizPage() {
           {offerStep === 'tea' ? (
             <a
               href={teaUrl(t.slug, 'sticky')}
-              onClick={() => track('quiz_tea_clicked', { trigger: t.slug, placement: 'sticky', funnel_version: 'annie-v2' })}
+              {...teaLinkProps}
+              onClick={() => teaClicked('sticky')}
               style={{ ...primaryBtn, maxWidth: 620, margin: '0 auto', textDecoration: 'none', boxSizing: 'border-box' }}
             >
               Get Steady tea, $60 <ArrowRight size={18} />
