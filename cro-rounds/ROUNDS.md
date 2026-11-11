@@ -517,3 +517,9 @@ No new science copy: Days 11, 21, and 30 reuse the three science emails Triangle
 - Day 30, before: your existing "Day 30: graduating to a body you trust" (it opens "You walked all three corners"). After: your existing "The science of your Sodium corner (the sink, explained)", last-corner closer ("This is your last corner of the loop ... The Freedom Finale is waiting"), with its Steady tea P.S. These buyers no longer get the graduation email inside the arc.
 To undo, revert `7f86fb9`. After you ship it, watch replies to the Day 11, 21, and 30 emails from buyers whose record `corner` is `sleep` or `stillness`.
 **Commit.** 7f86fb9
+
+---
+
+## Pre-deploy compliance check (2026-11-11)
+
+A copy-compliance-critic read every changed line in rounds 5 to 15. One blocker: the round 07 home proof line is a thank-you note, not a result, which is below Joel's 2026-08-13 testimonial bar. Round 07 is reverted in `7629e9e`; the home form ships with no proof line. The eight minor notes were checked against the base commit `eeee954`: "run loose", "hold the gains", and "going after the cause" are Joel's live copy, the /masterclass waitlist keeps its "Unsubscribe any time" note and stores emails only in `waitlist:masterclass`, and the /oto 410 stock message shows only if stock returns and runs out mid-tap. No other change.
