@@ -408,3 +408,35 @@ No words a buyer reads changed, so no compliance grep was needed. No price, Stri
 2. PostHog shows 12 people on `/welcome` from 2026-10-12 to 11-11, while Stripe shows 23 paid $17 sessions from 2026-10-12 (`PHASE0.md`). Some buyers may never reach `/welcome`, or block PostHog. Not scored; worth a look at the `/oto` to `/welcome` step.
 **Joel reads this before deploy.** Nothing a person receives changes. The site header on phones shows the Skool button only, on two lines, and "Take the assessment" now opens the quiz home on wider screens. To undo, revert `c2da811`.
 **Commit.** c2da811
+
+## Round 13: the results kit card names the Midnight Drift or Stillness set as its first row (2026-11-11)
+**Why.** The kit card told a Midnight Drift or Stillness viewer "Your loudest trigger is the Midnight Drift, so start there," and then listed only "All three corners: stress, sugar and sodium." Nothing on the card said the kit holds anything for her trigger, though round 11 made the $17 ship her own 3-file set first. These two triggers are 604 of 1,139 quiz results (53%) and 74 of 148 kit checkout clicks (50%), PostHog 10-12 to 11-11 (round 11). Backlog R6, score 12.0. Gem 8 (name her result and give her the thing for it before the ask) and gem 19 (specific beats vague). Expected effect: more kit clicks per kit-card viewer for these two triggers, because the first checklist row now names the set made for the trigger she was just told about. Judge it on `checkout_clicked` where `kit_set = trigger-set-row-2026-11-11` and `corner` is `sleep` or `stillness`, against kit-card views for the same triggers, compared with Stress, Sugar, and Sodium viewers in the same window (their card does not change).
+**What changed.** `src/pages/TriggerQuizPage.jsx` only.
+1. For `sleep` and `stillness` only, the checklist gets a new first row: "Your Midnight Drift set, first: its own 10-day plan, Herb Formulary, and doctor sheet" (or "Your Stillness Trigger set, first: ..."). It matches what `modulesForTier()` ships first: protocol, Herb Formulary, Bring This To Your Doctor sheet.
+2. For the same two triggers, the "start there" paragraph now reads "so you start with its own set, first in the list below. And you get every part of the kit, ..." The rest of Joel's sentence stays.
+3. Stress, Sugar, and Sodium viewers see the card exactly as before (checked on the preview).
+4. `checkout_clicked` and `kit_offer_declined` carry a new property `kit_set: 'trigger-set-row-2026-11-11'`. `kit_card` stays, so the round 05 split still works.
+5. `cro-rounds/tools/kitshot.mjs` takes `KITSHOT_OPT=<n>` to tap option n on every question (3 = Midnight Drift, 4 = Stillness) and prints the checklist rows.
+Compliance: the five greps in `vault-feedback/implement.md` on the new words return 0 hits; 0 em dashes; order is stress, sugar, sodium. No result promise.
+**Before / after.** screenshots/r13-kitset-before-mobile.png → screenshots/r13-kitset-after-mobile.png, screenshots/r13-kitset-before-desktop.png → screenshots/r13-kitset-after-desktop.png (Midnight Drift, checklist and button). Card top with the paragraph: screenshots/r13-kitset-before-top-mobile.png → screenshots/r13-kitset-after-top-mobile.png. Also screenshots/r13-kitset-after-stillness-mobile.png and screenshots/r13-kitset-after-stress-mobile.png (stress unchanged). Before is the round 12 preview.
+**Verified on https://bpquiz-dlyloski4-joels-projects-48352ae4.vercel.app.**
+1. `npm run build` passes (prerender 10 written, 0 failed). `npx eslint src/pages/TriggerQuizPage.jsx` reports 1 error, `react-refresh/only-export-components` on `export const TRIGGERS`; the same error is on HEAD before this round (line 23), so this round adds none.
+2. Squeeze arm `/?sq=1`, cleared storage, 375 px phone emulation off (1024 px pane): `delivered@resend.dev` lands on `/quiz?sq=1`; Stillness answers reach the gate with the email prefilled; name `Test Buyer`; "Your number one trigger is The Stillness Trigger."; tea links "Get Steady tea, $60" open `hormoneteas.com/products/steady?...utm_content=stillness-card` in a new tab (not loaded); "No thanks, not the tea" shows the card with "Your Stillness Trigger set, first: ..." as row 1 and 2 "Get the Complete Kit, $17" buttons at 57 px; session `bp_quiz` is `{"corner":"stillness"}`; "No thanks, I don't want..." shows "No problem at all. One more free thing." with "Join the next masterclass →" and "Actually, let me see the kit again". Page 1009 px wide in a 1024 px pane.
+3. Quiz-first arm `/?sq=0` at preset `mobile` (375 x 812): Midnight Drift answers, gate, "Your number one trigger is The Midnight Drift."; card paragraph and row 1 read as above; page 375 px wide at 375 px, no sideways scroll. Only the brand link (24 px) and the Terms and Privacy footer links (15 px) measure under 44 px; this round did not touch them.
+4. CDP shots (`kitshot.mjs`): Midnight Drift and Stillness show 5 rows; Stress shows the original 4.
+5. Sabbath: `/?sabbath=force` and `/quiz?sabbath=force` stay open; `/case-review?sabbath=force` shows "Closed for the Sabbath". The results page is not a new selling path.
+6. Console errors: only the preview API 500s and "lead-magnet capture failed after retry" (keys live on Production only).
+**Not verified.**
+1. The in-card and sticky "Get the Complete Kit, $17" taps: not clicked (round 06 permission note). The code is unchanged: `navigate(\`/pay?tier=corner&corner=${t.slug}\`)`.
+2. The `kit_set` property reaching PostHog: previews have no PostHog key. Read in code on both `track()` calls.
+3. The gate email and the class sign-up: preview APIs return 500, as expected.
+4. The lift: it needs the post-deploy window.
+**Found, not fixed.**
+1. The value box still reads "Real value of the eleven documents" for every trigger. A Midnight Drift or Stillness buyer gets 22 files (round 11), so the line understates; it misleads no one. Folded into R5's note.
+**Joel reads this before deploy.** Words on the results kit card, Midnight Drift and Stillness viewers only (no email changes):
+- Before, paragraph: "Your loudest trigger is the Midnight Drift, so start there. But you get every part of the kit, because stress, sugar and sodium feed each other, and fixing one while the other two run loose is why nothing has held so far."
+- After, paragraph: "Your loudest trigger is the Midnight Drift, so you start with its own set, first in the list below. And you get every part of the kit, because stress, sugar and sodium feed each other, and fixing one while the other two run loose is why nothing has held so far."
+- Before, first checklist row: "All three corners: stress, sugar and sodium, each with its own 10-day plan"
+- After, new first checklist row: "Your Midnight Drift set, first: its own 10-day plan, Herb Formulary, and doctor sheet" (Stillness: "Your Stillness Trigger set, first: its own 10-day plan, Herb Formulary, and doctor sheet"), then the four rows as before.
+To undo, revert `55c5355`.
+**Commit.** 55c5355
