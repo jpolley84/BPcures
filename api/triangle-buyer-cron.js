@@ -28,6 +28,21 @@
 //   Day 21  Corner 3 science deep-dive              (complete only)
 //   Day 30  Graduation                              (ALL tiers, complete-flavored)
 //
+// 2026-11-11 (CRO round 15): Midnight Drift and Stillness buyers (ctx.corner
+// sleep / stillness, about half of $17 buyers) walk their OWN trigger set
+// first, then the Triangle. Their kit ships that set first (round 11), but
+// this arc used to skip every science day for them and never walk them into a
+// Triangle corner, then told them on Day 30 they had walked all three. Now:
+//   Day 1   names her set first, then her Triangle order
+//   Day 2   skips (her set's PDF carries its own science)
+//   Day 3-10  her trigger's daily moves (unchanged)
+//   Day 11  Triangle corner 1 science   Day 21  corner 2 science
+//   Day 30  corner 3 science (her last corner, pointing to the Freedom Finale)
+//           in place of the graduation, which she has not reached yet.
+// Her walk order is Stress, Sugar, Sodium (the loop order the closers are
+// written for) unless her record carries valid Triangle scores.
+// TO REVERT: revert the round 15 commit; Triangle buyers are unchanged.
+//
 // Days 3 through 10 are the ADHERENCE ENGINE: the protocol's core window. Each
 // sends ONE tiny corner-aware action, a reply-DONE micro-commitment, and
 // celebration copy. Zero selling in that window. The ascension ask lives at
@@ -142,14 +157,39 @@ const CORNER_NAME = {
   stillness: 'Stillness',
 };
 
-// The extra triggers get their science from their own 10-day protocol PDFs;
-// the corner science deep-dives below are Triangle-specific, so those days
-// skip for these buyers (see scienceDay's shouldSend).
+// The extra triggers get their first ten days of science from their own
+// 10-day protocol PDFs, so Day 2 skips for these buyers. Since round 15 the
+// Triangle science days then walk them corner by corner (see scienceDay).
 const EXTRA_TRIGGERS = ['sleep', 'stillness'];
+
+// What the buyer-facing copy calls an extra trigger's set (matches the results
+// card and /welcome: "Your Midnight Drift set", "Your Stillness Trigger set").
+const SET_NAME = { sleep: 'Midnight Drift', stillness: 'Stillness Trigger' };
+
+// An extra-trigger buyer who owns the whole kit (every $17 buyer since
+// 2026-08-29): her set first, then all three Triangle corners.
+function isExtraComplete(ctx) {
+  return isComplete(ctx) && EXTRA_TRIGGERS.includes(ctx.corner);
+}
+
+// The Triangle walk for an extra-trigger buyer with no usable scores: the loop
+// order (stress feeds sugar, sugar feeds sodium), which the science closers
+// below are written to bridge.
+const EXTRA_WALK = ['stress', 'sugar', 'sodium'];
+
+function hasTriangleScores(scores) {
+  return !!scores && typeof scores === 'object' &&
+    EXTRA_WALK.every((c) => typeof scores[c] === 'number' && Number.isFinite(scores[c]));
+}
 
 // The buyer's corners in walk order (loudest first), from their quiz scores.
 // Falls back through ctx.corner to the convergence order when scores are absent.
+// An extra-trigger buyer without scores walks EXTRA_WALK (orderedCorners would
+// start her at Sodium, the fallback for an unknown corner).
 function cornersFor(ctx) {
+  if (EXTRA_TRIGGERS.includes(ctx.corner) && !hasTriangleScores(ctx.scores)) {
+    return [...EXTRA_WALK];
+  }
   return orderedCorners(ctx.scores, ctx.corner);
 }
 
@@ -168,6 +208,23 @@ const day1 = {
   subject: 'Open this first (your first move is one thing)',
   htmlBody: (ctx) => {
     const firstName = ctx.firstName || 'there';
+    if (isExtraComplete(ctx)) {
+      const setName = SET_NAME[ctx.corner];
+      const [a, b, c] = cornersFor(ctx).map((k) => CORNER_NAME[k]);
+      return [
+        p(`Hi ${firstName},`),
+        p(`Your full kit is in your hands, and it starts with your ${setName} set, the one your quiz pointed to: its own day by day plan, its Herb Formulary, and its one page Bring This To Your Doctor sheet. Behind it sit the three corners of your BP Triangle, each a set of the same three pieces, and the Freedom Finale closes the loop. It can look like a lot at once, so let me make your first move simple.`),
+        h2(`Start with your ${setName} set`),
+        p(`Give your ${setName} set the first ten days. Then walk your Triangle one corner at a time: your ${a} corner first, then ${b}, then ${c}. The Freedom Finale comes last and teaches you how to step back and let your body hold the gains. As you reach each corner, I will send you the science behind it. Consistency beats intensity, every time.`),
+        callout({
+          kicker: 'Today',
+          body: `Open your ${setName} plan, read Day 1, and take your baseline blood pressure (sit quietly five minutes, feet flat, same arm, average two or three readings). No judgment, just data. That number is your starting line, and you will measure everything against it.`,
+        }),
+        p(`Your kit lives here and your access never expires: <a href="${LIBRARY_URL}" style="color:${PALETTE.accentClay};font-weight:700;">your library</a>.`),
+        p(`I am proud of you for going after the cause instead of just the number. My next email comes in two days, with one small move for your ${setName} set.`),
+        p(`Joel Polley, RN`),
+      ].join('');
+    }
     if (isComplete(ctx)) {
       return [
         p(`Hi ${firstName},`),
@@ -202,6 +259,24 @@ const day1 = {
   },
   textBody: (ctx) => {
     const firstName = ctx.firstName || 'there';
+    if (isExtraComplete(ctx)) {
+      const setName = SET_NAME[ctx.corner];
+      const [a, b, c] = cornersFor(ctx).map((k) => CORNER_NAME[k]);
+      return `Hi ${firstName},
+
+Your full kit is in your hands, and it starts with your ${setName} set, the one your quiz pointed to: its own day by day plan, its Herb Formulary, and its one page Bring This To Your Doctor sheet. Behind it sit the three corners of your BP Triangle, plus the Freedom Finale. Let me make your first move simple.
+
+START WITH YOUR ${setName.toUpperCase()} SET
+Give your ${setName} set the first ten days. Then walk your Triangle one corner at a time: your ${a} corner first, then ${b}, then ${c}, then the Freedom Finale. I will send you the science behind each corner as you reach it. Consistency beats intensity.
+
+TODAY
+Open your ${setName} plan, read Day 1, and take your baseline blood pressure (sit quietly five minutes, same arm, average two or three readings). That number is your starting line.
+
+Your library (access never expires): ${LIBRARY_URL}
+
+My next email comes in two days, with one small move for your ${setName} set.
+Joel Polley, RN`;
+    }
     if (isComplete(ctx)) {
       return `Hi ${firstName},
 
@@ -442,23 +517,34 @@ function sodiumCloserText(nextCorner) {
 // whose tier includes the slot (shouldSend gate); for everyone else the engine
 // skips it. The "nextCorner" is the name of the slot after this one in the
 // buyer's order, or null when this is the buyer's last corner.
-function scienceDay(slotIndex) {
-  const cornerFor = (ctx) => cornersFor(ctx)[slotIndex] || null;
+// `extraSlot` is the slot this day carries for an extra-trigger buyer who owns
+// the whole kit (round 15): her first ten days are her own set, so her
+// Triangle blocks start one block later (Day 11 = corner 1, Day 21 = corner 2,
+// Day 30 = corner 3). null means the day skips for her.
+function scienceDay(triangleSlot, extraSlot = null) {
+  const slotOf = (ctx) => (EXTRA_TRIGGERS.includes(ctx.corner) ? extraSlot : triangleSlot);
+  const cornerFor = (ctx) => {
+    const s = slotOf(ctx);
+    return s == null ? null : cornersFor(ctx)[s] || null;
+  };
   const nextCornerName = (ctx) => {
+    const slotIndex = slotOf(ctx);
     const order = cornersFor(ctx);
     // The buyer's last corner is the highest slot their tier includes.
     const lastSlot = cornersIncluded(ctx) - 1;
-    if (slotIndex >= lastSlot) return null;
+    if (slotIndex == null || slotIndex >= lastSlot) return null;
     const nxt = order[slotIndex + 1];
     return nxt ? CORNER_NAME[nxt] : null;
   };
   return {
-    // Only send when the buyer's tier includes this corner slot. Extra-trigger
-    // buyers (sleep/stillness) own no Triangle corner, and cornersFor() would
-    // resolve slot 0 to a corner they never bought, so science days skip them
-    // entirely; their protocol PDF carries its own science.
-    shouldSend: (ctx) =>
-      slotIndex < cornersIncluded(ctx) && !EXTRA_TRIGGERS.includes(ctx.corner),
+    // Only send when the buyer's tier includes this corner slot. An
+    // extra-trigger buyer (sleep/stillness) gets a Triangle science day only
+    // when she owns the whole kit and this day carries one of her slots; a
+    // legacy single-trigger or top2 extra buyer owns no Triangle corner.
+    shouldSend: (ctx) => {
+      if (EXTRA_TRIGGERS.includes(ctx.corner)) return isExtraComplete(ctx) && extraSlot != null;
+      return triangleSlot != null && triangleSlot < cornersIncluded(ctx);
+    },
     subject: (ctx) => {
       const c = cornerFor(ctx);
       return (c && SCIENCE[c]?.subject) || 'The science behind this corner';
@@ -480,9 +566,11 @@ function scienceDay(slotIndex) {
   };
 }
 
-const science1 = scienceDay(0);
-const science2 = scienceDay(1);
-const science3 = scienceDay(2);
+const science1 = scienceDay(0, null);
+const science2 = scienceDay(1, 0);
+const science3 = scienceDay(2, 1);
+// Day 30 for an extra-trigger buyer only: her third Triangle corner.
+const scienceExtraLast = scienceDay(null, 2);
 
 // ─── DAY 5 — Early check-in (monitoring + felt signals) ───────────────
 const day5 = {
@@ -877,6 +965,18 @@ Joel Polley, RN`;
   },
 };
 
+// Day 30 slot: the graduation for every buyer, except an extra-trigger buyer
+// who owns the whole kit. She started the Triangle ten days later, so on Day 30
+// she is reaching her third corner, not the Freedom Finale; she gets that
+// corner's science instead (its closer points her to the Finale). The
+// evergreen cron starts buyers at day 37, so the arc must end by Day 30.
+const day30Arc = {
+  subject: (ctx) => (isExtraComplete(ctx) ? scienceExtraLast.subject(ctx) : day30.subject),
+  htmlBody: (ctx) => (isExtraComplete(ctx) ? scienceExtraLast.htmlBody(ctx) : day30.htmlBody(ctx)),
+  textBody: (ctx) => (isExtraComplete(ctx) ? scienceExtraLast.textBody(ctx) : day30.textBody(ctx)),
+  corner: (ctx) => (isExtraComplete(ctx) ? scienceExtraLast.corner(ctx) : undefined),
+};
+
 // ─── Engine wrapper ───────────────────────────────────────────────────
 // Wraps a day's body/text in the shared branded shell + compliance footer via
 // buildEmail, so the engine sends a complete standalone HTML document. Fields
@@ -931,7 +1031,7 @@ export const BUYER_DAYS = {
   11: wrap(science2),
   12: wrap(day12),
   21: wrap(science3),
-  30: wrap(day30),
+  30: wrap(day30Arc),
 };
 
 export const config = cronConfig;
