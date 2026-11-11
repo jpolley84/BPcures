@@ -883,11 +883,20 @@ export default function TriggerQuizPage() {
               <h3 style={{ ...serif, fontSize: '1.35rem', margin: '0 0 0.55rem', color: 'var(--ink, #121110)' }}>
                 The Complete BP Reset. All of it.
               </h3>
+              {/* 2026-11-11 (CRO round 06): this paragraph used to end "you
+                  already know roughly what it is going to say, because you have
+                  been watching it come down at home. That is what this is for."
+                  Right above a $17 button, that reads as a promise that the kit
+                  lowers blood pressure (GEMS 18 and 25: guarantee delivery and
+                  support, never a medical result). Same picture, Joel's opening
+                  kept; the payoff is now the process the kit really gives her:
+                  her own home numbers, what moves them, and notes for the doctor
+                  (the "Bring This To Your Doctor" sheets in the list below). */}
               <p style={{ fontSize: '0.95rem', lineHeight: 1.6, color: 'var(--ink-soft, #2B2824)', margin: '0 0 0.9rem' }}>
                 Picture the next appointment. The cuff goes on, and for the first
-                time in years you are not bracing. You already know roughly what it
-                is going to say, because you have been watching it come down at
-                home. That is what this is for.
+                time in years you are not bracing. You have been checking your own
+                numbers at home, you know which of your habits move them, and you
+                walk in with notes for your doctor. That is what this is for.
               </p>
               <p style={{ fontSize: '0.95rem', lineHeight: 1.6, color: 'var(--ink-soft, #2B2824)', margin: '0 0 0.9rem' }}>
                 Your loudest trigger is {t.name.replace('The ', 'the ')}, so start

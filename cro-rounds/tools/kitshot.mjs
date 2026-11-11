@@ -1,5 +1,6 @@
 // Drive headless Chrome over CDP: take the quiz, reach the kit card, screenshot it.
-// usage: node kitshot.mjs <baseUrl> <outPng> <width> <height> [mobile]
+// usage: node kitshot.mjs <baseUrl> <outPng> <width> <height> [mobile|desktop] [top]
+// "top" keeps the card top (headline and first paragraph) in view instead of the in-card button.
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -69,7 +70,7 @@ try {
     const btn = [...document.querySelectorAll('button')].find(b => /Get the Complete Kit/.test(b.textContent));
     // Bring the in-card button up to just above the sticky bar, so the shot shows what sits right above the ask.
     const bb = btn.getBoundingClientRect();
-    if (bb.bottom > window.innerHeight - 110) window.scrollBy(0, bb.bottom - (window.innerHeight - 110));
+    if (!${JSON.stringify(process.argv[7] === 'top')} && bb.bottom > window.innerHeight - 110) window.scrollBy(0, bb.bottom - (window.innerHeight - 110));
     const r = btn ? btn.getBoundingClientRect() : null;
     return { found: true, btnTop: r && Math.round(r.top), btnBottom: r && Math.round(r.bottom), scrollW: document.documentElement.scrollWidth };
   })()`);
