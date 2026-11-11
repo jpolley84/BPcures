@@ -15,11 +15,19 @@
 // have to move with it, or buyers hit a not-received gap.
 //
 // ZERO em dashes in any string in this file (visible copy rule).
+//
+// 2026-11-11 (CRO round 10): the first three rows used to read "Your 10-Day
+// Reset Plan, built for your trigger", "Your Herb Guide for that trigger" and
+// "Your Bring-To-Your-Doctor Sheet". Since 2026-08-29 the $17 delivers ALL
+// three corner sets plus the Freedom Finale (normalizeTier() in
+// api/_kit-manifest.js), and the results card sells "The Complete BP Reset.
+// All of it." The rows now name what ships, in the results card's words. The
+// values did not move, so KIT_STACK_TOTAL is still $209.
 
 export const KIT_STACK = [
-  { name: 'Your 10-Day Reset Plan, built for your trigger', value: 47 },
-  { name: 'Your Herb Guide for that trigger', value: 19 },
-  { name: 'Your Bring-To-Your-Doctor Sheet', value: 9 },
+  { name: 'All three 10-day plans (stress, sugar, sodium) and the Freedom Finale', value: 47 },
+  { name: 'The Herb Formulary for all three corners', value: 19 },
+  { name: 'Bring This To Your Doctor sheets, one for each corner', value: 9 },
   { name: 'The Master Blood Pressure Document', value: 29 },
   { name: 'Top 10 Herbs Deep Dive', value: 17 },
   { name: 'Cook For Life Cookbook', value: 27 },

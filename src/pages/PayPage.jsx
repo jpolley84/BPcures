@@ -68,6 +68,9 @@ const VALID_TIERS = new Set(['corner', 'tea-48', 'tea-120']);
 // ALL_CORNERS.
 const VALID_CORNERS = new Set(['stress', 'sugar', 'sodium', 'sleep', 'stillness']);
 const TEA_TIERS = new Set(['tea-48', 'tea-120']);
+// The corners the complete bundle ships a set for (api/_kit-manifest.js
+// ALL_CORNERS). Used by the round 10 hero line.
+const TRIANGLE = new Set(['stress', 'sugar', 'sodium']);
 
 // 2026-07-26: ?src= names the funnel that sent this buyer to the register.
 // ALLOWLISTED, never echoed raw: /pay takes an arbitrary ?src= from anyone on
@@ -154,15 +157,18 @@ function isStoreHost() {
 // 8-item library; complete ships 19). If the manifest changes, this copy and
 // the CheckoutPage stack change with it, or buyers hit the not-received gap
 // at the exact point of payment.
-function orderSummary(tier, corner) {
+function orderSummary() {
   // 2026-10-21: the $47 complete branch is gone with the kit; every
   // non-tea tier renders the $17 corner summary.
-  const meta = TRIGGER_META[corner];
-  const forTrigger = meta ? `all made for your ${meta.label} trigger` : 'all made for your loudest trigger';
+  // 2026-11-11 (CRO round 10): the title used to be "Your <trigger> Reset
+  // Kit", which sold a slice. The $17 delivers the complete kit
+  // (normalizeTier() in api/_kit-manifest.js), and the results card that sent
+  // her here sells "The Complete BP Reset". Same name on both screens, for
+  // every trigger, so the summary no longer needs the tier or the corner.
   return {
-    title: meta ? `Your ${meta.label} Reset Kit` : 'The 10-Day Reset Kit',
+    title: 'The Complete BP Reset Kit',
     price: '$17',
-    body: `Your simple 10-day plan, your herb guide, and your bring-to-your-doctor sheet, ${forTrigger}. Plus the full library: the Master Blood Pressure Document, Top 10 Herbs Deep Dive, Cook For Life Cookbook, White Coat Syndrome Guide, BP FAQ, the Overmedicated Boomers book, your BP Tracker, and the Triangle Meal Plan. 11 downloads in all.`,
+    body: 'All three 10-day plans (stress, sugar, sodium) and the Freedom Finale, the Herb Formulary for all three corners, and a Bring This To Your Doctor sheet for each. Plus the full library: the Master Blood Pressure Document, Top 10 Herbs Deep Dive, Cook For Life Cookbook, White Coat Syndrome Guide, BP FAQ, the Overmedicated Boomers book, your BP Tracker, and the Triangle Meal Plan.',
   };
 }
 
@@ -182,9 +188,11 @@ const TEA_SUMMARY = {
 // between CheckoutPage and PayPage happened. Imported at the top of this file.
 
 const WHATS_INSIDE = [
+  // 2026-11-11 (CRO round 10): was "Your Trigger, Actually Addressed / A plan
+  // built for your #1 cause." The kit now covers all three corners.
   {
-    title: 'Your Trigger, Actually Addressed',
-    text: 'A plan built for your #1 cause. Not a one-size list everyone gets.',
+    title: 'Your Trigger First, Then The Other Two',
+    text: 'You start with your #1 cause. The kit also covers the two that feed it, so you are not fixing one while the other two run loose.',
   },
   {
     title: 'Become The Person Who Started',
@@ -217,6 +225,10 @@ const FAQ = [
 
 const serif = { fontFamily: "'Fraunces', Georgia, serif", fontWeight: 550 };
 
+// 2026-11-11 (CRO round 10): the kit hero, summary title, and stack rows now
+// match the results card ("The Complete BP Reset. All of it.").
+const PAY_HERO_VERSION = 'complete-match-2026-11-11';
+
 const sectionLabel = {
   fontSize: '0.7rem',
   fontWeight: 700,
@@ -248,12 +260,20 @@ export default function PayPage() {
   const [sabbathTick, setSabbathTick] = useState(0);
   const isTea = TEA_TIERS.has(tier);
   const isKit = tier === 'corner';
-  const kit = orderSummary(tier, corner);
+  const kit = orderSummary();
   const tea = TEA_SUMMARY[tier];
   const meta = corner ? TRIGGER_META[corner] : null;
 
   useEffect(() => {
-    track('pay_page_viewed', { funnel_version: funnelVersion, src, tier, ...(corner ? { corner } : {}) });
+    track('pay_page_viewed', {
+      funnel_version: funnelVersion,
+      src,
+      tier,
+      ...(corner ? { corner } : {}),
+      // 2026-11-11 (CRO round 10): which /pay hero this buyer saw. Only the
+      // kit branch outside focus mode renders the new hero.
+      ...(tier === 'corner' && !focus ? { pay_hero: PAY_HERO_VERSION } : {}),
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -406,8 +426,17 @@ export default function PayPage() {
                 marginBottom: '0.9rem',
               }}
             >
-              BraveWorks BP Reset Kit
+              Instant download. Yours to keep.
             </span>
+            {/* 2026-11-11 (CRO round 10): message match. The results card that
+                sends her here says "The Complete BP Reset. All of it." and this
+                page used to answer "Finally Get Ahead Of the Stress Spike
+                That's Been Driving Your Numbers Up" over "Your Stress Reset
+                Kit", which read like a different, smaller product at the
+                moment she pays. Same headline as the card now; her trigger
+                stays as the place to start, as the card says. 23 of 173 kit
+                sessions paid (13.3%, Stripe 10-12 to 11-11). Measure with
+                pay_page_viewed -> purchase where pay_hero = PAY_HERO_VERSION. */}
             <h1
               style={{
                 ...serif,
@@ -418,11 +447,8 @@ export default function PayPage() {
                 color: 'var(--ink, #121110)',
               }}
             >
-              Finally Get Ahead Of{' '}
-              <em style={{ fontStyle: 'italic', color: 'var(--clay, #B85A36)' }}>
-                {meta ? meta.triggerName.replace('The ', 'the ') : 'the Trigger'}
-              </em>{' '}
-              That&rsquo;s Been Driving Your Numbers Up
+              The Complete BP Reset.{' '}
+              <em style={{ fontStyle: 'italic', color: 'var(--clay, #B85A36)' }}>All of it.</em>
             </h1>
             <p
               style={{
@@ -433,8 +459,15 @@ export default function PayPage() {
                 margin: '0 auto 0.6rem',
               }}
             >
-              Get the exact next step for your trigger. Start today. No big course. No
-              subscription. No more guessing.
+              {/* Only the three Triangle corners ship a set in the complete
+                  bundle (ALL_CORNERS in api/_kit-manifest.js), so the "start
+                  there" line names only those. A Midnight Drift or Stillness
+                  buyer gets the plain line. */}
+              {TRIANGLE.has(corner)
+                ? `Your loudest trigger is ${meta.triggerName.replace('The ', 'the ')}, so you start there. `
+                : ''}
+              You get every part of the kit: all three corners, the Freedom Finale, and
+              the full library. One payment. No subscription.
             </p>
             <p
               style={{
@@ -475,7 +508,7 @@ export default function PayPage() {
             color: 'var(--ink-soft, #2B2824)',
           }}
         >
-          {isKit && meta && (
+          {isKit && TRIANGLE.has(corner) && (
             <span
               style={{
                 display: 'inline-block',
@@ -490,7 +523,7 @@ export default function PayPage() {
                 marginBottom: '0.55rem',
               }}
             >
-              Built for your {meta.triggerName.replace('The ', '')}
+              Starts with your {meta.triggerName.replace('The ', '')}
             </span>
           )}
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', fontWeight: 700, color: 'var(--ink, #121110)', marginBottom: '0.35rem' }}>
