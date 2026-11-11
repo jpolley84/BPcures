@@ -12,6 +12,12 @@ import { ArrowRight } from 'lucide-react';
 import { track, identify } from '../utils/analytics.js';
 import { tagQuizTaken } from '../utils/manychat.js';
 import MasterclassNextButton from '../components/MasterclassNextButton.jsx';
+import { KIT_STACK_TOTAL, KIT_PRICE } from '../data/kitStack.js';
+
+// 2026-11-11 (CRO round 05): the kit card states the stack value and the cost
+// of saying no above the $17 button. Kit events carry this so PostHog can
+// split the window. To undo, revert the round 05 commit.
+const KIT_CARD_VERSION = 'value-anchor-2026-11-11';
 
 // ---- The 5 triggers -------------------------------------------------------
 export const TRIGGERS = {
@@ -483,7 +489,7 @@ export default function TriggerQuizPage() {
 
   function declineOffer() {
     const t = TRIGGERS[winner] || TRIGGERS.stress;
-    track('kit_offer_declined', { quiz: 'triggers', trigger: t.slug, funnel_version: 'annie-v2' });
+    track('kit_offer_declined', { quiz: 'triggers', trigger: t.slug, funnel_version: 'annie-v2', kit_card: KIT_CARD_VERSION });
     setPhase('declined');
   }
 
@@ -496,6 +502,7 @@ export default function TriggerQuizPage() {
       funnel_version: 'annie-v2',
       placement, // 'top' | 'bottom' | 'sticky' — 2026-07-17 friction fix, measure which CTA converts
       after_tea: teaOpened, // 2026-11-11 round 02: kit click after a tea click
+      kit_card: KIT_CARD_VERSION, // 2026-11-11 round 05: value anchor on the card
     });
     navigate(`/pay?tier=corner&corner=${t.slug}`);
   }
@@ -911,12 +918,42 @@ export default function TriggerQuizPage() {
                   </li>
                 ))}
               </ul>
+              {/* 2026-11-11 (CRO round 05): the card asked for $17 without ever
+                  saying what the kit is worth, and /pay shows a $209 stack she
+                  had not seen yet. Kit checkout clicks per results viewer: 6.8%
+                  (PostHog 11-09 to 11-11). Myron: price is the result of value
+                  stated plainly, and name the cost of saying no (GEMS 16, 17).
+                  The numbers come from src/data/kitStack.js, and the words match
+                  the /pay stack ("Real value of the eleven documents", no
+                  strikethrough, per the 2026-07-26 rule). Measure with
+                  checkout_clicked where kit_card = KIT_CARD_VERSION. */}
+              <div
+                style={{
+                  background: '#fff',
+                  border: '1px solid var(--line, #D8CFBD)',
+                  borderRadius: 10,
+                  padding: '0.7rem 0.85rem',
+                  margin: '0 0 1rem',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.8rem', fontSize: '0.9rem', fontWeight: 600, color: 'var(--ink, #121110)', paddingBottom: '0.4rem', borderBottom: '1px dashed var(--line, #D8CFBD)' }}>
+                  <span>Real value of the eleven documents</span>
+                  <span style={{ whiteSpace: 'nowrap' }}>${KIT_STACK_TOTAL}</span>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.8rem', fontSize: '1.02rem', fontWeight: 800, color: 'var(--clay, #B85A36)', padding: '0.45rem 0 0.55rem' }}>
+                  <span>You pay today</span>
+                  <span style={{ whiteSpace: 'nowrap' }}>${KIT_PRICE}</span>
+                </div>
+                <p style={{ fontSize: '0.86rem', lineHeight: 1.55, color: 'var(--ink-soft, #2B2824)', margin: 0 }}>
+                  Saying no costs nothing today. It also means more of what you are
+                  doing now, and that is what brought you to this quiz.
+                </p>
+              </div>
               <button type="button" style={primaryBtn} onClick={() => buyKit('top')}>
-                Get the Complete Kit, $17 <ArrowRight size={18} />
+                Get the Complete Kit, ${KIT_PRICE} <ArrowRight size={18} />
               </button>
               <p style={{ textAlign: 'center', fontSize: '0.8rem', color: 'var(--muted, #7A7061)', margin: '0.65rem 0 0' }}>
-                One time $17 for the whole thing. Yours right away. No subscription,
-                nothing else to buy.
+                One payment. Yours right away. No subscription, nothing else to buy.
               </p>
             </div>
 
