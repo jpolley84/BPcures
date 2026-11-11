@@ -40,23 +40,23 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 // localStorage; ?sq=1 / ?sq=0 forces an arm. Compare in PostHog on the
 // `home_arm` property: home_variant_viewed -> squeeze_email_submitted /
 // quiz_email_submitted, plus revenue per visitor (kill line $0.30).
-const ARM_KEY = 'bwbp_home_arm_squeeze_2026_10';
+//
+// 2026-11-11 (CRO round 01): TEST ENDED, the squeeze arm ships to 100%.
+// PostHog 2026-10-23 to 11-11, person-level on home_arm:
+//   squeeze     1,099 visitors, 185 emails (16.8%), 4 kit buyers
+//   quiz-first  1,152 visitors, 152 emails (13.2%), 3 kit buyers
+// Emails per visitor z ~ 2.4; no revenue difference visible at this size.
+// Every visitor now gets the squeeze, including anyone whose browser had saved
+// 'quizfirst'. ?sq=0 still shows the quiz-first hero for testing, and it is no
+// longer saved, so one test visit cannot stick a browser on the old arm.
+// To restart the test, restore the 50/50 pickArm from git (commit before
+// "CRO round 01").
+const HOME_TEST_VERSION = 'squeeze-100-2026-11-11';
 function pickArm() {
   try {
-    const q = new URLSearchParams(window.location.search).get('sq');
-    if (q === '1' || q === '0') {
-      const forced = q === '1' ? 'squeeze' : 'quizfirst';
-      localStorage.setItem(ARM_KEY, forced);
-      return forced;
-    }
-    const saved = localStorage.getItem(ARM_KEY);
-    if (saved === 'squeeze' || saved === 'quizfirst') return saved;
-    const arm = Math.random() < 0.5 ? 'squeeze' : 'quizfirst';
-    localStorage.setItem(ARM_KEY, arm);
-    return arm;
-  } catch {
-    return 'quizfirst';
-  }
+    if (new URLSearchParams(window.location.search).get('sq') === '0') return 'quizfirst';
+  } catch { /* no window.location: fall through */ }
+  return 'squeeze';
 }
 
 export default function QuizFirstHome() {
@@ -70,7 +70,7 @@ export default function QuizFirstHome() {
 
   useEffect(() => {
     track('quizfirst_landing_viewed', { page: 'home', version: 'quizfirst-home-2026-08-27', home_arm: arm });
-    track('home_variant_viewed', { variant: arm, page: 'quizfirst-home', home_arm: arm });
+    track('home_variant_viewed', { variant: arm, page: 'quizfirst-home', home_arm: arm, home_test: HOME_TEST_VERSION });
   }, [arm]);
 
   async function submitSqueeze(e) {
@@ -247,7 +247,7 @@ export default function QuizFirstHome() {
         /* Touch targets stay tappable no matter how short the screen is. */
         @media (pointer:coarse){ .qfh-option{min-height:44px;} }
         .qfh-input{width:100%;box-sizing:border-box;border:1.5px solid var(--line,#D8CFBD);border-radius:11px;
-          padding:calc(var(--u)*0.6) calc(var(--u)*0.7);font:inherit;font-size:1rem;background:#fff;color:var(--ink,#121110);}
+          padding:calc(var(--u)*0.6) calc(var(--u)*0.7);font:inherit;font-size:1rem;background:#fff;color:var(--ink,#121110);min-height:46px;}
         .qfh-input:focus{outline:2px solid var(--sage-deep,#2E3A30);outline-offset:1px;}
         .qfh-go{width:100%;border:0;border-radius:11px;padding:calc(var(--u)*0.75);font:inherit;font-weight:800;
           font-size:1rem;background:var(--clay,#B85A36);color:#fff;cursor:pointer;min-height:46px;}
