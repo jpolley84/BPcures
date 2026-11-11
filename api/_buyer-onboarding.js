@@ -58,7 +58,11 @@ export const LINKS = {
   // ACCELERATOR_WHATSAPP_URL in Vercel; until then Claudette says Joel adds
   // the buyer's number by hand.
   whatsapp: process.env.ACCELERATOR_WHATSAPP_URL || null,
+  // The client app (client-portal, portal.bpquiz.com). Her Profile there
+  // holds every link in this email, her meetings calendar, and her agreement.
+  portal: process.env.PORTAL_URL || 'https://portal.bpquiz.com',
 };
+const PORTAL_TIERS = new Set(['sprint1997', 'activated2000', 'accelerator7500', 'healcation21000']);
 
 // Cuff classroom door: /classroom/?e=<b64url email>&t=<HMAC>, the same recipe
 // as bloodpressurerepair-site/api/_cuff.js. Needs CUFF_LINK_SECRET in this
@@ -370,6 +374,14 @@ function startBlocks(ctx, T) {
     'You get a reminder with that link before every call, so you do not have to keep this email.',
     '',
   ];
+  B.push(
+    'YOUR APP',
+    '',
+    'Everything in this email also lives in your app, under My profile: your links, your downloads, your agreement, your plus one, and a calendar of every meeting Joel schedules. Your login invitation comes from Joel in its own email; if it is not in your inbox within the hour, check spam, then reply here and I resend it.',
+    '',
+    LINKS.portal,
+    '',
+  );
   if (tier === 'activated2000' || tier === 'accelerator7500') {
     B.push(
       'YOUR CLASSROOM AND GROUP',
@@ -617,7 +629,30 @@ export async function enrollBuyer({
   }
   await saveRecord(rec);
   if (T.agreementTier) await stampAllIn(e, { agreementSentAt: rec.agreementSentAt, agreementMissingReason: pdf ? null : 'pdf_generation_failed' });
-  return { ok: true, sent: !!day0, emailId: id, agreementAttached: !!pdf };
+  // 2026-11-11: give coaching buyers the app. The portal creates her account
+  // and sends Joel's invite (client-portal api/enroll-hook.js). Non-fatal.
+  let portal = null;
+  if (PORTAL_TIERS.has(tier)) portal = await enrollInPortal({ email: e, fullName: [rec.first, rec.last].filter(Boolean).join(' ').trim() || rec.first || e });
+  return { ok: true, sent: !!day0, emailId: id, agreementAttached: !!pdf, portal };
+}
+
+// Portal account. PORTAL_ENROLL_SECRET must match the client-portal project.
+export async function enrollInPortal({ email, fullName }) {
+  const secret = process.env.PORTAL_ENROLL_SECRET;
+  if (!secret) return { skipped: 'no_secret' };
+  try {
+    const r = await fetch(`${LINKS.portal}/api/enroll-hook`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${secret}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, fullName, track: 'bp' }),
+    });
+    const j = await r.json().catch(() => null);
+    if (!r.ok) console.error('onboarding: portal enroll failed', email, r.status, j && j.error);
+    return j || { error: `http_${r.status}` };
+  } catch (err) {
+    console.error('onboarding: portal enroll unreachable', email, err.message);
+    return { error: err.message };
+  }
 }
 
 // ── Sign ──────────────────────────────────────────────────────────────────
