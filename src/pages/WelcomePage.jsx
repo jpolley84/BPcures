@@ -206,7 +206,7 @@ function DownloadItem({ module, fileUrl, locked = false }) {
         ) : (
           <a
             href={fileUrl(module.file)}
-            style={{ ...TLINK, fontSize: 'var(--step--1, 0.82rem)' }}
+            style={{ ...TLINK, fontSize: 'var(--step--1, 0.82rem)', display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}
             target="_blank"
             rel="noopener"
           >

@@ -23,31 +23,27 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="nav-actions" style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+        {/* CRO round 12 (2026-11-11): on a 375 px phone the two buttons below
+            ended at 583 px, so every SiteLayout page (/welcome, /case-review,
+            /tea-thanks, /score, /blog, /about/joel, legal) laid out 584 px
+            wide and the phone zoomed the whole page out to about 64%. Under
+            640 px the header now shows the brand and the Skool button only,
+            and the Skool label may wrap to two lines (44 px tap height).
+            "Take the assessment" used to preventDefault and scroll to the top,
+            so it never left the page; it is now a real link to the quiz home.
+            Styles live in index.css (.nav-skool, .nav-assess). */}
+        <div className="nav-actions">
           {/* 2026-06-04 — Skool 7-day trial CTA in header for the new $27/mo group coaching offer */}
           <a
             href="https://www.skool.com/braveworksrn/about"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-clay btn-sm"
-            style={{
-              background: 'var(--clay)',
-              color: 'var(--cream)',
-              padding: '0.5rem 0.9rem',
-              borderRadius: '8px',
-              fontSize: '0.85rem',
-              fontWeight: 700,
-              textDecoration: 'none',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.35rem',
-              whiteSpace: 'nowrap',
-            }}
+            className="btn btn-clay btn-sm nav-skool"
           >
-            Join Skool · 7-day free
+            <span>Join Skool · <span style={{ whiteSpace: 'nowrap' }}>7-day free</span></span>
             <ArrowUpRight size={14} className="arrow" />
           </a>
-          <Link to="/" className="btn btn-ink btn-sm" onClick={e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+          <Link to="/" className="btn btn-ink btn-sm nav-assess">
             Take the assessment
             <ArrowUpRight size={14} className="arrow" />
           </Link>
