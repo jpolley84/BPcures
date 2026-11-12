@@ -148,7 +148,12 @@ const ALIGN_OPTIONS = ['Yes, that is exactly what I want', OFF_MEDS, 'I am not s
 const CASH_YES = 'Yes, I have the cash flow to invest in my health right now';
 const CASH_MAYBE = 'I may or may not, but I am resourceful and have access to what I need';
 const CASH_NO = 'No, I am month to month and cannot invest right now';
-const CASHFLOW_OPTIONS = [CASH_YES, CASH_MAYBE, CASH_NO];
+// 2026-11-12 (Joel): an honest "not willing" answer. Picking it does not
+// submit: she is pointed to the free YouTube content instead, because the
+// coaching call is for people ready to invest in their health financially.
+const CASH_NOT_WILLING = 'I am not willing to invest in my health right now';
+const FREE_YOUTUBE = 'https://www.youtube.com/@braveworksrn';
+const CASHFLOW_OPTIONS = [CASH_YES, CASH_MAYBE, CASH_NO, CASH_NOT_WILLING];
 
 // 2026-07-27: collapsed 5 steps to 3. PostHog showed 61 people started the
 // wizard and only 12 finished (80% abandon). Every "Continue" tap is a place
@@ -549,6 +554,19 @@ export default function BeThereApplyPage() {
             <Field label="" error={errors.cashFlow}>
               <OptionList name="Cash flow" options={CASHFLOW_OPTIONS} value={form.cashFlow} onChange={(v) => set('cashFlow', v)} />
             </Field>
+            {form.cashFlow === CASH_NOT_WILLING && (
+              <div role="status" style={{ padding: '16px 18px', background: '#F4EFE4', border: '1px solid var(--line, #D8CFBD)', borderRadius: 10, color: 'var(--ink-soft, #2B2824)', lineHeight: 1.65, margin: '0 0 1.25rem' }}>
+                <p style={{ margin: '0 0 0.6rem', fontWeight: 700 }}>Thank you for being honest.</p>
+                <p style={{ margin: '0 0 0.6rem' }}>
+                  Our coaching call is for people who are ready to invest in their health right now,
+                  so this may not be the right time to apply. That is okay.
+                </p>
+                <p style={{ margin: 0 }}>
+                  You can start today for free. Joel and Annie teach every week on YouTube. When you are
+                  ready to invest in getting help, come back and apply.
+                </p>
+              </div>
+            )}
           </>
         )}
 
@@ -563,6 +581,17 @@ export default function BeThereApplyPage() {
         <div style={{ marginTop: '0.5rem' }}>
           {step < TOTAL_STEPS ? (
             <button type="button" className="bt-next" onClick={goNext}>Continue</button>
+          ) : form.cashFlow === CASH_NOT_WILLING ? (
+            <a
+              className="bt-next"
+              href={FREE_YOUTUBE}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track('bethere_apply_not_willing', {})}
+              style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}
+            >
+              Watch the free videos on YouTube
+            </a>
           ) : (
             <button type="button" className="bt-next" onClick={handleSubmit} disabled={submitting}>
               {submitting ? 'Sending your application...' : 'Send my application to Joel and Annie'}
