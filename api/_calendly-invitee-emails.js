@@ -24,7 +24,14 @@
 // on 2026-10-26, to ask about scheduling and course materials). The caller must
 // pass `isClient` so she gets no prospect email at all.
 
-export const ALLOWED_EVENTS = ['Discovery Call'];
+// 2026-11-12 (Joel): Coaching Fit Call bookers get the same confirmation,
+// half-hour reminder and in-room note. They got none of them from 11-09 to
+// 11-12 because this list only named the Discovery Call.
+export const ALLOWED_EVENTS = ['Discovery Call', 'Coaching Fit Call'];
+// The reschedule note promises "a couple of things you can start on by
+// yourself", which contradicts the Fit Call page ("we cannot give you health
+// advice on this call"), so it stays Discovery Call only.
+export const RESCHEDULE_EVENTS = ['Discovery Call'];
 
 export const FROM = 'Joel & Annie, BraveWorks RN <joel@bpquiz.com>';
 export const REPLY_TO = 'braveworksrn@gmail.com';
@@ -53,7 +60,7 @@ export function joinUrlOf(ev) {
 // Two question schemas exist on the Discovery Call: the current three-question
 // set and an older single "anything that will help prepare" field. Both carry
 // the same thing for our purposes, so we match on the question text.
-const CONCERN_Q = /#1 thing you want to change|help prepare for our meeting/i;
+const CONCERN_Q = /#1 thing you want to change|one thing you most want to change|help prepare for our meeting/i;
 
 // Answers that are a dropdown choice, not something she wrote. Never quote these.
 const CHOICE_ANSWERS = [

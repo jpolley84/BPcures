@@ -35,7 +35,7 @@ import { kv } from '@vercel/kv';
 import { Resend } from './_resend.js';
 import { isAuthorizedCron } from './_cron-auth.js';
 import {
-  ALLOWED_EVENTS, FROM as INVITEE_FROM, REPLY_TO as INVITEE_REPLY_TO,
+  ALLOWED_EVENTS, RESCHEDULE_EVENTS, FROM as INVITEE_FROM, REPLY_TO as INVITEE_REPLY_TO,
   buildConfirmation, buildReschedule, buildReminder, buildInRoom,
   needsHumanReply, firstNameOf, isClientEmail, joinUrlOf,
 } from './_calendly-invitee-emails.js';
@@ -73,6 +73,7 @@ async function emailInvitee({ resend, kind, uuid, eventName, invitee, startIso, 
   const email = String(invitee?.email || '').trim();
   if (!email || !email.includes('@')) return 'no-email';
   if (!ALLOWED_EVENTS.includes(String(eventName || '').trim())) return 'event-not-allowed';
+  if (kind === 'reschedule' && !RESCHEDULE_EVENTS.includes(String(eventName || '').trim())) return 'reschedule-not-for-event';
 
   const dedupeKey = `calendly-invitee:${kind}:${uuid}`;
   if (await kv.get(dedupeKey)) return 'already-sent';
