@@ -20,6 +20,10 @@ import { p, ctaButton, buildEmail, PALETTE } from './_triangle-email.js';
 
 const SITE_URL = process.env.VITE_SITE_URL || 'https://bpquiz.com';
 const GUIDE_URL = `${SITE_URL}/downloads/lemonade-detox-guide.pdf`;
+// 2026-11-13 (Joel): every guide email invites her to the Lemonade Detox Club.
+const CLUB_URL = 'https://www.skool.com/braveworksrn/about';
+const CLUB_IMG = `${SITE_URL}/cleanse/img/lemonade-club-offer.jpg`;
+const CLUB_QR = `${SITE_URL}/cleanse/img/lemonade-club-qr.png`;
 const FROM = process.env.RESEND_FROM || 'Joel Polley, RN <joel@bpquiz.com>';
 
 // Tags every cleanse lead carries on both rails, so this funnel stays
@@ -56,6 +60,12 @@ function guideEmail({ firstName, unsubUrl }) {
     p('Read the guide before you start, especially the section on who should not do this cleanse. If you take '
       + 'blood pressure, blood sugar or other prescribed medication, talk with your prescribing clinician first. '
       + 'Never stop or change prescribed medication on your own.'),
+    p('<strong>You are invited: the Lemonade Detox Club.</strong> Do not do your 10 days alone. Do them with Annie and me, '
+      + 'and a group of people doing it right beside you. You get every BraveWorks RN challenge free, group coaching, '
+      + 'daily check-ins, step-by-step guidance, the full Master Cleanse ebook, and 6 bonuses. $47 a month, cancel any time.'),
+    `<p style="margin:0 0 16px"><a href="${CLUB_URL}"><img src="${CLUB_IMG}" alt="The Lemonade Detox Club, $47 a month" width="560" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:8px"></a></p>`,
+    ctaButton('Join the Lemonade Detox Club', CLUB_URL, { accent: PALETTE.accentClay }),
+    `<p style="margin:0 0 16px;font-size:14px;color:#555">Reading this on a computer? Scan this with your phone camera to join from your phone.<br><img src="${CLUB_QR}" alt="QR code to join the Lemonade Detox Club" width="120" height="120" style="display:block;margin-top:8px;border:0"></p>`,
     p('Joel Polley, RN<br>BraveWorks RN'),
     // 2026-10-15 (Joel): P.S. invites to the free live masterclass.
     p('P.S. Want to know what to do after your 10 days? Annie and I teach a free live masterclass, <strong>Life Beyond the Numbers</strong>, on the three things that drive your blood pressure and why your hormones push all three after 40. '
@@ -67,6 +77,8 @@ function guideEmail({ firstName, unsubUrl }) {
     'Read the guide before you start, especially the section on who should not do this cleanse. If you take '
     + 'blood pressure, blood sugar or other prescribed medication, talk with your prescribing clinician first. '
     + 'Never stop or change prescribed medication on your own.',
+    'You are invited: the Lemonade Detox Club. Do not do your 10 days alone. Do them with Annie and me, and a group of people doing it right beside you. You get every BraveWorks RN challenge free, group coaching, daily check-ins, step-by-step guidance, the full Master Cleanse ebook, and 6 bonuses. $47 a month, cancel any time.',
+    `Join the Lemonade Detox Club: ${CLUB_URL}`,
     'Joel Polley, RN, BraveWorks RN',
     'P.S. Want to know what to do after your 10 days? Annie and I teach a free live masterclass, Life Beyond the Numbers, on the three things that drive your blood pressure and why your hormones push all three after 40. Save your free seat here: https://bpquiz.com/masterclass?utm_source=cleanse&utm_medium=email&utm_campaign=guide-ps',
   ].join('\n\n');
