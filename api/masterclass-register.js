@@ -40,6 +40,7 @@ import { kv } from '@vercel/kv';
 const PROVENANCE_BY_SOURCE = {
   'kit-oto': 'you saved a free seat right after your BP kit order at bpquiz.com',
   'masterclass-4-hidden-mistakes': 'you saved a free seat for the 4 Hidden Health Mistakes masterclass',
+  'masterclass-birthday-glow': "you saved a free seat for Bring Sexy Back, Annie's Birthday Glow Masterclass",
 };
 
 // 2026-11-08: a dated class. Its seats are counted per class, so someone who
@@ -47,6 +48,9 @@ const PROVENANCE_BY_SOURCE = {
 // instead of a silent "already". Keyed on the source this server recognizes.
 const EVENT_BY_SOURCE = {
   'masterclass-4-hidden-mistakes': '2026-11-09',
+  // 2026-11-11 (Joel): next class is Bring Sexy Back, Annie's Birthday Glow
+  // Masterclass, Monday 2026-11-16 at 6 PM Central / 7 PM Eastern, ZOOM_MAIN.
+  'masterclass-birthday-glow': '2026-11-16',
 };
 
 // 2026-11-08 (Joel): "every thank you page should have a join the masterclass
@@ -55,9 +59,9 @@ const EVENT_BY_SOURCE = {
 // server decides what "next" means. Keep in step with src/lib/nextMasterclass.js.
 // Before endsAt: a seat in that class, with its Zoom email. After: the
 // waitlist, which sends nothing until Joel announces the next date.
-const NEXT_MASTERCLASS = { eventKey: '2026-11-09', endsAt: Date.parse('2026-11-10T01:30:00Z') };
+const NEXT_MASTERCLASS = { eventKey: '2026-11-16', endsAt: Date.parse('2026-11-17T01:30:00Z') };
 const NEXT_SOURCES = new Set(['next-masterclass-oneclick']);
-PROVENANCE_BY_SOURCE['next-masterclass-oneclick'] = 'you saved a free seat for the 4 Hidden Health Mistakes masterclass';
+PROVENANCE_BY_SOURCE['next-masterclass-oneclick'] = "you saved a free seat for Bring Sexy Back, Annie's Birthday Glow Masterclass";
 
 // The v10 page is served on three hosts and posts here from each.
 const ALLOWED_ORIGINS = new Set([
