@@ -53,6 +53,15 @@
   .quote cite{display:block;margin-top:10px;font-style:normal;font-weight:800;color:var(--muted);font-size:.85rem}
   .done{display:none;background:#fff;border:2px solid var(--teal);border-radius:14px;padding:22px;text-align:center}
   .done.show{display:block}
+  .club{margin:22px 0 4px;padding:20px 18px;border:2px solid #0d5b57;border-radius:14px;background:#f2faf8;text-align:center}
+  .club .club-kicker{margin:0 0 6px;font-weight:900;letter-spacing:.08em;font-size:.78rem;color:#0d5b57}
+  .club h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy-2);font-size:1.4rem;line-height:1.15;margin:0 0 10px}
+  .club p{margin:0 0 12px;color:var(--body)}
+  .club img.club-offer{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);margin:4px 0 14px}
+  .club a.club-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:10px;background:#ffd23f;color:#0d3b39;font-weight:900;text-decoration:none;text-transform:uppercase;letter-spacing:.02em}
+  .club .club-qr{display:flex;align-items:center;gap:14px;justify-content:center;margin:14px 0 0;text-align:left}
+  .club .club-qr img{width:118px;height:118px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .club .club-qr span{font-size:.9rem;color:var(--muted);max-width:210px}
   .tea-up{margin-top:22px;padding-top:20px;border-top:1px solid #e3ece9;text-align:left}
   .tea-kicker{font-size:12px;font-weight:900;letter-spacing:.12em;color:#b0435a;margin:0 0 6px}
   .tea-up h3{font-size:1.35rem;line-height:1.2;margin:0 0 8px}
@@ -147,6 +156,18 @@
           <h2>Your guide is ready.</h2>
           <p id="doneNote">We emailed you a copy too. Check your inbox.</p>
           <a id="dl" href="/downloads/lemonade-detox-guide.pdf" download>Download The Guide</a>
+          <!-- 2026-11-13 (Joel): every cleanse opt-in is invited to the Lemonade Detox Club (Skool, $47/month). -->
+          <div class="club" id="club">
+            <p class="club-kicker">YOU'RE INVITED</p>
+            <h3>Join the Lemonade Detox Club</h3>
+            <p>Don't do your 10 days alone. Do them with Joel, Annie, and a group of people doing it right beside you.</p>
+            <a href="https://www.skool.com/braveworksrn/about" target="_blank" rel="noopener" data-club><img class="club-offer" src="/cleanse/img/lemonade-club-offer.jpg" alt="The Lemonade Detox Club: every BraveWorks RN challenge free, group coaching, daily check-ins, step-by-step guidance, the Master Cleanse ebook and 6 bonuses, $47 a month, cancel any time" width="1400" height="790" loading="lazy"></a>
+            <a class="club-btn" href="https://www.skool.com/braveworksrn/about" target="_blank" rel="noopener" data-club>Join The Lemonade Detox Club &rarr;</a>
+            <div class="club-qr">
+              <img src="/cleanse/img/lemonade-club-qr.png" alt="QR code to join the Lemonade Detox Club" width="118" height="118">
+              <span>On a computer? Scan this with your phone camera to join from your phone.<br>$47 a month. Cancel any time.</span>
+            </div>
+          </div>
           <div data-masterclass-next data-page="cleanse"></div>
           <div class="tea-up">
             <p class="tea-kicker">ONE MORE THING BEFORE YOU START</p>
@@ -190,6 +211,7 @@
     document.getElementById('dl').href = url || '/downloads/lemonade-detox-guide.pdf';
     card.style.display = 'none';
     done.classList.add('show');
+    document.querySelectorAll('[data-club]').forEach(function (a) { a.addEventListener('click', function () { if (window.posthog) { try { window.posthog.capture('cleanse_club_click', { returning: !!returning }); } catch (err) {} } }); });
     if (window.posthog) { try { window.posthog.capture(returning ? 'cleanse_gate_returning_unlocked' : 'cleanse_gate_unlocked', { magnet: 'lemonade-detox' }); } catch (err) {} }
   }
 
