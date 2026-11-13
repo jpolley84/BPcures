@@ -52,7 +52,9 @@ import { ArrowRight, Check, Lock, Loader2 } from 'lucide-react';
 import { track, getFirstTouchUtm } from '../utils/analytics.js';
 import TeaOneClickOffer from '../components/TeaOneClickOffer.jsx';
 
-import { NEXT_MASTERCLASS, nextClassIsSet } from '../lib/nextMasterclass';
+import { NEXT_MASTERCLASS } from '../lib/nextMasterclass';
+// 2026-11-13 (Joel): no date on this thank-you page; the masterclass offer is the waitlist.
+const nextClassIsSet = () => false;
 const TRIGGER_NAMES = {
   stress: 'The Stress Spike',
   sugar: 'The Sugar Surge',
@@ -223,7 +225,7 @@ export default function OtoCompletePage() {
           name: (session && session.first_name) || undefined,
           // 2026-11-08: the next dated class, or the waitlist once it is over
           // (api/masterclass-register.js NEXT_MASTERCLASS).
-          source: 'next-masterclass-oneclick',
+          source: 'next-masterclass-waitlist',
           site: 'kit-oto',
           utm: getFirstTouchUtm(),
         }),
@@ -397,8 +399,8 @@ export default function OtoCompletePage() {
                 ? `Joel and Annie, both RNs, teach "${NEXT_MASTERCLASS.title}" live on Zoom ${NEXT_MASTERCLASS.when}. Bring your numbers and your questions. `
                 : 'Joel and Annie, both RNs, teach a free live class on Zoom. Save your spot and we will email you the next date. '}
               {orderEmail
-                ? 'One tap saves your seat with the email from your order, and the Zoom link lands in your inbox.'
-                : 'Type your email, tap once, and the Zoom link lands in your inbox.'}
+                ? 'One tap saves your spot with the email from your order, and we email you the date.'
+                : 'Type your email, tap once, and we email you the date.'}
             </p>
             {classBlock('downsell')}
           </>

@@ -15,7 +15,7 @@
 // is over. `page` says which thank-you page she was on, for PostHog.
 import { useState } from 'react';
 import { track } from '../utils/analytics';
-import { NEXT_MASTERCLASS, nextClassIsSet } from '../lib/nextMasterclass';
+import { NEXT_MASTERCLASS } from '../lib/nextMasterclass';
 
 function known() {
   let email = '';
@@ -35,7 +35,8 @@ export default function MasterclassNextButton({ page, email: emailProp, name: na
   const [email, setEmail] = useState(startEmail);
   const [state, setState] = useState('idle'); // idle | busy | seat | waitlist | error
   const [error, setError] = useState('');
-  const set = nextClassIsSet();
+  // 2026-11-13 (Joel): thank-you pages show no date; every click joins the waitlist.
+  const set = false;
   const oneClick = Boolean(startEmail);
 
   async function join(e) {
@@ -51,7 +52,7 @@ export default function MasterclassNextButton({ page, email: emailProp, name: na
       const res = await fetch('/api/masterclass-register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: addr, name: nameProp || saved.name || '', source: 'next-masterclass-oneclick', site: page || 'thank-you' }),
+        body: JSON.stringify({ email: addr, name: nameProp || saved.name || '', source: 'next-masterclass-waitlist', site: page || 'thank-you' }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || 'Something went wrong. Please try again.');

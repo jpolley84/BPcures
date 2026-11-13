@@ -61,6 +61,10 @@ const EVENT_BY_SOURCE = {
 // waitlist, which sends nothing until Joel announces the next date.
 const NEXT_MASTERCLASS = { eventKey: '2026-11-16', endsAt: Date.parse('2026-11-17T01:30:00Z') };
 const NEXT_SOURCES = new Set(['next-masterclass-oneclick']);
+// 2026-11-13 (Joel): thank-you pages other than /cleanse show NO date, so their
+// box always saves to the waitlist and never seats anyone in a dated class.
+const WAITLIST_SOURCE = 'next-masterclass-waitlist';
+PROVENANCE_BY_SOURCE[WAITLIST_SOURCE] = 'you asked to hear about the next free masterclass';
 PROVENANCE_BY_SOURCE['next-masterclass-oneclick'] = "you saved a free seat for Bring Sexy Back, Annie's Birthday Glow Masterclass";
 
 // The v10 page is served on three hosts and posts here from each.
@@ -128,8 +132,8 @@ async function handleRegister(req, res) {
 
   const source = String(body.source || '');
   let eventKey = EVENT_BY_SOURCE[source];
-  if (NEXT_SOURCES.has(source)) {
-    if (Date.now() < NEXT_MASTERCLASS.endsAt) {
+  if (NEXT_SOURCES.has(source) || source === WAITLIST_SOURCE) {
+    if (source !== WAITLIST_SOURCE && Date.now() < NEXT_MASTERCLASS.endsAt) {
       eventKey = NEXT_MASTERCLASS.eventKey;
     } else {
       // Class is over and no new date is set: save her to the waitlist.

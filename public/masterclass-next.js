@@ -8,7 +8,9 @@
 (function () {
   // 2026-11-13: keep in step with src/lib/nextMasterclass.js and api/masterclass-register.js.
   var NEXT = { title: "Bring Sexy Back: Annie's Birthday Glow Masterclass", when: 'Monday, November 16, 7 PM Eastern (6 PM Central)', endsAt: Date.parse('2026-11-17T01:30:00Z') };
-  var set = Date.now() < NEXT.endsAt;
+  // 2026-11-13 (Joel): only a box marked data-dated (bpquiz.com/cleanse) names the
+  // class and seats her in it. Every other thank-you box has no date and joins the waitlist.
+  var classOpen = Date.now() < NEXT.endsAt;
   var RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
   function knownEmail() {
@@ -26,6 +28,7 @@
     if (el.getAttribute('data-ready')) return;
     el.setAttribute('data-ready', '1');
     var page = el.getAttribute('data-page') || 'thank-you';
+    var set = classOpen && el.hasAttribute('data-dated');
     el.innerHTML =
       '<form style="background:#102b47;color:#fff;border-radius:14px;padding:18px;margin:18px auto;max-width:640px;text-align:left;font-family:inherit">' +
       '<div style="font-size:12px;font-weight:800;letter-spacing:.12em;color:#d7b579;text-transform:uppercase;margin-bottom:4px">Free live masterclass with Joel &amp; Annie, RNs</div>' +
@@ -49,7 +52,7 @@
       btn.disabled = true; btn.textContent = 'Saving...';
       fetch('/api/masterclass-register', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: addr, name: knownName(), source: 'next-masterclass-oneclick', site: page })
+        body: JSON.stringify({ email: addr, name: knownName(), source: set ? 'next-masterclass-oneclick' : 'next-masterclass-waitlist', site: page })
       }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok && d.ok, d: d }; }); })
         .then(function (res) {
           if (!res.ok) throw new Error(res.d.error || 'Something went wrong. Please try again.');
