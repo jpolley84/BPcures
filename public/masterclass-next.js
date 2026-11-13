@@ -6,7 +6,8 @@
    between a seat in the next dated class and the waitlist.
    Keep NEXT in step with src/lib/nextMasterclass.js and api/masterclass-register.js. */
 (function () {
-  var NEXT = { title: '4 Hidden Health Mistakes', when: 'Monday, November 9, 7 PM Eastern (6 PM Central)', endsAt: Date.parse('2026-11-10T01:30:00Z') };
+  // 2026-11-13: keep in step with src/lib/nextMasterclass.js and api/masterclass-register.js.
+  var NEXT = { title: "Bring Sexy Back: Annie's Birthday Glow Masterclass", when: 'Monday, November 16, 7 PM Eastern (6 PM Central)', endsAt: Date.parse('2026-11-17T01:30:00Z') };
   var set = Date.now() < NEXT.endsAt;
   var RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
