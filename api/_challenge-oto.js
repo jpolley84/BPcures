@@ -34,6 +34,7 @@
 // value in Vercel, not by editing four files.
 
 import crypto from 'node:crypto';
+import { triangleMintSecret, triangleVerifySecrets } from './_signing-secrets.js';
 
 // ─── The offer ────────────────────────────────────────────────────────────
 export const OTO_PRICE = 67;
@@ -51,12 +52,11 @@ export const SITE_URL = process.env.VITE_SITE_URL || 'https://bpquiz.com';
 // 2026-08-02 lesson, see the header of triangle-unsubscribe.js: local scripts
 // import this BEFORE dotenv.config() runs, so a module-scope secret read locks
 // in the dev fallback and mints tokens production rejects. Read at call time.
-const signingSecret = () => process.env.UNSUB_SECRET || process.env.CRON_SECRET || 'dev-unsub-secret';
-const verifySecrets = () => [
-  process.env.UNSUB_SECRET,
-  process.env.CRON_SECRET,
-  'dev-unsub-secret',
-].filter(Boolean);
+// 2026-11-15: real secrets only, for signing AND verifying. The old hard-coded
+// dev fallback let anyone mint an offer link for any address. These tokens
+// live 24 hours, so no link still in an inbox depends on that fallback.
+const signingSecret = () => triangleMintSecret();
+const verifySecrets = () => triangleVerifySecrets();
 
 /**
  * Mint the OTO link token. The issue time is signed IN, so the 24 hour window

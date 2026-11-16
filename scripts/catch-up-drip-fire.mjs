@@ -34,7 +34,9 @@ if (SEND && !process.env.RESEND_API_KEY) { console.error('RESEND_API_KEY missing
 
 const RATE_LIMIT_MS = 100;
 const NO_DOUBLE_SEND_HOURS = 20; // skip if subscriber got an email in last 20h
-const SECRET = process.env.DRIP_OPT_IN_SECRET || process.env.UNSUB_SECRET || 'CHANGE-ME-IN-VERCEL-ENV';
+// 2026-11-15: no hard-coded fallback. No real secret, no run.
+const SECRET = process.env.DRIP_OPT_IN_SECRET || process.env.UNSUB_SECRET;
+if (!SECRET) { console.error('DRIP_OPT_IN_SECRET (or UNSUB_SECRET) missing. Refusing to sign opt-in links with a public fallback.'); process.exit(1); }
 
 function signOptInToken(email) {
   const ts = Date.now();

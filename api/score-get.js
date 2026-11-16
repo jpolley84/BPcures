@@ -8,8 +8,8 @@
 // Lets an email link re-open the reader's OWN result (e.g. "see your Triangle
 // Score again") without a login. The token is the EXACT HMAC the unsubscribe
 // link already uses (see triangle-unsubscribe.js): sha256 hex over the
-// lowercased trimmed email, secret UNSUB_SECRET (falls back to CRON_SECRET),
-// sliced to 24 chars:
+// lowercased trimmed email, secret UNSUB_SECRET (falls back to CRON_SECRET;
+// real secrets only, see _signing-secrets.js), sliced to 24 chars:
 //   t = createHmac('sha256', SECRET).update(email).digest('hex').slice(0, 24)
 // Any sender that can mint an unsubscribe link can mint this with no new
 // secret. The full base64url unsubscribe token (signUnsubToken output) is ALSO
@@ -18,17 +18,19 @@
 // Privacy: returns ONLY quiz fields + first name. No email echo, no state, no
 // purchase data, nothing else off the record. Responses are never cached.
 
-import crypto from 'node:crypto';
 import { kv } from '@vercel/kv';
 import { verifyUnsubToken } from './triangle-unsubscribe.js';
+import { triangleVerifySecrets, safeEqual, hmacHex } from './_signing-secrets.js';
 
-const SECRET = process.env.UNSUB_SECRET || process.env.CRON_SECRET || 'dev-unsub-secret';
-
+// 2026-11-15: real secrets only. This endpoint returns a person's quiz
+// result, so it must never accept a token signed with a string that is in the
+// source code. Before today it did (a hard-coded dev fallback), which let
+// anyone who knew a subscriber's email read that subscriber's result.
 function tokenMatches(email, token) {
   if (!token) return false;
-  const expected = crypto.createHmac('sha256', SECRET).update(email).digest('hex').slice(0, 24);
-  if (token === expected) return true;
+  if (triangleVerifySecrets().some((s) => safeEqual(token, hmacHex(s, email, 24)))) return true;
   // Fallback: the full unsubscribe token, valid only for this same email.
+  // verifyUnsubToken is strict by default (no legacy fallback).
   return verifyUnsubToken(token) === email;
 }
 

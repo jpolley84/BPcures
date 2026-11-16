@@ -11,6 +11,7 @@ import { Resend } from 'resend';
 import { kv } from '@vercel/kv';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { unsubMintSecret } from '../api/_signing-secrets.js';
 
 export const FROM = 'Joel Polley, RN <joel@bpquiz.com>';
 export const REPLY = 'braveworksrn@gmail.com';
@@ -18,7 +19,9 @@ export const APPLY_URL = 'https://bpquiz.com/coaching';
 export const SITE_URL = 'https://bpquiz.com';
 
 export function signUnsubToken(email) {
-  const secret = process.env.UNSUB_SECRET || 'CHANGE-ME-IN-VERCEL-ENV';
+  // 2026-11-15: no fallback. Throws when UNSUB_SECRET is missing from .env,
+  // so the send stops before the first email. See api/_signing-secrets.js.
+  const secret = unsubMintSecret();
   const ts = Date.now();
   const sig = crypto.createHmac('sha256', secret).update(`${email}.${ts}`).digest('hex').slice(0, 16);
   return Buffer.from(`${email}.${ts}.${sig}`).toString('base64url');

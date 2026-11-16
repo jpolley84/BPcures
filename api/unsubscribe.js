@@ -24,38 +24,42 @@
 // See unsubscribeInKV() below for the new implementation.
 //
 // Required env vars:
-//   UNSUB_SECRET           — 32-byte random for HMAC signing
+//   UNSUB_SECRET           — 32-byte random for HMAC signing (production's key)
+//   UNSUB_SECRET_ALT       — the laptop's key, accepted here, see _signing-secrets.js
 //   KV_REST_API_URL/TOKEN  — auto-set when Vercel KV is provisioned
 //
 // Token format: base64url(`${email}.${ts}.${tag||''}.${sig}`) where
 //   sig = first 16 hex chars of HMAC-SHA256(SECRET, `${email}.${ts}.${tag||''}`)
 
 import crypto from 'node:crypto';
+import {
+  LEGACY_UNSUB_FALLBACK,
+  legacyOpen,
+  unsubMintSecret,
+  unsubVerifySecrets,
+  safeEqual,
+} from './_signing-secrets.js';
 
-const SECRET = process.env.UNSUB_SECRET || 'CHANGE-ME-IN-VERCEL-ENV';
-
-// 2026-07-16 GRACE SECRET. UNSUB_SECRET was never set in prod, so every
-// token sent before today (including the 6,313-recipient freegift broadcast)
-// is signed with the old fallback string. Now that a real UNSUB_SECRET is
-// set, those in-flight links MUST keep working (CAN-SPAM) — so verification
-// accepts the legacy secret for tokens whose embedded timestamp predates the
-// grace deadline. New tokens are signed ONLY with the real secret. Remove
-// GRACE_* after 2027-07-01.
-const GRACE_SECRET = 'CHANGE-ME-IN-VERCEL-ENV';
-const GRACE_DEADLINE_MS = Date.parse('2027-07-01T00:00:00Z');
+// 2026-07-16: a real UNSUB_SECRET went into production. Every token sent
+// before that (including the 6,313-recipient freegift broadcast) was signed
+// with a fallback string that is in the source code, and those links MUST
+// keep working (CAN-SPAM).
+// 2026-11-15: local campaign scripts kept signing with that fallback for four
+// more months, because the production secret cannot be read back to the
+// laptop. So the legacy path stays open until LEGACY_ACCEPT_UNTIL_MS, and
+// minting no longer has a fallback at all. The rules and the reasons live in
+// api/_signing-secrets.js.
 
 function signWith(secret, payload) {
   return crypto.createHmac('sha256', secret).update(payload).digest('hex').slice(0, 16);
 }
 
-function sign(payload) {
-  return signWith(SECRET, payload);
-}
-
+// Throws when UNSUB_SECRET is missing. That is on purpose: a sender with no
+// real secret must stop, not mail links anyone can forge.
 export function signUnsubToken({ email, tag = '' }) {
   const ts = Date.now();
   const payload = `${email.toLowerCase()}.${ts}.${tag}`;
-  const sig = sign(payload);
+  const sig = signWith(unsubMintSecret(), payload);
   return Buffer.from(`${payload}.${sig}`).toString('base64url');
 }
 
@@ -77,8 +81,13 @@ export function signUnsubToken({ email, tag = '' }) {
 // Rather than guess the shape from the field count, try both parses and keep
 // whichever one the signature actually validates. The HMAC decides, so a
 // malformed or forged token still fails closed.
-export function verifyUnsubToken(token) {
+//
+// Returns { email, ts, tag, legacy } or null. `legacy` is true when only the
+// old public fallback validated the token. `now` exists for tests.
+export function verifyUnsubToken(token, { now = Date.now() } = {}) {
   try {
+    const realSecrets = unsubVerifySecrets();
+    const legacyAllowed = legacyOpen(now);
     const decoded = Buffer.from(token, 'base64url').toString('utf8');
     const parts = decoded.split('.');
     if (parts.length < 3) return null;
@@ -115,16 +124,14 @@ export function verifyUnsubToken(token) {
       // so this one check is what makes the right candidate win.
       if (!/^\d+$/.test(String(c.ts))) continue;
       const tsNum = Number(c.ts);
-      const current = signWith(SECRET, c.payload);
-      // Legacy-signed tokens: honored only while the grace window is open and
-      // only for tokens minted before the deadline (timestamp is inside the
-      // signed payload, so it can't be forged forward).
-      const grace =
-        SECRET !== GRACE_SECRET && Date.now() < GRACE_DEADLINE_MS && tsNum < GRACE_DEADLINE_MS
-          ? signWith(GRACE_SECRET, c.payload)
-          : null;
-      if (sig === current || sig === grace) {
-        return { email: c.email, ts: tsNum, tag: c.tag || null };
+      if (realSecrets.some((s) => safeEqual(sig, signWith(s, c.payload)))) {
+        return { email: c.email, ts: tsNum, tag: c.tag || null, legacy: false };
+      }
+      // Legacy-signed tokens: honored only until the fixed end date. The
+      // token's own timestamp is NOT checked, because a forger who knows the
+      // public string can sign any timestamp. The wall clock is the control.
+      if (legacyAllowed && safeEqual(sig, signWith(LEGACY_UNSUB_FALLBACK, c.payload))) {
+        return { email: c.email, ts: tsNum, tag: c.tag || null, legacy: true };
       }
     }
     return null;
@@ -304,7 +311,9 @@ export default async function handler(req, res) {
     console.error('unsubscribe: KV update failed', result.reason);
     // Soft-fail — still confirm to user; we'd rather over-confirm than block.
   } else if (result.ok) {
-    console.log(`unsubscribe: KV ${result.scope} for ${email}${tag ? ' (tag=' + tag + ')' : ''}`);
+    // "legacy-signed" marks a click validated only by the old public fallback.
+    // A burst of these for addresses that were never mailed is a forgery run.
+    console.log(`unsubscribe: KV ${result.scope} for ${email}${tag ? ' (tag=' + tag + ')' : ''}${verified.legacy ? ' (legacy-signed)' : ''}`);
   }
 
   // POST = RFC 8058 one-click — bare 200 with no body.

@@ -13,9 +13,10 @@
 // email it was sent in.
 
 import { kv } from '@vercel/kv';
-import crypto from 'node:crypto';
+import { optInVerifySecrets, safeEqual, hmacHex } from './_signing-secrets.js';
 
-const SECRET = process.env.DRIP_OPT_IN_SECRET || process.env.UNSUB_SECRET || 'CHANGE-ME-IN-VERCEL-ENV';
+// 2026-11-15: no hard-coded fallback. With no real secret configured, every
+// token is refused instead of being checked against a public string.
 const SITE_URL = process.env.VITE_SITE_URL || 'https://bpquiz.com';
 
 function verifyOptInToken(token) {
@@ -25,8 +26,7 @@ function verifyOptInToken(token) {
     if (parts.length < 3) return null;
     const sig = parts.pop();
     const payload = parts.join('.');
-    const expected = crypto.createHmac('sha256', SECRET).update(payload).digest('hex').slice(0, 16);
-    if (sig !== expected) return null;
+    if (!optInVerifySecrets().some((s) => safeEqual(sig, hmacHex(s, payload, 16)))) return null;
     const [email, ts] = parts;
     return { email, ts: Number(ts) };
   } catch {

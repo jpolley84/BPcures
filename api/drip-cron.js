@@ -30,12 +30,12 @@ import crypto from 'node:crypto';
 import { renderEmail, DAYS } from './_drip-emails.js';
 import { isAuthorizedCron } from './_cron-auth.js';
 import { signUnsubToken } from './unsubscribe.js';
+import { optInMintSecret } from './_signing-secrets.js';
 
 // 3,392 records × ~50ms KV.get + ~485 eligible × ~150ms (Resend + rate-limit
 // + KV.set) = budget about 4 minutes worst case. Pro plan max is 300s.
 export const config = { maxDuration: 300 };
 
-const SECRET = process.env.DRIP_OPT_IN_SECRET || process.env.UNSUB_SECRET || 'CHANGE-ME-IN-VERCEL-ENV';
 const SITE_URL = process.env.VITE_SITE_URL || 'https://bpquiz.com';
 const DRY_RUN = process.env.DRIP_DRY_RUN === '1';
 const RATE_LIMIT_DELAY_MS = 100; // Resend free tier = 10 req/s; 100ms between sends is safe
@@ -46,7 +46,9 @@ const FINAL_ONBOARDING_DAY = 7;  // Days 1-7 universal; 8+ gated by opt-in
 function signOptInToken(email) {
   const ts = Date.now();
   const payload = `${email.toLowerCase()}.${ts}`;
-  const sig = crypto.createHmac('sha256', SECRET).update(payload).digest('hex').slice(0, 16);
+  // 2026-11-15: optInMintSecret() throws when no real secret is set. There is
+  // no hard-coded fallback any more.
+  const sig = crypto.createHmac('sha256', optInMintSecret()).update(payload).digest('hex').slice(0, 16);
   return Buffer.from(`${payload}.${sig}`).toString('base64url');
 }
 

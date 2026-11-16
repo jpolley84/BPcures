@@ -12,6 +12,7 @@ import { Resend } from './_resend.js';
 import { kv } from '@vercel/kv';
 import crypto from 'node:crypto';
 import { neverSendGuard } from './_never_send.js';
+import { unsubMintSecret } from './_signing-secrets.js';
 
 export const FROM = 'Joel Polley, RN <joel@bpquiz.com>';
 export const REPLY = 'braveworksrn@gmail.com';
@@ -36,7 +37,9 @@ function getResend() {
 // verifier and cost every recipient of these broadcasts a working unsubscribe.
 // The verifier still accepts the old shape for tokens already in inboxes.
 export function signUnsubToken(email) {
-  const secret = process.env.UNSUB_SECRET || 'CHANGE-ME-IN-VERCEL-ENV';
+  // 2026-11-15: no fallback. unsubMintSecret() throws when UNSUB_SECRET is
+  // missing, so a send with no real secret stops before the first email.
+  const secret = unsubMintSecret();
   const ts = Date.now();
   const payload = `${String(email).toLowerCase()}.${ts}.`;
   const sig = crypto.createHmac('sha256', secret).update(payload).digest('hex').slice(0, 16);

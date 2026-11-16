@@ -6,46 +6,57 @@
 // endpoint the link points at.
 //
 // Phase 2 (agent #4 — Email + delivery): finalized. The HMAC token secret is
-// UNSUB_SECRET (falls back to CRON_SECRET). The GET endpoint writes the KV
+// UNSUB_SECRET (falls back to CRON_SECRET; never a hard-coded string, see
+// _signing-secrets.js). The GET endpoint writes the KV
 // opt-out (unsubscribed:true) so the engine + crons skip the address, and
 // returns a small branded confirmation page.
 
-import crypto from 'node:crypto';
 import { kv } from '@vercel/kv';
+import {
+  LEGACY_DEV_FALLBACK,
+  legacyOpen,
+  triangleMintSecret,
+  triangleVerifySecrets,
+  safeEqual,
+  hmacHex,
+} from './_signing-secrets.js';
 
 // 2026-08-02 — SECRET is read lazily, not at module scope. Local broadcast
 // scripts import this module BEFORE their dotenv.config() runs (ESM imports
-// are hoisted), so a module-scope read locked in the 'dev-unsub-secret'
-// fallback and every locally-sent email carried a token the production
-// endpoint rejected ("That link did not work" → spam complaints, CAN-SPAM
-// exposure). Signing now reads env at call time; verification accepts any
-// historical signing secret so links already sitting in inboxes work again.
-const signingSecret = () => process.env.UNSUB_SECRET || process.env.CRON_SECRET || 'dev-unsub-secret';
-const verifySecrets = () => [
-  process.env.UNSUB_SECRET,
-  process.env.CRON_SECRET,
-  // Grandfather tokens minted by local scripts that fell back before this fix.
-  // Tradeoff: a forged unsubscribe is possible for a known address — accepted,
-  // because honoring every real unsubscribe click matters more.
-  'dev-unsub-secret',
-].filter(Boolean);
+// are hoisted), so a module-scope read locked in a public dev fallback and
+// every locally-sent email carried a token the production endpoint rejected
+// ("That link did not work" → spam complaints, CAN-SPAM exposure).
+//
+// 2026-11-15 — the dev fallback is no longer a signing secret, and it is no
+// longer accepted by default. This token is reused as a login for the score
+// link (score-get.js) and the tea review (tea-review.js), and the old
+// accept-forever rule let a token forged from source code read a subscriber's
+// quiz result. Now:
+//   * signUnsubToken throws when no real secret is set.
+//   * verifyUnsubToken accepts real secrets only.
+//   * verifyUnsubToken(token, { allowLegacy: true }) is for the unsubscribe
+//     click alone. It also honors a dev-fallback token until the fixed end
+//     date in _signing-secrets.js, because an unsubscribe that fails is worse
+//     than a forged one. This token carries no timestamp, so the wall clock
+//     is the only possible cutoff.
 
 export function signUnsubToken({ email }) {
   const e = String(email || '').trim().toLowerCase();
-  const sig = crypto.createHmac('sha256', signingSecret()).update(e).digest('hex').slice(0, 24);
+  const sig = hmacHex(triangleMintSecret(), e, 24);
   return Buffer.from(`${e}:${sig}`).toString('base64url');
 }
 
-export function verifyUnsubToken(token) {
+export function verifyUnsubToken(token, { allowLegacy = false, now = Date.now() } = {}) {
   try {
     const decoded = Buffer.from(String(token), 'base64url').toString('utf8');
     const idx = decoded.lastIndexOf(':');
     if (idx < 0) return null;
     const email = decoded.slice(0, idx);
     const sig = decoded.slice(idx + 1);
-    for (const secret of verifySecrets()) {
-      const expected = crypto.createHmac('sha256', secret).update(email).digest('hex').slice(0, 24);
-      if (sig === expected) return email;
+    const secrets = triangleVerifySecrets();
+    if (allowLegacy && legacyOpen(now)) secrets.push(LEGACY_DEV_FALLBACK);
+    for (const secret of secrets) {
+      if (safeEqual(sig, hmacHex(secret, email, 24))) return email;
     }
     return null;
   } catch {
@@ -73,7 +84,8 @@ function confirmationPage({ ok }) {
 
 export default async function handler(req, res) {
   const token = req.query?.token || '';
-  const email = verifyUnsubToken(token);
+  // allowLegacy: this is the one place a dev-fallback token is still honored.
+  const email = verifyUnsubToken(token, { allowLegacy: true });
   if (!email) {
     return res.status(400).send(confirmationPage({ ok: false }));
   }
