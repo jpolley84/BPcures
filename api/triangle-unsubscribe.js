@@ -12,6 +12,7 @@
 // returns a small branded confirmation page.
 
 import { kv } from '@vercel/kv';
+import { purgeEmail } from './_purge.js';
 import {
   LEGACY_DEV_FALLBACK,
   legacyOpen,
@@ -89,53 +90,11 @@ export default async function handler(req, res) {
   if (!email) {
     return res.status(400).send(confirmationPage({ ok: false }));
   }
-  // Mark opt-out so the engine + crons skip this address. CAN-SPAM honors the
-  // request whether or not we already have a record (create a tombstone if not).
-  try {
-    const dripKey = `bwbp:drip:${email}`;
-    const existing = await kv.get(dripKey);
-    const now = new Date().toISOString();
-    if (existing) {
-      await kv.set(dripKey, { ...existing, unsubscribed: true, unsubscribedAt: now });
-    } else {
-      await kv.set(dripKey, { email, unsubscribed: true, unsubscribedAt: now, source: 'unsub-direct' });
-    }
-  } catch (err) {
-    // Even if the write fails, show success: the user did their part, and the
-    // List-Unsubscribe header path remains. Log for follow-up.
-    console.error('unsubscribe: KV write failed', err.message);
-  }
-  // 2026-07-03 — CROSS-MACHINE UNSUBSCRIBE (CAN-SPAM). The same address can
-  // also live in the LEGACY drip:* machine (lead-cron + tier crons). One
-  // click must stop ALL mail, so we tombstone the legacy record too.
-  // Best-effort: a failure here never blocks the confirmation.
-  try {
-    const legacyKey = `drip:${email}`;
-    const legacyExisting = await kv.get(legacyKey);
-    const now = new Date().toISOString();
-    if (legacyExisting) {
-      if (!legacyExisting.unsubscribed) {
-        await kv.set(legacyKey, { ...legacyExisting, unsubscribed: true, unsubscribedAt: now });
-      }
-    } else {
-      await kv.set(legacyKey, {
-        email,
-        unsubscribed: true,
-        unsubscribedAt: now,
-        source: 'unsubscribe-cross-tombstone',
-        lastSentDay: 0,
-      });
-    }
-  } catch (err) {
-    console.error('unsubscribe: legacy cross-tombstone failed', err.message);
-  }
-  // 2026-11-15: bulk campaigns filter on the SET bwbp:neversend, not on the
-  // drip records above, so a click here must land in that set too. See the
-  // note on addToNeverSend in api/unsubscribe.js. Best-effort.
-  try {
-    await kv.sadd('bwbp:neversend', String(email).trim().toLowerCase());
-  } catch (err) {
-    console.error('unsubscribe: neversend add failed', err.message);
-  }
+  // 2026-11-16, Joel: an opt-out is deleted everywhere, at once. No flag, no
+  // tombstone, no list. api/_purge.js deletes every record with this address
+  // and cancels anything queued to it; a customer keeps a marked customer
+  // record. purgeEmail never throws, so the page always confirms.
+  const purged = await purgeEmail(kv, email, { reason: 'unsubscribe-link' });
+  if (!purged.ok) console.error('unsubscribe: purge failed', purged.reason);
   return res.status(200).send(confirmationPage({ ok: true }));
 }

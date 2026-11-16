@@ -32,6 +32,7 @@
 //   sig = first 16 hex chars of HMAC-SHA256(SECRET, `${email}.${ts}.${tag||''}`)
 
 import crypto from 'node:crypto';
+import { purgeEmail } from './_purge.js';
 import {
   LEGACY_UNSUB_FALLBACK,
   legacyOpen,
@@ -171,71 +172,16 @@ async function unsubscribeInKV({ email, tag }) {
         await kv.set(key, { ...existing, tags: newTags, lastTagRemoved: tag, lastTagRemovedAt: unsubAt });
         return { ok: true, scope: 'tag', tag };
       }
-      // Full unsubscribe — set flag, keep enrollment data for audit
-      await kv.set(key, { ...existing, unsubscribed: true, optedIn: false, unsubscribedAt: unsubAt });
-      await tombstoneTriangleRecord({ kv, cleanEmail, unsubAt });
-      await addToNeverSend({ kv, cleanEmail });
-      return { ok: true, scope: 'full' };
     }
-    // No existing record — create a tombstone so a future re-enrollment
-    // respects the unsubscribe preference.
-    await kv.set(key, {
-      email: cleanEmail,
-      unsubscribed: true,
-      optedIn: false,
-      unsubscribedAt: unsubAt,
-      source: 'unsubscribe-tombstone',
-      lastSentDay: 0,
-    });
-    await tombstoneTriangleRecord({ kv, cleanEmail, unsubAt });
-    await addToNeverSend({ kv, cleanEmail });
-    return { ok: true, scope: 'tombstone' };
+    // 2026-11-16, Joel: an opt-out is deleted everywhere, at once. No flag,
+    // no tombstone, no list. api/_purge.js deletes every record with this
+    // address and cancels anything queued to it. A customer keeps a marked
+    // customer record, because order records have to stay.
+    const r = await purgeEmail(kv, cleanEmail, { reason: 'unsubscribe-link' });
+    return { ok: r.ok, scope: r.customer ? 'customer-marked' : 'deleted', reason: r.reason };
   } catch (err) {
     console.error('unsubscribe: KV update failed', err.message);
     return { ok: false, reason: err.message };
-  }
-}
-
-// 2026-11-15 — THE BULK-SEND GAP. Until today a click here wrote
-// unsubscribed:true on the two drip records and nothing else. The daily
-// drips read that flag. Bulk campaigns do not: they filter through
-// excludeNeverSend() (api/_never_send.js), which reads the SET
-// bwbp:neversend. So an unsubscribe stopped the drips and not one campaign.
-// Measured 2026-11-15: 2,399 people had unsubscribed, 40 were in the set,
-// and 2,214 of them were mailed in the Nov 13 to 15 campaigns.
-// A full unsubscribe now also lands in bwbp:neversend. Best-effort: a
-// failure here never blocks the confirmation page.
-async function addToNeverSend({ kv, cleanEmail }) {
-  try {
-    await kv.sadd('bwbp:neversend', cleanEmail);
-  } catch (err) {
-    console.error('unsubscribe: neversend add failed', err.message);
-  }
-}
-
-// 2026-07-03 — CROSS-MACHINE UNSUBSCRIBE (CAN-SPAM). The same address can
-// live in BOTH email machines: the legacy drip:* store (this endpoint) and
-// the triangle bwbp:drip:* store (triangle-unsubscribe.js). One click must
-// stop ALL mail, so a full unsubscribe here also tombstones the triangle
-// record. Best-effort: a failure here never blocks the primary unsubscribe.
-async function tombstoneTriangleRecord({ kv, cleanEmail, unsubAt }) {
-  try {
-    const triKey = `bwbp:drip:${cleanEmail}`;
-    const triExisting = await kv.get(triKey);
-    if (triExisting) {
-      if (!triExisting.unsubscribed) {
-        await kv.set(triKey, { ...triExisting, unsubscribed: true, unsubscribedAt: unsubAt });
-      }
-    } else {
-      await kv.set(triKey, {
-        email: cleanEmail,
-        unsubscribed: true,
-        unsubscribedAt: unsubAt,
-        source: 'unsubscribe-cross-tombstone',
-      });
-    }
-  } catch (err) {
-    console.error('unsubscribe: triangle cross-tombstone failed', err.message);
   }
 }
 

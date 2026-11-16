@@ -233,6 +233,21 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true, campaign });
   }
 
+  // 2026-11-16, Joel: a spam complaint is an opt-out, and an opt-out is
+  // deleted everywhere at once. Before today a complaint only emailed Joel an
+  // alert, and the person stayed on every list. api/_purge.js is the one
+  // place that knows how to remove someone; it never throws.
+  if (type === 'email.complained') {
+    try {
+      const { kv } = await import('@vercel/kv');
+      const { purgeEmail } = await import('./_purge.js');
+      const p = await purgeEmail(kv, email, { reason: 'spam-complaint' });
+      console.log(`[resend-bounce] purged ${email} customer=${p.customer} deleted=${p.deleted} cancelled=${p.cancelled}`);
+    } catch (err) {
+      console.error(`[resend-bounce] purge error: ${email} | ${err.message}`);
+    }
+  }
+
   // Suppress in the audience
   let suppressed = false;
   if (RESEND_API_KEY && AUDIENCE_ID) {
