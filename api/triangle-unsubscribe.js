@@ -117,5 +117,13 @@ export default async function handler(req, res) {
   } catch (err) {
     console.error('unsubscribe: legacy cross-tombstone failed', err.message);
   }
+  // 2026-11-15: bulk campaigns filter on the SET bwbp:neversend, not on the
+  // drip records above, so a click here must land in that set too. See the
+  // note on addToNeverSend in api/unsubscribe.js. Best-effort.
+  try {
+    await kv.sadd('bwbp:neversend', String(email).trim().toLowerCase());
+  } catch (err) {
+    console.error('unsubscribe: neversend add failed', err.message);
+  }
   return res.status(200).send(confirmationPage({ ok: true }));
 }

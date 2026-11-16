@@ -165,8 +165,9 @@ async function unsubscribeInKV({ email, tag }) {
         return { ok: true, scope: 'tag', tag };
       }
       // Full unsubscribe — set flag, keep enrollment data for audit
-      await kv.set(key, { ...existing, unsubscribed: true, unsubscribedAt: unsubAt });
+      await kv.set(key, { ...existing, unsubscribed: true, optedIn: false, unsubscribedAt: unsubAt });
       await tombstoneTriangleRecord({ kv, cleanEmail, unsubAt });
+      await addToNeverSend({ kv, cleanEmail });
       return { ok: true, scope: 'full' };
     }
     // No existing record — create a tombstone so a future re-enrollment
@@ -174,15 +175,34 @@ async function unsubscribeInKV({ email, tag }) {
     await kv.set(key, {
       email: cleanEmail,
       unsubscribed: true,
+      optedIn: false,
       unsubscribedAt: unsubAt,
       source: 'unsubscribe-tombstone',
       lastSentDay: 0,
     });
     await tombstoneTriangleRecord({ kv, cleanEmail, unsubAt });
+    await addToNeverSend({ kv, cleanEmail });
     return { ok: true, scope: 'tombstone' };
   } catch (err) {
     console.error('unsubscribe: KV update failed', err.message);
     return { ok: false, reason: err.message };
+  }
+}
+
+// 2026-11-15 — THE BULK-SEND GAP. Until today a click here wrote
+// unsubscribed:true on the two drip records and nothing else. The daily
+// drips read that flag. Bulk campaigns do not: they filter through
+// excludeNeverSend() (api/_never_send.js), which reads the SET
+// bwbp:neversend. So an unsubscribe stopped the drips and not one campaign.
+// Measured 2026-11-15: 2,399 people had unsubscribed, 40 were in the set,
+// and 2,214 of them were mailed in the Nov 13 to 15 campaigns.
+// A full unsubscribe now also lands in bwbp:neversend. Best-effort: a
+// failure here never blocks the confirmation page.
+async function addToNeverSend({ kv, cleanEmail }) {
+  try {
+    await kv.sadd('bwbp:neversend', cleanEmail);
+  } catch (err) {
+    console.error('unsubscribe: neversend add failed', err.message);
   }
 }
 
