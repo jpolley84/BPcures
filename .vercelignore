@@ -1,0 +1,10 @@
+# Files the Vercel CLI must not upload with a deploy.
+#
+# The CLI does not read .gitignore. Without this file it uploads everything in
+# the folder except its own short default list (node_modules, .git, .env.local).
+#
+# 2026-11-17: the opt-out purge writes a log next to the repo root. Each log
+# holds the email address of a person who asked to be removed. An opt-out is
+# deleted everywhere (Joel, 2026-11-16), so these logs must not be copied to
+# Vercel with a deploy.
+/beehiiv-deleted-*.json
