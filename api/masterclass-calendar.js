@@ -7,17 +7,23 @@
 //   GET /api/masterclass-calendar?google=1  -> 302 to a Google Calendar "add event" page
 //
 // Both carry the SAME event: weekly Monday 6:00 PM Central (7:00 PM Eastern),
-// one hour, Zoom join link + meeting ID + passcode in the body. The Zoom room
+// 90 minutes, Zoom join link + meeting ID + passcode in the body. The Zoom room
 // is the canonical ZOOM_MAIN from scripts/_zoom-rooms.mjs; keep the three
 // constants below in step with api/_masterclass-enroll.js.
+//
+// 2026-11-16: two fixes found while putting the Monday class page back.
+//   - "Class details" linked to /masterclass/v3/, which still shows the
+//     October 26 "Restore Your Glow" class. It now links to /masterclass.
+//   - The event ran 60 minutes. The page and the seat email both say 90
+//     (7:00 to 8:30 PM Eastern), so the calendar entry now does too.
 
 const ZOOM_JOIN_URL = 'https://us06web.zoom.us/j/82851715003?pwd=lIUouxtODo0AbyAf9MV7fFYtr1XKwL.1';
 const ZOOM_MEETING_ID = '828 5171 5003';
 const ZOOM_PASSCODE = '027302';
-const PAGE_URL = 'https://bpquiz.com/masterclass/v3/';
+const PAGE_URL = 'https://bpquiz.com/masterclass';
 const TITLE = 'Free Live Masterclass with Joel & Annie, RNs (Zoom)';
 const START_HOUR_CT = 18;
-const DURATION_MIN = 60;
+const DURATION_MIN = 90;
 const TZ = 'America/Chicago';
 
 const DESCRIPTION_LINES = [
@@ -43,7 +49,8 @@ function nextMondayCT() {
   for (let add = 0; add < 8; add++) {
     const p = chicagoParts(new Date(now + add * 86400000));
     if (p.wd !== 'Mon') continue;
-    if (add === 0 && (p.h > START_HOUR_CT || (p.h === START_HOUR_CT && p.min >= DURATION_MIN))) continue;
+    // Today counts until the class has ended (start + DURATION_MIN, in minutes of the day).
+    if (add === 0 && p.h * 60 + p.min >= START_HOUR_CT * 60 + DURATION_MIN) continue;
     return p;
   }
   return chicagoParts(new Date(now + 7 * 86400000));

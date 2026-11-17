@@ -4,10 +4,11 @@
    Email: the page's own email box, else what the quiz or an opt-in saved in
    localStorage. Posts source 'next-masterclass-oneclick'; the server decides
    between a seat in the next dated class and the waitlist.
-   Keep NEXT in step with src/lib/nextMasterclass.js and api/masterclass-register.js. */
+   Keep NEXT in step with src/lib/nextMasterclass.js and api/_masterclass-schedule.js. */
 (function () {
-  // 2026-11-13: keep in step with src/lib/nextMasterclass.js and api/masterclass-register.js.
-  var NEXT = { title: "Bring Sexy Back: Annie's Birthday Glow Masterclass", when: 'Monday, November 16, 7 PM Eastern (6 PM Central)', endsAt: Date.parse('2026-11-17T01:30:00Z') };
+  // 2026-11-16 (Joel): Monday, November 23, Joel and Annie together. Keep in step with
+  // src/lib/nextMasterclass.js and api/_masterclass-schedule.js; tests/masterclass-date.test.mjs checks.
+  var NEXT = { title: '4 Hidden Health Mistakes', when: 'Monday, November 23, 7 PM Eastern (6 PM Central)', endsAt: Date.parse('2026-11-24T01:30:00Z') };
   // 2026-11-13 (Joel): only a box marked data-dated (bpquiz.com/cleanse) names the
   // class and seats her in it. Every other thank-you box has no date and joins the waitlist.
   var classOpen = Date.now() < NEXT.endsAt;

@@ -31,6 +31,7 @@
 
 import { looksLikeValidEmail } from './_email-validation.js';
 import { registerMasterclass } from './_masterclass-enroll.js';
+import { MASTERCLASS, seatDecision } from './_masterclass-schedule.js';
 import { kv } from '@vercel/kv';
 
 // 2026-10-21: the consent line in the confirmation footer must describe what
@@ -40,32 +41,22 @@ import { kv } from '@vercel/kv';
 const PROVENANCE_BY_SOURCE = {
   'kit-oto': 'you saved a free seat right after your BP kit order at bpquiz.com',
   'masterclass-4-hidden-mistakes': 'you saved a free seat for the 4 Hidden Health Mistakes masterclass',
-  'masterclass-birthday-glow': "you saved a free seat for Bring Sexy Back, Annie's Birthday Glow Masterclass",
+  'next-masterclass-oneclick': 'you saved a free seat for the 4 Hidden Health Mistakes masterclass',
 };
 
-// 2026-11-08: a dated class. Its seats are counted per class, so someone who
-// registered for an earlier Monday still gets a Zoom email for this one
-// instead of a silent "already". Keyed on the source this server recognizes.
-const EVENT_BY_SOURCE = {
-  'masterclass-4-hidden-mistakes': '2026-11-09',
-  // 2026-11-11 (Joel): next class is Bring Sexy Back, Annie's Birthday Glow
-  // Masterclass, Monday 2026-11-16 at 6 PM Central / 7 PM Eastern, ZOOM_MAIN.
-  'masterclass-birthday-glow': '2026-11-16',
-};
-
+// 2026-11-08: a dated class counts its seats per class, so someone who
+// registered for an earlier Monday still gets a Zoom email for this one instead
+// of a silent "already".
 // 2026-11-08 (Joel): "every thank you page should have a join the masterclass
-// next one button, one click signup." The button (src/components/
-// MasterclassNextButton.jsx) posts source 'next-masterclass-oneclick' and this
-// server decides what "next" means. Keep in step with src/lib/nextMasterclass.js.
-// Before endsAt: a seat in that class, with its Zoom email. After: the
-// waitlist, which sends nothing until Joel announces the next date.
-const NEXT_MASTERCLASS = { eventKey: '2026-11-16', endsAt: Date.parse('2026-11-17T01:30:00Z') };
-const NEXT_SOURCES = new Set(['next-masterclass-oneclick']);
-// 2026-11-13 (Joel): thank-you pages other than /cleanse show NO date, so their
-// box always saves to the waitlist and never seats anyone in a dated class.
-const WAITLIST_SOURCE = 'next-masterclass-waitlist';
-PROVENANCE_BY_SOURCE[WAITLIST_SOURCE] = 'you asked to hear about the next free masterclass';
-PROVENANCE_BY_SOURCE['next-masterclass-oneclick'] = "you saved a free seat for Bring Sexy Back, Annie's Birthday Glow Masterclass";
+// next one button, one click signup." 2026-11-13 (Joel): thank-you pages show
+// NO date, so their box (source next-masterclass-waitlist) always saves to the
+// waitlist.
+// 2026-11-16: which class is "the dated class", when it ends, and which
+// sources get a seat in it now live in api/_masterclass-schedule.js. This file
+// used to hold its own copy (EVENT_BY_SOURCE, NEXT_MASTERCLASS), and a page
+// for a class that was over kept saving seats and sending Zoom emails:
+// masterclass-4-hidden-mistakes stayed mapped to 2026-11-09 a week after that
+// class, and masterclass-birthday-glow to 2026-11-16 after the birthday class.
 
 // The v10 page is served on three hosts and posts here from each.
 const ALLOWED_ORIGINS = new Set([
@@ -131,22 +122,22 @@ async function handleRegister(req, res) {
   }
 
   const source = String(body.source || '');
-  let eventKey = EVENT_BY_SOURCE[source];
-  if (NEXT_SOURCES.has(source) || source === WAITLIST_SOURCE) {
-    if (source !== WAITLIST_SOURCE && Date.now() < NEXT_MASTERCLASS.endsAt) {
-      eventKey = NEXT_MASTERCLASS.eventKey;
-    } else {
-      // Class is over and no new date is set: save her to the waitlist.
-      const email = String(body.email).trim().toLowerCase();
-      const recordKey = `waitlist:masterclass:rec:${email}`;
-      const existing = await kv.get(recordKey);
-      if (!existing) {
-        await kv.set(recordKey, { email, name: String(body.name || '').slice(0, 80), joinedAt: new Date().toISOString(), source: `${source}:${String(body.site || '').slice(0, 40)}` });
-        await kv.sadd('waitlist:masterclass', email);
-      }
-      return res.status(200).json({ ok: true, waitlisted: true, already: Boolean(existing) });
+  // 'seat'     a seat in the dated class, with its Zoom email
+  // 'waitlist' the class is over, the page is for a class that is over, or the
+  //            box shows no date: save her to the waitlist and send nothing
+  // 'standing' the older undated registration, unchanged
+  const decision = seatDecision(source);
+  if (decision === 'waitlist') {
+    const email = String(body.email).trim().toLowerCase();
+    const recordKey = `waitlist:masterclass:rec:${email}`;
+    const existing = await kv.get(recordKey);
+    if (!existing) {
+      await kv.set(recordKey, { email, name: String(body.name || '').slice(0, 80), joinedAt: new Date().toISOString(), source: `${source}:${String(body.site || '').slice(0, 40)}` });
+      await kv.sadd('waitlist:masterclass', email);
     }
+    return res.status(200).json({ ok: true, waitlisted: true, already: Boolean(existing) });
   }
+  const eventKey = decision === 'seat' ? MASTERCLASS.eventKey : undefined;
 
   const { already } = await registerMasterclass({
     email: body.email,

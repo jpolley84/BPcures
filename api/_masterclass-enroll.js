@@ -37,6 +37,7 @@ const classDay = () => (isWmdWeek() ? 'Sunday, October 18' : 'Monday');
 const classDayShort = () => (isWmdWeek() ? 'Sunday' : 'Monday');
 
 import { Resend } from './_resend.js';
+import { MASTERCLASS } from './_masterclass-schedule.js';
 
 const FROM_ADDRESS = 'Joel Polley, RN <joel@bpquiz.com>';
 const REPLY_TO = 'braveworksrn@gmail.com';
@@ -114,13 +115,18 @@ ${postal}
 }
 
 /**
- * The seat-saved email for the dated "4 Hidden Health Mistakes" class
- * (Monday, November 9, 2026). Joel approved this text verbatim 2026-11-08.
- * Same Zoom room, calendar links, and consent footer as the weekly email.
+ * The seat-saved email for the dated "4 Hidden Health Mistakes" class.
+ * Joel approved this text verbatim 2026-11-08, for Monday, November 9, 2026.
+ * 2026-11-16: the day now comes from api/_masterclass-schedule.js (Monday,
+ * November 23). The subject and the first sentence carry it; every other word
+ * is as approved. Same Zoom room, calendar links, and consent footer as the
+ * weekly email.
  */
-export const HIDDEN_MISTAKES_SUBJECT = 'Your seat is saved: 4 Hidden Health Mistakes (Monday, Nov 9, 7 PM ET)';
+export function hiddenMistakesSubject(cls = MASTERCLASS) {
+  return `Your seat is saved: 4 Hidden Health Mistakes (${cls.dayShort}, 7 PM ET)`;
+}
 
-function hiddenMistakesEmail({ firstName, provenance }) {
+function hiddenMistakesEmail({ firstName, provenance, cls = MASTERCLASS }) {
   const name = firstName ? escapeHtml(firstName) : 'friend';
   const why = escapeHtml(clean(provenance, 160) || DEFAULT_PROVENANCE);
   const postal = process.env.BUSINESS_POSTAL_ADDRESS
@@ -130,7 +136,7 @@ function hiddenMistakesEmail({ firstName, provenance }) {
 <html><body style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-width:560px;margin:0 auto;padding:1.5rem;color:#102b47;line-height:1.6;background:#FFFFFF;">
 <p style="font-size:0.8rem;letter-spacing:0.14em;text-transform:uppercase;color:#a4772d;font-weight:700;margin:0 0 1rem;">4 Hidden Health Mistakes &middot; Free Live Masterclass</p>
 <h2 style="margin:0 0 1rem;font-weight:600;">Your seat is saved, ${name}.</h2>
-<p>The 4 Hidden Health Mistakes masterclass is live this <strong>Monday, November 9, at 7:00 PM Eastern</strong> (6:00 PM Central &middot; 5:00 PM Mountain &middot; 4:00 PM Pacific). It runs 90 minutes. It is live only. There is no replay.</p>
+<p>The 4 Hidden Health Mistakes masterclass is live this <strong>${escapeHtml(cls.dayLong)}, at 7:00 PM Eastern</strong> (6:00 PM Central &middot; 5:00 PM Mountain &middot; 4:00 PM Pacific). It runs 90 minutes. It is live only. There is no replay.</p>
 <div style="background:#edf5fa;border-top:3px solid #d7b579;padding:1rem 1.2rem;margin:1.2rem 0;">
   <p style="margin:0 0 0.6rem;"><strong>Your join link (save this email):</strong></p>
   <p style="margin:0 0 0.6rem;"><a href="${ZOOM_JOIN_URL}" style="display:inline-block;background:#102b47;color:#ffffff;text-decoration:none;font-weight:700;padding:0.7rem 1.4rem;border-radius:2px;">Join the Masterclass on Zoom &rarr;</a></p>
@@ -152,6 +158,22 @@ function hiddenMistakesEmail({ firstName, provenance }) {
 <p style="color:#9A9A9A;font-size:0.78rem;margin:0;">You're getting this because ${why}. Educational content only, not medical advice. Never start, stop, or adjust medication without your doctor. Don't want class emails? Reply "remove" and I'll take you off.</p>
 ${postal}
 </body></html>`;
+}
+
+/**
+ * The seat-saved email one registration gets, as { subject, html }. Exported
+ * so a test can read exactly what a registrant receives without sending.
+ * A seat in the dated class (api/_masterclass-schedule.js) gets the 4 Hidden
+ * Health Mistakes email; every other registration gets the standing one.
+ */
+export function seatSavedEmail({ eventKey, firstName, provenance } = {}) {
+  if (eventKey && eventKey === MASTERCLASS.eventKey) {
+    return { subject: hiddenMistakesSubject(), html: hiddenMistakesEmail({ firstName, provenance }) };
+  }
+  return {
+    subject: `Your seat is saved for Life Beyond the Numbers (${classDayShort()} night)`,
+    html: confirmationEmail({ firstName, provenance }),
+  };
 }
 
 /**
@@ -305,17 +327,14 @@ export async function registerMasterclass({
   if (sendConfirmation && process.env.RESEND_API_KEY) {
     try {
       const resend = new Resend(process.env.RESEND_API_KEY);
+      const mail = seatSavedEmail({ eventKey: normEvent, firstName, provenance });
       await resend.emails.send({
         from: FROM_ADDRESS,
         to: normEmail,
         reply_to: REPLY_TO,
         campaign: 'masterclass-seat-saved',
-        subject: normEvent === '2026-11-09'
-          ? HIDDEN_MISTAKES_SUBJECT
-          : `Your seat is saved for Life Beyond the Numbers (${classDayShort()} night)`,
-        html: normEvent === '2026-11-09'
-          ? hiddenMistakesEmail({ firstName, provenance })
-          : confirmationEmail({ firstName, provenance }),
+        subject: mail.subject,
+        html: mail.html,
       });
     } catch (err) {
       console.warn('masterclass-enroll: confirmation send failed (non-fatal)', err.message);
