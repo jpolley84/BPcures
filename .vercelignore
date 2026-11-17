@@ -8,3 +8,9 @@
 # deleted everywhere (Joel, 2026-11-16), so these logs must not be copied to
 # Vercel with a deploy.
 /beehiiv-deleted-*.json
+
+# 2026-11-17: Claude session worktrees live inside this folder. Each one is a
+# second full copy of the repo, sometimes with unfinished work in it. A deploy
+# from the main checkout uploaded one (about 800 extra files). The build never
+# reads them, and .gitignore already skips them.
+/.claude/worktrees/
