@@ -11,7 +11,11 @@
 //   scripts/tea-mark-fulfilled.mjs  and  api/ops-orders.js (POST status)
 //
 // Env:
-//   SHOPIFY_ADMIN_TOKEN   required (shpat_…). Without it this is a silent no-op.
+//   SHOPIFY_ADMIN_TOKEN   optional since 2026-11-18. The token is resolved by
+//                         _shopify-token.js: this env var first, then KV
+//                         `shopify:admin_token` written by the OAuth install
+//                         (api/shopify-oauth-callback.js). With neither, this
+//                         is a silent no-op, exactly as before.
 //   SHOPIFY_SHOP          defaults to h1vygf-kk.myshopify.com
 //   SHOPIFY_FULFILL_NOTIFY=1  let Shopify email the buyer. OFF by default: we
 //                         send our own shipped notice (_tea-shipped-email.js),
@@ -21,6 +25,8 @@
 // marked shipped on our side — the ledger is the source of truth, this is a
 // best-effort mirror.
 
+import { getShopifyAdminToken } from './_shopify-token.js';
+
 const API_VERSION = '2025-01';
 
 function shopDomain() {
@@ -28,7 +34,7 @@ function shopDomain() {
 }
 
 async function gql(query, variables) {
-  const token = process.env.SHOPIFY_ADMIN_TOKEN;
+  const token = await getShopifyAdminToken();
   const r = await fetch(`https://${shopDomain()}/admin/api/${API_VERSION}/graphql.json`, {
     method: 'POST',
     headers: { 'X-Shopify-Access-Token': token, 'Content-Type': 'application/json' },
@@ -43,7 +49,7 @@ async function gql(query, variables) {
 // A Shopify order is fulfilled through its fulfillment ORDERS, not directly.
 // Only OPEN / IN_PROGRESS ones can be actioned; anything else is already done.
 export async function fulfillShopifyOrder({ shopifyOrderId, notifyCustomer = null } = {}) {
-  const token = process.env.SHOPIFY_ADMIN_TOKEN;
+  const token = await getShopifyAdminToken();
   if (!token) return { ok: false, skipped: true, reason: 'no_admin_token' };
   if (!shopifyOrderId) return { ok: false, skipped: true, reason: 'no_order_id' };
 
