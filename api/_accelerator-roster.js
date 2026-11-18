@@ -10,15 +10,16 @@
 // Chuck is Priscilla's +1 and the one man in the room - never address the
 // group as "ladies" in anything that reaches him.
 //
+// REMOVED 2026-11-18 (Joel: "remove and delete anyone that isn't in the
+// program"): Stella (withdrawn 10-28, refund demand declined 11-15), Rahab
+// (left 10-01, refunded), Shirley (paid $200 of $1,997, never picked a plan)
+// and Yvonne (paid a $200 deposit, asked to pause 10-25). Do not re-add any of
+// them without Joel's word. All four are in the KV set bwbp:neversend, which
+// is what keeps them out of every bulk send now that their rows are gone.
+//
 // To change the roster, edit this file. Nothing reads it from KV.
 export const ACCELERATOR_ROSTER = [
-  // Stella REMOVED 2026-10-28 (Joel): 'remove rahab from all coorespondance
-  // and also stella'. She is in bwbp:neversend + Resend suppressions too; the
-  // row stays and carries `withdrawn` so the intent is readable here and not
-  // only in KV, exactly as Rahab's row does.
-  { first: 'Stella', email: 'stellapreowei38@gmail.com', note: 'international (Nigeria)', withdrawn: '2026-10-28' },
   { first: 'Balinda', email: 'bwvhoney300@yahoo.com' },
-  { first: 'Shirley', email: 'shirleyarow@gmail.com', note: 'on dialysis' },
   { first: 'Luvenia', email: 'luvenia.truss@aol.com' },
   { first: 'Janie', email: 'kyquiltergirl@icloud.com' },
   { first: 'Deborah', email: 'debdcon@gmail.com', note: 'Zoom-chat trouble' },
@@ -28,10 +29,6 @@ export const ACCELERATOR_ROSTER = [
   { first: 'Priscilla', email: 'priscilla.harlins@gmail.com' },
   { first: 'Chuck', email: 'chuckharlins@gmail.com', note: "Priscilla's +1" },
   { first: 'Sandra', email: 'sandravwilliams2013@gmail.com' },
-  // Rahab LEFT the program 2026-10-01 (Joel). Her 10-01 payment of $1,295 was
-  // refunded in full and her plan canceled. The row stays so she keeps being
-  // excluded from every bulk send; `withdrawn` is what stops the cohort mail.
-  { first: 'Rahab', email: 'sullivanrahab@yahoo.com', withdrawn: '2026-10-01' },
   // Added 2026-10-21: joined on the $7,500 tier at $350/mo, Accelerator
   // intake submitted 2026-10-20. She was missing from this file, so the
   // 10-21 replay send would have skipped her.
@@ -41,7 +38,6 @@ export const ACCELERATOR_ROSTER = [
   // accelerator-reminder.js reads this file, so she has to be here for
   // that promise to hold.
   { first: 'Aurelia', email: 'smit842@cs.com', note: 'Life Change Activated, joined 2026-10-22' },
-  { first: 'Yvonne', email: 'yvonnewint12@gmail.com', note: 'Sprint, joined 2026-09-30; card name reads Antonio bromfield' },
   // Added 2026-10-28 (Joel). Six Life Change Activated buyers who paid on
   // 10-26/10-27 and have open plans in the portal, but were never put in this
   // file. They got the 10-28 class link only because it was sent by hand. The
