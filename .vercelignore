@@ -14,3 +14,9 @@
 # from the main checkout uploaded one (about 800 extra files). The build never
 # reads them, and .gitignore already skips them.
 /.claude/worktrees/
+
+# 2026-11-18: tmp/ holds one-off scripts and their output, including files with
+# client names, addresses and emails (shipping sheets, order exports). The site
+# does not serve it and the build never reads it, but the CLI copied it to
+# Vercel with every deploy. .gitignore already skips it.
+/tmp/

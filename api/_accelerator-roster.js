@@ -7,8 +7,8 @@
 // Wednesday's Zoom link got missed entirely.
 //
 // Beverly Brewster was REMOVED 2026-09-16 (Joel): never paid. Do not re-add.
-// Chuck is Priscilla's +1 and the one man in the room - never address the
-// group as "ladies" in anything that reaches him.
+// Chuck (Priscilla's +1) and Jason (Amanda's +1, added 2026-11-18) are men -
+// never address the group as "ladies" in anything that reaches them.
 //
 // REMOVED 2026-11-18 (Joel: "remove and delete anyone that isn't in the
 // program"): Stella (withdrawn 10-28, refund demand declined 11-15), Rahab
@@ -58,4 +58,10 @@ export const ACCELERATOR_ROSTER = [
   // Added 2026-11-09 (Joel). Chandra Sawyer's free plus one (Two For One, paid in
   // full 2026-10-24). Named on Chandra's intake; welcome email sent 2026-11-09.
   { first: 'Youlander', email: 'youlander@hotmail.com', note: "Chandra Sawyer's plus one, welcomed 2026-11-09" },
+  // Added 2026-11-18 (Joel: "add jason"). Amanda Phillips's free plus one, her
+  // husband (Two For One; Amanda paid in full 2026-10-27). Assessment
+  // 2026-11-01, welcomed 2026-11-10. Joel reviews any group email that gives
+  // health instructions (a cleanse, a fast, salt, water, herbs) before it
+  // reaches him.
+  { first: 'Jason', email: 'j.juniverse4@gmail.com', note: "Amanda Phillips' plus one (husband); assessment 2026-11-01; welcomed 2026-11-10" },
 ];
