@@ -22,6 +22,11 @@
 // api/resend-bounce.js (spam complaints), scripts/purge-everywhere.mjs.
 // Add a new store that holds addresses? Add it HERE, nowhere else.
 
+/** The lists minoritypossible-site/api/waitlist.js accepts (its LISTS object).
+ *  Keys: set waitlist:<list>, record waitlist:<list>:<email>, first-seen
+ *  waitlist:<list>:first:<email>. A new list there goes here the same day. */
+export const MP_WAITLISTS = ['coach', 'money-in-message', 'cmlc', 'cuff', 'cuff-lead'];
+
 /** Sets whose members are bare email addresses. */
 export const MARKETING_SETS = [
   'cleanse:leads',
@@ -29,6 +34,13 @@ export const MARKETING_SETS = [
   'waitlist:masterclass',
   'prep:leads',
   'waitlist:app:members',
+  // 2026-11-19: minoritypossible.com "email me when a new episode comes out" list
+  // (written by minoritypossible-site/api/episodes.js, mailed by api/mp-episode-notify.js).
+  'mp:episodes:subs',
+  // 2026-11-19 (Joel: "Yes, same deploy"): the closed-offer waitlists written by
+  // minoritypossible-site/api/waitlist.js were never in here, so an opt-out left
+  // the person on them.
+  ...MP_WAITLISTS.map((l) => `waitlist:${l}`),
 ];
 
 /** Per-person keys that exist only to market to someone. */
@@ -41,6 +53,8 @@ export const marketingKeys = (e) => [
   `prep:sent:${e}`,
   `waitlist:app:${e}`,
   `tea:reviewask:${e}`,
+  `mp:episodes:sub:${e}`,
+  ...MP_WAITLISTS.flatMap((l) => [`waitlist:${l}:${e}`, `waitlist:${l}:first:${e}`]),
 ];
 
 /** The subscriber records, plus the cut-off twins an old token bug created

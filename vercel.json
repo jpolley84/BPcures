@@ -202,6 +202,7 @@
     {
       "schedule": "30 15 * * *",
       "path": "/api/tea-review-request-cron"
-    }
+    },
+    { "path": "/api/mp-episode-notify?cron=1", "schedule": "10 0,3 * * 1" }
   ]
 }
