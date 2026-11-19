@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/game/",
+      "destination": "https://road-trip-settlers.vercel.app/game/index.html"
+    },
+    {
+      "source": "/game/:path+",
+      "destination": "https://road-trip-settlers.vercel.app/game/:path+"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/$1"
     },
@@ -52,6 +60,11 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/game",
+      "destination": "/game/",
+      "permanent": false
+    },
     {
       "source": "/vip",
       "has": [
