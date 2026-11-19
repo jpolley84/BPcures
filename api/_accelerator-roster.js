@@ -64,4 +64,8 @@ export const ACCELERATOR_ROSTER = [
   // health instructions (a cleanse, a fast, salt, water, herbs) before it
   // reaches him.
   { first: 'Jason', email: 'j.juniverse4@gmail.com', note: "Amanda Phillips' plus one (husband); assessment 2026-11-01; welcomed 2026-11-10" },
+  // Added 2026-11-18 (Joel: "Add her"). Renea Wiley's free plus one, her best
+  // friend (Two For One; Renea paid in full). Named 2026-11-18 after Renea's
+  // 1:1; welcome email sent 2026-11-18. No assessment yet.
+  { first: 'Lorraine', email: 'lmcknight@brighterhope.info', note: "Renea Wiley's plus one (best friend); welcomed 2026-11-18" },
 ];
