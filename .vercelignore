@@ -20,3 +20,8 @@
 # does not serve it and the build never reads it, but the CLI copied it to
 # Vercel with every deploy. .gitignore already skips it.
 /tmp/
+
+# 2026-11-19: memory/ holds broadcast send lists with customer email
+# addresses (for example memory/broadcasts/tea-reorder-2026-11-19.json, 118
+# addresses). No api/ or src/ file reads memory/, so the build does not need it.
+/memory/
