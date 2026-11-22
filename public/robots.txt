@@ -6,5 +6,6 @@ Disallow: /ops
 Disallow: /intake/
 Disallow: /api/
 Disallow: /downloads/
+Disallow: /pipeline
 
 Sitemap: https://bpquiz.com/sitemap.xml
