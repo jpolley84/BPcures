@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#13384f" name="theme-color"/><title>Change My Life Challenge — The 5-Day Blood Pressure Challenge</title><meta content="Give Us 5 Days. Start Taking Back Control of Your Blood Pressure." name="description"/><style>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#13384f" name="theme-color"/><title>Change My Life Challenge: The 5-Day Blood Pressure Challenge with Joel Polley, RN</title><meta content="Join the waitlist for the next 5-Day Blood Pressure Challenge, live on Zoom with Joel Polley, RN. For men and women ready to invest in their health." name="description"/><style>
 :root{--ink:#162c3c;--navy:#13384f;--navydeep:#0f3048;--sky:#eaf3f9;--blush:#f9eced;--gold:#bc9356;--goldpale:#f7eedf;--line:#dae5ed;--muted:#4e6373;--paper:#fff;--shell:#f7fafc}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:74px}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:18px;line-height:1.76;-webkit-font-smoothing:antialiased}a{color:inherit}h1,h2,h3,p,ul,blockquote{overflow-wrap:break-word}h1,h2,h3{letter-spacing:-.025em}h1,h2{font-family:'Georgia',serif;font-weight:500;line-height:1.12}h1{font-size:clamp(2.65rem,5.2vw,5.35rem);margin:0 0 26px}h2{font-size:clamp(2rem,4vw,3.8rem);margin:0 0 23px}p{margin:0 0 18px}strong{font-weight:750}em{font-style:italic}ul{padding-left:24px;margin:10px 0 25px}li{padding-left:5px;margin:9px 0}hr{display:none}
 .container{max-width:1130px;padding:0 28px;margin:auto}.sitebar{padding:19px 28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative;background:white}.wordmark{font-weight:800;letter-spacing:.13em;font-size:12px;color:var(--navy);text-decoration:none}.barlink{text-decoration:none;font-weight:800;letter-spacing:.025em;font-size:13px;background:var(--navy);color:white;padding:12px 20px;border-radius:4px;white-space:nowrap}.section{padding:88px 0;position:relative}.section-alt{background:var(--sky)}.section-number{display:block;font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--gold);margin:0 0 18px}.section h1:not(.hero h1){font-size:clamp(2rem,4.3vw,3.6rem)}.section h2{font-size:clamp(1.7rem,3.4vw,2.9rem);color:var(--navy);margin-top:26px}.section .container>p,.section .container>ul{max-width:900px}.section .container>p:has(>strong):not(.cta-wrap):not(.image-note):not(.problem-label):not(.day-label):not(.method-label):not(.takeaway-label):not(.ticket-label):not(.feature-label):not(.compare-label){margin-top:27px}.section h1+ p{font-size:1.14rem}.section h2 + p{font-size:1.06rem}
@@ -295,37 +295,62 @@ body{background:#fff;color:#18394d}
 .cmp-msg{text-align:center;color:#ffd7d7!important;min-height:1px;margin:14px 0 0!important}
 .cmp-foot{text-align:center;font-size:13px!important;color:#cfe0ea!important;margin:12px 0 0!important}
 @media(max-width:760px){.compare{grid-template-columns:1fr;gap:26px}.cmp-card.vip{order:-1}}
-</style></head><body><div id="close-bar" style="position:sticky;top:0;z-index:60;background:#183f5a;color:#fff;text-align:center;padding:11px 16px;font:800 14px/1.4 Inter,Arial,sans-serif;letter-spacing:.02em">The October challenge is underway and doors are closed · <a href="#secure-order" style="color:#fff;text-decoration:underline">Join the waitlist for the next one</a></div><header class="sitebar"><a class="wordmark" href="#section-1">CHANGE MY LIFE CHALLENGE</a><a class="barlink" href="#secure-order">The 5-Day Blood Pressure Challenge</a></header><main><section class="hero section section-1" data-section-name="THE PROMISE" id="section-1"><div class="container"><span aria-hidden="true" class="section-number">01</span><p><strong>FOR THE WOMAN OVER 40 WHO'S HAD ENOUGH.</strong></p>
+
+/* 2026-11-23 BP-only rebuild: Joel's photo fades into the hero. */
+.hero{position:relative;overflow:hidden;text-align:left;padding:70px 0 0;background:#f7f7f7}
+.hero .container{position:relative;z-index:2}
+.hero-photo{position:absolute;top:0;right:0;bottom:0;width:50%;margin:0;z-index:1;pointer-events:none}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 0;-webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.55) 22%,#000 48%);mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.55) 22%,#000 48%)}
+.hero-copy{max-width:640px;padding-bottom:84px}
+.hero .hero-copy p{margin-left:0;margin-right:0;max-width:none}
+.hero .hero-copy .kicker{font-size:12px;letter-spacing:.18em;font-weight:850;color:var(--gold);margin-bottom:22px;line-height:1.5}
+.hero .hero-copy h1{margin:0 0 24px;max-width:none;font-size:clamp(2.3rem,4.4vw,4.2rem);text-align:left}
+.hero .hero-copy .promise{font-family:Georgia,serif;font-size:clamp(1.35rem,2.1vw,1.85rem);line-height:1.3;color:var(--navydeep);font-weight:700;border-left:4px solid var(--gold);padding:4px 0 4px 18px;margin:0 0 8px}
+.hero .hero-copy .promise-fine{font-size:12.5px;line-height:1.5;color:var(--muted);margin:0 0 22px 22px;letter-spacing:0}
+.hero .hero-copy .lead{font-size:1.12rem;line-height:1.65;color:var(--ink);margin:0 0 14px}
+.hero .hero-copy .zoom-hero-note{font-size:1rem;color:var(--navy);margin:0 0 6px}
+.hero .hero-copy .cta-wrap{margin:26px 0 14px!important}
+.hero .hero-copy .hero-meta{font-size:13px;color:var(--muted);letter-spacing:.03em}
+.footer .fine{display:block;margin-top:10px;font-size:12px;opacity:.8;font-weight:400;letter-spacing:0}
+@media(max-width:820px){
+.hero{padding:14px 0 0;display:flex;flex-direction:column}
+.hero-photo{position:relative;width:100%;height:330px;order:-1}
+.hero-photo img{object-position:50% 8%;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
+.hero .container{margin-top:-34px}
+.hero-copy{padding-bottom:56px}
+}
+</style></head><body><div id="close-bar" style="position:sticky;top:0;z-index:60;background:#183f5a;color:#fff;text-align:center;padding:11px 16px;font:800 14px/1.4 Inter,Arial,sans-serif;letter-spacing:.02em">Doors are closed right now ·<a href="#secure-order" style="color:#fff;text-decoration:underline">Join the waitlist for the next one</a></div><header class="sitebar"><a class="wordmark" href="#section-1">CHANGE MY LIFE CHALLENGE</a><a class="barlink" href="#secure-order">The 5-Day Blood Pressure Challenge</a></header><main><section class="hero section section-1" data-section-name="THE PROMISE" id="section-1"><figure class="hero-photo"><picture><source srcset="/joel-2026-10.webp" type="image/webp"/><img alt="Joel Polley, RN, smiling in navy scrubs with a stethoscope" decoding="async" fetchpriority="high" height="1200" src="/joel-2026-10.jpg" width="960"/></picture></figure><div class="container"><div class="hero-copy">
+<p class="kicker"><strong>FOR MEN AND WOMEN READY TO INVEST IN THEIR HEALTH.</strong></p>
 <h1>Give Us 5 Days. Start Taking Back Control of Your Blood Pressure.</h1>
-<p>Discover what may be keeping your numbers high, start making changes that matter, and walk away with your own <strong>simple, step-by-step 90-day action plan</strong> so you can walk into your future with purpose instead of fear.</p>
-<p>Health Is Power. Take Back Your Future.</p>
-<p>Join registered nurses Annie Chitate and Joel Polley for five powerful days of LIVE coaching and quick-win action.</p>
+<p class="promise">We help your doctor get you off blood pressure medications safely and permanently.</p>
+<p class="promise-fine">Results vary. Education only, not medical advice. Never stop or change a medicine without your doctor.</p>
+<p class="lead">Find out what may be keeping your numbers high. Start making changes that matter. Leave with your own <strong>simple, step-by-step 90-day action plan</strong>, so you can face your future with purpose instead of fear.</p>
+<p class="lead">Join Joel Polley, RN, for five days of LIVE coaching and quick-win action.</p>
 <p class="zoom-hero-note"><strong>5 Days of LIVE Coaching on Zoom</strong> · Replays available through the following Monday</p><p class="cta-wrap"><a class="cta" href="#secure-order">JOIN THE WAITLIST FOR THE NEXT CHALLENGE</a></p>
-<p><em>Next challenge: dates coming soon · Two registered nurses · Your personal 90-day action plan</em></p>
-<hr/>
-</div></section><section class="section section-7" data-section-name="EARLY PROOF" id="section-7"><div class="container"><span aria-hidden="true" class="section-number">FROM WOMEN WHO HAVE BEEN IN THE ROOM</span><h1>Women Are Already Making Changes.</h1>
-<!-- [THREE ORIGINAL FIVE-GOLD-STAR TESTIMONIAL CARDS — QUOTES PRESERVED VERBATIM] --><div class="quote-grid"><article class="quote-card"><div aria-label="Five stars" class="stars">★★★★★</div><blockquote>"My blood pressure is back to normal: 124/80. Reduced salt, started little exercises."</blockquote><div class="attribution">— BraveWorks community member</div></article><article class="quote-card"><div aria-label="Five stars" class="stars">★★★★★</div><blockquote>"From my 20s to now being 67yo, being on 3 blood pressure meds, you have been the only person that has ever made any impact in my BP journey."</blockquote><div class="attribution">— Drago, 67</div></article></div><p><em>Individual experiences vary. These testimonials reflect the speakers' own experiences, not promised five-day outcomes.</em></p>
-</div></section><aside aria-label="Five-day challenge details" class="event-facts"><div class="container"><div class="fact"><span>WHAT</span><strong>5 Days of LIVE Blood Pressure Coaching</strong></div><div class="fact"><span>WHEN</span><strong>Mon, Oct 19 – Fri, Oct 23</strong><small>7:00 PM Eastern (6:00 PM Central)</small></div><div class="fact"><span>WHERE</span><strong>On Zoom, with Annie &amp; Joel</strong></div><div class="fact"><span>IF YOU MISS A DAY</span><strong>Replays available through the following Monday</strong></div></div></aside><section class="section section-2" data-section-name="IDENTITY: THIS IS FOR THE WOMAN WHO..." id="section-2"><div class="container"><span aria-hidden="true" class="section-number">02</span><h1>You've Worked Too Hard to Build Your Life to Let Your Health Keep You From Enjoying It.</h1>
-<p>Maybe you're an entrepreneur, coach, business owner, or professional who's still building something important.</p>
-<p>Maybe you've spent decades raising a family, leading others, or caring for everyone around you.</p>
+<p class="hero-meta"><em>Next challenge: dates coming soon · Taught by a registered nurse · Your personal 90-day action plan</em></p>
+</div></div></section><section class="section section-7" data-section-name="EARLY PROOF" id="section-7"><div class="container"><span aria-hidden="true" class="section-number">FROM PEOPLE WHO HAVE BEEN IN THE ROOM</span><h1>People Are Already Making Changes.</h1>
+<!-- [THREE ORIGINAL FIVE-GOLD-STAR TESTIMONIAL CARDS — QUOTES PRESERVED VERBATIM] --><div class="quote-grid"><article class="quote-card"><div aria-label="Five stars" class="stars">★★★★★</div><blockquote>"My blood pressure is back to normal: 124/80. Reduced salt, started little exercises."</blockquote><div class="attribution">BraveWorks community member</div></article><article class="quote-card"><div aria-label="Five stars" class="stars">★★★★★</div><blockquote>"From my 20s to now being 67yo, being on 3 blood pressure meds, you have been the only person that has ever made any impact in my BP journey."</blockquote><div class="attribution">Drago, 67</div></article></div><p><em>Individual experiences vary. These testimonials reflect the speakers' own experiences, not promised five-day outcomes.</em></p>
+</div></section><aside aria-label="Five-day challenge details" class="event-facts"><div class="container"><div class="fact"><span>WHAT</span><strong>5 Days of LIVE Blood Pressure Coaching</strong></div><div class="fact"><span>WHEN</span><strong>Next dates coming soon</strong><small>Join the waitlist and you hear first</small></div><div class="fact"><span>WHERE</span><strong>On Zoom, with Joel Polley, RN</strong></div><div class="fact"><span>IF YOU MISS A DAY</span><strong>Replays available through the following Monday</strong></div></div></aside><section class="section section-2" data-section-name="IDENTITY: THIS IS FOR THE WOMAN WHO..." id="section-2"><div class="container"><span aria-hidden="true" class="section-number">02</span><h1>You've Worked Too Hard to Build Your Life to Let Your Health Keep You From Enjoying It.</h1>
+<p>Maybe you own a business, lead a team, or work a job that still needs you.</p>
+<p>Maybe you have spent decades raising a family and caring for everyone around you.</p>
 <p>Or maybe you're finally approaching retirement, the years you've worked so hard to enjoy.</p>
 <p>You have places to go. People to love. Things to build. A purpose to fulfill. A legacy to leave behind.</p>
 <p>But your health is keeping you up at night... wondering... what if...</p>
-<p>Your numbers are rising. Maybe you're already taking blood pressure medication and still want to understand why. Your energy isn't what it used to be. Your moods are not great.</p>
+<p>Your numbers are rising. Maybe you already take blood pressure medication and still want to know why. Your energy is not what it was.</p>
 <p>And yet people still need you around.</p>
 <p><strong>If any of these describe you, please keep reading.</strong></p>
 <p>Because what we're about to share could change the way you approach your blood pressure and overall health so you can protect the future you've worked so hard for.</p>
 <hr/>
 </div></section><section class="section section-3 section-alt" data-section-name="THE COST OF DOING NOTHING" id="section-3"><div class="container"><span aria-hidden="true" class="section-number">03</span><h1>You've Seen This Story Before. But It Doesn't Have to Become Yours.</h1>
-<p>You've seen what high blood pressure, diabetes, heart disease, and declining health have done to people you love.</p>
+<p>You have seen what high blood pressure and poor health have done to people you love.</p>
 <p>Maybe it was your mother. Your father. Your sister. A close friend.</p>
-<p>You've seen the statistics from the CDC. 48% of adults in America have high blood pressure. Heart disease kills more women than all the cancers combined!</p>
+<p>You have seen the numbers from the CDC. 48% of adults in America have high blood pressure.</p>
 <p>You've watched someone go from living independently to planning life around appointments, medications, and what their body can no longer do.</p>
 <p>And when your own numbers started changing, perhaps a little voice asked:</p>
 <p><strong>"Is this how it starts for me?"</strong></p>
 <p>Here's the truth.</p>
 <p>You can't change everything you've inherited.</p>
-<p>But you can take charge of your health and step into a new future full of freedom, greater success and a legacy you will be proud of.</p>
+<p>But you can take charge of your health and step into a future with more freedom and a legacy you will be proud of.</p>
 <p>Another year of putting yourself last. Another year of trying random things comes at a cost.</p>
 <p><strong>DO THE RIGHT THINGS IN THE RIGHT ORDER.</strong></p>
 <p>You're here on this page because you believe that YOU are worth fighting for.</p>
@@ -343,7 +368,7 @@ body{background:#fff;color:#18394d}
 <hr/>
 </div></section><section class="section section-5" data-section-name="THE THREE WAYS PEOPLE ADDRESS BLOOD PRESSURE" id="section-5"><div class="container"><span aria-hidden="true" class="section-number">05</span><h1>The Three Ways to Address Blood Pressure</h1>
 <p class="subheading">(And the One That ACTUALLY Works...)</p>
-<div class="methods"><article class="method-card"><p class="method-label"><strong>METHOD ONE — MEDICATIONS &amp; PILLS</strong></p>
+<div class="methods"><article class="method-card"><p class="method-label"><strong>METHOD ONE: MEDICATIONS &amp; PILLS</strong></p>
 <p>You go to the doctor. You leave with a prescription.</p>
 <p>Maybe it's one more medication. Maybe the dose increases.</p>
 <p><strong>Medications have their place.</strong> They are your crisis support. But...</p>
@@ -352,7 +377,7 @@ body{background:#fff;color:#18394d}
 <p>You are still afraid. Your health is not improving.</p>
 <p>And you certainly don't want to stop taking something important without having a better plan.</p>
 <p>So you start looking for another way.</p>
-</article><article class="method-card"><p class="method-label"><strong>METHOD TWO — SUPPLEMENTS, HERBS &amp; DIETS</strong></p>
+</article><article class="method-card"><p class="method-label"><strong>METHOD TWO: SUPPLEMENTS, HERBS &amp; DIETS</strong></p>
 <p>This is where many people graduate after becoming frustrated with medications alone.</p>
 <p>You discover herbs. Teas. Supplements. Natural approaches. New diets.</p>
 <p>And yes, lifestyle changes can make a meaningful difference.</p>
@@ -360,12 +385,12 @@ body{background:#fff;color:#18394d}
 <p class="problem-label"><strong>THE PROBLEM</strong></p>
 <p>You get a cabinet full of supplements. Some stop working after some time.</p>
 <p>Another herb. A new bottle. Another diet. Another "guru" telling you what to try.</p>
-<p>Before long, you've spent more money, collected more information, and are still sick!</p>
+<p>Before long, you've spent more money, collected more information, and are still sick.</p>
 <p><strong>What if you don't need another thing to try?</strong></p>
-</article><article class="method-card"><p class="method-label"><strong>METHOD THREE — FIX IT FROM THE INSIDE OUT</strong></p>
+</article><article class="method-card"><p class="method-label"><strong>METHOD THREE: FIX IT FROM THE INSIDE OUT</strong></p>
 <h1>This Is the Game Changer.</h1>
 <p>Instead of chasing every symptom or trying every new recommendation, you begin listening to what your symptoms are saying.</p>
-<p>Your blood pressure. Your blood sugar. Your sleep. Your stress. Your hormone chaos.</p>
+<p>Your blood pressure. Your sugar. Your salt. Your sleep. Your stress.</p>
 <p>You begin discovering what may be driving your numbers up and which changes deserve your attention first.</p>
 <p>Because when you know what to focus on, you can start making lasting changes.</p>
 <p><strong>But there's one problem.</strong></p>
@@ -400,7 +425,7 @@ body{background:#fff;color:#18394d}
 <p><strong>Five days to start changing your future with lasting results.</strong></p>
 <p>And the best part?</p>
 <p>You don't have to figure it all out alone.</p>
-<p>Join Annie and Joel for the week that changes everything.</p>
+<p>Join Joel for the week that changes everything.</p>
 <p class="cta-wrap"><a class="cta" href="#secure-order">JOIN THE WAITLIST FOR THE NEXT CHALLENGE</a></p>
 <hr/>
 </div></section><section class="section section-9 section-alt" data-section-name="THE THREE BIG THINGS YOU'LL TAKE AWAY" id="section-9"><div class="container"><span aria-hidden="true" class="section-number">09</span><h1>What You'll Walk Away With After Five Days</h1>
@@ -413,25 +438,24 @@ body{background:#fff;color:#18394d}
 </article></div><p><strong>This is your 90-Day Personal Life Change Map™.</strong></p>
 <hr/>
 </div></section><section class="section section-10" data-section-name="THE FIVE DAYS" id="section-10"><div class="container"><span aria-hidden="true" class="section-number">10</span><h1>HERE'S WHAT WE WILL COVER IN THE FIVE DAYS OF LIVE COACHING</h1>
-<div class="days"><article class="day-card"><p class="day-label"><strong>DAY 1 — LOWER YOUR NUMBERS NATURALLY</strong></p>
+<div class="days"><article class="day-card"><p class="day-label"><strong>DAY 1: LOWER YOUR NUMBERS NATURALLY</strong></p>
 <p>What if the most important thing about your blood pressure isn't just the reading on the cuff?</p>
-</article><article class="day-card"><p class="day-label"><strong>DAY 2 — YOUR BODY IS TALKING</strong></p>
+</article><article class="day-card"><p class="day-label"><strong>DAY 2: YOUR BODY IS TALKING</strong></p>
 <p>Start discovering the patterns you may have been overlooking and why they matter.</p>
-</article><article class="day-card"><p class="day-label"><strong>DAY 3 — BRING SEXY BACK</strong></p>
-<p>Because you don't just want better numbers. You want your energy, confidence, your glow and sexiness back.</p>
-</article><article class="day-card"><p class="day-label"><strong>DAY 4 — STOP FIXING THE WRONG THINGS</strong></p>
+</article><article class="day-card"><p class="day-label"><strong>DAY 3: STRESS, SUGAR, AND SODIUM</strong></p>
+<p>Learn the three big pressures behind your numbers, and which one is pushing hardest on you.</p>
+</article><article class="day-card"><p class="day-label"><strong>DAY 4: STOP FIXING THE WRONG THINGS</strong></p>
 <p>Discover why trying more isn't always the answer and how to identify what deserves your attention first.</p>
-</article><article class="day-card"><p class="day-label"><strong>DAY 5 — TAKE BACK YOUR FUTURE</strong></p>
+</article><article class="day-card"><p class="day-label"><strong>DAY 5: TAKE BACK YOUR FUTURE</strong></p>
 <p>Bring everything together into your own step-by-step 90-day action plan.</p>
 </article></div><p><strong>By the end of our five days together, you won't just know more random Google stuff. You'll have begun making changes and you'll have a sustainable action plan for what to do next.</strong></p>
 <hr/>
 </div></section><section class="section section-11" data-section-name="MORE PROOF + AUTHORITY" id="section-11"><div class="container"><span aria-hidden="true" class="section-number">11</span><h1>Don't Just Take Our Word for It.</h1>
-<p>Listen to what women were saying during our previous challenges.</p>
-<div aria-label="Another original challenge testimonial" class="quote-grid quote-grid--later"><article class="quote-card"><div aria-label="Five stars" class="stars">★★★★★</div><blockquote>"Changed my life for good."</blockquote><div class="attribution">— Live challenge participant</div></article></div>
-<h2>Two Nurses On A Mission To Empower Your Health</h2>
-<p>Annie helps women understand the changes they feel.</p>
-<p>Joel helps them understand the numbers that can shape their future.</p>
-<p>Together, they help women re-ignite their confidence and glow from the inside out.</p>
+<p>Listen to what people said during our previous challenges.</p>
+<div aria-label="Another original challenge testimonial" class="quote-grid quote-grid--later"><article class="quote-card"><div aria-label="Five stars" class="stars">★★★★★</div><blockquote>"Changed my life for good."</blockquote><div class="attribution">Live challenge participant</div></article></div>
+<h2>A Nurse On A Mission To Help You Understand Your Numbers</h2>
+<p>Joel Polley, RN, spent about 20 years as a registered nurse, with time in intensive care and the ER.</p>
+<p>He helps people understand the numbers that can shape their future, and work with their doctor on a safe plan.</p>
 <p>Because your health is worth prioritizing.</p>
 <hr/>
 </div></section><section class="section section-12" data-section-name="PICTURE THE DIFFERENCE" id="section-12"><div class="container"><span aria-hidden="true" class="section-number">12</span><h1>Imagine What Your Health Could Look Like</h1>
@@ -473,7 +497,7 @@ body{background:#fff;color:#18394d}
 <p>And the Change My Life Challenge is where we hand it to you.</p>
 <hr/>
 </div></section><section class="section section-14" data-section-name="WHAT YOU'RE GETTING" id="section-14"><div class="container"><span aria-hidden="true" class="section-number">14</span><h1>Here's Everything Included in Your 5-Day Blood Pressure Challenge</h1>
-<div class="features"><article class="feature-card"><p class="feature-label"><strong>Five Days of LIVE Coaching and Action With Two Registered Nurses</strong></p>
+<div class="features"><article class="feature-card"><p class="feature-label"><strong>Five Days of LIVE Coaching and Action With Joel Polley, RN</strong></p>
 <p>Learn how to understand your numbers, ask better questions, and begin making changes that matter.</p>
 </article><article class="feature-card"><p class="feature-label"><strong>The Blood Pressure Triangle™ Framework</strong></p>
 <p>Our approach to identifying your Big Domino and understanding where to focus.</p>
@@ -482,11 +506,11 @@ body{background:#fff;color:#18394d}
 </article><article class="feature-card"><p class="feature-label"><strong>Your 90-Day Personal Life Change Map™</strong></p>
 <p>Your own simple, step-by-step action plan to guide your next 30, 60, and 90 days.</p>
 </article><article class="feature-card"><p class="feature-label"><strong>Live Group Q&amp;A and Challenge Community</strong></p>
-<p>Ask questions, learn from others, and take the journey alongside women who are ready to make changes too.</p>
+<p>Ask questions, learn from others, and take the journey alongside people who are ready to make changes too.</p>
 </article></div><div class="coaching-value" id="coaching-value">
 <div class="overline">WHAT YOUR COACHING TIME IS WORTH</div>
-<h2>Five Days With Two Registered Nurses. A 90-Day Plan You Can Take Home.</h2>
-<div class="value-line"><div><strong>Five LIVE Zoom coaching sessions with Joel &amp; Annie</strong><span>5 one-hour sessions × your regular $250/hour coaching rate</span></div><b>$1,250</b></div>
+<h2>Five Days With a Registered Nurse. A 90-Day Plan You Can Take Home.</h2>
+<div class="value-line"><div><strong>Five LIVE Zoom coaching sessions with Joel</strong><span>5 one-hour sessions × your regular $250/hour coaching rate</span></div><b>$1,250</b></div>
 <div class="value-line"><div><strong>Blood Pressure Triangle™ and health snapshot</strong><span>Included in your five days</span></div><b>Included</b></div>
 <div class="value-line"><div><strong>Daily action guides + your 90-Day Personal Life Change Map™</strong><span>Your simple, step-by-step 90-day action plan</span></div><b>Included</b></div>
 <div class="value-line"><div><strong>Live group Q&amp;A, community, and replays through Monday</strong><span>Support while you're getting started</span></div><b>Included</b></div>
@@ -502,7 +526,7 @@ body{background:#fff;color:#18394d}
 <p><strong>Your investment to get started?</strong></p>
 <h1>Just $97.</h1>
 <p>One payment.</p>
-<p><strong>This challenge is designed for women who are ready to step into a new future of freedom, joy and thriving health</strong></p>
+<p><strong>This challenge is for men and women who are ready to invest in their health and step into a future of freedom and joy.</strong></p>
 <p>If that sounds like you, we would love to have you in the room.</p>
 <p class="cta-wrap"><a class="cta" href="#secure-order">JOIN THE WAITLIST FOR THE NEXT CHALLENGE</a></p>
 <hr/>
@@ -512,7 +536,7 @@ body{background:#fff;color:#18394d}
 <details><summary>What if I'm in my 60s or 70s? Is it too late?</summary><p>It's not too late to begin making meaningful changes. Whether you're 45 or 75, we'll help you start where you are and work toward the future you still want.</p></details>
 <details><summary>What if I don't have time to attend every day?</summary><p>You'll join us LIVE on Zoom for five days. Replays are available through the following Monday to catch up. The VIP refund guarantee has separate live-attendance requirements; see its terms.</p></details>
 <details><summary>Can I follow my 90-day plan on my own?</summary><p>Yes. The plan you build is yours to use. If you want more coaching, community and accountability afterward, we'll explain the optional 90-day guided experience during the challenge.</p></details>
-<details><summary>Why choose VIP instead of General Admission?</summary><p>General includes the full five-day challenge. VIP includes everything in General, plus one additional coaching hour each day with Joel or Annie, instant bonus content, the Skin and Hair Challenge, and the full-price VIP-only guarantee.</p></details>
+<details><summary>Why choose VIP instead of General Admission?</summary><p>General includes the full five-day challenge. VIP includes everything in General, plus one additional coaching hour each day with Joel, instant bonus content, and the full-price VIP-only guarantee.</p></details>
 </div></div></section><section class="final section section-17" data-section-name="FINAL DECISION" id="section-17"><div class="container"><span aria-hidden="true" class="section-number">17</span><h1>You Know Something Has to Change.</h1>
 <p>You don't need to solve every health problem in five days.</p>
 <p>And you don't need 76 more things to do.</p>
@@ -521,13 +545,13 @@ body{background:#fff;color:#18394d}
 <p>To make changes that matter.</p>
 <p>And to have a clear plan to keep going.</p>
 <p><strong>Give us five days.</strong></p>
-<p>We'll help you start taking back control of your blood pressure and build your own step-by-step plan for the next 90.</p>
+<p>I will help you start taking back control of your blood pressure and build your own step-by-step plan for the next 90.</p>
 <p>Because you've spent enough time putting your health on pause.</p>
 <p>You still have a life to live. It's waiting on you.</p>
-<h1>Become the Woman Others Quietly Envy</h1>
+<h1>Become the Person Others Quietly Envy</h1>
 <p class="cta-wrap"><a class="cta" href="#secure-order">JOIN THE WAITLIST FOR THE NEXT CHALLENGE</a></p>
 <div id="secure-order" class="compare-wrap">
-<p class="compare-kicker">DOORS ARE CLOSED FOR OCTOBER</p>
+<p class="compare-kicker">DOORS ARE CLOSED RIGHT NOW</p>
 <h2 class="compare-title">Join the waitlist for the next challenge.</h2>
 <div id="waitlist" style="max-width:460px;margin:0 auto 34px;background:#fff;border:1px solid #cfdfe9;border-radius:14px;padding:24px;box-shadow:0 10px 28px rgba(14,49,75,.08)"><form method="post" action="https://minoritypossible.com/api/waitlist" style="margin:0">
 <input type="hidden" name="list" value="cmlc">
@@ -543,24 +567,24 @@ body{background:#fff;color:#18394d}
     <p class="cmp-name">General Admission</p>
     <p class="cmp-price">$97 <span>one payment</span></p>
     <p class="cmp-sub">The complete five-day live challenge and your 90-day plan.</p>
-    <ul class="cmp-list"><li class="y">Five days of LIVE coaching with two registered nurses</li><li class="y">The Blood Pressure Triangle&trade; framework</li><li class="y">Your Blood Pressure Snapshot + daily action guides</li><li class="y">Your 90-Day Personal Life Change Map&trade;</li><li class="y">Live group Q&amp;A + the challenge community</li><li class="y">Replays through the following Monday</li><li class="n">An extra hour of VIP coaching every day</li><li class="n">Instant access to bonus content</li><li class="n">Instant access to the Skin &amp; Hair Challenge</li><li class="n">More-Than-Your-Money's-Worth Guarantee</li></ul>
+    <ul class="cmp-list"><li class="y">Five days of LIVE coaching with Joel Polley, RN</li><li class="y">The Blood Pressure Triangle&trade; framework</li><li class="y">Your Blood Pressure Snapshot + daily action guides</li><li class="y">Your 90-Day Personal Life Change Map&trade;</li><li class="y">Live group Q&amp;A + the challenge community</li><li class="y">Replays through the following Monday</li><li class="n">An extra hour of VIP coaching every day</li><li class="n">Instant access to bonus content</li><li class="n">More-Than-Your-Money's-Worth Guarantee</li></ul>
     
   </article>
   <article class="cmp-card vip">
     <p class="cmp-badge">MOST SUPPORT</p>
     <p class="cmp-name">VIP Experience</p>
     <p class="cmp-price">$197 <span>one payment</span></p>
-    <p class="cmp-sub">Everything in General, plus a coaching hour with us every day.</p>
-    <ul class="cmp-list"><li class="y">Five days of LIVE coaching with two registered nurses</li><li class="y">The Blood Pressure Triangle&trade; framework</li><li class="y">Your Blood Pressure Snapshot + daily action guides</li><li class="y">Your 90-Day Personal Life Change Map&trade;</li><li class="y">Live group Q&amp;A + the challenge community</li><li class="y">Replays through the following Monday</li><li class="y">An extra hour of VIP coaching every day</li><li class="y">Instant access to bonus content</li><li class="y">Instant access to the Skin &amp; Hair Challenge</li><li class="y">More-Than-Your-Money's-Worth Guarantee</li></ul>
+    <p class="cmp-sub">Everything in General, plus a coaching hour with Joel every day.</p>
+    <ul class="cmp-list"><li class="y">Five days of LIVE coaching with Joel Polley, RN</li><li class="y">The Blood Pressure Triangle&trade; framework</li><li class="y">Your Blood Pressure Snapshot + daily action guides</li><li class="y">Your 90-Day Personal Life Change Map&trade;</li><li class="y">Live group Q&amp;A + the challenge community</li><li class="y">Replays through the following Monday</li><li class="y">An extra hour of VIP coaching every day</li><li class="y">Instant access to bonus content</li><li class="y">More-Than-Your-Money's-Worth Guarantee</li></ul>
     
-    <div class="vip-guarantee"><div class="guarantee-top"><span aria-hidden="true">✦</span><strong>FULL-PRICE VIP EXCLUSIVE</strong></div><h3>Our More-Than-Your-Money's-Worth Guarantee</h3><p>Show up, do the work, and build your 90-day plan. If you feel the VIP experience wasn't worth more than your $197 investment, request a refund under the terms below. <strong>We'll give you your full $197 back—and you keep the plan you created.</strong></p>
+    <div class="vip-guarantee"><div class="guarantee-top"><span aria-hidden="true">✦</span><strong>FULL-PRICE VIP EXCLUSIVE</strong></div><h3>Our More-Than-Your-Money's-Worth Guarantee</h3><p>Show up, do the work, and build your 90-day plan. If you feel the VIP experience wasn't worth more than your $197 investment, request a refund under the terms below. <strong>We will give you your full $197 back, and you keep the plan you created.</strong></p>
 <details><summary>Read the VIP guarantee terms</summary><div class="terms"><p><strong>VIP guarantee terms:</strong> Applies only to VIP tickets purchased at the full $197 price; not discounted, complimentary, or General Admission tickets. Attend all five live Zoom sessions, participate with your camera on during the sessions, complete all five daily action guides and your 90-day action plan, then email your completed materials and refund request within 48 hours of the final live session. Approved claims receive a full $197 refund; you keep the educational materials and completed plan. The guarantee concerns the experience, not a specific blood-pressure reading or medication outcome.</p><p>Send your refund request and completed materials to <a href="mailto:joel@bpquiz.com">joel@bpquiz.com</a>. Approved refunds are issued to your original payment method within 10 business days.</p></div></details></div>
   </article>
 </div>
 <p id="form-msg" role="status" class="cmp-msg"></p>
 <p class="cmp-foot">Five live days on Zoom. Prices may change for the next round.</p>
 </div>
-</div></section></main><footer class="footer">CHANGE MY LIFE CHALLENGE</footer><script>
+</div></section></main><footer class="footer">CHANGE MY LIFE CHALLENGE<span class="fine">Results vary. Education only, not medical advice. Never stop or change a medicine without your doctor.</span></footer><script>
 (function(){
  var msg=document.getElementById('form-msg');
  [].forEach.call(document.querySelectorAll('[data-buy]'),function(b){
