@@ -37,7 +37,14 @@
 //   6. MAKE YES OBVIOUSLY CHEAPER THAN NO by pre-answering the objection, the
 //      way the passage promises nothing heavy or ill-fitting.
 //
-// ⚠️ THE MEDICATION LINE, DO NOT CROSS IT. Joel's brief was "people who are on
+// 2026-11-23 (Joel, BP-only overhaul): SUPERSEDES the medication line below
+// for this page. Joel chose, knowing the risk, to state the core promise
+// verbatim: "We help your doctor get you off blood pressure medications
+// safely and permanently." It always travels with its disclaimer, and the
+// page still never tells anyone to stop a pill on their own. The audience is
+// now men and women ready to invest in their health, not women over 40.
+//
+// ⚠️ (OLDER RULE, see note above) THE MEDICATION LINE, DO NOT CROSS IT. Joel's brief was "people who are on
 // pills and want off." That desire is real and this page now speaks to it, but
 // NOTHING here promises, implies, or hints that this program reduces or ends a
 // prescription. That is a clinical decision, it is not ours, and a woman who
@@ -138,7 +145,7 @@ const PAYOFFS = [
   },
   {
     label: 'So You Can Have Your Name Back',
-    h: 'Be a woman again instead of a condition being managed.',
+    h: 'Be yourself again instead of a condition being managed.',
     p: 'Eat without doing math. Stand up without bracing. Go a whole day without thinking about your blood pressure once, and only notice that night that you did not.',
   },
 ];
@@ -236,7 +243,7 @@ const METHOD_STEPS = [
   { letter: 'T', title: 'Transform the Small Things', body: 'Make simple changes that work with your family, your budget, your body, and your week.', strong: 'Small enough to start. Strong enough to matter.' },
   { letter: 'H', title: 'Hold the Pattern', body: 'Learn how to keep going when the excitement fades, and how to restart fast when life gets messy.' },
   { letter: 'E', title: 'Equip Yourself', body: 'Learn your patterns. Track what matters. Stop feeling confused about your own health.' },
-  { letter: 'R', title: 'Reclaim Your Confidence', body: 'Stop treating every reading or hard day like a final grade. See yourself as a woman who knows how to care for herself.' },
+  { letter: 'R', title: 'Reclaim Your Confidence', body: 'Stop treating every reading or hard day like a final grade. See yourself as a person who knows how to care for your own health.' },
   { letter: 'E', title: 'Extend the Life You Love', body: 'Build your travel plan, holiday plan, and hard-week plan, so this becomes your new normal.' },
 ];
 
@@ -257,7 +264,7 @@ const POSSIBILITIES = [
   { h: 'At the Table', p: 'You eat food you enjoy, make smarter choices, and do not feel punished.' },
   { h: 'On the Trip', p: 'You are present in the moment instead of scanning for everything that could go wrong.' },
   { h: 'In Your Business', p: 'You bring your energy back to the work, purpose, and people that still need your voice.' },
-  { h: 'In the Mirror', p: 'You see a woman taking her life back, not waiting to be rescued by the next shortcut.' },
+  { h: 'In the Mirror', p: 'You see a person taking your life back, not waiting to be rescued by the next shortcut.' },
   { h: 'With Your Family', p: 'Your children see you making strong, steady choices instead of living from scare to scare.' },
 ];
 
@@ -275,11 +282,11 @@ const FOR_YES = [
 ];
 
 const FOR_NO = [
-  'Anyone willing to tell you to stop your medication. We never will.',
+  'Anyone who tells you to stop a medicine on your own. Your doctor makes that call.',
   'One miracle pill, tea, powder, or supplement to do all the work.',
   'A punishment plan built on bland food and exhausting workouts.',
   'A one-week burst followed by another month of starting over.',
-  'A promise about what your numbers will do. Nobody honest can give you that.',
+  'A guarantee about your numbers. Results vary, and we say so.',
   'Someone else to care more about your life than you are ready to.',
 ];
 
@@ -297,7 +304,7 @@ const FAQS = [
   },
   {
     q: 'What if I have tried before and could not stay with it?',
-    a: 'This was built for the woman who started, stopped, and blamed herself. You begin with support, smaller steps, and a plan for how to bounce back.',
+    a: 'This was built for the person who started, stopped, and blamed themselves. You begin with support, smaller steps, and a plan for how to bounce back.',
   },
   {
     q: 'Will I have to give up all the food I love?',
@@ -309,7 +316,7 @@ const FAQS = [
   },
   {
     q: 'I want to get off my medication. Can this help me do that?',
-    a: 'Here is the honest answer, and it is not the one that sells best. Joel will never tell you to stop, lower, or skip a medication. Only the person who prescribed it can make that call, and a woman who stops a blood pressure medication on her own can have a stroke. What this program changes is the conversation. In thirty days you walk into that appointment with a month of your own readings and a written record of what you changed and what happened. Whether anything about your prescription changes is between you and your doctor, and we will not pretend to know. What we can tell you is that you will stop walking in with nothing but a hope.',
+    a: 'That is what we work toward. We help your doctor get you off blood pressure medications safely and permanently. Your doctor holds the pen. Only the person who prescribed a medicine can lower it or stop it, and stopping a blood pressure medicine on your own can cause a stroke. What we change is the conversation. In thirty days you walk into that appointment with a month of your own readings and a written record of what you changed and what happened. Results vary, and we cannot say what your doctor will decide. We can promise you will stop walking in with nothing but a hope.',
   },
   {
     q: 'What if my blood pressure is very high right now?',
@@ -317,7 +324,7 @@ const FAQS = [
   },
   {
     q: 'Why do I have to apply?',
-    a: 'Because this is personal work, and it is not the right fit for every woman. The application helps us both see if this is right for you.',
+    a: 'Because this is personal work, and it is not the right fit for everyone. The application helps us both see if this is right for you.',
   },
   {
     q: 'When will I see the cost?',
@@ -812,20 +819,26 @@ export default function BeThereLandingPage() {
       <section className="hero" ref={heroRef}>
         <div className="wrap hero-grid">
           <div className="hero-stage">
-            <span className="eyebrow">For Women Over 40 Who Are Already Taking the Medication</span>
+            <span className="eyebrow">For Men and Women Ready to Invest in Their Health</span>
             <h1>Are You Tired of Being a Patient?</h1>
           <p className="tagline">
             You took the pills. You cut the salt. You did what they told you.
           </p>
           <p className="sub">
-            And somewhere along the way you stopped being a woman who has high blood pressure
+            And somewhere along the way you stopped being a person who has high blood pressure
             and started being a blood pressure patient. It got into your calendar. Your
-            grocery cart. The way your husband looks at you when you stand up too fast.
+            grocery cart. The way your family looks at you when you stand up too fast.
           </p>
           <p className="sub">
             Nobody warned you about that part. They handed you a prescription and a pamphlet
             and sent you home to manage it alone, and when the number did not move the way
             you hoped, the only explanation left on the table was you.
+          </p>
+          <p className="promise" style={{ fontFamily: 'var(--serif)', fontSize: '1.2rem', fontWeight: 600, lineHeight: 1.4, color: 'var(--night)', margin: '0 0 6px' }}>
+            We help your doctor get you off blood pressure medications safely and permanently.
+          </p>
+          <p className="promise-fine" style={{ fontSize: '0.78rem', lineHeight: 1.45, color: 'var(--lnk-soft)', margin: '0 0 18px' }}>
+            Results vary. Education only, not medical advice. Never stop or change a medicine without your doctor.
           </p>
           <p className="headline2">
             It was never you. Life Beyond the Numbers&trade; is 30 days of live coaching with Joel, a nurse who
@@ -841,12 +854,10 @@ export default function BeThereLandingPage() {
                 600,000+ so the claim stays true between refreshes. Canonical
                 source is PLATFORM-STATS.md, refreshed weekly. */}
             <div className="trust-stat"><span className="tnum">600,000+</span><span className="tlbl">following Joel across platforms</span></div>
-            <div className="trust-dot" aria-hidden="true" />
-            <div className="trust-stat"><span className="tnum">1,300+</span><span className="tlbl">women inside the community</span></div>
           </div>
             <p className="disclaimer">
-              This is coaching, not medical treatment. Keep taking your medicine unless your
-              doctor tells you to stop.
+              This is coaching, not medical treatment. Never stop or change a medicine unless your
+              doctor tells you to.
             </p>
           </div>
           <div className="vpanel photo hero-card">
@@ -870,7 +881,7 @@ export default function BeThereLandingPage() {
             <p className="clock-sub">The house is quiet. The cuff is on the nightstand. Again.</p>
           </div>
           <div data-rv>
-            <span className="eyebrow">The Thought She Does Not Say Out Loud</span>
+            <span className="eyebrow">The Thought You Do Not Say Out Loud</span>
             <h2>It Is 3:07 A.M. And You Are Checking It Again.</h2>
             <div className="lines">
               <p>The house is quiet.</p>
@@ -907,19 +918,18 @@ export default function BeThereLandingPage() {
           <span className="eyebrow">Let Us Say the Quiet Part Out Loud</span>
           <h2>You Want to Take Fewer Pills. We Are Not Going to Pretend You Do Not.</h2>
           <p className="intro">
-            Almost every woman who finds this page is already on something. And almost every
+            Almost everyone who finds this page is already on something. And almost every
             one of them has wondered, usually without telling anybody, whether this is the
-            rest of her life now.
+            rest of their life now.
           </p>
           <p className="intro">
             So here is exactly where we stand, before you spend a dollar or a minute.
           </p>
           <p className="intro">
-            <strong>Joel will never tell you to stop, skip, cut, or lower a medication.</strong>{' '}
-            Not once, not in week four, not if you beg him. He is a nurse, not your
-            prescriber, and a woman who stops a blood pressure medication because a website
-            made her feel brave can have a stroke. Anyone willing to hint otherwise to close
-            a sale is telling you something about themselves.
+            <strong>We help your doctor get you off blood pressure medications safely and permanently.</strong>{' '}
+            Your doctor makes every medicine decision. Joel is a nurse, not your prescriber,
+            and stopping a blood pressure medicine on your own can cause a stroke. So we
+            never ask you to stop, skip, or cut a pill by yourself.
           </p>
           <p className="intro">
             <strong>Here is what we actually do.</strong> Right now, when your doctor asks how
@@ -930,7 +940,7 @@ export default function BeThereLandingPage() {
           <p className="intro">
             That is a completely different appointment. Not because we changed the medicine.
             Because for the first time you are in the room as a partner with evidence instead
-            of a patient with symptoms. If needing less someday is on the table for you, it
+            of a patient with symptoms. If needing less is on the table for you, it
             gets earned honestly, <strong>with your doctor holding the pen</strong>. That
             conversation happens with them, never behind their back.
           </p>
@@ -940,7 +950,7 @@ export default function BeThereLandingPage() {
             that is fixable.</strong>
           </p>
           <p className="no-shame">
-            We cannot promise what your doctor will say. Nobody honest can. We can promise you
+            Results vary, and we cannot say what your doctor will decide. We can promise you
             will stop walking in empty-handed.
           </p>
         </div>
@@ -976,7 +986,7 @@ export default function BeThereLandingPage() {
           </div>
           <p className="quote" data-rv>
             You are not trying to become obsessed with a better number. You are trying to become
-            the woman who can make plans again.
+            the person who can make plans again.
           </p>
           <div data-rv>
             <ApplyButton label="I Want My Life Back" position="desire" onApply={handleApply} />
@@ -1082,7 +1092,7 @@ export default function BeThereLandingPage() {
             </p>
             <p>But he has also seen the quieter problem.</p>
             <p>
-              Women leave the hospital with a list of orders. But no one helps with the kitchen,
+              People leave the hospital with a list of orders. But no one helps with the kitchen,
               the schedule, the stress, or the hard week that knocks the whole plan down.
             </p>
             <p className="bold-line">
@@ -1214,16 +1224,16 @@ export default function BeThereLandingPage() {
         <div className="wrap group-grid">
           <div data-rv>
             <span className="eyebrow">Why Group Coaching Is Better</span>
-            <h2>Another Woman Will Ask the Question You Did Not Know You Needed Answered.</h2>
+            <h2>Someone Will Ask the Question You Did Not Know You Needed Answered.</h2>
             <p>Someone will talk about cooking for a family that does not want to change.</p>
-            <p>Someone else will ask what to do when she travels.</p>
+            <p>Someone else will ask what to do when traveling.</p>
             <p>
-              Another woman will admit she had a hard week and disappeared, and you will hear Joel
-              help her stand back up without shame.
+              Another member will admit they had a hard week and disappeared, and you will hear Joel
+              help them stand back up without shame.
             </p>
             <p className="exact">&ldquo;That is exactly what I do.&rdquo;</p>
             <p>
-              You gain more real-life questions, more examples, more ways to learn, and more women
+              You gain more real-life questions, more examples, more ways to learn, and more people
               reminding you that you are not doing this alone.
             </p>
             <p className="note">
@@ -1251,7 +1261,7 @@ export default function BeThereLandingPage() {
       {/* ===== FOR / NOT FOR ===== */}
       <section className="forwho">
         <div className="wrap">
-          <h2 data-rv>This Is for the Woman Who Can Still See the Life She Wants.</h2>
+          <h2 data-rv>This Is for the Person Who Can Still See the Life You Want.</h2>
           <div className="fw-grid" data-rv>
             <div className="fw-card fw-yes">
               <h3>This Is for You If Your Wildest Dream Is&hellip;</h3>
@@ -1349,7 +1359,7 @@ export default function BeThereLandingPage() {
           </ol>
           <p className="note" data-rv>
             Answer honestly. This is not about impressing Joel. It is about seeing whether the
-            program fits the woman you are ready to become.
+            program fits the person you are ready to become.
           </p>
           <div data-rv>
             <ApplyButton label="Begin My Application" position="apply_section" dark onApply={handleApply} />
@@ -1428,8 +1438,8 @@ export default function BeThereLandingPage() {
           change your medicine unless your doctor tells you to.
         </p>
         <p>
-          Results are different for everyone. We cannot promise a specific blood pressure reading,
-          medical result, or change in medicine.
+          Results vary. We cannot guarantee a specific blood pressure reading, medical result, or
+          change in medicine. Your doctor makes every medicine decision.
         </p>
         <p>
           If you have chest pain, trouble breathing, fainting, sudden weakness, drooping on one

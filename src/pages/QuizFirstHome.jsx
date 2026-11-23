@@ -234,6 +234,23 @@ export default function QuizFirstHome() {
         .qfh-go{width:100%;border:0;border-radius:11px;padding:calc(var(--u)*0.75);font:inherit;font-weight:800;
           font-size:1rem;background:var(--clay,#B85A36);color:#fff;cursor:pointer;min-height:46px;}
         .qfh-go:disabled{opacity:.7;cursor:default;}
+        /* 2026-11-23 (Joel, BP-only overhaul): the core promise sits right
+           under the headline, with its disclaimer small underneath. */
+        .qfh-promise{font-size:var(--sub);line-height:1.45;font-weight:700;color:var(--sage-deep,#2E3A30);margin:0 0 calc(var(--u)*0.2);}
+        .qfh-promise-fine{font-size:var(--fine);line-height:1.4;color:var(--muted,#7A7061);margin:0 0 calc(var(--u)*0.8);}
+        /* Two next steps, below the bio. Kept under the quiz so the fold
+           still holds one action: the email box. */
+        .qfh-next{margin:calc(var(--u)*0.9) 0 calc(var(--u)*0.9);}
+        .qfh-next h3{font-family:'Fraunces',Georgia,serif;font-weight:550;font-size:var(--q);line-height:1.3;margin:0 0 calc(var(--u)*0.5);}
+        .qfh-next-grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*0.6);}
+        @media (max-width:560px){ .qfh-next-grid{grid-template-columns:1fr;} }
+        .qfh-next-card{display:flex;flex-direction:column;gap:0.35rem;background:#fff;border:1.5px solid var(--line,#D8CFBD);
+          border-radius:12px;padding:calc(var(--u)*0.7) calc(var(--u)*0.75);text-decoration:none;color:var(--ink,#121110);}
+        .qfh-next-card:hover{border-color:var(--sage-deep,#2E3A30);}
+        .qfh-next-card:focus-visible{outline:2px solid var(--sage-deep,#2E3A30);outline-offset:2px;}
+        .qfh-next-card b{font-size:var(--opt);}
+        .qfh-next-card span{font-size:var(--fine);line-height:1.4;color:var(--ink-soft,#2B2824);}
+        .qfh-next-card em{font-style:normal;font-weight:800;font-size:var(--opt);color:var(--clay,#B85A36);margin-top:auto;}
       `}</style>
 
       {/* 2026-11-11 (CRO round 03): the top bar is gone. Since 2026-10-27 it
@@ -264,6 +281,11 @@ export default function QuizFirstHome() {
         </div>
 
         <h1>More pills. Same high numbers. Find the cause.</h1>
+
+        {/* 2026-11-23 (Joel): core promise, his exact words, with the
+            disclaimer directly under it. */}
+        <p className="qfh-promise">We help your doctor get you off blood pressure medications safely and permanently.</p>
+        <p className="qfh-promise-fine">Results vary. Education only, not medical advice. Never stop or change a medicine without your doctor.</p>
 
         <p className="qfh-sub">
           Stop chasing your blood pressure one prescription at a time. This free quiz shows
@@ -308,6 +330,36 @@ export default function QuizFirstHome() {
             in the ICU and ER, where he watched the same preventable emergency come through the
             doors again and again.
           </p>
+        </div>
+
+        {/* 2026-11-23 (Joel): after the quiz, two clear next steps. The quiz
+            flow above is untouched. The call link is the same Calendly page
+            /allin already uses. /masterclass is a static page, so a plain
+            <a>, not a <Link>. */}
+        <div className="qfh-next" id="next-steps">
+          <h3>Two ways to go further</h3>
+          <div className="qfh-next-grid">
+            <a
+              className="qfh-next-card"
+              href="https://calendly.com/braveworksrn/coaching-fit-call?utm_source=bpquiz&utm_medium=home&utm_content=next-steps"
+              target="_blank"
+              rel="noopener"
+              onClick={() => track('home_next_step_clicked', { step: 'book_call', home_arm: arm })}
+            >
+              <b>Book a call with Joel</b>
+              <span>Talk about your case. If it fits, he shows you how to work together.</span>
+              <em>Book a call &rarr;</em>
+            </a>
+            <a
+              className="qfh-next-card"
+              href="/masterclass"
+              onClick={() => track('home_next_step_clicked', { step: 'masterclass', home_arm: arm })}
+            >
+              <b>Join the free masterclass</b>
+              <span>Learn the plan Joel uses, live, at no cost.</span>
+              <em>Save my seat &rarr;</em>
+            </a>
+          </div>
         </div>
 
         <p className="qfh-fine">
