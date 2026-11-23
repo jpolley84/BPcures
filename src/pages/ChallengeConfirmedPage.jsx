@@ -259,7 +259,7 @@ export default function ChallengeConfirmedPage() {
         <div style={{ marginTop: '2.2rem', paddingTop: '0.9rem', borderTop: '1px solid #E4DACE', fontSize: '0.76rem', color: '#8A8A8A', lineHeight: 1.5 }}>
           <p style={{ margin: '0 0 0.4rem' }}>
             Educational and lifestyle content only. Not medical advice, diagnosis, or treatment.
-            Annie Chitate and Joel Polley are Registered Nurses, not prescribing physicians. Never
+            Joel Polley is a Registered Nurse, not a prescribing physician. Never
             start, stop, or adjust medication without your doctor.
           </p>
           <p style={{ margin: 0 }}>

@@ -36,10 +36,8 @@ const TriggerQuizPage = lazy(() => import('./pages/TriggerQuizPage'));
 const AskPage = lazy(() => import('./pages/AskPage'));
 const FoodsGuideLanding = lazy(() => import('./pages/FoodsGuideLanding'));
 const FoodsGuideThanks = lazy(() => import('./pages/FoodsGuideThanks'));
-const ChallengePage = lazy(() => import('./pages/ChallengePage'));
+import HardRedirect from './components/HardRedirect';
 // 2026-10-19: the $7 7-7-7 Challenge (Oct 21 to 27) and its checkout return page.
-const SevenChallengePage = lazy(() => import('./pages/SevenChallengePage'));
-const SevenChallengeThanksPage = lazy(() => import('./pages/SevenChallengeThanksPage'));
 // The challenge checkout's return_url. Without this route a paying buyer lands
 // on the SPA catch-all and sees nothing at the exact moment they have just paid.
 const ChallengeConfirmedPage = lazy(() => import('./pages/ChallengeConfirmedPage'));
@@ -82,9 +80,6 @@ const CoachingPage = lazy(() => import('./pages/CoachingPage'));
 const TeaThanksPage = lazy(() => import('./pages/TeaThanksPage'));
 const CoachingWelcomePage = lazy(() => import('./pages/CoachingWelcomePage'));
 const SprintWelcomePage = lazy(() => import('./pages/SprintWelcomePage'));
-const Cohort2Page = lazy(() => import('./pages/Cohort2Page'));
-const SeminarPage = lazy(() => import('./pages/SeminarPage'));
-const SeminarWelcomePage = lazy(() => import('./pages/SeminarWelcomePage'));
 const WakitaIntakePage = lazy(() => import('./pages/WakitaIntakePage'));
 const LuveniaIntakePage = lazy(() => import('./pages/LuveniaIntakePage'));
 // John Treadwell (Stage 4 CKD) 30-day program assessment (2026-07-09).
@@ -139,8 +134,11 @@ const SUBDOMAIN_PAGE = {
   // changemylifechallenge.com (2026-08-03, Joel): dedicated domain for the
   // Change My Life Challenge. Same Vercel project, so /api/* and the legal
   // routes all work on this host; the root serves the challenge page.
-  'changemylifechallenge.com': ChallengePage,
-  'www.changemylifechallenge.com': ChallengePage,
+  // 2026-11-23 (Joel, BP-only cleanup): the old Annie + Joel ChallengePage is
+  // retired. Middleware serves the static challenge page for a real load of
+  // this host's root; this is only the fallback if that is ever bypassed.
+  'changemylifechallenge.com': () => <HardRedirect to="/challenge-b/" />,
+  'www.changemylifechallenge.com': () => <HardRedirect to="/challenge-b/" />,
 };
 const subdomainPage =
   typeof window !== 'undefined' ? SUBDOMAIN_PAGE[window.location.hostname] : null;
@@ -287,10 +285,12 @@ function App() {
                   ICU and Emergency nursing.
               If you are about to re-add a seat cap, that is exactly why this
               page was deleted the first time. */}
-          <Route path="/challenge" element={<ChallengePage />} />
+          {/* 2026-11-23: retired Annie + Joel page. Real redirect, see HardRedirect. */}
+          <Route path="/challenge" element={<HardRedirect to="/challenge-b/" />} />
           <Route path="/challenge-confirmed" element={<ChallengeConfirmedPage />} />
-          <Route path="/777" element={<SevenChallengePage />} />
-          <Route path="/777/thanks" element={<SevenChallengeThanksPage />} />
+          {/* 2026-11-23: the Oct 21-27 7-7-7 event is over and was Annie + Joel. */}
+          <Route path="/777" element={<HardRedirect to="/" />} />
+          <Route path="/777/thanks" element={<HardRedirect to="/" />} />
 
           {/* $67 Challenge OTO on paid tea orders (2026-08-13). /tea-oto is
               reached only from the signed link in the tea welcome email;
@@ -456,15 +456,18 @@ function App() {
               (Note: as of 2026-06-04 /coaching no longer prescreens into
               Cohort 2 — it lists Joel's 1:1 tiers. This page remains the
               direct-apply path for buyers who want the Sprint specifically.) */}
-          <Route path="/cohort2" element={<Cohort2Page />} />
+          {/* 2026-11-23: Cohort 2 page retired (Annie + hormone corner). */}
+          <Route path="/cohort2" element={<HardRedirect to="/" />} />
 
           {/* Free 6-day Annie+Joel seminar — May 18-23 2026.
               Email-capture-before-Zoom-link. FB + TikTok bio link target.
               UTM-aware so we can attribute source. */}
-          <Route path="/seminar" element={<SeminarPage />} />
-          <Route path="/seminar/welcome" element={<SeminarWelcomePage />} />
-          <Route path="/intimacy" element={<Navigate to="/seminar" replace />} />
-          <Route path="/annie" element={<Navigate to="/seminar" replace />} />
+          {/* 2026-11-23 (Joel, BP-only cleanup): the May seminar (Annie, hormones,
+              intimacy) is over. All four paths now go to the home page. */}
+          <Route path="/seminar" element={<HardRedirect to="/" />} />
+          <Route path="/seminar/welcome" element={<HardRedirect to="/" />} />
+          <Route path="/intimacy" element={<HardRedirect to="/" />} />
+          <Route path="/annie" element={<HardRedirect to="/" />} />
 
           {/* Per-client pre-call intake — also reachable via subdomain
               wakita.bpquiz.com (see SUBDOMAIN_PAGE map). Standalone — no nav. */}

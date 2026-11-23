@@ -36,7 +36,7 @@ export default function SprintWelcomePage() {
             Welcome to the next 30 days.
           </h1>
           <p className="text-base sm:text-lg" style={{ color: 'var(--ink-soft)', lineHeight: 1.55 }}>
-            You just bought yourself a 30-day relationship with a 20-year ICU/ER nurse and his hormone-corner co-coach. Below is everything you need to do in the next 48 hours to kick this off right.
+            You just bought yourself a 30-day relationship with a 20-year ICU/ER nurse. Below is everything you need to do in the next 48 hours to kick this off right.
           </p>
           {/* 2026-11-08 (Joel): every thank-you page gets the one-click "join the next masterclass" button. */}
           <MasterclassNextButton page="sprint-welcome" />
@@ -128,7 +128,7 @@ export default function SprintWelcomePage() {
                     <li>• Home BP log (or screenshots of your meter, last 7 days minimum)</li>
                     <li>• Photo or list of every prescription you're on</li>
                     <li>• Photo or list of every supplement, vitamin, herb you take daily</li>
-                    <li>• Any labs from the last year (A1c, lipids, kidney, thyroid, hormones)</li>
+                    <li>• Any labs from the last year (A1c, lipids, kidney, thyroid)</li>
                     <li>• Anything you've already tried that didn't work, so we don't waste time there</li>
                   </ul>
                 </div>
@@ -164,10 +164,6 @@ export default function SprintWelcomePage() {
               <CheckCircle2 size={20} color="var(--sage-deep)" style={{ flexShrink: 0, marginTop: 2 }} />
               <span>Flagged the 2-3 articles that explain the why behind the protocol we're going to run.</span>
             </li>
-            <li className="flex gap-3">
-              <CheckCircle2 size={20} color="var(--sage-deep)" style={{ flexShrink: 0, marginTop: 2 }} />
-              <span>Looped in Annie, your hormone-corner co-coach, if your case calls for a Week 2 hormone-baseline call.</span>
-            </li>
           </ul>
         </div>
       </section>
@@ -176,7 +172,7 @@ export default function SprintWelcomePage() {
       <section className="py-10" style={{ background: 'var(--paper)' }}>
         <div className="max-w-2xl mx-auto px-5 text-center">
           <p className="text-sm mb-3" style={{ color: 'var(--ink-soft)' }}>
-            A receipt is on its way from Stripe. A welcome email from me with everything above plus the WhatsApp invite and Annie's intro lands in your inbox within the next 30 minutes.
+            A receipt is on its way from Stripe. A welcome email from me with everything above plus the WhatsApp invite lands in your inbox within the next 30 minutes.
           </p>
           {sessionId && (
             <p className="text-xs" style={{ color: 'var(--muted)' }}>
