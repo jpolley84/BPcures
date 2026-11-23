@@ -109,6 +109,10 @@ function escapeHtml(s) {
   return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+// The Coaching Fit Call booking link, in one place. Keep in step with the
+// Calendly event slug braveworksrn/coaching-fit-call.
+const FIT_CALL_URL = 'https://calendly.com/braveworksrn/coaching-fit-call';
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -465,6 +469,10 @@ export default async function handler(req, res) {
   }
 
   // 3. Auto-acknowledgement to applicant
+  // 2026-11-12 (Joel): "I need the coaching app that just came in and any going
+  // forward to get an email with the coaching fit call." The ack used to promise
+  // a reply within 48 hours and give the applicant nothing to click, which made
+  // Joel the bottleneck. It now carries the booking link as well.
   try {
     const firstName = application.name.split(' ')[0] || 'there';
     let ackSubject;
@@ -477,7 +485,10 @@ export default async function handler(req, res) {
       <p style="font-size:18px;color:#2C3E50;margin:0 0 16px;">Hi ${escapeHtml(firstName)},</p>
       <p style="margin:0 0 16px;">Your application for <strong>${escapeHtml(applyTier.name)}</strong> just landed in my inbox. Thank you for putting your real picture in front of me.</p>
       <p style="margin:0 0 16px;">I read every application personally. You will hear from me within 48 hours, usually sooner. If I can help, I will tell you exactly how. If I cannot, I will tell you that too, and point you somewhere honest.</p>
-      <p style="margin:0 0 16px;">No payment is collected until we have talked and we both say yes.</p>
+      <p style="margin:0 0 16px;"><strong>You do not have to wait for me.</strong> Pick a time on my calendar right now and we will talk sooner:</p>
+      <p style="margin:0 0 20px;text-align:center;"><a href="${FIT_CALL_URL}" style="display:inline-block;background:#3F5A3C;color:#FBF8F1;text-decoration:none;padding:13px 26px;border-radius:8px;font-weight:600;font-size:15px;">Book my fit call</a></p>
+      <p style="margin:0 0 16px;font-size:13px;color:#4A4A4A;">If the button does not work, this is the link: <a href="${FIT_CALL_URL}" style="color:#3F5A3C;">${FIT_CALL_URL}</a></p>
+      <p style="margin:0 0 16px;">The call is free and no payment is collected on it. Nothing is charged until we have talked and we both say yes.</p>
       <p style="margin:0 0 24px;font-style:italic;color:#4A4A4A;">Whatever we build together works alongside your doctor, never instead of.</p>
       <p style="margin:0 0 4px;color:#2C3E50;font-weight:600;">Joel Polley</p>
       <p style="margin:0 0 24px;font-size:14px;color:#4A4A4A;font-style:italic;">RN, BraveWorks</p>
