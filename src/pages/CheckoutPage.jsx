@@ -27,10 +27,6 @@ import { track, trackPixels } from '../utils/analytics.js';
 // crossed-out price.
 const PRICE = '$17';
 
-// RestoreHER live event (Barbara O'Neill, Galt House, Louisville). Event
-// promos on this page stop rendering after the event ends, midnight ET
-// June 26, so the evergreen homepage never advertises a past event.
-const RESTOREHER_EVENT_OVER = Date.now() > Date.parse('2026-06-26T04:00:00Z');
 // 2026-05-18: env-var pattern with hardcoded fallback. The hardcoded ID is
 // the front-kit Stripe price; it stays as the safety net so a missing env var
 // doesn't break checkout. THIS PRICE OBJECT IS WHAT THE BUYER IS ACTUALLY
@@ -184,109 +180,6 @@ const CheckoutPage = () => {
           strip so the first thing a visitor sees is proof + price + risk
           reversal, not an off-ramp. A subtle quiz path still lives in the
           footer for visitors who genuinely want the diagnostic first. */}
-      {/* RestoreHER live-event banner. The FIRST thing a visitor sees:
-          colorful urgency-style ad with both ticket paths (in-person +
-          virtual). Date-gated: stops rendering after the event ends
-          (June 25, 2026) so the evergreen page never advertises a past
-          event. 2026-06-11: upgraded from the slim ribbon per Joel. */}
-      {!RESTOREHER_EVENT_OVER && (
-        <>
-          <style>{`
-            @keyframes rhShimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
-            .rh-ribbon-shine {
-              background: linear-gradient(100deg, #C7A95E 20%, #FFF3D6 40%, #C7A95E 60%);
-              background-size: 200% auto;
-              -webkit-background-clip: text;
-              background-clip: text;
-              -webkit-text-fill-color: transparent;
-              animation: rhShimmer 3.5s linear infinite;
-            }
-            @keyframes rhPulse {
-              0%, 100% { box-shadow: 0 0 0 0 rgba(242, 212, 155, 0.55); }
-              50% { box-shadow: 0 0 0 7px rgba(242, 212, 155, 0); }
-            }
-            .rh-urgency-chip { animation: rhPulse 2s ease-in-out infinite; }
-            .rh-btn { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-            .rh-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,0.28); }
-            @media (prefers-reduced-motion: reduce) {
-              .rh-ribbon-shine { animation: none; -webkit-text-fill-color: #C7A95E; }
-              .rh-urgency-chip { animation: none; }
-            }
-          `}</style>
-          <div
-            className="text-center"
-            style={{
-              background: 'linear-gradient(135deg, #4A1224 0%, #7A2238 45%, #93283F 70%, #5C1A2E 100%)',
-              padding: '18px 16px 20px',
-              borderBottom: '3px solid #C7A95E',
-            }}
-          >
-            <div
-              className="rh-urgency-chip"
-              style={{
-                display: 'inline-block',
-                background: '#F2D49B',
-                color: '#4A1224',
-                fontSize: '12px',
-                fontWeight: 800,
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
-                borderRadius: '999px',
-                padding: '5px 14px',
-                marginBottom: '10px',
-              }}
-            >
-              🔥 Live event · Tickets going fast
-            </div>
-            <div style={{ color: '#FDF6EA', fontSize: 'clamp(19px, 3.4vw, 26px)', fontWeight: 800, lineHeight: 1.25, letterSpacing: '0.01em' }}>
-              <span className="rh-ribbon-shine">Barbara O&rsquo;Neill</span> LIVE in Louisville &mdash; Restore Your Hormones
-            </div>
-            <div style={{ color: '#E9C8A6', fontSize: '15px', fontWeight: 600, marginTop: '4px', marginBottom: '14px' }}>
-              June 24 &amp; 25 &middot; The Galt House Hotel &middot; in-person seats are limited
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <a
-                href="https://restoreherhormones.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rh-btn inline-flex items-center justify-center gap-2"
-                style={{
-                  background: '#F2D49B',
-                  color: '#4A1224',
-                  fontWeight: 800,
-                  fontSize: '15px',
-                  borderRadius: '12px',
-                  padding: '13px 24px',
-                  textDecoration: 'none',
-                  minWidth: '220px',
-                }}
-              >
-                🎟 In-Person Tickets <span aria-hidden="true">&rarr;</span>
-              </a>
-              <a
-                href="https://www.everydaynurse.com/event-virtual"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rh-btn inline-flex items-center justify-center gap-2"
-                style={{
-                  background: 'transparent',
-                  color: '#FDF6EA',
-                  border: '2px solid #C7A95E',
-                  fontWeight: 700,
-                  fontSize: '15px',
-                  borderRadius: '12px',
-                  padding: '11px 24px',
-                  textDecoration: 'none',
-                  minWidth: '220px',
-                }}
-              >
-                💻 Virtual Tickets <span aria-hidden="true">&rarr;</span>
-              </a>
-            </div>
-          </div>
-        </>
-      )}
-
       <div
         className="block text-center"
         style={{
@@ -438,6 +331,14 @@ const CheckoutPage = () => {
           <h1 className="font-extrabold mb-5 text-balance" style={{ color: 'var(--navy)', fontSize: '30px', lineHeight: '1.15', letterSpacing: '-0.03em' }}>
             Amlodipine. Lopressor. HCTZ.<br />Still taking them. Still high?
           </h1>
+          {/* 2026-11-23 (Joel, BP-only overhaul): the core promise, his exact
+              words, with the disclaimer directly under it. */}
+          <p className="mb-1" style={{ color: 'var(--navy)', fontSize: '19px', lineHeight: '1.4', fontWeight: 700 }}>
+            We help your doctor get you off blood pressure medications safely and permanently.
+          </p>
+          <p className="mb-5" style={{ color: 'var(--muted-gray)', fontSize: '12.5px', lineHeight: '1.45' }}>
+            Results vary. Education only, not medical advice. Never stop or change a medicine without your doctor.
+          </p>
           {/* Messiah-method self-identify block (2026-08-04, Joel via Omar
               Eltakori masterclass; pattern = Matthew 11:28-30 MSG). The reader
               raises their own hand BEFORE the offer: name the pain BEHIND the
@@ -450,7 +351,7 @@ const CheckoutPage = () => {
             drive to every appointment. If that is you, this was built for you.
           </p>
           <p className="mb-4" style={{ color: 'var(--dark-gray)', fontSize: '18px', lineHeight: '1.6' }}>
-            A 20-year ICU nurse built a 10-day reset for people on BP meds. They call him <strong>The Blood Pressure Guy</strong>.
+            A 20-year ICU nurse built a 10-day reset for men and women on BP meds. They call him <strong>The Blood Pressure Guy</strong>.
           </p>
           <div className="mb-4" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {[
@@ -1054,56 +955,6 @@ const CheckoutPage = () => {
             </button>
           </div>
         </div>
-
-      {/* Cross-sell box: hormones (RestoreHER). REMOVED FOR NOW (2026-07-01, Joel's
-          request). Kept behind a false gate so it is one edit to bring back for a
-          future RestoreHER event. Nothing in this block renders. */}
-      {false && (
-      <div className="py-12" style={{ backgroundColor: 'var(--white)', borderTop: '1px solid var(--light-gray)' }}>
-        <div className="container-mobile-first">
-          <AnimatedSection>
-            <div className="mx-auto text-center" style={{ maxWidth: '540px', background: 'var(--light-gray)', borderRadius: '16px', padding: '30px 24px' }}>
-              <p className="mb-2" style={{ color: 'var(--muted-gray)', fontSize: '12px', letterSpacing: '0.16em', textTransform: 'uppercase', fontWeight: 700 }}>
-                For women
-              </p>
-              <h3 className="mb-3" style={{ color: 'var(--navy)', fontSize: '23px', fontWeight: 700, lineHeight: 1.3 }}>
-                Is it your hormones, not just your pressure?
-              </h3>
-              <p className="mb-6 mx-auto" style={{ color: 'var(--dark-gray)', fontSize: '15px', lineHeight: 1.65, maxWidth: '440px' }}>
-                Hot flashes, weight that will not move, mood swings, the bone-deep tired. If hormonal imbalance is the real story, our sister program <strong>RestoreHER Hormones</strong> was built for you{RESTOREHER_EVENT_OVER ? '.' : ', and Barbara O\'Neill is teaching it live, in person, this month.'}
-              </p>
-              {!RESTOREHER_EVENT_OVER && (
-                <a href="https://restoreherhormones.com" target="_blank" rel="noopener noreferrer" className="block mb-3 mx-auto" style={{ maxWidth: '420px' }}>
-                  <img
-                    src="/images/restoreher-flyer.jpg"
-                    alt="Restore Your Hormones. Featuring Barbara O'Neill, internationally acclaimed speaker and natural health expert. PCOS, perimenopause, menopause, feel like yourself again. June 24 and 25, 2026, two powerful days. The Galt House Hotel, Louisville, Kentucky. Register today at restoreherhormones.com"
-                    loading="lazy"
-                    style={{ width: '100%', borderRadius: '12px', boxShadow: '0 8px 28px rgba(92,26,46,0.25)' }}
-                  />
-                </a>
-              )}
-              {!RESTOREHER_EVENT_OVER && (
-                <p className="mb-5 mx-auto" style={{ color: 'var(--dark-gray)', fontSize: '14px', lineHeight: 1.6, maxWidth: '440px' }}>
-                  <strong>VIP Platinum perk:</strong> buy a VIP Platinum ticket, get a friend to grab her VIP Platinum ticket too, and your hotel room at the Galt House is on us.
-                </p>
-              )}
-              <a
-                href="https://restoreherhormones.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-semibold transition-all duration-200 active:scale-95"
-                style={RESTOREHER_EVENT_OVER
-                  ? { border: '1.5px solid var(--navy)', color: 'var(--navy)', borderRadius: '12px', padding: '13px 26px', fontSize: '15px' }
-                  : { background: '#7A2238', color: '#FFFFFF', borderRadius: '12px', padding: '14px 28px', fontSize: '15px', fontWeight: 700 }}
-              >
-                {RESTOREHER_EVENT_OVER ? 'Visit RestoreHER Hormones' : 'Register today'}
-                <span aria-hidden="true">&rarr;</span>
-              </a>
-            </div>
-          </AnimatedSection>
-        </div>
-      </div>
-      )}
 
       {/* BraveWorks RN app waitlist — simple founder-perks CTA (2026-07-05). */}
       <div className="py-10" style={{ backgroundColor: 'var(--white)', borderTop: '1px solid var(--light-gray)' }}>
