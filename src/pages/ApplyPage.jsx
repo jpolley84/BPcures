@@ -325,7 +325,7 @@ export default function ApplyPage() {
           </motion.h1>
           {isFrontRow && (
             <motion.p {...rise(0.2)} className="text-base mb-2" style={{ color: 'var(--ink-soft)', lineHeight: 1.65, maxWidth: '58ch' }}>
-              You just watched the training. This is that one next step: a short application, then it gets read and you hear back whether there's a seat for you. Cap is 40 women per cohort.
+              You just watched the training. This is that one next step: a short application, then it gets read and you hear back whether there's a seat for you. Cap is 40 people per cohort.
             </motion.p>
           )}
           <motion.div
