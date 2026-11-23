@@ -1015,7 +1015,7 @@ export default function BeThereLandingPage() {
             </p>
           </div>
           <div className="vpanel photo" data-rv>
-            <img src="/coaching/joel-scrubs.jpg" alt="Joel Polley, RN, in navy scrubs with a stethoscope" loading="lazy" />
+            <img src="/img/joel/joel-navy-suit-office.webp" alt="Joel Polley, RN, in a navy suit in his office, smiling" width="800" height="1000" loading="lazy" decoding="async" />
           </div>
         </div>
       </section>
@@ -1080,7 +1080,7 @@ export default function BeThereLandingPage() {
           method, so the BE THERE plan lands with a face and a reason) ===== */}
       <section className="joel">
         <div className="wrap joel-grid" data-rv>
-          <img className="joel-photo" src="/coaching/home-joel.jpg" alt="Joel Polley, RN" width="260" height="260" loading="lazy" style={{ objectPosition: 'center top' }} />
+          <img className="joel-photo" src="/img/joel/joel-seated-nurse-coach-office.webp" alt="Joel Polley, RN, seated in a coaching office, smiling" width="260" height="260" loading="lazy" decoding="async" style={{ objectPosition: 'center 20%' }} />
           <div>
             <span className="eyebrow">Your Guide</span>
             <h2>Joel Has Seen What Happens When People Wait Too Long.</h2>
