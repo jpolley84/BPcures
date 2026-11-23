@@ -6,7 +6,7 @@
    between a seat in the next dated class and the waitlist.
    Keep NEXT in step with src/lib/nextMasterclass.js and api/_masterclass-schedule.js. */
 (function () {
-  // 2026-11-16 (Joel): Monday, November 23, Joel and Annie together. Keep in step with
+  // 2026-11-16 (Joel): Monday, November 23, Joel. Keep in step with
   // src/lib/nextMasterclass.js and api/_masterclass-schedule.js; tests/masterclass-date.test.mjs checks.
   var NEXT = { title: '4 Hidden Health Mistakes', when: 'Monday, November 23, 7 PM Eastern (6 PM Central)', endsAt: Date.parse('2026-11-24T01:30:00Z') };
   // 2026-11-13 (Joel): only a box marked data-dated (bpquiz.com/cleanse) names the
@@ -32,7 +32,7 @@
     var set = classOpen && el.hasAttribute('data-dated');
     el.innerHTML =
       '<form style="background:#102b47;color:#fff;border-radius:14px;padding:18px;margin:18px auto;max-width:640px;text-align:left;font-family:inherit">' +
-      '<div style="font-size:12px;font-weight:800;letter-spacing:.12em;color:#d7b579;text-transform:uppercase;margin-bottom:4px">Free live masterclass with Joel &amp; Annie, RNs</div>' +
+      '<div style="font-size:12px;font-weight:800;letter-spacing:.12em;color:#d7b579;text-transform:uppercase;margin-bottom:4px">Free live masterclass with Joel Polley, RN</div>' +
       '<div style="font-weight:700;font-size:18px;line-height:1.35;margin-bottom:4px">' + (set ? NEXT.title : 'Join the next masterclass') + '</div>' +
       '<div style="font-size:15px;line-height:1.5;color:#e8eef4;margin-bottom:12px">' + (set ? NEXT.when + '. Live on Zoom. No replay.' : 'Save your spot and we will email you the date.') + '</div>' +
       '<input type="email" placeholder="Your best email" aria-label="Your email" style="display:none;width:100%;box-sizing:border-box;min-height:46px;border-radius:10px;border:0;padding:10px 12px;font-size:16px;margin-bottom:10px">' +

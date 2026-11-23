@@ -285,7 +285,7 @@ export default function TeaOneClickOffer({
       </div>
       <h3 style={TITLE}>Drink the protocol. Don&rsquo;t chase it.</h3>
       <p style={BODY}>
-        Your reset calls for a daily cup. <strong>Steady</strong> is the caffeine free ruby tea Joel and Annie blend from twelve whole botanicals, hibiscus first, measured and shipped to your door. 60-day money-back guarantee, so there is no risk in trying it.
+        Your reset calls for a daily cup. <strong>Steady</strong> is our 12-herb, caffeine-free ruby tea, hibiscus first, measured and shipped to your door. 60-day money-back guarantee, so there is no risk in trying it.
       </p>
 
       {soldOut && (

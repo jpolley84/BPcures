@@ -5,7 +5,7 @@
 //
 // After `endsAt`, the one-click button stops naming a date and saves her to
 // the waitlist instead ("we will email you the next date").
-// 2026-11-16 (Joel): Monday, November 23, Joel and Annie together.
+// 2026-11-16 (Joel): Monday, November 23, Joel.
 export const NEXT_MASTERCLASS = {
   eventKey: '2026-11-23',
   title: '4 Hidden Health Mistakes',

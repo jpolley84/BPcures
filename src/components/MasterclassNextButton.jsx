@@ -93,7 +93,7 @@ export default function MasterclassNextButton({ page, email: emailProp, name: na
   return (
     <form style={box} onSubmit={join}>
       <div style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '.12em', color: '#d7b579', textTransform: 'uppercase', marginBottom: 4 }}>
-        Free live masterclass with Joel &amp; Annie, RNs
+        Free live masterclass with Joel Polley, RN
       </div>
       <div style={{ fontWeight: 700, fontSize: '1.1rem', lineHeight: 1.35, marginBottom: 4 }}>
         {set ? NEXT_MASTERCLASS.title : 'Join the next masterclass'}

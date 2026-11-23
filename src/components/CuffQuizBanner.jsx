@@ -7,7 +7,7 @@
 // the quiz is still the only thing to do there.
 //
 // Offer facts from the live sales page: 8 modules plus 4 live group calls,
-// Joel with Annie, founding $997 or 2 x $599 until Fri Oct 30 5 PM CT (2026-10-28), doors open Monday, November 2 (modules
+// Joel, founding $997 or 2 x $599 until Fri Oct 30 5 PM CT (2026-10-28), doors open Monday, November 2 (modules
 // unlock 11:00 UTC = 5 AM CT, same as bloodpressurerepair-site/api/_modules.js).
 // After that moment the eyebrow says the doors are open instead of the date.
 import { track } from '../utils/analytics.js';
@@ -38,7 +38,7 @@ export default function CuffQuizBanner({ placement }) {
           </div>
           <div style={{ color: '#fff', fontWeight: 700, fontSize: '0.95rem', lineHeight: 1.35 }}>
             Done what you were told and still dread the next reading? Life Beyond the Cuff: the
-            8-week Blood Pressure Repair System with Joel &amp; Annie, RNs.
+            8-week Blood Pressure Repair System with Joel Polley, RN.
           </div>
         </div>
         <div style={{ flex: '0 0 auto', background: '#FFD8A8', color: '#0E3B36', fontWeight: 800, fontSize: '0.8rem', borderRadius: 999, padding: '11px 16px', minHeight: 44, display: 'inline-flex', alignItems: 'center', whiteSpace: 'nowrap' }}>

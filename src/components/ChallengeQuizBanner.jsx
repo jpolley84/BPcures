@@ -37,7 +37,7 @@ export default function ChallengeQuizBanner({ placement }) {
             Live Sept 22&ndash;24 &middot; The Change My Life Challenge
           </div>
           <div style={{ color: '#fff', fontWeight: 700, fontSize: '0.95rem', lineHeight: 1.35 }}>
-            3 live days with Annie + Joel, RNs &mdash; find out what your body has been trying to tell you.
+            3 live days with Joel Polley, RN. Find out what your body has been trying to tell you.
           </div>
         </div>
         <div style={{ flex: '0 0 auto', background: '#E9C7B8', color: '#243A2B', fontWeight: 800, fontSize: '0.8rem', borderRadius: 999, padding: '11px 16px', minHeight: 44, display: 'inline-flex', alignItems: 'center', whiteSpace: 'nowrap' }}>
