@@ -61,6 +61,61 @@
   ],
   "redirects": [
     {
+      "source": "/birthday",
+      "destination": "/masterclass",
+      "permanent": false
+    },
+    {
+      "source": "/birthday/",
+      "destination": "/masterclass",
+      "permanent": false
+    },
+    {
+      "source": "/birthday/registered",
+      "destination": "/masterclass/registered",
+      "permanent": false
+    },
+    {
+      "source": "/birthday/registered/",
+      "destination": "/masterclass/registered",
+      "permanent": false
+    },
+    {
+      "source": "/day1",
+      "destination": "/masterclass",
+      "permanent": false
+    },
+    {
+      "source": "/day1/",
+      "destination": "/masterclass",
+      "permanent": false
+    },
+    {
+      "source": "/masterclass/v3",
+      "destination": "/masterclass",
+      "permanent": false
+    },
+    {
+      "source": "/masterclass/v3/",
+      "destination": "/masterclass",
+      "permanent": false
+    },
+    {
+      "source": "/masterclass/v3/index.html",
+      "destination": "/masterclass",
+      "permanent": false
+    },
+    {
+      "source": "/challenge-b/sales-sept-2026.html",
+      "destination": "/challenge-b/",
+      "permanent": false
+    },
+    {
+      "source": "/challenge-b/waitlist-sept-2026.html",
+      "destination": "/challenge-b/",
+      "permanent": false
+    },
+    {
       "source": "/game",
       "destination": "/game/",
       "permanent": false

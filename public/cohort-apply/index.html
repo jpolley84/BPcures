@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Apply | The Life Change Accelerator</title>
-<meta name="description" content="The exclusive application for the next 12-week Life Change Accelerator cohort with Joel and Annie, RNs. For Change My Life Challenge attendees.">
+<meta name="description" content="The exclusive application for the next 12-week Life Change Accelerator cohort with Joel Polley, RN. For Change My Life Challenge attendees.">
 <meta name="robots" content="noindex">
 <!--
   /next — the challenge-cohort application (2026-08-26).
@@ -65,9 +65,9 @@
     <div class="divider"></div>
     <p class="intro">
       <strong>The Life Change Accelerator</strong> is our flagship 12-week program:
-      live weekly coaching with Joel and Annie, both registered nurses, your own
-      personalized 90-day plan, and the full Triangle and hormone work you tasted
-      this week — done with you, not just explained to you. It is for women who
+      live weekly coaching with Joel, a registered nurse, your own
+      personalized 90-day plan, and the full Triangle work you tasted
+      this week — done with you, not just explained to you. It is for people who
       are done collecting information and ready to be walked through the change.
     </p>
     <p class="scarcity">We take a small group because every member gets 1:1 attention. Applications are reviewed personally.</p>
@@ -84,7 +84,7 @@
       <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
 
       <label for="phone">Phone
-        <span class="hint">If you are selected, Joel or Annie will call you personally.</span>
+        <span class="hint">If you are selected, Joel will call you personally.</span>
       </label>
       <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
 
@@ -111,10 +111,10 @@
         <option value="1">1 — Just curious for now</option>
       </select>
 
-      <label for="whyYou">Why should Joel and Annie choose YOU for one of these spots?</label>
+      <label for="whyYou">Why should Joel choose YOU for one of these spots?</label>
       <textarea id="whyYou" name="whyYou" required></textarea>
 
-      <p class="invest-note">This is our flagship 12-week program. It is a real investment in yourself — if selected, Joel or Annie will talk numbers with you personally on a short call.</p>
+      <p class="invest-note">This is our flagship 12-week program. It is a real investment in yourself — if selected, Joel will talk numbers with you personally on a short call.</p>
 
       <button type="submit" id="submit-btn">Submit my application</button>
       <p class="btn-sub">Nothing is charged. Applying starts a conversation, not a payment.</p>
@@ -123,7 +123,7 @@
 
     <div class="thanks" id="thanks">
       <h2>Your application is in.</h2>
-      <p>Joel and Annie review every application personally. You will hear from us within 48 hours, usually sooner.</p>
+      <p>Joel reviews every application personally. You will hear from us within 48 hours, usually sooner.</p>
       <p>Check your email — a confirmation is on its way to you now.</p>
     </div>
   </div>
@@ -173,11 +173,11 @@
     if (!payload.firstName) return fail('Please tell us your first name.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) return fail('Please enter a valid email address.');
     var digits = payload.phone.replace(/\D/g, '');
-    if (digits.length < 7 || digits.length > 15) return fail('Please enter a valid phone number. If you are selected, Joel or Annie will call you personally.');
+    if (digits.length < 7 || digits.length > 15) return fail('Please enter a valid phone number. If you are selected, Joel will call you personally.');
     if (payload.cannotFail.length < 10) return fail('The "could not fail" answer is the heart of this application. Give it a real sentence or two.');
     if (!payload.obstacle) return fail('Please tell us the number one thing standing in your way.');
     if (!payload.commitment) return fail('Please choose your 1 to 10 readiness rating.');
-    if (!payload.whyYou) return fail('Please tell Joel and Annie why they should choose you.');
+    if (!payload.whyYou) return fail('Please tell Joel why he should choose you.');
 
     btn.disabled = true;
     btn.textContent = 'Submitting…';
