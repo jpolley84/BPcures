@@ -5,8 +5,12 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#102b47" name="theme-color"/>
-<meta content="A live 90-minute masterclass for successful women over 40 ready to understand the overlooked health mistakes affecting blood pressure, blood sugar, and weight." name="description"/>
-<!-- 2026-11-08 (Joel): v10 editorial page, live class Monday, November 9, 7 PM ET.
+<meta content="A free live 90-minute masterclass with Joel Polley, RN, for men and women ready to invest in their health: the 4 biggest mistakes behind rising blood pressure." name="description"/>
+<!-- 2026-11-23 (Joel): BP-only rebuild on a test copy (branch bp-overhaul-a). Section order
+       follows the v3 "4 Biggest Mistakes" page (c54d728, 30 to 35% registration); copy is
+       blood pressure only for men and women; Joel's photo fades into the hero. The date,
+       waitlist switch, forms, API calls, and PostHog events below are unchanged.
+       2026-11-08 (Joel): v10 editorial page, live class Monday, November 9, 7 PM ET.
        The form posts to bpquiz.com/api/masterclass-register (source
        masterclass-4-hidden-mistakes), which saves the seat and emails the Zoom link.
        Same file on bpquiz.com, changemylifechallenge.com, and restoreherhormones.com.
@@ -28,7 +32,7 @@
        class, change every line marked DATE in this file and
        api/_masterclass-schedule.js, then run:
        node --test tests/masterclass-date.test.mjs -->
-  <title>4 Hidden Health Mistakes | Live Masterclass | Brave Works RN</title>
+  <title>The 4 Biggest Mistakes Behind Rising Blood Pressure | Free Live Masterclass | Brave Works RN</title>
   <link rel="icon" href="https://bpquiz.com/favicon.svg"/>
 <script>
   /* DATE. The moment this class ends. Before it the page shows the seat form,
@@ -63,7 +67,7 @@
     :root {
       --navy:#102b47;--navy-2:#183e61;--ink:#17334e;--copy:#334e65;--muted:#5d7387;
       --gold:#a4772d;--gold-light:#d7b579;--sky:#edf5fa;--sky-2:#e3eef6;
-      --line:#d9e5ed;--white:#fff;--max:1190px;
+      --line:#d9e5ed;--white:#fff;--photo-bg:#f7f7f7;--max:1190px;
       --sans:"Avenir Next","Segoe UI",Arial,Helvetica,sans-serif;
       --serif:"Iowan Old Style","Baskerville","Palatino Linotype","Book Antiqua",Georgia,serif;
     }
@@ -76,18 +80,29 @@
     .wrap{width:min(var(--max),calc(100% - 76px));margin-inline:auto}
     .announcement{background:var(--navy);color:white;text-align:center;padding:11px 20px;font-size:12px;font-weight:690;line-height:1.45;letter-spacing:.015em}
     .announcement strong{color:#f0d5a5;font-weight:700}
-    .nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0 4px;gap:20px}
+    .topbar{background:var(--photo-bg)}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0 4px;gap:20px;position:relative;z-index:3}
     .wordmark{font-size:13px;letter-spacing:.18em;font-weight:850;text-decoration:none;white-space:nowrap}
     .wordmark em{color:var(--gold);font-style:normal}
     .nav-meta{font-size:12px;letter-spacing:.12em;font-weight:750;color:var(--muted);text-transform:uppercase}
-    .hero{padding:26px 0 42px;background:#fff;position:relative}
-    .hero-grid{display:grid;grid-template-columns:minmax(0,1.19fr) minmax(360px,.81fr);align-items:center;gap:42px}
-    .kicker{font-size:15px;color:var(--gold);font-weight:850;letter-spacing:.11em;text-transform:uppercase;line-height:1.45}
-    h1{font-size:clamp(40px,4.1vw,58px);margin:17px 0 18px;max-width:700px}
+
+    /* Hero: Joel's photo sits on the right and fades into the page on its left edge. */
+    .hero{position:relative;overflow:hidden;background:var(--photo-bg);padding:30px 0 0}
+    .hero-photo{position:absolute;top:0;right:0;bottom:0;width:52%;margin:0;pointer-events:none;z-index:1}
+    .hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 0;
+      -webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.55) 22%,#000 48%);
+      mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.55) 22%,#000 48%)}
+    .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;min-height:600px;padding-bottom:56px}
+    .hero-copy{max-width:690px}
+    .kicker{font-size:14px;color:var(--gold);font-weight:850;letter-spacing:.11em;text-transform:uppercase;line-height:1.45}
+    h1{font-size:clamp(40px,4.1vw,58px);margin:17px 0 20px;max-width:700px}
     .gold{color:var(--gold)}
-    .hero-support{font-size:clamp(18px,1.45vw,21px);line-height:1.48;color:var(--navy);font-weight:600;max-width:680px;margin:0 0 16px}
-    .hero-hint{font-family:var(--serif);font-size:18px;font-style:italic;line-height:1.45;color:#42627e;border-left:3px solid var(--gold-light);padding:3px 0 3px 17px;max-width:640px;margin:0}
-    .form-panel{border:1px solid #d1e0ea;background:var(--sky);padding:24px;box-shadow:0 16px 40px rgba(20,50,74,.06);position:relative}
+    .promise{font-family:var(--serif);font-size:clamp(23px,2.3vw,31px);line-height:1.3;letter-spacing:-.02em;color:var(--navy);font-weight:600;border-left:4px solid var(--gold);padding:4px 0 4px 18px;margin:0 0 8px;max-width:640px}
+    .promise-fine{font-size:12.5px;line-height:1.5;color:var(--muted);margin:0 0 22px 22px;max-width:600px}
+    .hero-support{font-size:clamp(17px,1.35vw,20px);line-height:1.5;color:var(--navy);font-weight:600;max-width:640px;margin:0 0 14px}
+    .hero-hint{font-family:var(--serif);font-size:18px;font-style:italic;line-height:1.45;color:#42627e;border-left:3px solid var(--gold-light);padding:3px 0 3px 17px;max-width:620px;margin:0 0 26px}
+
+    .form-panel{border:1px solid #d1e0ea;background:var(--white);padding:24px;box-shadow:0 16px 40px rgba(20,50,74,.08);position:relative}
     .form-panel:before{content:"";position:absolute;height:4px;left:0;top:0;right:0;background:var(--gold-light)}
     .form-date{font-family:var(--serif);font-size:31px;letter-spacing:-.025em;line-height:1.05;margin:0 0 10px}
     .form-time{font-size:15px;line-height:1.45;font-weight:730;color:var(--navy);margin:0 0 2px}
@@ -114,125 +129,116 @@
     .form-status{display:none;margin:12px 0 0;padding:11px 14px;background:#fff8e9;border:1px solid #e1c58b;color:var(--navy);font-size:13px;line-height:1.45}
     .form-status.visible{display:block}
     .form-status.ok{background:#eaf6ee;border-color:#9fd2b0;font-weight:700;font-size:15px}
-    .section{padding:100px 0}
+
+    .section{padding:92px 0}
     .section.sky{background:var(--sky)}
-    .section h2{font-size:clamp(38px,3.7vw,57px);margin:0 0 25px}
+    .section.navy{background:var(--navy);color:#fff}
+    .section.gold-band{background:var(--navy-2);color:#fff}
+    .section h2{font-size:clamp(34px,3.5vw,52px);margin:0 0 25px}
     .section p{color:var(--copy);max-width:810px}
+    .section.navy p,.section.gold-band p{color:#dbe7f0}
+    .section.navy h2,.section.gold-band h2{color:#fff}
+    .eyebrow{font-size:13px;color:var(--gold);font-weight:850;letter-spacing:.12em;text-transform:uppercase;line-height:1.5;margin:0 0 14px;max-width:none}
+    .section.navy .eyebrow,.section.gold-band .eyebrow{color:var(--gold-light)}
     .narrow{max-width:880px;margin-inline:auto}
     .section-copy{font-size:18px;line-height:1.76}
     .section-copy p{margin-bottom:21px}
     .section-copy p:last-child{margin-bottom:0}
     .rule{height:2px;width:72px;background:var(--gold-light);margin:26px 0 30px}
-    .big-conclusion{font-family:var(--serif);font-size:clamp(27px,2.7vw,39px);letter-spacing:-.025em;line-height:1.3;color:var(--navy)!important;margin-top:36px;max-width:900px}
-    .fears-intro{font-family:var(--serif);font-size:clamp(21px,2.3vw,28px);line-height:1.45;color:var(--navy)!important;max-width:960px;margin-bottom:34px}
-    .fears{display:grid;grid-template-columns:1fr 1fr;column-gap:72px;row-gap:0;list-style:none;padding:0;margin:36px 0 0}
-    .fears li{border-top:1px solid #ccdae5;padding:22px 0 25px;color:var(--navy);font-size:17px;line-height:1.68}
-    .fears li:last-child{grid-column:span 2;border-top:1px solid #ccdae5;padding-top:28px;padding-bottom:25px;font-size:clamp(22px,2.2vw,28px);line-height:1.48;font-weight:740;color:var(--navy)}
-    .fears li:before{content:"";display:block;width:29px;height:2px;background:var(--gold);margin-bottom:14px}
-    .fears-reframe{font-family:var(--serif);font-size:clamp(22px,2.25vw,31px);line-height:1.4;color:var(--navy)!important;max-width:960px;margin:20px 0 0}
-    .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:74px;align-items:start}
-    .manifesto{font-family:var(--serif);font-size:clamp(34px,3.2vw,49px);color:var(--gold)!important;line-height:1.24;letter-spacing:-.035em;margin-top:24px}
-    .inline-emphasis{font-size:20px;font-weight:710;color:var(--navy)!important;margin-top:23px}
-    .lessons{margin:42px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:54px;row-gap:0}
-    .lessons li{border-top:1px solid #c9d9e6;padding:19px 0 23px;color:var(--navy);font-size:18px;line-height:1.5;font-weight:580}
-    .lessons li:before{content:"↗";color:var(--gold);font-size:19px;display:inline-block;width:32px;font-weight:500}
-    .lesson-note{margin-top:28px;color:var(--copy);font-size:16px}
-    .fit-columns{display:grid;grid-template-columns:1fr 1fr;gap:74px;margin-top:38px}
-    .fit-columns h3{font-family:var(--serif);font-size:30px;margin-bottom:18px;color:var(--navy)}
-    .fit-columns ul{list-style:none;padding:0;margin:0}
-    .fit-columns li{padding:15px 0 16px 22px;border-top:1px solid var(--line);font-size:16px;line-height:1.65;color:var(--copy);position:relative}
-    .fit-columns li:before{content:"";position:absolute;left:0;top:25px;width:7px;height:7px;border:1.5px solid var(--gold);border-radius:50%}
-    .testimonials-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+    .big-line{font-family:var(--serif);font-size:clamp(27px,2.7vw,39px);letter-spacing:-.025em;line-height:1.3;color:var(--navy)!important;margin-top:30px;max-width:900px}
+    .section.navy .big-line,.section.gold-band .big-line{color:var(--gold-light)!important}
+    .big-line .gold{color:var(--gold)}
+    .list-line{font-family:var(--serif);font-size:clamp(21px,2vw,27px);line-height:1.5;color:var(--navy)!important}
+    .quote-line{font-family:var(--serif);font-size:clamp(23px,2.4vw,32px);line-height:1.35;font-style:italic;color:var(--navy)!important;border-left:4px solid var(--gold-light);padding:4px 0 4px 20px;margin:26px 0}
+    .split{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:64px;align-items:center}
+    .inline-cta{margin-top:29px}
     .testimonials-heading h2{margin-bottom:12px}
     .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:34px}
     .testimonial{border:1px solid var(--line);background:white}
-    .testimonial-photo{min-height:235px;aspect-ratio:5/4;background:linear-gradient(145deg,#f1f7fa,#e3edf4);display:flex;align-items:center;justify-content:center;padding:30px;text-align:center}
-    .testimonial-photo .placeholder{border:1px dashed #a6bdce;width:100%;height:100%;min-height:176px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#678098;font-size:13px;letter-spacing:.04em}
-    .placeholder-symbol{font-family:var(--serif);font-size:41px;color:#a8bdca;line-height:1}
-    .testimonial-label{padding:16px 19px;color:var(--muted);font-size:13px}
-    .host-head{margin-bottom:32px}
-    .host-copy{display:grid;grid-template-columns:.82fr 1.18fr;gap:80px}
-    .host-name{font-size:clamp(38px,3.75vw,55px);margin-bottom:12px}
-    .host-tag{font-size:14px;letter-spacing:.07em;color:var(--gold);text-transform:uppercase;font-weight:800}
-    .host-biography p{margin:0 0 19px;color:var(--copy);font-size:17px;line-height:1.78}
+    .story-video{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;background:#0d2238}
+    .story-quote{padding:28px 26px 8px;margin:0;font-family:var(--serif);font-size:19px;line-height:1.5;color:var(--navy)}
+    .story-who{display:block;padding:12px 26px 0;font-style:normal;font-weight:800;font-size:14px;letter-spacing:.06em;color:var(--gold);text-transform:uppercase}
+    .story-note{display:block;padding:6px 26px 22px;font-size:13px;line-height:1.5;color:var(--muted)}
+    .stories-disclaimer{margin-top:22px;font-size:13px;color:var(--muted)!important}
+    .host-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:center}
+    .host-photo{margin:0}
+    .host-photo img{display:block;width:100%;height:auto;max-height:620px;object-fit:cover;object-position:center top;border-bottom:3px solid var(--gold-light);background:#e8ecef}
+    .host-photo figcaption{font-size:12px;color:var(--muted);line-height:1.5;letter-spacing:.06em;margin-top:14px;text-align:center}
+    .host-name{font-size:clamp(36px,3.5vw,52px);margin-bottom:10px}
+    .host-tag{font-size:14px;letter-spacing:.07em;color:var(--gold)!important;text-transform:uppercase;font-weight:800}
+    .host-biography p{margin:0 0 19px;font-size:17px;line-height:1.78}
     .host-biography strong{color:var(--navy)}
-    .host-annie{border-top:1px solid #ccdbe6;padding-top:18px;margin-top:22px}
+    .three{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+    .three h3{font-size:28px;color:var(--gold);margin-bottom:10px}
+    .three p{font-size:16.5px;margin:0}
     .closing{background:var(--navy);color:white;padding:78px 0;text-align:center}
-    .closing h2{font-size:clamp(38px,3.7vw,57px);max-width:860px;margin:0 auto 30px;color:white}
+    .closing h2{font-size:clamp(34px,3.5vw,52px);max-width:860px;margin:0 auto 30px;color:white}
     .closing .rule{margin:0 auto 27px}
     .closing .cta{background:white;color:var(--navy);border-color:white;min-width:245px}
     .closing .cta:hover{background:var(--sky)}
     .closing .cta span{color:var(--gold)}
     footer{background:#fff;padding:30px 0 34px;border-top:1px solid var(--line)}
     footer .wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:35px}
-    footer p{font-size:11px;line-height:1.6;color:#718397;max-width:760px;margin:0}
+    footer p{font-size:11px;line-height:1.6;color:#718397;max-width:760px;margin:0 0 8px}
     footer a{color:var(--navy);text-decoration:none}
     .mobile-cta{display:none}
-    @media(max-width:1030px){.wrap{width:min(var(--max),calc(100% - 52px))}.hero-grid{gap:24px;grid-template-columns:minmax(0,1fr) minmax(320px,.82fr)}h1{font-size:clamp(38px,4.3vw,50px)}.form-panel{padding:22px}.split{gap:42px}.host-copy{gap:42px}}
+    @media(max-width:1030px){.wrap{width:min(var(--max),calc(100% - 52px))}.hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}.hero-photo{width:50%}h1{font-size:clamp(36px,4.3vw,48px)}.split{gap:38px}.host-grid{gap:42px}.three{gap:28px}}
     @media(max-width:760px){
-      .wrap{width:calc(100% - 36px)}.announcement{font-size:12px;padding:11px 16px}.nav{padding:20px 0 0}.nav-meta{display:none}
-      .hero{padding:37px 0 62px}.hero-grid,.split,.fit-columns,.host-copy{grid-template-columns:1fr;gap:30px}
-      h1{font-size:clamp(41px,9.8vw,55px);margin:15px 0 18px}.hero-support{font-size:19px}.hero-hint{font-size:18px}
-      .form-panel{margin-top:5px;padding:26px 23px}.form-date{font-size:31px}
-      .section{padding:66px 0}.section h2{font-size:clamp(35px,9vw,49px)}.section-copy{font-size:17px}
-      .fears,.lessons,.testimonials{grid-template-columns:minmax(0,1fr)}.fears li:last-child{grid-column:auto}.fears{margin-top:22px}.fears li{padding:19px 0 23px}.lessons{margin-top:25px}
-      .fit-columns{gap:34px}.testimonials{gap:18px}.testimonial-photo{min-height:0;height:190px;aspect-ratio:auto}.testimonial-photo .placeholder{min-height:140px}
-      .closing{padding:61px 0 69px}.closing h2{font-size:38px}footer .wrap{flex-direction:column;gap:9px}
+      .wrap{width:calc(100% - 36px)}.announcement{font-size:11.5px;padding:10px 16px}.nav{padding:16px 0 0}.nav-meta{display:none}
+      .hero{padding:14px 0 0;display:flex;flex-direction:column}
+      .hero-photo{position:relative;width:100%;height:330px;order:-1;margin-top:-8px}
+      .hero-photo img{object-position:50% 8%;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
+      .hero-grid{grid-template-columns:1fr;min-height:0;padding-bottom:48px;margin-top:-34px}
+      h1{font-size:clamp(36px,9.4vw,50px);margin:14px 0 18px}
+      .promise{font-size:23px}.hero-support{font-size:18px}.hero-hint{font-size:17px}
+      .split,.host-grid,.three{grid-template-columns:1fr;gap:30px}
+      .split .form-panel{order:-1}
+      .form-panel{padding:26px 23px}.form-date{font-size:31px}
+      .section{padding:64px 0}.section h2{font-size:clamp(33px,8.6vw,46px)}.section-copy{font-size:17px}
+      .testimonials{grid-template-columns:minmax(0,1fr);gap:18px}
+      .host-photo{max-width:420px;margin-inline:auto}
+      .closing{padding:61px 0 69px}.closing h2{font-size:36px}footer .wrap{flex-direction:column;gap:9px}
       .mobile-cta{display:block;position:fixed;bottom:0;left:0;right:0;background:#fffc;backdrop-filter:blur(12px);border-top:1px solid #c7d5e0;padding:9px 18px calc(9px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -4px 20px #122c4422}
       .mobile-cta .cta{width:100%;min-height:47px;padding:10px}
       body{padding-bottom:70px}
     }
     @media(max-width:440px){.field-wrap{grid-column:1/-1}.form-fields{grid-template-columns:1fr}.form-date{font-size:28px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
-
-    /* Portrait placements refined in version 10; original type scale and color palette retained. */
-    .life-split{grid-template-columns:minmax(0,1.03fr) minmax(290px,.97fr);align-items:center}
-    .life-copy{min-width:0}
-    .life-visual{display:flex;justify-content:flex-end}
-    .why-portrait{margin:36px 0 0;max-width:330px;position:relative}
-    .why-portrait:before{content:"";display:block;position:absolute;top:0;left:0;width:73px;height:3px;background:var(--gold-light)}
-    .why-portrait img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;object-position:center bottom;background:#fff}
-    .why-portrait figcaption{padding:10px 0 0;color:var(--gold);font-size:11px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
-    .life-portrait{margin:0;max-width:240px;width:100%}
-    .life-portrait img{max-height:280px;width:100%}
-    .host-photo{margin:0;align-self:start}
-    .host-photo img{display:block;width:100%;height:auto;object-fit:contain;background:white;border-bottom:3px solid var(--gold-light)}
-    .host-photo figcaption{font-size:12px;color:var(--muted);line-height:1.5;letter-spacing:.06em;margin-top:14px;text-align:center}
-    .host-copy .host-biography .rule{margin-top:0}
-    @media(max-width:760px){
-      .life-split{grid-template-columns:1fr}
-      .life-visual{justify-content:flex-start}
-      .life-portrait{max-width:180px}
-      .why-portrait{margin-top:24px;max-width:300px}
-      .why-portrait img{max-height:320px}
-      .life-portrait img{max-height:200px}
-      .host-photo{max-width:510px;margin-inline:auto}
-    }
-
-    /* Real stories (consent records in testimonials/records, Joel approved 2026-11-08) */
-    .story-video{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;background:#0d2238}
-    .story-quote{padding:28px 26px 8px;margin:0;font-family:var(--serif);font-size:19px;line-height:1.5;color:var(--navy)}
-    .story-who{display:block;padding:12px 26px 0;font-style:normal;font-weight:800;font-size:14px;letter-spacing:.06em;color:var(--gold);text-transform:uppercase}
-    .story-note{display:block;padding:6px 26px 22px;font-size:13px;line-height:1.5;color:var(--muted)}
-    .stories-disclaimer{margin-top:22px;font-size:13px;color:var(--muted)!important}
   </style>
 </head>
 <body>
-<div class="announcement">A <strong>90-MINUTE LIVE MASTERCLASS</strong> LED BY A NURSE FOR WOMEN READY TO BECOME THE CEO OF THEIR HEALTH AND TAKE BACK THEIR FUTURE</div>
+<div class="announcement">A FREE <strong>90-MINUTE LIVE MASTERCLASS</strong> WITH JOEL POLLEY, RN, FOR MEN AND WOMEN READY TO INVEST IN THEIR HEALTH</div>
+<div class="topbar">
 <header class="wrap nav">
 <a class="wordmark" href="#top">BRAVE WORKS <em>RN</em></a>
 <span class="nav-meta mc-class">LIVE • MONDAY, NOVEMBER 23</span><!-- DATE -->
 <span class="nav-meta mc-wait">LIVE • NEXT DATE COMING SOON</span>
 </header>
+</div>
 <main>
 <section aria-labelledby="main-heading" class="hero" id="top">
+<figure class="hero-photo">
+<picture>
+<source srcset="/joel-2026-10.webp" type="image/webp"/>
+<img alt="Joel Polley, RN, smiling in navy scrubs with a stethoscope" decoding="async" fetchpriority="high" height="1200" src="/joel-2026-10.jpg" width="960"/>
+</picture>
+</figure>
 <div class="wrap hero-grid">
 <div class="hero-copy">
-<div class="kicker">Attention: Successful Women Over 40</div>
-<h1 id="main-heading">Discover the 4 Hidden Health Mistakes Keeping Your Blood Pressure, Blood Sugar, and Weight Climbing After 40.</h1>
-<p class="hero-support">You've worked too hard to let rising numbers steal your edge, threaten your independence, or rob you of the legacy you're building.</p>
-<p class="hero-hint">(Hint: It's not just about eating better, exercising more, or taking another supplement.)</p>
+<div class="kicker">Free live masterclass for men and women with high blood pressure</div>
+<h1 id="main-heading">The 4 Biggest Mistakes Behind Your Rising Blood Pressure.</h1>
+<p class="promise">We help your doctor get you off blood pressure medications safely and permanently.</p>
+<p class="promise-fine">Results vary. Education only, not medical advice. Never stop or change a medicine without your doctor.</p>
+<p class="hero-support">You did what they told you, and your numbers are still going the wrong way. I want you in this room. I am Joel Polley, RN. In 90 minutes, I will show you the 4 mistakes and what to look at first.</p>
+<p class="hero-hint">(Hint: It is not just eating better, exercising more, or taking another supplement.)</p>
+<a class="cta" href="#register"><span class="mc-class">SAVE MY SEAT</span><span class="mc-wait">GET THE NEXT DATE</span> <span aria-hidden="true">→</span></a>
 </div>
+<div aria-hidden="true"></div>
+</div>
+</section>
+
+<section class="section sky" id="pattern">
+<div class="wrap split">
 <aside aria-label="Masterclass registration" class="form-panel" id="register">
 <!-- Shown until the class ends: the dated seat form Joel and Annie approved 2026-11-08. -->
 <div class="mc-class">
@@ -271,103 +277,19 @@
 </form>
 </div>
 </aside>
-</div>
-</section>
-<section class="section" id="life">
-<div class="wrap split life-split">
-<div class="life-copy">
-<h2>You've built a great life. You've made the decisions, carried the responsibilities, and showed up for everyone else.</h2>
-<div class="rule"></div>
-<div class="section-copy">
-<p>You know how to build a successful life. Now it’s time to become just as intentional about the health that carries it.</p>
-<p>You've tried the mainstream advice: eat better, move more, manage stress, take the medication, and keep the appointments. But the experts, Google, and the gurus are all saying different things. And nobody is connecting the dots for you.</p>
-<p><strong>You're here because you understand that health is the only true wealth.</strong></p>
-<p>And when your health became the missing piece, everything else started feeling it too: your relationships, your bank account, your confidence, and your energy levels. Your hair started thinning. Your sleep changed. Your hormones seemed to be changing the rules.</p>
-<p>Even if things still look good from the outside, you know what it's costing you to keep showing up when your body isn't keeping up.</p>
-</div>
-<p class="big-conclusion">Your health is not just a section of your life. <span class="gold">It's the vessel that carries all of it.</span></p>
-</div>
-<div class="life-visual">
-<figure class="why-portrait life-portrait">
-<img alt="Joel Polley, RN, in navy medical scrubs" decoding="async" height="1097" loading="lazy" src="/masterclass/joel-scrubs-2026-11.jpg" width="1200"/>
-<figcaption>Joel Polley, RN</figcaption>
-</figure>
+<div class="pattern-copy">
+<p class="eyebrow">You did what they told you. So why are your numbers still rising?</p>
+<h2>Stop chasing the number. Start looking at the pattern.</h2>
+<p class="list-line">You cut the salt. You read the labels. You walked more. You took the pills. You kept your appointments.</p>
+<p>And still your numbers do not move. Maybe you also lie awake at night. Maybe your heart races. Maybe you worry before every reading.</p>
+<p class="big-line">Same body. <span class="gold">One connected story.</span></p>
 </div>
 </div>
 </section>
-<section class="section sky" id="fears">
+
+<section class="section" id="stories">
 <div class="wrap">
-<h2>Here's what no one wants to say out loud.</h2>
-<p class="fears-intro">There are fears that don't show up on your calendar. You don't announce them to your team or talk to your family about them. Sometimes you don't even allow yourself to think about them.</p>
-<ul class="fears">
-<li>You see the worry on your family members' faces when your heart is racing or there's another ER visit. Your children ask questions you wish they didn't have to.</li>
-<li>Your confidence is shaking. You wonder whether you'll be able to keep leading your team, your family, your business, or holding together everything that depends on you.</li>
-<li>You don't want to get the next size up in your clothing because you know what that means. The change in your weight is affecting how you feel about yourself, especially in those quiet mirror moments.</li>
-<li>There's less energy for your marriage or that next date. Less confidence for intimacy. Not enough of you left at the end of the day. Cue the depression, anxiety, and tears.</li>
-<li>You still have purpose, places to travel, people to love, and contributions you want to make. You're not done living, but your body seems to be setting the limits.</li>
-<li>You've worked toward retirement so you could enjoy it. Now you're wondering what your fourth quarter will actually look like.</li>
-<li>You've built a beautiful life. You don't want to lose it all because of your health.</li>
-</ul><p class="fears-reframe">The point isn’t to live afraid of what might happen. It’s to have more say in what comes next—and more energy for everything you still want to do.</p>
-</div>
-</section>
-<section class="section" id="why">
-<div class="wrap narrow">
-<h2>You’ve done a lot right. But what are you overlooking?</h2>
-<div class="rule"></div>
-<p class="manifesto">You haven't failed.</p>
-<div class="section-copy">
-<p>You’re not new to making investments, taking action, or doing difficult things. But when it comes to your health, more effort doesn’t always mean more progress.</p><p>What if you're looking in the places you've been told to look and missing the ones that actually matter?</p>
-<p>As a nurse for more than 22 years, I've seen the gap between what we teach patients and the everyday patterns and hidden triggers that can influence our health.</p>
-<p>There’s a difference between managing your numbers and understanding the patterns that may be influencing them. Both matter.</p>
-<p>Maybe the hard part isn't doing more. Maybe it's knowing which questions to ask, which patterns connect, and where to look when the mainstream advice isn't the whole picture.</p>
-<p class="inline-emphasis">That’s the conversation we’re having in this masterclass.</p>
-<p>We're not going to tell you to drink more water, exercise harder, or eat more green things. You already know those things.</p>
-<p><strong>But what if there's more to the story of why your numbers keep rising?</strong></p>
-</div>
-</div>
-</section>
-<section class="section sky" id="inside">
-<div class="wrap">
-<h2>Inside This 90-Minute Masterclass</h2>
-<p class="section-copy">Discover the four hidden health mistakes and learn how to:</p>
-<ul class="lessons">
-<li>Identify where your health may be leaking.</li>
-<li>Connect the dots between your numbers, hormones, and daily life.</li>
-<li>Understand why more effort hasn't been enough.</li>
-<li>Avoid the costly cycles that keep you starting over.</li>
-</ul>
-<div style="margin-top:29px"><a class="cta" href="#register"><span class="mc-class">SAVE MY SEAT</span><span class="mc-wait">GET THE NEXT DATE</span> <span aria-hidden="true">→</span></a></div>
-</div>
-</section>
-<section class="section" id="fit">
-<div class="wrap">
-<h2>Is This Masterclass for You?</h2>
-<div class="rule"></div>
-<div class="fit-columns">
-<div>
-<h3>You'll feel at home here if:</h3>
-<ul>
-<li>You've proven you can build, achieve, provide, lead, and persevere, but you're tired of feeling held back by your health.</li>
-<li>You know there is more you want to experience, create, contribute, and give.</li>
-<li>You want the energy and confidence to enjoy your marriage, relationships, intimacy, business, travel, family, and retirement.</li>
-<li>You're ready to understand your body more clearly, not just collect more advice.</li>
-<li>You’re ready to invest time, attention, and resources in your health with the same intention you’ve brought to everything else you’ve built.</li>
-</ul>
-</div>
-<div>
-<h3>This probably isn't for you if:</h3>
-<ul>
-<li>You're looking for a magic pill, instant cure, or another quick fix.</li>
-<li>You only want another list of things to try.</li>
-<li>You're not ready to take an active role in your health and your future.</li>
-</ul>
-</div>
-</div>
-</div>
-</section>
-<section class="section sky" id="stories">
-<div class="wrap">
-<div class="testimonials-heading"><h2>Real Stories. Real Women.</h2></div>
+<div class="testimonials-heading"><p class="eyebrow">In their own words</p><h2>Real Stories.</h2></div>
 <div class="testimonials">
 <article class="testimonial">
 <video class="story-video" controls playsinline preload="none" poster="/video/brenda-bp-win-poster.jpg"><source src="/video/brenda-bp-win.mp4" type="video/mp4"/></video>
@@ -385,36 +307,106 @@
 <span class="story-note">In her own words. Her doctor made her medication changes.</span>
 </article>
 </div>
-<p class="stories-disclaimer">Each story is one woman's experience, in her own words. Health outcomes differ by person. Medication decisions belong with your prescribing clinician. Never stop or change a medication on your own.</p>
+<p class="stories-disclaimer">Each story is one person's experience, in their own words. Health outcomes differ by person. Medication decisions belong with your prescribing clinician. Never stop or change a medication on your own.</p>
 </div>
 </section>
+
+<section class="section sky" id="dot">
+<div class="wrap narrow">
+<p class="eyebrow">The cuff is a dot. The pattern is the story.</p>
+<h2>Your blood pressure is the loudest number. It is not the whole problem.</h2>
+<div class="section-copy">
+<p>Blood pressure matters. But it is one signal from one body.</p>
+<p>Stress, sugar, and sodium all push on it. So do your sleep and your daily habits. Most people look at each one alone, and nothing connects.</p>
+</div>
+<p class="big-line">Start connecting the dots.</p>
+</div>
+</section>
+
+<section class="section navy" id="hint">
+<div class="wrap narrow">
+<p class="eyebrow">The hint</p>
+<h2>It is not more effort. It is the right things in the right order. Just 4 steps.</h2>
+<div class="section-copy">
+<p><strong>It is not eating better, exercising more, taking supplements, or having more discipline.</strong></p>
+<p>You may already be doing many of the right things. But no one has shown you what applies to you, what changed, and what needs attention first.</p>
+</div>
+<p class="big-line">You may be doing all the right things in the wrong order.</p>
+<div class="inline-cta"><a class="cta" href="#register" style="background:#fff;color:var(--navy);border-color:#fff"><span class="mc-class">SECURE MY SEAT</span><span class="mc-wait">GET THE NEXT DATE</span> <span aria-hidden="true">→</span></a></div>
+</div>
+</section>
+
+<section class="section" id="icu">
+<div class="wrap narrow">
+<p class="eyebrow">After 20 years in the ICU and ER</p>
+<h2>I stopped being impressed by the number alone.</h2>
+<div class="section-copy">
+<p>People came through our doors who took their pills. They were trying. They watched their salt, tried to lose weight, and kept going back to the doctor.</p>
+</div>
+<p class="quote-line">&ldquo;The cuff is a snapshot. I want to see the whole movie.&rdquo;</p>
+<div class="section-copy">
+<p>What else is your body telling you? If we look at the whole body, we can find the cause. Then we can work on the cause, not just the number.</p>
+<p><strong>Address the cause. Fix the problem.</strong></p>
+<p>This is the talk I wish more people had before they ended up in my unit.</p>
+</div>
+</div>
+</section>
+
+<section class="section sky" id="why-now">
+<div class="wrap narrow">
+<p class="eyebrow">Why now</p>
+<h2>A private room where I can teach freely.</h2>
+<div class="section-copy">
+<p>My TikTok account was banned for teaching people how to lower their blood pressure naturally, so their doctor can lower or stop their medication.</p>
+<p>So I teach in a private Zoom room, away from social media. Bring a friend or a family member who needs to hear this too.</p>
+</div>
+<p class="big-line">Stop living in fear of the cuff.</p>
+<div class="inline-cta"><a class="cta" href="#register"><span class="mc-class">SAVE MY SEAT</span><span class="mc-wait">GET THE NEXT DATE</span> <span aria-hidden="true">→</span></a></div>
+</div>
+</section>
+
+<section class="section gold-band" id="not-your-fault">
+<div class="wrap narrow">
+<p class="eyebrow">It is not your fault</p>
+<h2>It is not that you failed.</h2>
+<div class="section-copy">
+<p>Maybe no one taught you how to read your body's signals.</p>
+<p>You have already shown you will try. Now come and learn what your numbers may have been trying to tell you all along.</p>
+</div>
+<p class="big-line">Stop fixing the wrong things.</p>
+</div>
+</section>
+
 <section class="section" id="host">
-<div class="wrap">
-<h2 class="host-head">Meet Your Host</h2>
-<div class="host-copy">
+<div class="wrap host-grid">
 <figure class="host-photo">
-<img alt="Joel Polley and Annie Chitate smiling in navy medical scrubs with stethoscopes" decoding="async" height="889" loading="lazy" src="/masterclass/joel-annie-scrubs-2026-11.jpg" width="1150"/>
-<figcaption>Joel Polley, RN  ·  Annie Chitate, RN</figcaption>
+<img alt="Joel Polley, RN, in navy scrubs, smiling in a hospital hallway" decoding="async" height="1402" src="/joel-scrubs-full.jpg" width="1122"/>
+<figcaption>Joel Polley, RN</figcaption>
 </figure>
 <div class="host-biography">
-<div class="rule"></div>
-<h3 class="host-name">Joel Polley, RN</h3>
+<p class="eyebrow">Meet your host</p>
+<h2 class="host-name">Joel Polley, RN</h2>
 <p class="host-tag">Nurse • Health Coach • Founder</p>
-<p>Joel Polley is the founder and CEO of Brave Works Marketing, a registered nurse with 22 years of experience, and a health coach for over a decade.</p>
-<p>Through his coaching, educational programs, and media platforms, he has reached hundreds of thousands of women with a message that challenges the way we think about blood pressure, blood sugar, weight, and long-term health.</p>
-<p>His experience in intensive care and emergency nursing has shown him what can happen when health concerns are not understood or addressed early enough.</p>
-<p>As an author, radio-show host, and podcast guest, Joel is passionate about helping women connect conventional medical knowledge with practical, natural lifestyle strategies—without chasing another quick fix.</p>
-<div class="host-annie"><p>Joel is often joined by his wife, <strong>Annie Chitate, RN, of Everyday Nurse</strong>, who specializes in helping women understand hormonal changes and restore their confidence, energy, and glow from the inside out.</p>
-<p>Together, their mission is to help women become informed, confident participants in their health so they can fully enjoy the lives they've worked so hard to build.</p></div>
+<div class="rule"></div>
+<p>Joel spent about 20 years as a registered nurse, with time in intensive care and the emergency room. He has seen what happens when high blood pressure is not understood early enough.</p>
+<p>For over ten years he has taught people how to look past the number and find the pattern behind it, and how to work with their doctor on a safe plan.</p>
+<p>He is an author, a radio host, and a podcast guest. He lives this work with his wife Annie, also an RN.</p>
 </div>
 </div>
+</section>
+
+<section class="section sky" id="details">
+<div class="wrap three">
+<div><h3>What</h3><p>A free live masterclass on the 4 biggest mistakes that keep blood pressure high, and what to do about them.</p></div>
+<div><h3>When</h3><p><strong><span class="mc-class">Monday, November 23 · 7:00 PM Eastern</span><span class="mc-wait">Next date coming soon</span></strong><br/><span class="mc-class">Register now and come live.</span><span class="mc-wait">Join the list and we will email you the date.</span></p></div><!-- DATE -->
+<div><h3>Why</h3><p>So you can stop treating each number as a separate problem, connect the dots, and see the whole picture.</p></div>
 </div>
 </section>
 </main>
 <section aria-label="Register for the masterclass" class="closing">
-<div class="wrap"><div class="rule"></div><h2>You’ve built a great life. There’s more ahead. Become The CEO Of Your Health.</h2><a class="cta" href="#register"><span class="mc-class">SAVE MY SEAT</span><span class="mc-wait">GET THE NEXT DATE</span> <span aria-hidden="true">→</span></a></div>
+<div class="wrap"><div class="rule"></div><h2>You have done the hard parts. Now find out what you have been missing.</h2><a class="cta" href="#register"><span class="mc-class">SAVE MY SEAT</span><span class="mc-wait">GET THE NEXT DATE</span> <span aria-hidden="true">→</span></a></div>
 </section>
-<footer><div class="wrap"><p>This masterclass is for education only, not a diagnosis or individualized medical treatment. Never stop or change prescribed medications without your healthcare professional. For new or severe symptoms, seek prompt medical care.</p><p>© Brave Works RN · <a href="https://bpquiz.com" rel="noopener" target="_blank">BPQuiz.com</a></p></div></footer>
+<footer><div class="wrap"><div><p>Results vary. Education only, not medical advice. Never stop or change a medicine without your doctor.</p><p>This masterclass is for education only, not a diagnosis or individualized medical treatment. Never stop or change prescribed medications without your healthcare professional. For new or severe symptoms, seek prompt medical care.</p></div><p>© Brave Works RN · <a href="https://bpquiz.com" rel="noopener" target="_blank">BPQuiz.com</a></p></div></footer>
 <div class="mobile-cta"><a class="cta" href="#register"><span class="mc-class">SAVE MY SEAT</span><span class="mc-wait">GET THE NEXT DATE</span> <span aria-hidden="true">→</span></a></div>
 <script>
   /* 2026-11-16: two forms, one visible at a time (the script in <head> picks).
