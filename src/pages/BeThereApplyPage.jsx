@@ -1,83 +1,52 @@
-// /apply — the LIFE CHANGE ACCELERATOR prequalification application.
+// /apply: the coaching application (the page /coaching sends people to).
 //
 // Reached at changemylifechallenge.com/apply (the SPA serves every path on that
 // host except "/", which middleware.js rewrites to the static challenge page)
 // and at bpquiz.com/apply.
 //
-// 2026-08-27 (Joel): the program is the "Life Change Accelerator", not "Be
-// There", and it is run by JOEL AND ANNIE, not Joel alone. All visible copy
-// says both names.
+// 2026-11-23 REBUILD (Joel): "i need my bpquiz.com/coaching application to match
+// more like my calendly booking pre qual questions." The questions now mirror
+// the Calendly "Coaching Fit Call" pre-qual, made BP only (BraveWorks is BP
+// only, for men and women ready to invest in their health):
+//   1. Main health problem          (one tap, with a "Something else" box)
+//   2. What have you already tried  (check all that apply)
+//   3. Hardest part on your own     (check up to 2)
+//   4. Next 90 days, in one sentence (text)
+//   5. Ready to invest financially  (one tap; "Not ready yet" does not submit)
+// plus first name, last name, email, phone (phone is required, as in Calendly)
+// and ONE safety question about working alongside the doctor.
 //
-// 2026-08-27 (Joel, same day): "the application brings in people with blood
-// pressure, hormones, diabetes, obesity etc so question 1 needs to go ... also
-// everything is about blood pressure. need that changed."
+// Dropped on purpose to match Calendly: the start-timeline question and the
+// "who else decides" question. The API still understands both for cached
+// clients, but this form no longer sends them.
 //
-// The opt-in gate is GONE. It asked her to confirm she was here to get her
-// blood pressure down, which locked out three quarters of the people this form
-// actually receives. Removing it takes the wizard from three steps to two.
+// Two-screen wizard shape KEPT (2026-07-27: PostHog showed 61 starts and 12
+// finishes on the 5-step version; every extra Continue tap leaks people):
+//   screen 1 = contact + Q1 + Q4        screen 2 = Q2, Q3, Q5, safety question
 //
-// Consequence, on purpose: the gate was the ONLY path to a COLD score, so
-// nobody scores COLD from the new form any more. That matches Joel's standing
-// 2026-07-22 rule ("just push everyone through to a call if they applied").
-// The COLD thank-you branch is KEPT as a defensive render: the API owns
-// tiering, cached clients may still post `serious` for a while, and an
-// unreachable branch is cheaper than a blank screen if tiering changes again.
+// Wire contract with api/coaching-apply.js (do not break):
+//   - posts source 'bethere-apply' on submit and 'bethere-partial' after screen 1
+//   - Q1 posts as `bpNow`, Q4 posts as `winning` (the API needs >= 10 chars),
+//     Q5 posts as `cashFlow` using the API's exact strings (CASH_YES, CASH_MAYBE),
+//     the safety answer posts as `medsAlignment`
+//   - NEW: `tried` (array) and `hardest` (array, max 2)
+//   - "Not ready yet" never submits: the person gets the free YouTube pointer,
+//     the same behavior as the older "not willing to invest" answer (2026-11-12)
 //
 // ⚠️ The INTERNAL identifiers are deliberately NOT renamed: source
 // 'bethere-apply' / 'bethere-partial', tier 'be-there', the bethere_apply_*
-// analytics events and the file name itself. Those are wire-format and
-// analytics contracts - api/coaching-apply.js branches on the source string,
-// KV keys are built from it, and renaming the events would sever every
-// historical funnel report. Rename the label, not the wire.
+// analytics events and the file name itself. api/coaching-apply.js branches on
+// the source string, KV keys are built from it, and renaming the events would
+// sever every historical funnel report. Rename the label, not the wire.
 //
-// 2026-07-20 REBUILD: modeled on the LifestyleU "getfit" application Joel sent.
-// Her form pre-qualifies with six sharp moves, and we now use all of them:
-//   1. a negative opt-in GATE ("yes I'm serious" / "no I'll pass") as a
-//      commitment device that self-ejects tire kickers,
-//   2. a "why work with him specifically" question that makes the applicant
-//      sell themselves before any call,
-//   3. a concrete goal selector,
-//   4. a decision-unit / significant-other question (handles the "let me ask
-//      my husband" stall before it happens on the call),
-//   5. a social handle for vetting,
-//   6. a MONEY question by cash-flow bucket with NO PRICE shown, so nobody
-//      abandons the form over a dollar figure; price is handled live on the
-//      call, where Joel closes.
+// The doctor-alignment question stays. It guards the promise "We help your
+// doctor get you off blood pressure medications safely and permanently" and is
+// a liability screen for an RN. It flags the application for Joel; it never
+// screens anyone out (Joel, 2026-07-22: push everyone through to a call).
 //
-// 2026-08-27 TRIM (Joel): "i need the application presell themselves ... some
-// sort of money question about investment capability, is anyone else involved
-// in your investment decision, i still want it only about 5-7 questions, mostly
-// one click."
-//
-// Cut from ELEVEN questions to SEVEN, six of them one tap:
-//   1. the gate (one click)          5. doctor-alignment (one click)
-//   2. BP right now (one click)      6. investment decision-maker (one click)
-//   3. why you are a good fit (TEXT) 7. investment capability (one click)
-//   4. when you would start (one click)
-//
-// Removed: "why Joel specifically", "what do you want" (both overlapped the
-// new good-fit answer), "how did you find Joel" (the ?src= tag and UTMs already
-// carry attribution), and the optional social handle.
-//
-// The free-text question is now "why do you think you would be a good fit",
-// which makes her argue her own case instead of describing an outcome. It still
-// posts as the `winning` field ON PURPOSE: api/coaching-apply.js hard-requires
-// `winning` and 400s without it, so renaming the field would break every
-// submission. The label changed, the wire format did not.
-//
-// The doctor-alignment gate stays. It is a liability screen for an RN and a
-// real disqualifier, not conversion fat.
-//
-// The previous 8-step clinical intake (readings, meds count, sleep, sodium
-// corner, etc.) is retired from the form. That depth belongs on the fit call,
-// not in front of a cold lead deciding whether to finish an application.
-//
-// POSTs to /api/coaching-apply with source: 'bethere-apply'; the API scores
-// fit (HOT / WARM / COLD) and the thank-you screen branches on it.
-//
-// HARD RULES honored: no pricing or dollar amounts in visible copy, zero
-// em/en dashes, plain warm RN voice, education alongside her doctor,
-// mobile-first at 375px.
+// HARD RULES honored: no pricing or dollar amounts in visible copy, no em or en
+// dashes, no exclamation marks, plain warm RN voice at grade 5 to 6, education
+// alongside the doctor, mobile-first at 375px.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -85,89 +54,81 @@ import { track } from '../utils/analytics';
 
 const SERIF = "'Fraunces', 'Times New Roman', serif";
 
-// 2026-07-22: the fit-call booking link was REMOVED from the thank-you screen.
-// Applicants now wait for Joel's email instead of self-booking, so there is no
-// FIT_CALL_URL here any more. The env vars (VITE_CALENDLY_FIT_CALL_URL /
-// VITE_CALENDLY_DIAGNOSTIC_URL) are still used elsewhere in the site.
-
-// ---- Option sets (visible copy: no dashes, no prices) ----
-
-// 2026-08-12 research pass: three new predictive questions (severity, start
-// timeline, decision authority) replace occupation + bare partner status.
-// Budget and timeline predict buying; severity = urgency in this niche; the
-// decision question surfaces the spousal veto before the call instead of
-// after it. Exact strings synced with scoreBeThere in api/coaching-apply.js.
-// 2026-08-27: was a blood-pressure severity ladder (160+, 140 to 159, ...).
-// The Accelerator takes blood pressure, hormones, blood sugar and weight, and a
-// woman applying for hormone help had no honest answer to a BP-number question.
-// This asks what is actually going on instead.
-//
-// ⚠️ Still posts as the `bpNow` field. The name is a wire contract with
-// api/coaching-apply.js and the notify email; the QUESTION changed, not the
-// field. Do not rename it without changing the API in the same commit.
-//
-// "More than one" is deliberately an option and is the highest-value answer on
-// the form: stacked conditions are exactly who this program is for.
-const CONDITION_OPTIONS = [
-  'Blood pressure that will not come down',
-  'Stress that runs high, poor sleep, or low energy',
-  'Blood sugar, prediabetes or diabetes',
-  'Weight that will not move no matter what I try',
-  'More than one of these, and they all showed up together',
-  'Something is wrong and I do not know what it is yet',
+// ---- Question 1: main health problem (BP only) ----
+const PROBLEM_OTHER = 'Something else';
+const PROBLEM_OPTIONS = [
+  'High blood pressure',
+  'High blood pressure plus blood sugar or weight',
+  'High blood pressure plus stress, poor sleep, or low energy',
+  PROBLEM_OTHER,
 ];
 
-const TIMELINE_START_NOW = 'This week';
-const TIMELINE_TWO_WEEKS = 'Within two weeks';
-const TIMELINE_OPTIONS = [
-  TIMELINE_START_NOW,
-  TIMELINE_TWO_WEEKS,
-  'In the next month or two',
-  'Just exploring for now',
+// ---- Question 2: what they have tried (check all) ----
+const TRIED_NOTHING = 'Nothing yet';
+const TRIED_OPTIONS = [
+  'Prescription medicine',
+  'Changing what I eat',
+  'Exercise',
+  'Supplements or herbs',
+  'Another program or coach',
+  TRIED_NOTHING,
 ];
 
-// 2026-08-27 (Joel): reframed from "part of this decision" to the INVESTMENT
-// decision, which is the stall this question exists to surface before the call.
-// ⚠️ The third string is EXACT-SYNCED with BETHERE_SPOUSE_NOT_ASKED in
-// api/coaching-apply.js, where it raises the "spouse not consulted yet" flag on
-// Joel's notify email. Do not reword it without changing the API constant too.
-const DECISION_OPTIONS = [
-  'No, this one is mine to make',
-  'My spouse or partner, and they are already on board with me investing in this',
-  'My spouse or partner, and I have not talked to them about it yet',
+// ---- Question 3: hardest part (check up to 2) ----
+const HARDEST_MAX = 2;
+const HARDEST_OPTIONS = [
+  'I do not know what to eat or do',
+  'I start strong, then fall off',
+  'Too much conflicting advice',
+  'Medicine alone has not fixed it',
+  'No support at home',
+  'No time',
 ];
 
-// Doctor-alignment gate. Kept from the old form: it is a liability screen for
-// an RN and a genuine disqualifier. The middle option scores COLD.
+// ---- Question 5: ready to invest ----
+// The labels are Calendly's wording. They post as the API's exact cashFlow
+// strings (BETHERE_CASH_YES / BETHERE_CASH_MAYBE in api/coaching-apply.js).
+const READY_NOW = 'Ready now. I just need the right plan';
+const READY_FUNDING = 'Ready, but I need to work out the funding';
+const NOT_READY = 'Not ready yet';
+const READY_OPTIONS = [READY_NOW, READY_FUNDING, NOT_READY];
+const CASH_YES = 'Yes, I have the cash flow to invest in my health right now';
+const CASH_MAYBE = 'I may or may not, but I am resourceful and have access to what I need';
+const CASH_FOR = { [READY_NOW]: CASH_YES, [READY_FUNDING]: CASH_MAYBE };
+const FREE_YOUTUBE = 'https://www.youtube.com/@braveworksrn';
+
+// ---- Safety question (kept) ----
+// ⚠️ OFF_MEDS is EXACT-SYNCED with BETHERE_OFF_MEDS in api/coaching-apply.js,
+// where it raises the "off-meds seeker" flag.
 const OFF_MEDS = 'I was hoping to come off my medications without my doctor';
 const ALIGN_OPTIONS = ['Yes, that is exactly what I want', OFF_MEDS, 'I am not sure'];
 
-// The money question, her way: cash-flow buckets, NO price shown. The third
-// option is the sole affordability disqualifier and scores COLD; the first
-// scores HOT. Exact strings synced with api/coaching-apply.js.
-const CASH_YES = 'Yes, I have the cash flow to invest in my health right now';
-const CASH_MAYBE = 'I may or may not, but I am resourceful and have access to what I need';
-const CASH_NO = 'No, I am month to month and cannot invest right now';
-// 2026-11-12 (Joel): an honest "not willing" answer. Picking it does not
-// submit: she is pointed to the free YouTube content instead, because the
-// coaching call is for people ready to invest in their health financially.
-const CASH_NOT_WILLING = 'I am not willing to invest in my health right now';
-const FREE_YOUTUBE = 'https://www.youtube.com/@braveworksrn';
-const CASHFLOW_OPTIONS = [CASH_YES, CASH_MAYBE, CASH_NO, CASH_NOT_WILLING];
-
-// 2026-07-27: collapsed 5 steps to 3. PostHog showed 61 people started the
-// wizard and only 12 finished (80% abandon). Every "Continue" tap is a place
-// to leak, so we cut the number of taps in half: the gate stays standalone
-// (it is the commitment device), then everything else folds into two screens.
-// No fields removed, so scoring (serious / medsAlignment / cashFlow) and the
-// API contract are untouched.
-const STEP_TITLES = [
-  'About you',
-  'Last few',
-];
+const STEP_TITLES = ['About you', 'Your plan'];
 const TOTAL_STEPS = STEP_TITLES.length;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const CLAY = 'var(--clay, #B85A36)';
+const LINE = 'var(--line, #D8CFBD)';
+
+// Shared look for one option row (radio and checkbox).
+function optionStyle(selected, disabled) {
+  return {
+    display: 'flex', alignItems: 'center', gap: '0.7rem',
+    padding: '13px 15px', borderRadius: 10,
+    cursor: disabled ? 'not-allowed' : 'pointer',
+    opacity: disabled ? 0.5 : 1,
+    background: '#FFFFFF',
+    border: `1px solid ${selected ? CLAY : LINE}`,
+    boxShadow: selected ? `0 0 0 1px ${CLAY}` : 'none',
+  };
+}
+
+const hiddenInput = { position: 'absolute', opacity: 0, width: 1, height: 1 };
+
+function optionText(selected) {
+  return { color: 'var(--ink, #121110)', fontSize: '1rem', lineHeight: 1.45, fontWeight: selected ? 600 : 400 };
+}
 
 // Radio-style option list (big touch targets for phones).
 function OptionList({ name, options, value, onChange }) {
@@ -176,36 +137,74 @@ function OptionList({ name, options, value, onChange }) {
       {options.map((o) => {
         const selected = value === o;
         return (
-          <label
-            key={o}
-            className="bt-opt"
-            style={{
-              display: 'flex', alignItems: 'center', gap: '0.7rem',
-              padding: '13px 15px', borderRadius: 10, cursor: 'pointer',
-              background: '#FFFFFF',
-              border: `1px solid ${selected ? 'var(--clay, #B85A36)' : 'var(--line, #D8CFBD)'}`,
-              boxShadow: selected ? '0 0 0 1px var(--clay, #B85A36)' : 'none',
-            }}
-          >
+          <label key={o} className="bt-opt" style={optionStyle(selected, false)}>
             <input
               type="radio"
               name={name}
               value={o}
               checked={selected}
               onChange={() => onChange(o)}
-              style={{ position: 'absolute', opacity: 0, width: 1, height: 1 }}
+              style={hiddenInput}
             />
             <span
               aria-hidden="true"
               style={{
                 flexShrink: 0, width: 19, height: 19, borderRadius: '50%',
-                border: `2px solid ${selected ? 'var(--clay, #B85A36)' : 'var(--line, #D8CFBD)'}`,
+                border: `2px solid ${selected ? CLAY : LINE}`,
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: '#FFFFFF',
               }}
             >
-              {selected && <span style={{ width: 9, height: 9, borderRadius: '50%', background: 'var(--clay, #B85A36)' }} />}
+              {selected && <span style={{ width: 9, height: 9, borderRadius: '50%', background: CLAY }} />}
             </span>
-            <span style={{ color: 'var(--ink, #121110)', fontSize: '1rem', lineHeight: 1.45, fontWeight: selected ? 600 : 400 }}>{o}</span>
+            <span style={optionText(selected)}>{o}</span>
+          </label>
+        );
+      })}
+    </div>
+  );
+}
+
+// Checkbox-style option list. `max` caps how many can be checked (the rest are
+// disabled once the cap is reached). `exclusive` is one option that clears all
+// others when picked, and is cleared when any other is picked ("Nothing yet").
+function CheckList({ name, options, values, onChange, max, exclusive }) {
+  const atMax = max != null && values.length >= max;
+  function toggle(o) {
+    if (values.includes(o)) return onChange(values.filter((v) => v !== o));
+    if (exclusive && o === exclusive) return onChange([o]);
+    const base = exclusive ? values.filter((v) => v !== exclusive) : values;
+    if (max != null && base.length >= max) return;
+    onChange([...base, o]);
+  }
+  return (
+    <div role="group" aria-label={name} style={{ display: 'grid', gap: '0.5rem' }}>
+      {options.map((o) => {
+        const selected = values.includes(o);
+        const disabled = !selected && atMax && o !== exclusive;
+        return (
+          <label key={o} className="bt-opt" style={optionStyle(selected, disabled)}>
+            <input
+              type="checkbox"
+              name={name}
+              value={o}
+              checked={selected}
+              disabled={disabled}
+              onChange={() => toggle(o)}
+              style={hiddenInput}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                flexShrink: 0, width: 19, height: 19, borderRadius: 5,
+                border: `2px solid ${selected ? CLAY : LINE}`,
+                display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                background: selected ? CLAY : '#FFFFFF',
+                color: '#FFFFFF', fontSize: 13, fontWeight: 800, lineHeight: 1,
+              }}
+            >
+              {selected ? '✓' : ''}
+            </span>
+            <span style={optionText(selected)}>{o}</span>
           </label>
         );
       })}
@@ -244,19 +243,19 @@ export default function BeThereApplyPage() {
   const topRef = useRef(null);
 
   const [form, setForm] = useState({
-    // Step 1 — you, what is going on, and her own case for herself
+    // Screen 1: contact, main problem, the 90-day sentence
     firstName: '', lastName: '', email: '', phone: '',
-    bpNow: '', winning: '',
-    // Step 2 — the four one-tap qualifiers
-    startTimeline: '', medsAlignment: '', decisionAuthority: '', cashFlow: '',
+    problem: '', problemOther: '', winning: '',
+    // Screen 2: tried, hardest, ready to invest, doctor question
+    tried: [], hardest: [], ready: '', medsAlignment: '',
   });
 
   useEffect(() => {
     track('bethere_apply_started');
-    // 2026-08-27: the SPA shell ships BPQuiz's title, which is the wrong brand
-    // on changemylifechallenge.com/apply. Set it per-route and restore on exit.
+    // The SPA shell ships BPQuiz's title, which is the wrong brand on
+    // changemylifechallenge.com/apply. Set it per-route and restore on exit.
     const prev = document.title;
-    document.title = 'The Life Change Accelerator | Application';
+    document.title = 'Coaching Application | BraveWorks RN';
     return () => { document.title = prev; };
   }, []);
 
@@ -265,6 +264,13 @@ export default function BeThereApplyPage() {
     setErrors((prev) => (prev[field] ? { ...prev, [field]: '' } : prev));
   };
 
+  // What posts as `bpNow`: the choice, plus the typed words for "Something else".
+  const problemText = () => (
+    form.problem === PROBLEM_OTHER && form.problemOther.trim()
+      ? `${PROBLEM_OTHER}: ${form.problemOther.trim().slice(0, 160)}`
+      : form.problem
+  );
+
   function validateStep(s) {
     const e = {};
     if (s === 1) {
@@ -272,14 +278,14 @@ export default function BeThereApplyPage() {
       if (!form.lastName.trim()) e.lastName = 'Last name too, please.';
       if (!EMAIL_RE.test(form.email.trim())) e.email = 'Enter a valid email so Joel can write back.';
       if (form.phone.replace(/\D/g, '').length < 10) e.phone = 'A real phone number, in case your application moves forward.';
-      if (!form.bpNow) e.bpNow = 'Pick the closest one.';
-      if (form.winning.trim().length < 10) e.winning = 'This is the one Joel reads first. A sentence or two is plenty.';
+      if (!form.problem) e.problem = 'Pick the closest one.';
+      if (form.winning.trim().length < 10) e.winning = 'One sentence is plenty. Joel reads this first.';
     }
     if (s === 2) {
-      if (!form.startTimeline) e.startTimeline = 'Pick one.';
+      if (form.tried.length === 0) e.tried = 'Pick at least one. Pick "Nothing yet" if that is true.';
+      if (form.hardest.length === 0) e.hardest = 'Pick the one or two that fit best.';
+      if (!form.ready) e.ready = 'Pick the honest one. It only decides the next step.';
       if (!form.medsAlignment) e.medsAlignment = 'Pick one.';
-      if (!form.decisionAuthority) e.decisionAuthority = 'Pick one.';
-      if (!form.cashFlow) e.cashFlow = 'Pick the honest one. It only decides the next step, not your worth.';
     }
     return e;
   }
@@ -295,11 +301,10 @@ export default function BeThereApplyPage() {
     const e = validateStep(step);
     setErrors(e);
     if (Object.keys(e).length > 0) return;
-    // 2026-08-12: partial capture. By the end of the first step we hold name,
-    // email and phone; an abandon on the last step used to lose all of it.
+    // 2026-08-12: partial capture. By the end of the first screen we hold name,
+    // email and phone; an abandon on the last screen used to lose all of it.
     // Fire-and-forget so Joel can follow up abandons (KV only, no emails
-    // server-side). 2026-08-27: moved from step 2 to step 1 when the gate was
-    // removed and the wizard went from three steps to two.
+    // server-side).
     if (step === 1) {
       try {
         fetch('/api/coaching-apply', {
@@ -312,7 +317,7 @@ export default function BeThereApplyPage() {
             lastName: form.lastName.trim(),
             email: form.email.trim(),
             phone: form.phone.trim(),
-            bpNow: form.bpNow,
+            bpNow: problemText(),
           }),
         }).catch(() => {});
       } catch { /* never block the wizard */ }
@@ -324,14 +329,10 @@ export default function BeThereApplyPage() {
   }
 
   // Local mirror of the server scoring; fallback only if the response has no
-  // fitTier. Kept in sync with scoreBeThere in api/coaching-apply.js.
+  // fitTier. Kept in sync with scoreBeThere in api/coaching-apply.js:
+  // HOT = "Ready now" AND not an off-meds seeker. Everyone else is WARM.
   function localFit() {
-    // Mirrors scoreBeThere. 2026-08-27: the gate is gone, so COLD is no longer
-    // reachable from this form; HOT requires cash flow AND a near-term start.
-    if (
-      form.cashFlow === CASH_YES &&
-      (form.startTimeline === TIMELINE_START_NOW || form.startTimeline === TIMELINE_TWO_WEEKS)
-    ) return 'HOT';
+    if (form.ready === READY_NOW && form.medsAlignment !== OFF_MEDS) return 'HOT';
     return 'WARM';
   }
 
@@ -354,15 +355,13 @@ export default function BeThereApplyPage() {
           lastName: form.lastName.trim(),
           email: form.email.trim(),
           phone: form.phone.trim(),
-          bpNow: form.bpNow,
-          startTimeline: form.startTimeline,
-          decisionAuthority: form.decisionAuthority,
+          bpNow: problemText(),
+          tried: form.tried,
+          hardest: form.hardest.slice(0, HARDEST_MAX),
           // Posts as `winning` on purpose: the API hard-requires this field.
-          // The QUESTION is now "why would you be a good fit", not "what does
-          // winning look like". See the header note.
           winning: form.winning.trim(),
           medsAlignment: form.medsAlignment,
-          cashFlow: form.cashFlow,
+          cashFlow: CASH_FOR[form.ready],
         }),
       });
       const out = await res.json().catch(() => ({}));
@@ -387,7 +386,7 @@ export default function BeThereApplyPage() {
     return (
       <main className="min-h-screen" style={{ background: 'var(--cream, #FBF8F1)', color: 'var(--ink, #121110)' }}>
         <section style={{ maxWidth: 620, margin: '0 auto', padding: '3.5rem 1.25rem 4rem', textAlign: 'center' }}>
-          <div className="text-xs font-bold uppercase" style={{ color: 'var(--clay, #B85A36)', letterSpacing: '0.14em', marginBottom: '1rem' }}>
+          <div className="text-xs font-bold uppercase" style={{ color: CLAY, letterSpacing: '0.14em', marginBottom: '1rem' }}>
             {cold ? 'THANK YOU' : 'APPLICATION RECEIVED'}
           </div>
           {cold ? (
@@ -396,7 +395,7 @@ export default function BeThereApplyPage() {
                 Thank you for being honest.
               </h1>
               <p style={{ color: 'var(--ink-soft, #2B2824)', fontSize: '1.02rem', lineHeight: 1.7, maxWidth: '50ch', margin: '0 auto 2rem' }}>
-                The Life Change Accelerator is not the right next step for you today, and that is
+                Coaching is not the right next step for you today, and that is
                 completely okay. The best place to start is the free community and the free quiz.
                 Joel is active in both, and everything you learn there still moves your
                 numbers.
@@ -406,13 +405,13 @@ export default function BeThereApplyPage() {
                   href="https://www.skool.com/braveworksrn/about"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ display: 'block', background: 'var(--clay, #B85A36)', color: '#FFFFFF', fontWeight: 700, textDecoration: 'none', padding: '0.95rem 1.3rem', borderRadius: 10 }}
+                  style={{ display: 'block', background: CLAY, color: '#FFFFFF', fontWeight: 700, textDecoration: 'none', padding: '0.95rem 1.3rem', borderRadius: 10 }}
                 >
                   Join the free community
                 </a>
                 <a
                   href="https://bpquiz.com"
-                  style={{ display: 'block', background: '#FFFFFF', color: 'var(--sage-deep, #2E3A30)', fontWeight: 700, textDecoration: 'none', padding: '0.95rem 1.3rem', borderRadius: 10, border: '1px solid var(--line, #D8CFBD)' }}
+                  style={{ display: 'block', background: '#FFFFFF', color: 'var(--sage-deep, #2E3A30)', fontWeight: 700, textDecoration: 'none', padding: '0.95rem 1.3rem', borderRadius: 10, border: `1px solid ${LINE}` }}
                 >
                   Take the free quiz
                 </a>
@@ -425,10 +424,7 @@ export default function BeThereApplyPage() {
               </h1>
               {/* 2026-07-22 (Joel): the booking link is gone. Five of the first
                   six applicants were sent at a calendar and never booked, so the
-                  next step is now an email from Joel, not a page they have to
-                  act on. "switch to check your email i will review the
-                  application and if i feel they are a good fit i'll send them an
-                  email with the next steps." */}
+                  next step is an email from Joel, not a page they have to act on. */}
               <p style={{ color: 'var(--ink-soft, #2B2824)', fontSize: '1.02rem', lineHeight: 1.7, maxWidth: '50ch', margin: '0 auto 1.5rem' }}>
                 <strong>Check your email in the next few minutes.</strong> Your first note from Joel
                 is already on its way with your next step.
@@ -466,6 +462,7 @@ export default function BeThereApplyPage() {
         }
         .bt-input::placeholder { color: var(--muted, #7A7061); opacity: 1; }
         .bt-input:focus { border-color: var(--clay, #B85A36); box-shadow: 0 0 0 3px rgba(184, 90, 54, 0.15); }
+        .bt-opt:focus-within { box-shadow: 0 0 0 3px rgba(184, 90, 54, 0.25); }
         .bt-next {
           display: inline-flex; align-items: center; justify-content: center;
           width: 100%; background: var(--clay, #B85A36); color: #FFFFFF;
@@ -485,7 +482,7 @@ export default function BeThereApplyPage() {
       <section ref={topRef} style={{ maxWidth: 620, margin: '0 auto', padding: '2.5rem 1.25rem 4rem' }}>
         {/* Progress indicator */}
         <div aria-label={`Step ${step} of ${TOTAL_STEPS}`} style={{ marginBottom: '1.75rem' }}>
-          <div className="text-xs font-bold uppercase" style={{ color: 'var(--clay, #B85A36)', letterSpacing: '0.14em', marginBottom: '0.6rem' }}>
+          <div className="text-xs font-bold uppercase" style={{ color: CLAY, letterSpacing: '0.14em', marginBottom: '0.6rem' }}>
             STEP {step} OF {TOTAL_STEPS}
           </div>
           <div style={{ display: 'flex', gap: 5 }}>
@@ -506,7 +503,7 @@ export default function BeThereApplyPage() {
           {STEP_TITLES[step - 1]}
         </h1>
 
-        {/* STEP 1 — about you, what is going on, and her own case */}
+        {/* SCREEN 1: contact, main problem, the 90-day sentence */}
         {step === 1 && (
           <>
             <Field label="First name" error={errors.firstName}>
@@ -521,45 +518,49 @@ export default function BeThereApplyPage() {
             <Field label="Phone" helper="For a text if your application moves forward." error={errors.phone}>
               <input className="bt-input" type="tel" autoComplete="tel" inputMode="tel" value={form.phone} onChange={(e) => set('phone', e.target.value)} placeholder="555 555 5555" />
             </Field>
-            <Field label="What is going on with your health right now?" helper="The closest one is fine. There is no wrong answer here." error={errors.bpNow}>
-              <OptionList name="What is going on" options={CONDITION_OPTIONS} value={form.bpNow} onChange={(v) => set('bpNow', v)} />
+            <Field label="What's the main health problem you want help with?" error={errors.problem}>
+              <OptionList name="Main health problem" options={PROBLEM_OPTIONS} value={form.problem} onChange={(v) => set('problem', v)} />
+              {form.problem === PROBLEM_OTHER && (
+                <input
+                  className="bt-input"
+                  type="text"
+                  maxLength={160}
+                  aria-label="Tell Joel what else"
+                  style={{ marginTop: '0.6rem' }}
+                  value={form.problemOther}
+                  onChange={(e) => set('problemOther', e.target.value)}
+                  placeholder="Tell Joel in a few words"
+                />
+              )}
             </Field>
-            <Field label="Why do you think you would be a good fit for this?" helper="This is the one Joel reads first. Make your case: where you are, what you have already tried, and what you want to be different." error={errors.winning}>
-              <textarea className="bt-input" rows={4} style={{ resize: 'vertical', minHeight: 100 }} value={form.winning} onChange={(e) => set('winning', e.target.value)} placeholder="Tell Joel why you." />
+            <Field
+              label="In one sentence: what do you most want to change about your health in the next 90 days, and why does it matter to you?"
+              helper="Example: Get my blood pressure down so I can keep up with my grandkids."
+              error={errors.winning}
+            >
+              <textarea className="bt-input" rows={3} style={{ resize: 'vertical', minHeight: 90 }} value={form.winning} onChange={(e) => set('winning', e.target.value)} placeholder="Your answer" />
             </Field>
           </>
         )}
 
-        {/* STEP 2 — the four one-tap qualifiers */}
+        {/* SCREEN 2: tried, hardest, ready to invest, doctor question */}
         {step === 2 && (
           <>
-            <Field label="If this is a fit, when would you want to start?" error={errors.startTimeline}>
-              <OptionList name="Start timeline" options={TIMELINE_OPTIONS} value={form.startTimeline} onChange={(v) => set('startTimeline', v)} />
+            <Field label="What have you already tried for it?" helper="Check all that apply." error={errors.tried}>
+              <CheckList name="Already tried" options={TRIED_OPTIONS} values={form.tried} onChange={(v) => set('tried', v)} exclusive={TRIED_NOTHING} />
             </Field>
-            <p style={{ color: 'var(--ink-soft, #2B2824)', fontSize: '1rem', lineHeight: 1.7, margin: '0 0 1.5rem', padding: '1rem 1.1rem', background: '#FFFFFF', border: '1px solid var(--sage-soft, #C5CDBF)', borderRadius: 12 }}>
-              Joel coaches alongside your doctor, never instead of them. Nobody here will
-              ever tell you to change a medication. Only your doctor does that.
-            </p>
-            <Field label="Does that sit right with you?" error={errors.medsAlignment}>
-              <OptionList name="Meds alignment" options={ALIGN_OPTIONS} value={form.medsAlignment} onChange={(v) => set('medsAlignment', v)} />
+            <Field label="What's been the hardest part of fixing it on your own?" helper="Check up to 2." error={errors.hardest}>
+              <CheckList name="Hardest part" options={HARDEST_OPTIONS} values={form.hardest} onChange={(v) => set('hardest', v)} max={HARDEST_MAX} />
             </Field>
-            <Field label="Is anyone else part of the decision to invest in this?" error={errors.decisionAuthority}>
-              <OptionList name="Decision authority" options={DECISION_OPTIONS} value={form.decisionAuthority} onChange={(v) => set('decisionAuthority', v)} />
+            <Field label="If we're a good fit, how ready are you to invest financially in your health right now?" error={errors.ready}>
+              <OptionList name="Ready to invest" options={READY_OPTIONS} value={form.ready} onChange={(v) => set('ready', v)} />
             </Field>
-            <p style={{ color: 'var(--ink-soft, #2B2824)', fontSize: '1rem', lineHeight: 1.7, margin: '0 0 1.5rem' }}>
-              If Joel could show you a real way to turn this around and keep it that way,
-              making him the last coach you ever need for this, would you be willing and able to
-              invest in getting the help to do it?
-            </p>
-            <Field label="" error={errors.cashFlow}>
-              <OptionList name="Cash flow" options={CASHFLOW_OPTIONS} value={form.cashFlow} onChange={(v) => set('cashFlow', v)} />
-            </Field>
-            {form.cashFlow === CASH_NOT_WILLING && (
-              <div role="status" style={{ padding: '16px 18px', background: '#F4EFE4', border: '1px solid var(--line, #D8CFBD)', borderRadius: 10, color: 'var(--ink-soft, #2B2824)', lineHeight: 1.65, margin: '0 0 1.25rem' }}>
+            {form.ready === NOT_READY && (
+              <div role="status" style={{ padding: '16px 18px', background: '#F4EFE4', border: `1px solid ${LINE}`, borderRadius: 10, color: 'var(--ink-soft, #2B2824)', lineHeight: 1.65, margin: '-0.6rem 0 1.5rem' }}>
                 <p style={{ margin: '0 0 0.6rem', fontWeight: 700 }}>Thank you for being honest.</p>
                 <p style={{ margin: '0 0 0.6rem' }}>
                   Our coaching call is for people who are ready to invest in their health right now,
-                  so this may not be the right time to apply. That is okay.
+                  so please do not apply yet. That is okay.
                 </p>
                 <p style={{ margin: 0 }}>
                   You can start today for free. Joel teaches every week on YouTube. When you are
@@ -567,12 +568,19 @@ export default function BeThereApplyPage() {
                 </p>
               </div>
             )}
+            <p style={{ color: 'var(--ink-soft, #2B2824)', fontSize: '1rem', lineHeight: 1.7, margin: '0 0 1.5rem', padding: '1rem 1.1rem', background: '#FFFFFF', border: '1px solid var(--sage-soft, #C5CDBF)', borderRadius: 12 }}>
+              Joel coaches alongside your doctor, never instead of them. Nobody here will
+              ever tell you to change a medication. Only your doctor does that.
+            </p>
+            <Field label="Does that sit right with you?" error={errors.medsAlignment}>
+              <OptionList name="Alongside your doctor" options={ALIGN_OPTIONS} value={form.medsAlignment} onChange={(v) => set('medsAlignment', v)} />
+            </Field>
           </>
         )}
 
         {/* Errors on submit */}
         {submitError && (
-          <div role="alert" style={{ padding: '13px 16px', background: '#FBEAE2', border: '1px solid var(--clay, #B85A36)', borderRadius: 10, color: 'var(--clay-hover, #A44B28)', lineHeight: 1.55, fontWeight: 600, fontSize: '0.9rem', marginBottom: '1rem' }}>
+          <div role="alert" style={{ padding: '13px 16px', background: '#FBEAE2', border: `1px solid ${CLAY}`, borderRadius: 10, color: 'var(--clay-hover, #A44B28)', lineHeight: 1.55, fontWeight: 600, fontSize: '0.9rem', marginBottom: '1rem' }}>
             {submitError}
           </div>
         )}
@@ -581,7 +589,7 @@ export default function BeThereApplyPage() {
         <div style={{ marginTop: '0.5rem' }}>
           {step < TOTAL_STEPS ? (
             <button type="button" className="bt-next" onClick={goNext}>Continue</button>
-          ) : form.cashFlow === CASH_NOT_WILLING ? (
+          ) : form.ready === NOT_READY ? (
             <a
               className="bt-next"
               href={FREE_YOUTUBE}
