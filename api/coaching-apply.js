@@ -645,6 +645,9 @@ const BETHERE_GATE_NO = 'No. I will pass for now.';
 const BETHERE_CASH_YES = 'Yes, I have the cash flow to invest in my health right now';
 const BETHERE_CASH_NO = 'No, I am month to month and cannot invest right now';
 const BETHERE_NOT_WILLING = 'I am not willing to invest at this time'; // legacy
+// 2026-11-23: the funding-path answer. Exact-synced with CASH_MAYBE in
+// BeThereApplyPage.jsx (the form shows Calendly's wording and posts this string).
+const BETHERE_CASH_MAYBE = 'I may or may not, but I am resourceful and have access to what I need';
 
 // 2026-08-12: timeline strings, exact-sync with TIMELINE_OPTIONS in
 // BeThereApplyPage.jsx. HOT now requires cash flow AND a near-term start;
@@ -671,9 +674,15 @@ function scoreBeThere(b) {
   // the honest version instead.
   if (b.serious === BETHERE_GATE_NO) return 'COLD';
   if (b.cashFlow === BETHERE_CASH_YES) {
-    // New clients send startTimeline; require a near-term start for HOT.
-    // Old cached clients (no startTimeline) keep the previous cash-only HOT.
-    if (b.startTimeline === undefined) return 'HOT';
+    // 2026-11-23 (Joel): the form now mirrors the Calendly pre-qual questions
+    // and has no start-timeline question. A current submission has no
+    // startTimeline, so HOT = "Ready now" AND not an off-meds seeker.
+    // Clients on the August form still send startTimeline and keep that rule
+    // (near-term start required for HOT).
+    if (b.startTimeline === undefined) {
+      if (b.medsAlignment === BETHERE_OFF_MEDS || b.medsAlignment === BETHERE_OFF_MEDS_OLD) return 'WARM';
+      return 'HOT';
+    }
     if (b.startTimeline === BETHERE_START_NOW || b.startTimeline === BETHERE_START_TWO_WEEKS) return 'HOT';
     return 'WARM';
   }
@@ -706,6 +715,7 @@ async function handleBeTherePartial(req, res) {
         lastName: safe(b.lastName),
         email: trimmedEmail,
         phone: safe(b.phone),
+        bpNow: safe(b.bpNow),
         whyJoel: safe(b.whyJoel),
         goal: safe(b.goal),
         capturedAt: new Date().toISOString(),
@@ -734,7 +744,7 @@ async function handleBeThere(req, res) {
   const isNewForm = b.serious !== undefined || b.cashFlow !== undefined;
   if (isNewForm) {
     if (safe(b.winning).length < 10) {
-      return res.status(400).json({ error: 'The "why you would be a good fit" answer is required. Joel and Annie read it first.' });
+      return res.status(400).json({ error: 'The "what you most want to change" answer is required. Joel reads it first.' });
     }
     if (!safe(b.medsAlignment)) return res.status(400).json({ error: 'The alongside-your-doctor question is required.' });
     // cashFlow is only required when they passed the gate; a "No" answer bails
@@ -750,6 +760,16 @@ async function handleBeThere(req, res) {
 
   const trimmedEmail = b.email.trim().toLowerCase();
   const submittedAt = new Date().toISOString();
+  // 2026-11-23: multi-select answers from the Calendly-style form. Light
+  // validation only: anything that is not an array of strings becomes [], each
+  // entry is trimmed and capped, `hardest` keeps at most 2 (the form asks for
+  // "up to 2"). Neither field is required, so cached clients still submit.
+  const cleanList = (v, max) => (Array.isArray(v) ? v : [])
+    .filter((x) => typeof x === 'string' && x.trim())
+    .map((x) => x.trim().slice(0, 140))
+    .slice(0, max);
+  const tried = cleanList(b.tried, 8);
+  const hardest = cleanList(b.hardest, 2);
   const fitTier = scoreBeThere(b);
   const flags = [];
   if (b.medsAlignment === BETHERE_OFF_MEDS || b.medsAlignment === BETHERE_OFF_MEDS_OLD) flags.push('off-meds seeker');
@@ -760,7 +780,8 @@ async function handleBeThere(req, res) {
   if (b.partnerStatus === 'Yes, but they are not fully on board yet') flags.push('partner not on board');
   if (b.decisionAuthority === BETHERE_SPOUSE_NOT_ASKED) flags.push('spouse not consulted yet');
   if (b.startTimeline === BETHERE_EXPLORING) flags.push('just exploring');
-  if (b.groupsFeel === 'Groups are not for me') flags.push('minor: groups not for her');
+  if (b.groupsFeel === 'Groups are not for me') flags.push('minor: groups not for them');
+  if (b.cashFlow === BETHERE_CASH_MAYBE) flags.push('needs to work out funding');
 
   const application = {
     source: 'bethere-apply',
@@ -778,6 +799,8 @@ async function handleBeThere(req, res) {
     // recorded below if an old cached client sends it.
     src: safe(b.src),
     bpNow: safe(b.bpNow),
+    tried,
+    hardest,
     startTimeline: safe(b.startTimeline),
     decisionAuthority: safe(b.decisionAuthority),
     occupation: safe(b.occupation),
@@ -820,27 +843,29 @@ async function handleBeThere(req, res) {
         <div style="font-size:13px;opacity:0.85;">${escapeHtml(application.email)} · ${escapeHtml(application.phone) || 'no phone'}</div>
       </div>
       <div style="background:#FFFDF7;border:1px solid #E6DECE;border-top:none;border-radius:0 0 10px 10px;padding:16px 20px;">
-        <h3 style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#B85A36;border-bottom:1px solid #E6DECE;padding-bottom:6px;margin:0 0 10px;">Her words</h3>
-        ${wordsBlock('Why she thinks she is a good fit (her words)', application.winning)}
+        <h3 style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#B85A36;border-bottom:1px solid #E6DECE;padding-bottom:6px;margin:0 0 10px;">Their words</h3>
+        ${wordsBlock('Next 90 days: what they want to change and why (their words)', application.winning)}
         <h3 style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#3F5A3C;border-bottom:1px solid #E6DECE;padding-bottom:6px;margin:20px 0 8px;">Fit</h3>
         <table style="width:100%;border-collapse:collapse;">
           ${application.serious ? row('Serious (retired opt-in gate)', application.serious) : ''}
           ${application.whyJoel ? row('Why Joel specifically (retired field)', application.whyJoel) : ''}
-          ${application.goal ? row('What she wants (retired field)', application.goal) : ''}
-          ${row('What is going on', application.bpNow)}
-          ${row('Wants to start', application.startTimeline)}
-          ${row('Decision authority', application.decisionAuthority)}
+          ${application.goal ? row('What they want (retired field)', application.goal) : ''}
+          ${row('Main health problem', application.bpNow)}
+          ${row('Already tried', application.tried.join('; '))}
+          ${row('Hardest part on their own (up to 2)', application.hardest.join('; '))}
+          ${application.startTimeline ? row('Wants to start (old form)', application.startTimeline) : ''}
+          ${application.decisionAuthority ? row('Decision authority (old form)', application.decisionAuthority) : ''}
           ${row('Alongside-doctor framing', application.medsAlignment)}
         </table>
         ${(application.occupation || application.partnerStatus) ? `
-        <h3 style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#3F5A3C;border-bottom:1px solid #E6DECE;padding-bottom:6px;margin:20px 0 8px;">Her life (old form)</h3>
+        <h3 style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#3F5A3C;border-bottom:1px solid #E6DECE;padding-bottom:6px;margin:20px 0 8px;">Their life (old form)</h3>
         <table style="width:100%;border-collapse:collapse;">
           ${application.occupation ? row('Work', application.occupation) : ''}
           ${application.partnerStatus ? row('Significant other', application.partnerStatus) : ''}
         </table>` : ''}
         <h3 style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#3F5A3C;border-bottom:1px solid #E6DECE;padding-bottom:6px;margin:20px 0 8px;">Investment + source</h3>
         <table style="width:100%;border-collapse:collapse;">
-          ${row('Cash flow (no price shown)', application.cashFlow)}
+          ${row('Ready to invest (no price shown)', application.cashFlow)}
           ${row('Source tag', application.src || 'none')}
           ${application.foundJoel ? row('Found Joel via (retired field)', application.foundJoel) : ''}
           ${application.socialHandle ? row('Social handle (retired field)', application.socialHandle) : ''}
@@ -883,7 +908,7 @@ async function handleBeThere(req, res) {
       from: FROM,
       to: JOEL_SMS,
       subject: 'BE THERE app',
-      text: `${fitTier}${application.src === 'masterclass' ? ' MC' : ''}: ${application.name} · ${application.phone || 'no phone'} · starts ${application.startTimeline || '?'} · check email`,
+      text: `${fitTier}${application.src === 'masterclass' ? ' MC' : ''}: ${application.name} · ${application.phone || 'no phone'} · ${application.startTimeline ? 'starts ' + application.startTimeline : (application.bpNow || 'no problem listed')} · check email`,
     });
     if (smsResult.error) console.error('coaching-apply(bethere): Joel SMS rejected', JSON.stringify(smsResult.error));
   } catch (err) {
