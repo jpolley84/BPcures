@@ -62,6 +62,7 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Mail, Stethoscope, ShieldCheck, CheckCircle2, XCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import JoelPhoto from '../components/JoelPhoto';
 
 const EMAIL = 'concierge@bpquiz.com';
 const EASE = [0.22, 1, 0.36, 1];
@@ -390,6 +391,7 @@ export default function CoachingPage() {
           <motion.p {...rise(0.38)} className="text-lg" style={{ color: 'var(--ink-soft)', lineHeight: 1.6, maxWidth: '60ch' }}>
             The kit teaches you the method. Coaching is me sitting with your numbers, your meds, your labs, and the stress load that never makes it onto a chart, and helping you find the corner that's most often driving a reading like yours.
           </motion.p>
+          <JoelPhoto file="joel-navy-suit-office" alt="Joel Polley, RN, in a navy suit in his office, smiling" caption="Joel Polley, RN" maxWidth={340} align="left" />
         </div>
       </section>
 
@@ -907,6 +909,7 @@ export default function CoachingPage() {
             <p className="text-base mb-5" style={{ color: 'var(--ink-soft)', lineHeight: 1.75, fontStyle: 'italic', borderLeft: '3px solid var(--gold)', paddingLeft: '1rem' }}>
               "Pills manage output. Protocol fixes input. That's the whole sentence."
             </p>
+            <JoelPhoto file="joel-seated-nurse-coach-office" alt="Joel Polley, RN, seated in a coaching office, smiling" caption="Joel Polley, RN" maxWidth={340} align="left" style={{ marginBottom: '1.5rem' }} />
             <Link to="/about/joel" className="inline-flex items-center gap-2 text-sm font-semibold" style={{ color: 'var(--sage-deep)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
               Read the long version <ArrowRight size={14} />
             </Link>

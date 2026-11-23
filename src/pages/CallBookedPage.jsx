@@ -14,6 +14,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
 import { track } from '../utils/analytics';
+import JoelPhoto from '../components/JoelPhoto';
 
 const RAW_CALENDLY = import.meta.env.VITE_CALENDLY_DIAGNOSTIC_URL || '';
 const HAS_CALENDLY = /calendly\.com/i.test(RAW_CALENDLY);
@@ -52,6 +53,7 @@ export default function CallBookedPage() {
               ? 'Pick your time below and it goes straight onto Joel’s calendar.'
               : 'Your booking link is in the confirmation email Joel just sent you. Check your inbox, and your spam folder just in case.'}
           </p>
+          <JoelPhoto file="joel-seated-nurse-coach-office" alt="Joel Polley, RN, seated in a coaching office, smiling" caption="Joel Polley, RN" maxWidth={280} />
         </div>
       </section>
 

@@ -20,6 +20,7 @@
 import { useEffect, useState } from 'react';
 import { track, getDistinctId } from '../utils/analytics';
 import { zonedInstant } from '../utils/tz.js';
+import JoelPhoto from '../components/JoelPhoto';
 const scrubsImg = '/joel-2026-10.jpg';
 
 const PRICE = '$1,997';
@@ -157,6 +158,7 @@ export default function SprintPage() {
             <ul>{NOT_INCLUDED.map((n) => <li key={n}><span>✕</span>{n}</li>)}</ul>
             <p>Those live in the full Life Change Accelerator. If you move up later, every Sprint dollar is credited.</p>
           </div>
+          <JoelPhoto file="joel-outdoor-path" alt="Joel Polley, RN, walking on a stone path outdoors" caption="Joel Polley, RN" maxWidth={340} />
         </div>
       </section>
 

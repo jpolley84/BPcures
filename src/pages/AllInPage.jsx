@@ -35,10 +35,10 @@
 import { useEffect, useState } from 'react';
 import { track, getDistinctId, getAbHomeVariant } from '../utils/analytics';
 import AllInEnrollForm from '../components/AllInEnrollForm';
+import JoelPhoto from '../components/JoelPhoto';
 // 2026-11-23 (Joel, BP-only overhaul): Joel leads. His own photos replace the
 // duo photo. Both live in /public, so they are plain URLs.
 const scrubsImg = '/joel-2026-10.jpg';
-const teachingImg = '/coaching/joel-scrubs.jpg';
 
 
 // ─── the numbers. One place each. ────────────────────────────────────────
@@ -344,7 +344,7 @@ const CSS = `
 .lca .team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
 .lca .team > *,.lca .checkout-wrap > *{min-width:0}
 .lca .team-photo{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
-.lca .team-photo img{width:100%;height:auto;aspect-ratio:897/505;object-fit:cover}
+.lca .team-photo{max-width:440px;margin-inline:auto}.lca .team-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .lca .team .lead{margin-top:14px}
 .lca .mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
 .lca .mini{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-weight:700;font-size:.95rem}
@@ -607,6 +607,7 @@ export default function AllInPage() {
             You do not need more things to try. You need to know what to do first, what to do next,
             and who to ask when you need help.
           </p>
+          <JoelPhoto file="joel-boardroom-table" alt="Joel Polley, RN, seated at a boardroom table, smiling" caption="Joel Polley, RN" maxWidth={320} />
         </div>
       </section>
 
@@ -652,7 +653,7 @@ export default function AllInPage() {
       <section>
         <div className="wrap team">
           <div className="team-photo">
-            <img src={teachingImg} alt="Joel Polley, RN, in navy scrubs with a stethoscope" width="1122" height="1402" style={{ objectPosition: 'center 12%' }} />
+            <img src="/img/joel/joel-blazer-hallway.webp" alt="Joel Polley, RN, smiling in a blazer in a bright hallway" width="800" height="1000" loading="lazy" decoding="async" style={{ objectPosition: 'center 12%' }} />
           </div>
           <div>
             <h2>You will have real people to help you.</h2>
@@ -904,6 +905,7 @@ export default function AllInPage() {
           <p style={{ marginTop: 24, color: '#F4F2EC', fontWeight: 700 }}>
             Be there. Enjoy your family. Take the trip. Do the work you love. Live your life.
           </p>
+          <JoelPhoto file="joel-tan-blazer-office" alt="Joel Polley, RN, smiling in a tan blazer in his office" caption="Joel Polley, RN" maxWidth={300} />
           <a href="#tiers" className="btn gold">See how to join ↓</a>
         </div>
       </section>
