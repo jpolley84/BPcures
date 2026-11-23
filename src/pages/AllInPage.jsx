@@ -35,8 +35,10 @@
 import { useEffect, useState } from 'react';
 import { track, getDistinctId, getAbHomeVariant } from '../utils/analytics';
 import AllInEnrollForm from '../components/AllInEnrollForm';
-import scrubsImg from '../assets/annie-joel-scrubs-real.jpg';
-import teachingImg from '../assets/annie-joel-teaching-crop.jpg';
+// 2026-11-23 (Joel, BP-only overhaul): Joel leads. His own photos replace the
+// Annie + Joel pair. Both live in /public, so they are plain URLs.
+const scrubsImg = '/joel-2026-10.jpg';
+const teachingImg = '/coaching/joel-scrubs.jpg';
 
 
 // ─── the numbers. One place each. ────────────────────────────────────────
@@ -44,7 +46,7 @@ const PRICE = '$7,500';
 const DEPOSIT = '$500';
 const BALANCE = '$7,000';
 const CORE_VALUE = '$23,197';   // sum of STACK
-const TOTAL_VALUE = '$37,697';  // CORE_VALUE + the bonuses (2026-11-10: +$2,500, monthly check-ups replace the single $500 session)
+const TOTAL_VALUE = '$37,197';  // CORE_VALUE + the bonuses (2026-11-10: +$2,500, monthly check-ups replace the single $500 session; 2026-11-23: -$500, Skin + Hair bonus removed, it is Annie's offer)
 
 // ⚠️ Live scarcity claim, rendered to customers three times. Keep it true.
 const SPOTS = 4; // Joel, 2026-09-27: 4 open spots
@@ -66,7 +68,7 @@ const TIERS = [
     tag: 'The full program',
     featured: true,
     // 2026-11-10 Grand Slam rebuild (Joel: "lets make these changes"): sell the promise, not the stack.
-    blurb: "In 90 days you walk into your doctor's office with a 90-day log, habits you like, and a plan you both can read. Two nurses beside you the whole way, alongside your doctor, never instead of.",
+    blurb: "In 90 days you walk into your doctor's office with a 90-day log, habits you like, and a plan you both can read. Joel, an RN, beside you the whole way, alongside your doctor, never instead of.",
     yes: [
       '90 days of weekly coaching + live Q&A',
       'All three phases and the Easy-Fit System',
@@ -74,7 +76,7 @@ const TIERS = [
       'Your doctor in the loop: a doctor printout of your 90-day log',
       'Monthly one-on-one check-up sessions', // Joel, 2026-11-10: was a single 1:1 session
       'One year of access',
-      'Every bonus: Healing Circle, Know Your Labs, Two For One, Skin + Hair',
+      'Every bonus: Healing Circle, Know Your Labs, Two For One',
       'The 90-Day Log Guarantee',
     ],
     no: [],
@@ -150,7 +152,6 @@ const PHASES = [
     title: 'Keep Your Progress',
     body: 'Then, we help you keep the changes going so your progress can last.',
     items: [
-      'Bring Sexy Back',
       'Food That Loves You Back',
       'Whole-person expert support',
       'Healing from the past',
@@ -167,7 +168,7 @@ const INCLUDES = [
   ['Weekly Coaching + Live Q&A', 'Bring your questions, wins, problems, and numbers each week.'],
   ['Guest Expert Help', 'Get extra help from guest experts when you need it.'],
   ['Progress Check-Ins', 'We check what is changing and where you need more help.'],
-  ['Support + Community', 'You will be with women who are doing the work too.'],
+  ['Support + Community', 'You will be with other people who are doing the work too.'],
   ['Help Staying on Track', 'We help you keep going, even when life gets busy.'],
 ];
 
@@ -190,11 +191,6 @@ const QUOTES = [
     note: 'Readings taken each morning before her blood pressure medication. She remains on it.',
   },
   {
-    text: "It's 5 something now. It's not 6. I'm not borderline.",
-    who: 'Eunice',
-    stat: 'A1C 6.x to 5.8',
-  },
-  {
     text: '14 pills a day to seven pills a day.',
     who: 'Community member, 67',
     stat: '14 pills to 7',
@@ -203,18 +199,6 @@ const QUOTES = [
     text: 'Averaging 113 over 68 from 140 with 14 pills a day.',
     who: 'Community member, 67',
     stat: '140 to 113/68',
-  },
-  {
-    text: 'A1C went from 8 to 5.8 now without medication.',
-    who: 'Community member, 67',
-    stat: 'A1C 8.0 to 5.8',
-    note: 'Medication decisions were made with her own prescribing clinician.',
-  },
-  {
-    text: 'Before, I used to wear 103. But now I weigh 100.',
-    who: 'Stella',
-    stat: '103 kg to 98 kg',
-    note: 'She reported 98 kg later in the same call.',
   },
   {
     text: 'Yeah, getting off, because I was on two, and now they put me on one.',
@@ -246,8 +230,8 @@ const QUOTES = [
 const STACK = [
   ['Phase 1: Reset and rebuild your body', '$5,700', 'Your health review, the Life Change Blueprint, the family-friendly meal plan, herbs and supplements guidance.'],
   ['Phase 2: Renew your body', '$11,500', 'The Steady Numbers Blueprint, symptom decoding, movement that fits your body, and how to talk to your doctor.'],
-  ['Phase 3: Reclaim your future', '$3,500', 'Bring Sexy Back, healing from the past, and the Food That Loves You Back playbook.'],
-  ['Exclusive access to the expert team', '$1,497', 'Naturopaths, a trauma expert, 36 years of nursing between Annie and Joel, plus paid guest experts.'],
+  ['Phase 3: Reclaim your future', '$3,500', 'Healing from the past and the Food That Loves You Back playbook.'],
+  ['Exclusive access to the expert team', '$1,497', 'Naturopaths, a trauma expert, and Joel\'s 20 years of nursing, plus paid guest experts.'],
   ['The Easy-Fit System', '$1,000', 'About 15 minutes a day, built from walking, and doable from a chair.'],
 ];
 
@@ -256,7 +240,6 @@ const BONUSES = [
   ['The Healing Circle', '$3,000', 'Community, daily support, accountability and guidance.'],
   ['Know Your Labs', '$2,000', 'Understand your numbers and know the stronger questions to ask your doctor.'],
   ['Two For One', '$2,000', 'Bring your spouse or a family member at no extra cost.'],
-  ['Fast action: Skin + Hair Regimen', '$500', 'Make your own natural skin and hair products with Annie, and learn how to sell what you make.'],
   ['Monthly one-on-one check-ups', '$3,000', 'A private check-up every month for the year, 12 in all. Personal eyes on your numbers and your plan.'],
 ];
 
@@ -265,7 +248,7 @@ const FAQ = [
   ['What happens with the remaining balance?', `After your ${DEPOSIT} deposit, the remaining ${BALANCE} goes on the payment schedule you choose. Terms are available up to 12 months, and you pick yours on the next page. Paying in full is the cheapest route, and third-party financing counts as paying in full.`],
   ['Is the deposit refundable?', `No. The ${DEPOSIT} deposit is non-refundable. It holds a limited spot and comes off your price.`],
   ['Do I have to fill out the application first?', 'No. You can go straight to checkout and secure your spot. The application is really more for you than for us: it puts you in the mindset of deciding whether you want this and why.'],
-  ['Is this a video course?', 'No. There is no video library to work through. Between Joel and Annie there are about a thousand videos online already, and the point of this program is that you do not have to watch them. You get coaching that works at your pace and gives you what you need, when you need it.'],
+  ['Is this a video course?', 'No. There is no video library to work through. There are already plenty of Joel's videos online, and the point of this program is that you do not have to watch them all. You get coaching that works at your pace and gives you what you need, when you need it.'],
   ['Does it include all four phases?', 'Yes. All four phases, the 90 days of coaching, and a full year of access to the community and the weekly Q&A.'],
   ['Will this work for me? My situation is different.', 'That is the first thing we look at. Your health review comes first, and the plan is built around your body, your history and what you can actually do. If your situation needs care beyond coaching, we say so and help you find it.'],
   ['What if I am dealing with a serious diagnosis?', 'This is coaching and education alongside your medical team, never a replacement for it. We help you work on the food, movement, sleep and stress side, and we reassess with you as you go. Keep your doctor in the loop, and never stop or change prescribed medication on your own.'],
@@ -533,7 +516,7 @@ export default function AllInPage() {
   useEffect(() => {
     track('allin_view', { page: 'allin', mode: 'two-tier', design: 'v7' });
     const prev = document.title;
-    document.title = 'The Life Change Accelerator | 90-Day Coaching with Annie and Joel, RNs';
+    document.title = 'The Life Change Accelerator | 90-Day Blood Pressure Coaching with Joel Polley, RN';
     const root = document.documentElement;
     const prevScroll = root.style.scrollBehavior;
     root.style.scrollBehavior = 'smooth';
@@ -573,15 +556,18 @@ export default function AllInPage() {
       <header className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <div className="eyebrow">90-day nurse-led coaching</div>
+            <div className="eyebrow">90-day blood pressure coaching with Joel Polley, RN</div>
             <h1>The Life Change Accelerator™</h1>
             <p className="lead">
-              <strong>Lower your numbers. Feel better. Get your life back.</strong>
+              <strong>We help your doctor get you off blood pressure medications safely and permanently.</strong>
+            </p>
+            <p style={{ fontSize: '.8rem', lineHeight: 1.45, color: 'var(--muted)', margin: '-6px 0 14px' }}>
+              Results vary. Education only, not medical advice. Never stop or change a medicine without your doctor.
             </p>
             <p className="hero-sub">
-              Over the next 90 days, we help you use proven, evidence-based lifestyle changes to
-              support healthier blood pressure, blood sugar, A1C, weight, hormones, cholesterol, and
-              other numbers that may be keeping you stuck.
+              For men and women ready to invest in their health. Over the next 90 days, you use
+              proven, evidence-based lifestyle changes to support a healthier blood pressure, and
+              you learn the habits that keep it there.
             </p>
 
             <div className="trust-line">
@@ -597,8 +583,8 @@ export default function AllInPage() {
           </div>
 
           <figure className="hero-photo">
-            <img src={scrubsImg} alt="Annie Chitate, RN and Joel Polley, RN in scrubs" width="644" height="1063" />
-            <figcaption>Annie + Joel · Registered Nurses · Your 90-day support team</figcaption>
+            <img src={scrubsImg} alt="Joel Polley, RN" width="960" height="1200" />
+            <figcaption>Joel Polley, RN · Your guide for 90 days</figcaption>
           </figure>
         </div>
       </header>
@@ -606,11 +592,11 @@ export default function AllInPage() {
       <section className="strip">
         <div className="wrap strip-inner">
           <span>Blood Pressure</span>
-          <span>Blood Sugar / A1C</span>
-          <span>Weight</span>
-          <span>Hormones</span>
-          <span>Cholesterol</span>
-          <span>Energy</span>
+          <span>Stress</span>
+          <span>Sugar</span>
+          <span>Sodium</span>
+          <span>Movement</span>
+          <span>Sleep</span>
         </div>
       </section>
 
@@ -666,17 +652,18 @@ export default function AllInPage() {
       <section>
         <div className="wrap team">
           <div className="team-photo">
-            <img src={teachingImg} alt="Annie and Joel teaching a live class" width="897" height="505" />
+            <img src={teachingImg} alt="Joel Polley, RN, in navy scrubs with a stethoscope" width="1122" height="1402" style={{ objectPosition: 'center 12%' }} />
           </div>
           <div>
             <h2>You will have real people to help you.</h2>
             <p className="lead" style={{ marginTop: 20 }}>
-              You will not get a pile of lessons and get left alone. Annie and Joel will help you
-              understand your numbers, choose your next steps, and stay with the plan. We also bring
-              in other experts when they can help.
+              You will not get a pile of lessons and get left alone. Joel will help you
+              understand your numbers, choose your next steps, and stay with the plan. My wife
+              Annie, also an RN, is part of the team too. We also bring in other experts when they
+              can help.
             </p>
             <div className="mini-grid">
-              <div className="mini">Annie + Joel, RNs</div>
+              <div className="mini">Joel Polley, RN</div>
               <div className="mini">Naturopathic support</div>
               <div className="mini">Trauma expertise</div>
               <div className="mini">Experienced nursing guidance</div>
@@ -688,7 +675,7 @@ export default function AllInPage() {
       <section className="white" id="proof">
         <div className="wrap">
           <div className="center">
-            <h2>Real women. Real changes.</h2>
+            <h2>Real people. Real changes.</h2>
           </div>
 
           <div className="video-proof">
@@ -783,7 +770,7 @@ export default function AllInPage() {
           </div>
           <div className="faucets">
             {[
-              ['Stress', 'Stress hormones squeeze your blood vessels and keep your body on alert.'],
+              ['Stress', 'Stress squeezes your blood vessels and keeps your body on alert.'],
               ['Sugar', 'High insulin tells your kidneys to hold on to salt and water.'],
               ['Sodium', 'Hidden salt in packaged food holds water in your blood.'],
             ].map(([name, body]) => (
@@ -801,7 +788,7 @@ export default function AllInPage() {
           <div className="center">
             <div className="eyebrow">How you can work with us</div>
             <h2>Two ways to work with us.</h2>
-            <p className="lead">Both are the full 90 days with Annie and Joel coaching you the whole way. The Healcation adds 3 days in person.</p>
+            <p className="lead">Both are the full 90 days with Joel coaching you the whole way. The Healcation adds 3 days in person.</p>
           </div>
 
           <div className={`tiers${TIERS.length === 1 ? ' single' : ''}`}>
