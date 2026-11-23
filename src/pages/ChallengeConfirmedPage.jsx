@@ -37,7 +37,7 @@ const SUPPORT_EMAIL = 'braveworksrn@gmail.com';
 const NIGHTS = [
   // 2026-09-22 cohort. Mirrors CHALLENGE.nights in api/challenge-signup.js.
   ['Day 1', 'Tuesday, September 22', 'Lower Your Numbers Naturally'],
-  ['Day 2', 'Wednesday, September 23', 'Bring Sexy Back'],
+  ['Day 2', 'Wednesday, September 23', 'Your Body Is Talking'],
   ['Day 3', 'Thursday, September 24', 'Restore Your Body From the Inside Out'],
 ];
 
