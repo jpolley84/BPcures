@@ -105,7 +105,7 @@ export default function CoachingWelcomePage() {
               "Your home BP log if you have one. Even three readings from this week is enough.",
               "A photo or list of every prescription medication you're on.",
               "A photo or list of every supplement, vitamin, and herb you take daily.",
-              "Any recent lab work you have. A1c, lipid panel, kidney function, thyroid, hormones. Photos of the report PDF are fine.",
+              "Any recent lab work you have. A1c, lipid panel, kidney function, thyroid. Photos of the report PDF are fine.",
               "Two or three things you've already tried that didn't work. So we don't waste time there.",
             ].map((item, i) => (
               <li key={i} className="flex gap-3" style={{ color: 'var(--ink-soft)' }}>

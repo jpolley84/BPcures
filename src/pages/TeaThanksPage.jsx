@@ -156,7 +156,7 @@ export default function TeaThanksPage() {
         </h1>
         <p style={{ color: 'var(--ink-soft, #2B2824)', lineHeight: 1.65, maxWidth: '46ch', margin: '0 auto 0.75rem' }}>
           {TIER_LABEL[tier] ? `Your ${TIER_LABEL[tier]} is confirmed. ` : ''}
-          Annie blends every batch by hand, so your pouch ships in 5 to 7 business days. A confirmation email with everything you need is on its way to your inbox.
+          We blend every batch by hand, so your pouch ships in 5 to 7 business days. A confirmation email with everything you need is on its way to your inbox.
         </p>
         {/* 2026-11-08 (Joel): every thank-you page gets the one-click "join the next masterclass" button. */}
         <MasterclassNextButton page="tea-thanks" />

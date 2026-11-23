@@ -20,7 +20,7 @@
 import { useEffect, useState } from 'react';
 import { track, getDistinctId } from '../utils/analytics';
 import { zonedInstant } from '../utils/tz.js';
-import scrubsImg from '../assets/annie-joel-scrubs-real.jpg';
+const scrubsImg = '/joel-2026-10.jpg';
 
 const PRICE = '$1,997';
 const DEPOSIT = '$200';
@@ -33,16 +33,16 @@ const SPOTS = 4; // Joel, 2026-09-27. A live claim shown to customers; keep it t
 const FASTTRACK_UNTIL = zonedInstant('2026-10-05T21:00:00', 'America/New_York');
 
 const INCLUDED = [
-  ['6 weeks of weekly group coaching + live Q&A', 'Annie and Joel, live, every week for six weeks. Bring your numbers, your questions and your wins.'],
+  ['6 weeks of weekly group coaching + live Q&A', 'Joel, live, every week for six weeks. Bring your numbers, your questions and your wins.'],
   ['Your health review', 'We start with you: your numbers, your symptoms, your history, and what you can actually do.'],
   ['Your plan and your starting priorities', 'Not 76 things to change. The few right things, in the right order, for your body.'],
   ['Step-by-step help through the 6 weeks', 'You always know what to do next.'],
-  ['Community access during the sprint', 'Women doing the same work at the same time.'],
+  ['Community access during the sprint', 'People doing the same work at the same time.'],
   ['Every dollar credited toward the Accelerator', 'If you move up to the full $7,500 program at any point, everything you paid for the Sprint comes off the price.'],
 ];
 
 const NOT_INCLUDED = [
-  'The Accelerator bonuses (Healing Circle, Know Your Labs, Two For One, Skin + Hair)',
+  'The Accelerator bonuses (Healing Circle, Know Your Labs, Two For One)',
   'One year of access',
   'The 90-day money-back guarantee',
 ];
@@ -51,7 +51,7 @@ const FAQ = [
   ['What am I paying today?', `${DEPOSIT}. It holds your spot and comes off the ${PRICE} price.`],
   ['Is the deposit refundable?', `No. The ${DEPOSIT} deposit is non-refundable. It holds one of a small number of spots.`],
   ['How is the rest paid?', `The ${BALANCE} balance is settled right after your deposit: pay it in full and a one-on-one coaching session is added, or spread it across 3 payments of $649 ($1,947 total, $150 more than paying in full), one every two weeks, all inside the 6 weeks.`],
-  ['What is the Fast-Track Call?', 'A one-on-one call with Annie or Joel to get you moving before the group starts. You earn it by putting your deposit down before the Q&A ends on class night. The timer on this page shows the cutoff.'],
+  ['What is the Fast-Track Call?', 'A one-on-one call with Joel to get you moving before the group starts. You earn it by putting your deposit down before the Q&A ends on class night. The timer on this page shows the cutoff.'],
   ['What if I decide I want the full Accelerator?', 'Everything you paid toward the Sprint is credited toward the $7,500. Nothing is lost.'],
   ['Is this medical care?', 'No. It is coaching and education alongside your medical team, never a replacement for it. Never stop or change prescribed medication on your own.'],
 ];
@@ -72,7 +72,7 @@ export default function SprintPage() {
     const id = setInterval(() => setNow(Date.now()), 1000);
     track('sprint_view', { page: 'sprint', fastOpen });
     const prev = document.title;
-    document.title = 'The Life Change Sprint | 6 Weeks With Annie + Joel';
+    document.title = 'The Life Change Sprint | 6 Weeks With Joel';
     return () => { clearInterval(id); document.title = prev; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -105,11 +105,11 @@ export default function SprintPage() {
       <header className="hero">
         <div className="wrap hero-grid">
           <div>
-            <div className="eyebrow">6 weeks · Annie + Joel, RNs</div>
+            <div className="eyebrow">6 weeks · Joel Polley, RN</div>
             <h1>The Life Change Sprint</h1>
             <p className="lead"><strong>Six weeks to stop guessing and start moving your numbers.</strong></p>
             <p className="sub">
-              Weekly group coaching and live Q&amp;A with two nurses, your own health review, and a plan
+              Weekly group coaching and live Q&amp;A with a nurse, your own health review, and a plan
               built around your body. Start today for {DEPOSIT}.
             </p>
             <div className="trust">
@@ -120,7 +120,7 @@ export default function SprintPage() {
             <a href="#checkout" className="btn">{`Start the Sprint · ${DEPOSIT} today`}</a>
           </div>
           <figure className="photo">
-            <img src={scrubsImg} alt="Annie Chitate, RN and Joel Polley, RN" width="644" height="1063" />
+            <img src={scrubsImg} alt="Joel Polley, RN" width="960" height="1200" />
           </figure>
         </div>
       </header>
@@ -131,7 +131,7 @@ export default function SprintPage() {
             <div>
               <div className="eyebrow light">Fast-Track bonus</div>
               <h2>Put your deposit down before the Q&amp;A ends and get a 1:1 Fast-Track Call.</h2>
-              <p>A private call with Annie or Joel before the group starts, so you walk into week one already moving.</p>
+              <p>A private call with Joel before the group starts, so you walk into week one already moving.</p>
             </div>
             <div className="countdown" aria-label="Time left to earn the Fast-Track Call">
               <div><b>{two(cd.h + cd.d * 24)}</b><span>Hours</span></div>
@@ -165,7 +165,7 @@ export default function SprintPage() {
           <div>
             <h2>Your investment.</h2>
             <div className="price">{PRICE}</div>
-            <p className="price-sub">6 weeks of group coaching with Annie and Joel.</p>
+            <p className="price-sub">6 weeks of group coaching with Joel.</p>
             <div className="steps">
               <div className="step"><b>1</b><div><strong>{`${DEPOSIT} today.`}</strong><p>Holds your spot. Non-refundable.</p></div></div>
               <div className="step"><b>2</b><div><strong>{`Settle the ${BALANCE} balance.`}</strong><p>In full (a one-on-one coaching session is added) or 3 x $649 every two weeks ($1,947 total, $150 more than paying in full).</p></div></div>

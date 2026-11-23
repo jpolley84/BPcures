@@ -110,7 +110,7 @@ const SERIF = "'Fraunces', 'Times New Roman', serif";
 // the form: stacked conditions are exactly who this program is for.
 const CONDITION_OPTIONS = [
   'Blood pressure that will not come down',
-  'Hormones: the mood, the sleep, the chin hair, the changes',
+  'Stress that runs high, poor sleep, or low energy',
   'Blood sugar, prediabetes or diabetes',
   'Weight that will not move no matter what I try',
   'More than one of these, and they all showed up together',
@@ -268,12 +268,12 @@ export default function BeThereApplyPage() {
   function validateStep(s) {
     const e = {};
     if (s === 1) {
-      if (!form.firstName.trim()) e.firstName = 'Your first name helps Joel and Annie greet you.';
+      if (!form.firstName.trim()) e.firstName = 'Your first name helps Joel greet you.';
       if (!form.lastName.trim()) e.lastName = 'Last name too, please.';
-      if (!EMAIL_RE.test(form.email.trim())) e.email = 'Enter a valid email so Joel and Annie can write back.';
+      if (!EMAIL_RE.test(form.email.trim())) e.email = 'Enter a valid email so Joel can write back.';
       if (form.phone.replace(/\D/g, '').length < 10) e.phone = 'A real phone number, in case your application moves forward.';
       if (!form.bpNow) e.bpNow = 'Pick the closest one.';
-      if (form.winning.trim().length < 10) e.winning = 'This is the one Joel and Annie read first. A sentence or two is plenty.';
+      if (form.winning.trim().length < 10) e.winning = 'This is the one Joel reads first. A sentence or two is plenty.';
     }
     if (s === 2) {
       if (!form.startTimeline) e.startTimeline = 'Pick one.';
@@ -398,7 +398,7 @@ export default function BeThereApplyPage() {
               <p style={{ color: 'var(--ink-soft, #2B2824)', fontSize: '1.02rem', lineHeight: 1.7, maxWidth: '50ch', margin: '0 auto 2rem' }}>
                 The Life Change Accelerator is not the right next step for you today, and that is
                 completely okay. The best place to start is the free community and the free quiz.
-                Joel and Annie are active in both, and everything you learn there still moves your
+                Joel is active in both, and everything you learn there still moves your
                 numbers.
               </p>
               <div style={{ display: 'grid', gap: '0.75rem', maxWidth: 380, margin: '0 auto' }}>
@@ -431,7 +431,7 @@ export default function BeThereApplyPage() {
                   email with the next steps." */}
               <p style={{ color: 'var(--ink-soft, #2B2824)', fontSize: '1.02rem', lineHeight: 1.7, maxWidth: '50ch', margin: '0 auto 1.5rem' }}>
                 <strong>Check your email in the next few minutes.</strong> Your first note from Joel
-                and Annie is already on its way with your next step.
+                is already on its way with your next step.
               </p>
               <p style={{ color: 'var(--ink-soft, #2B2824)', fontSize: '1.02rem', lineHeight: 1.7, maxWidth: '50ch', margin: '0 auto 1.5rem' }}>
                 When it lands, <strong>just reply to it.</strong> That reply is how we find a time to
@@ -524,8 +524,8 @@ export default function BeThereApplyPage() {
             <Field label="What is going on with your health right now?" helper="The closest one is fine. There is no wrong answer here." error={errors.bpNow}>
               <OptionList name="What is going on" options={CONDITION_OPTIONS} value={form.bpNow} onChange={(v) => set('bpNow', v)} />
             </Field>
-            <Field label="Why do you think you would be a good fit for this?" helper="This is the one Joel and Annie read first. Make your case: where you are, what you have already tried, and what you want to be different." error={errors.winning}>
-              <textarea className="bt-input" rows={4} style={{ resize: 'vertical', minHeight: 100 }} value={form.winning} onChange={(e) => set('winning', e.target.value)} placeholder="Tell Joel and Annie why you." />
+            <Field label="Why do you think you would be a good fit for this?" helper="This is the one Joel reads first. Make your case: where you are, what you have already tried, and what you want to be different." error={errors.winning}>
+              <textarea className="bt-input" rows={4} style={{ resize: 'vertical', minHeight: 100 }} value={form.winning} onChange={(e) => set('winning', e.target.value)} placeholder="Tell Joel why you." />
             </Field>
           </>
         )}
@@ -537,7 +537,7 @@ export default function BeThereApplyPage() {
               <OptionList name="Start timeline" options={TIMELINE_OPTIONS} value={form.startTimeline} onChange={(v) => set('startTimeline', v)} />
             </Field>
             <p style={{ color: 'var(--ink-soft, #2B2824)', fontSize: '1rem', lineHeight: 1.7, margin: '0 0 1.5rem', padding: '1rem 1.1rem', background: '#FFFFFF', border: '1px solid var(--sage-soft, #C5CDBF)', borderRadius: 12 }}>
-              Joel and Annie coach alongside your doctor, never instead of them. Nobody here will
+              Joel coaches alongside your doctor, never instead of them. Nobody here will
               ever tell you to change a medication. Only your doctor does that.
             </p>
             <Field label="Does that sit right with you?" error={errors.medsAlignment}>
@@ -547,8 +547,8 @@ export default function BeThereApplyPage() {
               <OptionList name="Decision authority" options={DECISION_OPTIONS} value={form.decisionAuthority} onChange={(v) => set('decisionAuthority', v)} />
             </Field>
             <p style={{ color: 'var(--ink-soft, #2B2824)', fontSize: '1rem', lineHeight: 1.7, margin: '0 0 1.5rem' }}>
-              If Joel and Annie could show you a real way to turn this around and keep it that way,
-              making them the last coaches you ever need for this, would you be willing and able to
+              If Joel could show you a real way to turn this around and keep it that way,
+              making him the last coach you ever need for this, would you be willing and able to
               invest in getting the help to do it?
             </p>
             <Field label="" error={errors.cashFlow}>
@@ -562,7 +562,7 @@ export default function BeThereApplyPage() {
                   so this may not be the right time to apply. That is okay.
                 </p>
                 <p style={{ margin: 0 }}>
-                  You can start today for free. Joel and Annie teach every week on YouTube. When you are
+                  You can start today for free. Joel teaches every week on YouTube. When you are
                   ready to invest in getting help, come back and apply.
                 </p>
               </div>
@@ -594,7 +594,7 @@ export default function BeThereApplyPage() {
             </a>
           ) : (
             <button type="button" className="bt-next" onClick={handleSubmit} disabled={submitting}>
-              {submitting ? 'Sending your application...' : 'Send my application to Joel and Annie'}
+              {submitting ? 'Sending your application...' : 'Send my application to Joel'}
             </button>
           )}
           {step > 1 && (
@@ -605,7 +605,7 @@ export default function BeThereApplyPage() {
         </div>
 
         <p style={{ color: 'var(--muted, #7A7061)', fontSize: '0.8rem', lineHeight: 1.6, maxWidth: '58ch', margin: '2.5rem auto 0', textAlign: 'center' }}>
-          Nothing is bought here. Joel and Annie review first, then you talk. This is education and
+          Nothing is bought here. Joel reviews first, then you talk. This is education and
           lifestyle support, not medical advice, diagnosis, or treatment. See our{' '}
           <Link to="/terms" style={{ color: 'var(--muted, #7A7061)' }}>Terms</Link> and{' '}
           <Link to="/privacy" style={{ color: 'var(--muted, #7A7061)' }}>Privacy Policy</Link>.

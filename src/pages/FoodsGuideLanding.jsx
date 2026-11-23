@@ -141,7 +141,7 @@ function GuideCover() {
       <source srcSet="/images/foods101-cover.webp" type="image/webp" />
       <img
         src="/images/foods101-cover.png"
-        alt="The Balanced BP Reset, your 101 Foods and Herbs guide by Joel Polley, RN and Annie Chitate"
+        alt="The Balanced BP Reset, your 101 Foods and Herbs guide by Joel Polley, RN"
         width="268"
         fetchPriority="high"
         onError={() => setFailed(true)}

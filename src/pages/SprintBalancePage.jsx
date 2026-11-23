@@ -17,7 +17,7 @@ const OPTIONS = [
     title: 'Pay the balance in full',
     price: BALANCE,
     sub: 'One payment. Done.',
-    bonus: 'Bonus: a one-on-one coaching session with Annie or Joel.',
+    bonus: 'Bonus: a one-on-one coaching session with Joel.',
     cta: `Pay ${BALANCE} in full`,
     featured: true,
   },

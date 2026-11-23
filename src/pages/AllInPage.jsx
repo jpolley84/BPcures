@@ -15,7 +15,7 @@
 //      embedded checkout ($500 deposit, tier allin-deposit). Stripe collects
 //      email and card itself, so hand-rolled copies are redundant and a
 //      liability.
-//   3. His two photo placeholders now carry the Annie + Joel photo.
+//   3. His two photo placeholders now carry Joel's photos.
 //   4. His single video slot carries Brenda's blood pressure story. Joel
 //      confirmed her consent on 2026-09-27; the record is in
 //      testimonials/records + CONSENT-LOG.md.
@@ -36,7 +36,7 @@ import { useEffect, useState } from 'react';
 import { track, getDistinctId, getAbHomeVariant } from '../utils/analytics';
 import AllInEnrollForm from '../components/AllInEnrollForm';
 // 2026-11-23 (Joel, BP-only overhaul): Joel leads. His own photos replace the
-// Annie + Joel pair. Both live in /public, so they are plain URLs.
+// duo photo. Both live in /public, so they are plain URLs.
 const scrubsImg = '/joel-2026-10.jpg';
 const teachingImg = '/coaching/joel-scrubs.jpg';
 
@@ -46,7 +46,7 @@ const PRICE = '$7,500';
 const DEPOSIT = '$500';
 const BALANCE = '$7,000';
 const CORE_VALUE = '$23,197';   // sum of STACK
-const TOTAL_VALUE = '$37,197';  // CORE_VALUE + the bonuses (2026-11-10: +$2,500, monthly check-ups replace the single $500 session; 2026-11-23: -$500, Skin + Hair bonus removed, it is Annie's offer)
+const TOTAL_VALUE = '$37,197';  // CORE_VALUE + the bonuses (2026-11-10: +$2,500, monthly check-ups replace the single $500 session; 2026-11-23: -$500, Skin + Hair bonus removed)
 
 // ⚠️ Live scarcity claim, rendered to customers three times. Keep it true.
 const SPOTS = 4; // Joel, 2026-09-27: 4 open spots
@@ -98,15 +98,15 @@ const TIERS = [
     priceNote: 'By application, for people who want us close for a year and can travel for three days.',
     tag: 'In person, with us',
     featured: false,
-    blurb: 'Three days in person with Joel and Annie at a healing retreat, then a year of private monthly check-ups. Your plan is built on you, by hand, and kept with you every month.',
+    blurb: 'Three days in person with Joel at a healing retreat, then a year of private monthly check-ups. Your plan is built on you, by hand, and kept with you every month.',
     yes: [
       'Everything in the Life Change Accelerator',
-      '3 days and 2 nights at a retreat with Joel and Annie',
+      '3 days and 2 nights at a retreat with Joel',
       'Your health review in person on day one',
       'Hands-on natural care: hydrotherapy, massage, and simple plant-based meals we cook together',
       'Teaching in small, simple pieces, never too much at once',
       'A written plan you take home',
-      '12 private monthly one-on-one calls with Joel and Annie, booked the day you enroll',
+      '12 private monthly one-on-one calls with Joel, booked the day you enroll',
       'Bring a plus-one to the retreat at no charge',
     ],
     no: [],
@@ -658,9 +658,8 @@ export default function AllInPage() {
             <h2>You will have real people to help you.</h2>
             <p className="lead" style={{ marginTop: 20 }}>
               You will not get a pile of lessons and get left alone. Joel will help you
-              understand your numbers, choose your next steps, and stay with the plan. My wife
-              Annie, also an RN, is part of the team too. We also bring in other experts when they
-              can help.
+              understand your numbers, choose your next steps, and stay with the plan. We also
+              bring in other experts when they can help.
             </p>
             <div className="mini-grid">
               <div className="mini">Joel Polley, RN</div>

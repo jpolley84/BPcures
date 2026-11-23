@@ -488,7 +488,6 @@ export default function CoachingPage() {
                   'A 60-minute kickoff Zoom with a full lab review. Home BP log, meds, supplements, A1c, lipids, kidney, thyroid, all read together.',
                   'Direct 1:1 access to me by WhatsApp, Sunday through Thursday, 9 to 5 ET, for the full 30 days.',
                   'A weekly live group call plus the full protocol library in the Skool VIP community.',
-                  'If your case calls for it, Annie is looped in for a hormone-baseline call.',
                   'A doctor-conversation script, and your Week 1 protocol drafted before you even meet.',
                 ].map((item) => (
                   <li key={item} className="flex gap-3" style={{ color: 'var(--ink-soft)' }}>

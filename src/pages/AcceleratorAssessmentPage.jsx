@@ -123,7 +123,7 @@ export default function AcceleratorAssessmentPage() {
             Got it. Thank you.
           </h1>
           <p style={{ color: '#4a463f', fontSize: 17, lineHeight: 1.7, maxWidth: 460, margin: '0 auto 18px' }}>
-            Joel and Annie have your assessment. Your personalized welcome packet is
+            Joel has your assessment. Your personalized welcome packet is
             built from exactly what you just told us, and your tea is going to the
             address you gave.
           </p>
@@ -268,13 +268,13 @@ export default function AcceleratorAssessmentPage() {
               fontSize: 16, fontWeight: 700, cursor: status === 'sending' ? 'wait' : 'pointer',
             }}
           >
-            {status === 'sending' ? 'Sending...' : isLast ? 'Send it to Joel and Annie' : 'Continue'}
+            {status === 'sending' ? 'Sending...' : isLast ? 'Send it to Joel' : 'Continue'}
           </button>
         </div>
       </div>
 
       <p style={{ color: MUTED, fontSize: 12, lineHeight: 1.6, marginTop: 20, textAlign: 'center' }}>
-        Confidential. Shared only with Joel and Annie. Education alongside your
+        Confidential. Shared only with Joel. Education alongside your
         doctor, never instead of your doctor.
       </p>
     </Shell>

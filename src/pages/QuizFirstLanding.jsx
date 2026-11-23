@@ -180,7 +180,7 @@ export default function QuizFirstLanding() {
         <p style={{ ...subStyle, marginBottom: '1.75rem' }}>
           When the chart says essential hypertension, it officially means high blood pressure
           with no identified cause. Nobody sat down long enough to find YOUR cause. This check
-          looks at the five places it hides: stress, sugar, sodium, hormones, and sleep. Two
+          looks at the places it hides: stress, sugar, sodium, and sleep. Two
           minutes. Your loudest one, named.
         </p>
 
@@ -188,8 +188,8 @@ export default function QuizFirstLanding() {
             Triangle. Verbatim from BRAVEWORKS_FRAMEWORK_BIBLE.md sec 1.3. Without it
             readers think there are five corners; there are three. Do not reword. */}
         <p style={{ ...subStyle, marginBottom: '1.75rem' }}>
-          Hormones and sleep are not a fourth and fifth corner. They are the two loudest doors
-          into the Stress corner. Five doors. Three corners. One Triangle.
+          Sleep is not a fourth corner. It is one of the loudest doors
+          into the Stress corner. Three corners. One Triangle.
         </p>
 
         <button type="button" style={ctaStyle} onClick={() => startCheck('bottom')}>

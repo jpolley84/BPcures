@@ -83,7 +83,7 @@ export default function SatinThanksPage() {
         </h1>
         <p style={{ color: C.ink, lineHeight: 1.65, maxWidth: '44ch', margin: '0 auto', fontSize: '1rem' }}>
           {TIER_LABEL[tier] ? `Your ${TIER_LABEL[tier]} is confirmed. ` : ''}
-          Annie blends every batch by hand, so your pouch ships in 5 to 7 business days. A confirmation email is on its way.
+          We blend every batch by hand, so your pouch ships in 5 to 7 business days. A confirmation email is on its way.
         </p>
         {/* 2026-11-08 (Joel): every thank-you page gets the one-click "join the next masterclass" button. */}
         <MasterclassNextButton page="satin-thanks" />

@@ -67,7 +67,7 @@ const TRIGGER_NAMES = {
 // api/_masterclass-enroll.js, which writes the confirmation email.
 function classCovers(hasOrderEmail) {
   return [
-    'Live on Zoom with Joel and Annie, both RNs',
+    'Live on Zoom with Joel Polley, RN',
     'Bring your numbers and your questions, and ask them live',
     hasOrderEmail ? 'The Zoom link comes to the email from your order' : 'The Zoom link comes to your email',
     'Nothing to buy. Your seat is free.',
@@ -266,8 +266,8 @@ export default function OtoCompletePage() {
           {small ? (
             <p style={{ fontSize: '0.92rem', lineHeight: 1.55, color: 'var(--ink-soft, #2B2824)', margin: 0 }}>
               {nextClassIsSet()
-                ? `Joel and Annie, both RNs, teach "${NEXT_MASTERCLASS.title}" live on Zoom ${NEXT_MASTERCLASS.when}. One tap saves your seat and the Zoom link comes to your inbox. Nothing to buy.`
-                : 'Joel and Annie, both RNs, teach a free live class on Zoom. One tap saves your spot and we email you the next date. Nothing to buy.'}
+                ? `Joel Polley, RN, teaches "${NEXT_MASTERCLASS.title}" live on Zoom ${NEXT_MASTERCLASS.when}. One tap saves your seat and the Zoom link comes to your inbox. Nothing to buy.`
+                : 'Joel Polley, RN, teaches a free live class on Zoom. One tap saves your spot and we email you the next date. Nothing to buy.'}
             </p>
           ) : (
             <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
@@ -363,9 +363,9 @@ export default function OtoCompletePage() {
               <em style={EM}>happens every night</em>.
             </h1>
             <p style={INTRO}>
-              The kit tells you what to do. This is what Joel and Annie reach for
+              The kit tells you what to do. This is what Joel reaches for
               when the day is over and the pressure of it is still sitting in
-              their chest. Caffeine free, no animal products, and the one thing
+              his chest. Caffeine free, no animal products, and the one thing
               readers write back about most.
             </p>
 
@@ -383,7 +383,7 @@ export default function OtoCompletePage() {
               declineLabel="No thanks, I do not want the tea"
             />
             <p style={{ ...FINEPRINT, margin: '0.9rem 0 0' }}>
-              Blended by Joel and Annie, RNs. Education only, alongside your doctor.
+              Blended by Joel Polley, RN. Education only, alongside your doctor.
             </p>
           </>
         )}
@@ -396,8 +396,8 @@ export default function OtoCompletePage() {
             </h1>
             <p style={INTRO}>
               {nextClassIsSet()
-                ? `Joel and Annie, both RNs, teach "${NEXT_MASTERCLASS.title}" live on Zoom ${NEXT_MASTERCLASS.when}. Bring your numbers and your questions. `
-                : 'Joel and Annie, both RNs, teach a free live class on Zoom. Save your spot and we will email you the next date. '}
+                ? `Joel Polley, RN, teaches "${NEXT_MASTERCLASS.title}" live on Zoom ${NEXT_MASTERCLASS.when}. Bring your numbers and your questions. `
+                : 'Joel Polley, RN, teaches a free live class on Zoom. Save your spot and we will email you the next date. '}
               {orderEmail
                 ? 'One tap saves your spot with the email from your order, and we email you the date.'
                 : 'Type your email, tap once, and we email you the date.'}

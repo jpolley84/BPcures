@@ -1036,7 +1036,7 @@ function QuizModule({ products }) {
                   </h3>
                   <p style={{ fontSize: '0.88rem', lineHeight: 1.55, color: 'var(--ink-soft)', margin: '0 0 0.9rem' }}>
                     The 5 Hidden Reasons Why Your Blood Pressure Keeps Rising. Stress, sugar,
-                    sodium, hormones, and sleep, with one small step for tonight in each chapter.
+                    sodium, and sleep, with one small step for tonight in each chapter.
                   </p>
                   <a
                     href="/downloads/5-hidden-reasons-bp.pdf"

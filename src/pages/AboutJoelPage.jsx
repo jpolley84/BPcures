@@ -239,7 +239,7 @@ export default function AboutJoelPage() {
           </p>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.75rem' }}>
             {[
-              { slug: 'cortisol-and-blood-pressure', title: 'Cortisol and Blood Pressure: the stress hormone driving your numbers' },
+              { slug: 'cortisol-and-blood-pressure', title: 'Cortisol and Blood Pressure: the stress chemical driving your numbers' },
               { slug: 'why-bp-is-still-high', title: "Why Your Blood Pressure Is Still High (and what your pill doesn't touch)" },
               { slug: '30-day-challenge-starts-may-1', title: 'The 30-Day Blood Pressure Reset Challenge' },
             ].map((a) => (
