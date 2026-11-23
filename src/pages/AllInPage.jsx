@@ -561,7 +561,7 @@ export default function AllInPage() {
             <p className="lead">
               <strong>We help your doctor get you off blood pressure medications safely and permanently.</strong>
             </p>
-            <p style={{ fontSize: '.8rem', lineHeight: 1.45, color: 'var(--muted)', margin: '-6px 0 14px' }}>
+            <p style={{ fontSize: '.8rem', lineHeight: 1.45, color: 'var(--muted)', margin: '2px 0 14px' }}>
               Results vary. Education only, not medical advice. Never stop or change a medicine without your doctor.
             </p>
             <p className="hero-sub">
