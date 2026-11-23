@@ -17,12 +17,12 @@ if (!existsSync(src)) {
   process.exit(1);
 }
 
-const TITLE = 'The Life Change Accelerator | 90-Day Coaching with Annie and Joel, RNs';
+const TITLE = 'The Life Change Accelerator | 90-Day Blood Pressure Coaching with Joel Polley, RN';
 const DESC =
-  'A 90-day nurse-led coaching experience for women 40+. Weekly live coaching with Annie Chitate, RN and Joel Polley, RN, your personalized plan, and a community that will not let you do this alone.';
+  'A 90-day nurse-led blood pressure coaching experience for men and women ready to invest in their health. Weekly live coaching with Joel Polley, RN, your personalized plan, and a community that will not let you do this alone.';
 const OG_TITLE = 'The Life Change Accelerator';
 const OG_DESC =
-  '90 days of nurse-led coaching with Annie and Joel, RNs. Your personalized plan, weekly live coaching, and real accountability. Education alongside your doctor, never instead.';
+  '90 days of nurse-led blood pressure coaching with Joel Polley, RN. Your personalized plan, weekly live coaching, and real accountability. Education alongside your doctor, never instead.';
 const URL = 'https://changemylifechallenge.com/allin';
 const IMG = 'https://changemylifechallenge.com/allin-og.jpg';
 
@@ -38,9 +38,9 @@ const swaps = [
   [/(<meta property="og:type" content=")[^"]*(")/, '$1website$2'],
   [/(<meta property="og:url" content=")[^"]*(")/, `$1${URL}$2`],
   [/(<meta property="og:image" content=")[^"]*(")/, `$1${IMG}$2`],
-  [/(<meta property="og:image:width" content=")[^"]*(")/, '$11400$2'],
+  [/(<meta property="og:image:width" content=")[^"]*(")/, '$1960$2'],
   [/(<meta property="og:image:height" content=")[^"]*(")/, '$11200$2'],
-  [/(<meta property="og:image:alt" content=")[^"]*(")/, '$1Annie Chitate, RN and Joel Polley, RN — The Life Change Accelerator$2'],
+  [/(<meta property="og:image:alt" content=")[^"]*(")/, '$1Joel Polley, RN, in navy scrubs. The Life Change Accelerator$2'],
   [/<meta property="product:price:amount" content="[^"]*" \/>\s*/, ''],
   [/<meta property="product:price:currency" content="[^"]*" \/>\s*/, ''],
   [/(<meta name="twitter:title" content=")[^"]*(")/, `$1${OG_TITLE}$2`],
@@ -55,6 +55,6 @@ for (const [re, repl] of swaps) {
 }
 
 writeFileSync(resolve(root, 'dist/allin-share.html'), html);
-// stable OG image: the Annie + Joel duo photo already in public/
-copyFileSync(resolve(root, 'public/annie-joel-scrubs.jpg'), resolve(root, 'dist/allin-og.jpg'));
+// stable OG image: Joel's own photo already in public/ (2026-11-23, BP-only cleanup)
+copyFileSync(resolve(root, 'public/joel-2026-10.jpg'), resolve(root, 'dist/allin-og.jpg'));
 console.log(`allin-meta: wrote dist/allin-share.html (+allin-og.jpg), ${missed} patterns missed`);

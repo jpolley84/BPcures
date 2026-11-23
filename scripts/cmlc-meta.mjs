@@ -22,12 +22,12 @@ if (!existsSync(src)) {
   process.exit(1);
 }
 
-const TITLE = 'The Change My Life Challenge | September 14-16 · 3-Day Live Challenge with Annie and Joel, RNs';
+const TITLE = 'The Change My Life Challenge | A Blood Pressure Challenge with Joel Polley, RN';
 const DESC =
-  'Your blood pressure, hormones, sleep, weight, energy and mood are not separate problems. They are telling one connected story. Three live days with Annie Chitate, RN and Joel Polley, RN, September 14 to 16, 7pm ET.';
+  'Blood pressure is not one problem. Stress, sugar, and sodium work together. A live challenge for men and women ready to invest in their health, with Joel Polley, RN.';
 const OG_TITLE = 'The Change My Life Challenge';
 const OG_DESC =
-  '3-day live challenge with two registered nurses. See your numbers as one connected story and walk into your next appointment prepared. Sept 14 to 16, 7pm ET.';
+  'A live blood pressure challenge with Joel Polley, RN. See your numbers as one connected story and walk into your next appointment prepared.';
 const URL = 'https://changemylifechallenge.com/';
 const IMG = 'https://changemylifechallenge.com/challenge-og.jpg';
 
@@ -43,9 +43,9 @@ const swaps = [
   [/(<meta property="og:type" content=")[^"]*(")/, '$1website$2'],
   [/(<meta property="og:url" content=")[^"]*(")/, `$1${URL}$2`],
   [/(<meta property="og:image" content=")[^"]*(")/, `$1${IMG}$2`],
-  [/(<meta property="og:image:width" content=")[^"]*(")/, '$1851$2'],
-  [/(<meta property="og:image:height" content=")[^"]*(")/, '$1315$2'],
-  [/(<meta property="og:image:alt" content=")[^"]*(")/, '$13-Day Live Challenge: Change My Life Challenge, with Annie Chitate, RN and Joel Polley, RN$2'],
+  [/(<meta property="og:image:width" content=")[^"]*(")/, '$1960$2'],
+  [/(<meta property="og:image:height" content=")[^"]*(")/, '$11200$2'],
+  [/(<meta property="og:image:alt" content=")[^"]*(")/, '$1Change My Life Challenge, with Joel Polley, RN$2'],
   [/<meta property="product:price:amount" content="[^"]*" \/>\s*/, ''],
   [/<meta property="product:price:currency" content="[^"]*" \/>\s*/, ''],
   [/(<meta name="twitter:title" content=")[^"]*(")/, `$1${OG_TITLE}$2`],
@@ -64,5 +64,5 @@ for (const [re, repl] of swaps) {
 
 writeFileSync(resolve(root, 'dist/cmlc.html'), html);
 // stable OG image URL on the domain (the in-page banner is hash-named)
-copyFileSync(resolve(root, 'src/assets/challenge-banner.jpg'), resolve(root, 'dist/challenge-og.jpg'));
+copyFileSync(resolve(root, 'public/joel-2026-10.jpg'), resolve(root, 'dist/challenge-og.jpg'));
 console.log(`cmlc-meta: wrote dist/cmlc.html (+challenge-og.jpg), ${missed} patterns missed`);

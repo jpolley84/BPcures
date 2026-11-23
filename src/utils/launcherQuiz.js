@@ -148,7 +148,7 @@ export const QUESTIONS = [
     question: 'How specific is your niche?',
     subtitle: 'Specificity is the lever that makes a quiz funnel work.',
     options: [
-      { value: 'n_hyper', label: 'Hyper-specific (one condition)', desc: 'Like Joel: blood pressure for women 45+.', dims: { audience: 2, infra: 1 } },
+      { value: 'n_hyper', label: 'Hyper-specific (one condition)', desc: 'Like Joel: one condition, blood pressure.', dims: { audience: 2, infra: 1 } },
       { value: 'n_specific', label: 'Specific (demographic + condition)', desc: 'Postpartum mamas, autoimmune women, etc.', dims: { audience: 1, infra: 1 } },
       { value: 'n_broad', label: 'Broad (general wellness)', desc: 'Holistic health, integrative healing.', dims: { audience: 0, infra: 0 } },
       { value: 'n_unsure', label: 'Still figuring it out', desc: 'Wide net, narrowing down.', dims: { audience: 0, infra: 0 } },

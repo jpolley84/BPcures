@@ -312,12 +312,12 @@ const RESULT_TIPS = {
     },
     {
       title: 'Walk 20 minutes after dinner. Move 3 numbers.',
-      body: 'Blood pressure, blood sugar, and sleep, all three get better from one short walk. It costs nothing. Most women feel a change by day 3.',
+      body: 'Blood pressure, blood sugar, and sleep, all three get better from one short walk. It costs nothing. Most people feel a change by day 3.',
       hook: 'Day 3 is when it starts clicking.',
     },
     {
       title: 'Go to bed by 10. Wake up with better numbers.',
-      body: 'Sleep before midnight heals twice as fast. Your plan has a simple bedtime routine. Most women fall asleep faster by night two.',
+      body: 'Sleep before midnight heals twice as fast. Your plan has a simple bedtime routine. Most people fall asleep faster by night two.',
       hook: 'By night two, your body is already healing while you sleep.',
     },
   ],
@@ -325,11 +325,11 @@ const RESULT_TIPS = {
     {
       title: 'Put the phone down an hour before bed. Wake up calmer.',
       body: 'One hour with no screen before bed changes your whole morning. Joel built this routine for nurses on night shift. It works for anyone.',
-      hook: 'Most women feel it by morning 4.',
+      hook: 'Most people feel it by morning 4.',
     },
     {
       title: 'Eat 2 good meals. Watch your stress go down.',
-      body: 'Two warm meals, plants on the plate, no snacking between. Keeps your stress level flat all day. Most women feel the shift in one week.',
+      body: 'Two warm meals, plants on the plate, no snacking between. Keeps your stress level flat all day. Most people feel the shift in one week.',
       hook: 'Your plan names the 7 best foods for calm.',
     },
     {
@@ -341,7 +341,7 @@ const RESULT_TIPS = {
   sugar: [
     {
       title: 'Eat your food in the right order. Cut sugar spikes 20 to 30 percent.',
-      body: 'Eat your vegetables first, then everything else. Your blood sugar rises slower. Your energy stays even. Most women have never heard this.',
+      body: 'Eat your vegetables first, then everything else. Your blood sugar rises slower. Your energy stays even. Most people have never heard this.',
       hook: 'Your plan shows the exact order, meal by meal, for 10 days.',
     },
     {
