@@ -13,17 +13,17 @@
        2026-11-08 (Joel): v10 editorial page, live class Monday, November 9, 7 PM ET.
        The form posts to bpquiz.com/api/masterclass-register (source
        masterclass-4-hidden-mistakes), which saves the seat and emails the Zoom link.
-       Same file on bpquiz.com, changemylifechallenge.com, and restoreherhormones.com.
+       Same file on bpquiz.com and changemylifechallenge.com.
        2026-11-11 (CRO round 09): that class is over, so on bpquiz.com this page is a
        waitlist. Only the date and the form block changed; every other word is as Joel
-       and Annie approved it. After the class ended (2026-11-10 01:30 UTC), 84 people
+       approved it. After the class ended (2026-11-10 01:30 UTC), 84 people
        viewed this page and 9 saved a seat for the passed class, each sent a Zoom email
        for it (PostHog, 2026-11-11). The form now posts to /api/masterclass-waitlist
        (KV set waitlist:masterclass), which stores the email and sends nothing. When
        Joel sets the next date, revert the CRO round 09 commit and update the date.
        The copies on the other two hosts live in their own repos and are unchanged.
        2026-11-16 (Joel): the next class is Monday, November 23, 2026, 7 PM Eastern,
-       Joel and Annie together. This file now holds BOTH states. Until the class
+       Joel. This file now holds BOTH states. Until the class
        ends (2026-11-24 01:30 UTC) it shows the dated seat form from 2026-11-08,
        which posts to /api/masterclass-register. After that it shows the round 09
        waitlist by itself, so it cannot show a class that is over (it did on
@@ -240,7 +240,7 @@
 <section class="section sky" id="pattern">
 <div class="wrap split">
 <aside aria-label="Masterclass registration" class="form-panel" id="register">
-<!-- Shown until the class ends: the dated seat form Joel and Annie approved 2026-11-08. -->
+<!-- Shown until the class ends: the dated seat form Joel approved 2026-11-08. -->
 <div class="mc-class">
 <h2 class="form-date">Monday, November 23</h2><!-- DATE -->
 <p class="form-time">7:00–8:30 PM EST / 6:00–7:30 PM CST</p>
