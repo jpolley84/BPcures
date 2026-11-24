@@ -153,8 +153,9 @@ test('the calendar link: next Monday 6:00 PM Central, 90 minutes, details at /ma
   t.after(() => mock.timers.reset());
   const key = MASTERCLASS.eventKey.replace(/-/g, '');
 
-  // The day after the November 16 class: the link gives this class.
-  at('2026-11-17T18:00:00Z');
+  // The day after the previous class: the link gives this class.
+  const dayAfterPrev = new Date(MASTERCLASS.startsAt - 6 * 86400000).toISOString();
+  at(dayAfterPrev);
   let ics = vevent(callCalendar().res.body);
   assert.ok(ics.includes(`DTSTART;TZID=America/Chicago:${key}T180000`), ics.match(/DTSTART[^\r\n]*/)?.[0]);
   assert.ok(ics.includes(`DTEND;TZID=America/Chicago:${key}T193000`), ics.match(/DTEND[^\r\n]*/)?.[0]);
@@ -174,7 +175,7 @@ test('the calendar link: next Monday 6:00 PM Central, 90 minutes, details at /ma
   assert.ok(vevent(callCalendar().res.body).includes(`DTSTART;TZID=America/Chicago:${next}T180000`));
 
   // Google Calendar gets the same event.
-  at('2026-11-17T18:00:00Z');
+  at(dayAfterPrev);
   const g = callCalendar({ google: '1' });
   assert.equal(g.res.statusCode, 302);
   const url = new URL(g.headers.location);

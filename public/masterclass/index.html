@@ -37,7 +37,7 @@
 <script>
   /* DATE. The moment this class ends. Before it the page shows the seat form,
      after it the waitlist. Keep in step with api/_masterclass-schedule.js. */
-  var MC_CLASS_END = Date.parse('2026-11-24T01:30:00Z'); // Mon Nov 23, 8:30 PM Eastern
+  var MC_CLASS_END = Date.parse('2026-12-01T01:30:00Z'); // Mon Nov 30, 8:30 PM Eastern
   function mcNow(){
     /* Test copies only (vercel.app, localhost): ?mc_now=2026-11-24T09:00:00Z shows
        the page as it will look at that moment. bpquiz.com ignores it. */
@@ -212,7 +212,7 @@
 <div class="topbar">
 <header class="wrap nav">
 <a class="wordmark" href="#top">BRAVE WORKS <em>RN</em></a>
-<span class="nav-meta mc-class">LIVE • MONDAY, NOVEMBER 23</span><!-- DATE -->
+<span class="nav-meta mc-class">LIVE • MONDAY, NOVEMBER 30</span><!-- DATE -->
 <span class="nav-meta mc-wait">LIVE • NEXT DATE COMING SOON</span>
 </header>
 </div>
@@ -243,7 +243,7 @@
 <aside aria-label="Masterclass registration" class="form-panel" id="register">
 <!-- Shown until the class ends: the dated seat form Joel approved 2026-11-08. -->
 <div class="mc-class">
-<h2 class="form-date">Monday, November 23</h2><!-- DATE -->
+<h2 class="form-date">Monday, November 30</h2><!-- DATE -->
 <p class="form-time">7:00–8:30 PM EST / 6:00–7:30 PM CST</p>
 <p class="form-time-secondary">5:00–6:30 PM MST / 4:00–5:30 PM PST</p>
 <div class="no-replay">LIVE • NO REPLAY</div>
@@ -400,7 +400,7 @@
 <section class="section sky" id="details">
 <div class="wrap three">
 <div><h3>What</h3><p>A free live masterclass on the 4 biggest mistakes that keep blood pressure high, and what to do about them.</p></div>
-<div><h3>When</h3><p><strong><span class="mc-class">Monday, November 23 · 7:00 PM Eastern</span><span class="mc-wait">Next date coming soon</span></strong><br/><span class="mc-class">Register now and come live.</span><span class="mc-wait">Join the list and we will email you the date.</span></p></div><!-- DATE -->
+<div><h3>When</h3><p><strong><span class="mc-class">Monday, November 30 · 7:00 PM Eastern</span><span class="mc-wait">Next date coming soon</span></strong><br/><span class="mc-class">Register now and come live.</span><span class="mc-wait">Join the list and we will email you the date.</span></p></div><!-- DATE -->
 <div><h3>Why</h3><p>So you can stop treating each number as a separate problem, connect the dots, and see the whole picture.</p></div>
 </div>
 </section>
@@ -420,8 +420,8 @@
      Relative URLs, so a preview deploy posts to its own API and never to production. */
   (function(){
     var API = { seat: '/api/masterclass-register', waitlist: '/api/masterclass-waitlist' };
-    var CLASS_DAY = 'Monday, November 23'; /* DATE */
-    var MC_FORM = { seat: 'seat-2026-11-23', waitlist: 'waitlist-2026-11-11' }; /* DATE (seat) */
+    var CLASS_DAY = 'Monday, November 30'; /* DATE */
+    var MC_FORM = { seat: 'seat-2026-11-30', waitlist: 'waitlist-2026-11-11' }; /* DATE (seat) */
     function getUtm(){
       try{
         var u = new URLSearchParams(location.search), utm = {};
@@ -494,7 +494,7 @@
   !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
   posthog.init('phc_tyPhu6kt2jmfzhBPBjttdp3crfxNY4JdsZBoKa7SRgzS',{api_host:'https://us.i.posthog.com'});
   /* 2026-11-16: which form this visitor saw, so seats and waitlist joins can be told apart. DATE (seat) */
-  posthog.register({variant:'v10-editorial', mc_form: document.documentElement.getAttribute('data-mc') === 'waitlist' ? 'waitlist-2026-11-11' : 'seat-2026-11-23'});
+  posthog.register({variant:'v10-editorial', mc_form: document.documentElement.getAttribute('data-mc') === 'waitlist' ? 'waitlist-2026-11-11' : 'seat-2026-11-30'});
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/pixels.js"></script>
