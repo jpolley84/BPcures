@@ -32,7 +32,6 @@ const SCHEMA = {
       url: 'https://bpquiz.com/about/joel',
       image: 'https://bpquiz.com/headshot.jpg',
       sameAs: [
-        'https://www.tiktok.com/@braveworksrn',
         'https://bpquiz.com',
       ],
       knowsAbout: [

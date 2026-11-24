@@ -84,13 +84,8 @@ export default function Footer() {
             <h4>Follow</h4>
             <ul>
               <li>
-                <a href="https://tiktok.com/@braveworksrn" target="_blank" rel="noopener noreferrer">
-                  TikTok · @braveworksrn
-                </a>
-              </li>
-              <li>
-                <a href="https://instagram.com/braveworksrn" target="_blank" rel="noopener noreferrer">
-                  Instagram · @braveworksrn
+                <a href="https://instagram.com/joelpolleyrn" target="_blank" rel="noopener noreferrer">
+                  Instagram · @joelpolleyrn
                 </a>
               </li>
               <li>
