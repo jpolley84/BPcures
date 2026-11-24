@@ -153,15 +153,13 @@ export function buildBuyerWelcome({ C, md }) {
       '',
       'https://calendly.com/braveworksrn/60min',
       '',
-      'YOUR THREE PAY-IN-FULL BONUSES',
+      'YOUR PAY-IN-FULL BONUS',
       '',
-      'These are separate from the Skool classroom and they come from me directly.',
+      'This is separate from the Skool classroom and it comes from me directly.',
       '',
       'You can have the first one right now. Lab Hacks is my plain-language guide to fourteen lab tests, so you know which questions to ask at your next appointment:',
       '',
       'https://bpquiz.com/downloads/joel-lab-hacks.pdf',
-      '',
-      'Restore Your Glow and the Skin and Hair regimen you make yourself with Annie are the other two. I will write to you about each one.',
       '',
     );
     lines.push(

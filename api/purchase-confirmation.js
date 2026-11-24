@@ -139,7 +139,7 @@ export const TIER_CONFIG = {
     // still runs for people already registered; it is simply never sold.
     upgradeUrl: 'https://bpquiz.com/tea',
     upgradeLabel: 'Your next step: SVUTU Steady, the tea we drink',
-    upgradeDesc: 'You have the kit. This is the part that happens every night. SVUTU Steady is the tea Joel and Annie actually reach for when the day is over and the pressure of it is still sitting in their chest. Caffeine free, no animal products, nothing artificial. It is the one thing readers write back about most. Education only, alongside your doctor.',
+    upgradeDesc: 'You have the kit. This is the part that happens every night. SVUTU Steady is the tea Joel actually reaches for when the day is over and the pressure of it is still sitting in his chest. Caffeine free, no animal products, nothing artificial. It is the one thing readers write back about most. Education only, alongside your doctor.',
     upgradeCta: 'See the tea →',
   },
   '1-cortisol': {
@@ -156,7 +156,7 @@ export const TIER_CONFIG = {
     // the tea.
     upgradeUrl: 'https://bpquiz.com/tea',
     upgradeLabel: 'Your next step: SVUTU Steady, the tea we drink',
-    upgradeDesc: 'You have the kit. This is the part that happens every night. SVUTU Steady is the tea Joel and Annie actually reach for when the day is over and the pressure of it is still sitting in their chest. Caffeine free, no animal products, nothing artificial. It is the one thing readers write back about most. Education only, alongside your doctor.',
+    upgradeDesc: 'You have the kit. This is the part that happens every night. SVUTU Steady is the tea Joel actually reaches for when the day is over and the pressure of it is still sitting in his chest. Caffeine free, no animal products, nothing artificial. It is the one thing readers write back about most. Education only, alongside your doctor.',
     upgradeCta: 'See the tea →',
   },
   '1-blood-sugar': {
@@ -173,7 +173,7 @@ export const TIER_CONFIG = {
     // stays live in Stripe.
     upgradeUrl: 'https://bpquiz.com/tea',
     upgradeLabel: 'Your next step: SVUTU Steady, the tea we drink',
-    upgradeDesc: 'You have the kit. This is the part that happens every night. SVUTU Steady is the tea Joel and Annie actually reach for when the day is over and the pressure of it is still sitting in their chest. Caffeine free, no animal products, nothing artificial. It is the one thing readers write back about most. Education only, alongside your doctor.',
+    upgradeDesc: 'You have the kit. This is the part that happens every night. SVUTU Steady is the tea Joel actually reaches for when the day is over and the pressure of it is still sitting in his chest. Caffeine free, no animal products, nothing artificial. It is the one thing readers write back about most. Education only, alongside your doctor.',
     upgradeCta: 'See the tea →',
   },
   // DEPRECATED 2026-05-09 streamline pass: the $12 Pressure Triangle Stack
@@ -197,7 +197,7 @@ export const TIER_CONFIG = {
     // the same block the $17 kit emails carry.
     upgradeUrl: 'https://bpquiz.com/tea',
     upgradeLabel: 'Your next step: SVUTU Steady, the tea we drink',
-    upgradeDesc: 'You have the kit. This is the part that happens every night. SVUTU Steady is the tea Joel and Annie actually reach for when the day is over and the pressure of it is still sitting in their chest. Caffeine free, no animal products, nothing artificial. It is the one thing readers write back about most. Education only, alongside your doctor.',
+    upgradeDesc: 'You have the kit. This is the part that happens every night. SVUTU Steady is the tea Joel actually reaches for when the day is over and the pressure of it is still sitting in his chest. Caffeine free, no animal products, nothing artificial. It is the one thing readers write back about most. Education only, alongside your doctor.',
     upgradeCta: 'See the tea →',
   },
   // 2026-05-20: BP Cures ebook upsell ($12.99 post-purchase, between Kit
@@ -216,7 +216,7 @@ export const TIER_CONFIG = {
     // the same block the $17 kit emails carry.
     upgradeUrl: 'https://bpquiz.com/tea',
     upgradeLabel: 'Your next step: SVUTU Steady, the tea we drink',
-    upgradeDesc: 'You have the kit. This is the part that happens every night. SVUTU Steady is the tea Joel and Annie actually reach for when the day is over and the pressure of it is still sitting in their chest. Caffeine free, no animal products, nothing artificial. It is the one thing readers write back about most. Education only, alongside your doctor.',
+    upgradeDesc: 'You have the kit. This is the part that happens every night. SVUTU Steady is the tea Joel actually reaches for when the day is over and the pressure of it is still sitting in his chest. Caffeine free, no animal products, nothing artificial. It is the one thing readers write back about most. Education only, alongside your doctor.',
     upgradeCta: 'See the tea →',
   },
   2: {
@@ -593,15 +593,9 @@ export function renderPurchaseEmail({ name, tier, apologyMode }) {
     </td></tr>
   ` : '';
 
-  // Soft P.S. for $17 buyers only: Barbara O'Neill live event FYI for women
-  // over 40. No button, no price, just the link.
-  const psBlock = config.includesWeeklyResetHero ? `
-      <tr><td style="padding:0 28px 18px;">
-        <p style="font-size:13px;color:#5A5A5A;line-height:1.6;margin:0;font-style:italic;">
-          P.S. If you are a woman over 40 and hormones, midlife weight, or energy are part of your picture, there is a live in-person event with Barbara O'Neill on June 24-25 in Louisville you may want on your radar. No pressure, just passing it along. Details: <a href="https://restoreherhormones.com" style="color:#B85A36;">restoreherhormones.com</a>
-        </p>
-      </td></tr>
-  ` : '';
+  // 2026-11-24 (Joel, BP-only overhaul): the $17 buyer P.S. about a women-over-40
+  // hormone event is retired. No P.S. block on this email now.
+  const psBlock = '';
 
   // Coaching block content varies by tier flavor:
   //   'vip'      → weekly group coaching only (Wednesdays 7 PM EST)
@@ -627,14 +621,7 @@ export function renderPurchaseEmail({ name, tier, apologyMode }) {
           </div>
 
           <div style="margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,0.15);">
-            <div style="font-family:Georgia,serif;font-size:19px;color:#FFFFFF;margin-bottom:8px;font-weight:500;">Step 2. Meet your hormone-corner co-coach</div>
-            <p style="font-size:14px;line-height:1.6;color:rgba(255,255,255,0.9);margin:0;">
-              Annie Chitate, RN, my wife and the hormone-corner co-coach. About half my caseload involves hormone work (cortisol, thyroid, estrogen, testosterone). Annie handles that thread directly. You'll meet her by Week 2 with a 30-minute hormone-baseline call if your case calls for it.
-            </p>
-          </div>
-
-          <div style="margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,0.15);">
-            <div style="font-family:Georgia,serif;font-size:19px;color:#FFFFFF;margin-bottom:8px;font-weight:500;">Step 3. Daily WhatsApp office hours</div>
+            <div style="font-family:Georgia,serif;font-size:19px;color:#FFFFFF;margin-bottom:8px;font-weight:500;">Step 2. Daily WhatsApp office hours</div>
             <p style="font-size:14px;line-height:1.6;color:rgba(255,255,255,0.9);margin:0 0 8px;">
               Sun–Thu, 9 AM–5 PM ET. Send me a question, a photo of a confusing lab, a "should I take this today". I answer same-day. The WhatsApp group invite arrives in a separate text from <strong>717-585-9505</strong> once your kickoff call is on the calendar.
             </p>
@@ -644,14 +631,14 @@ export function renderPurchaseEmail({ name, tier, apologyMode }) {
           </div>
 
           <div style="margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,0.15);">
-            <div style="font-family:Georgia,serif;font-size:19px;color:#FFFFFF;margin-bottom:8px;font-weight:500;">Step 4. Spouse included free</div>
+            <div style="font-family:Georgia,serif;font-size:19px;color:#FFFFFF;margin-bottom:8px;font-weight:500;">Step 3. Spouse included free</div>
             <p style="font-size:14px;line-height:1.6;color:rgba(255,255,255,0.9);margin:0;">
               Your spouse or partner is part of this, at no extra cost. They get a free 30-minute briefing in Week 2 so they're rowing with you, not pulling against. The protocols stick when the household is aligned. We'll schedule that on your kickoff call if you want it.
             </p>
           </div>
 
           <div style="margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,0.15);">
-            <div style="font-family:Georgia,serif;font-size:19px;color:#FFFFFF;margin-bottom:8px;font-weight:500;">Step 5. Skool VIP access</div>
+            <div style="font-family:Georgia,serif;font-size:19px;color:#FFFFFF;margin-bottom:8px;font-weight:500;">Step 4. Skool VIP access</div>
             <p style="font-size:14px;line-height:1.6;color:rgba(255,255,255,0.9);margin:0 0 12px;">
               Join the &ldquo;How to Be Your Own Doctor&rdquo; community. Once you're in, DM me, and I grant Sprint clients VIP access where the weekly group calls + protocol library live.
             </p>
@@ -798,7 +785,7 @@ export function renderPurchaseEmail({ name, tier, apologyMode }) {
         </p>
         <p style="font-size:14px;line-height:1.6;color:#5A5A5A;margin:0 0 12px;">
           ${tier === 'coaching'
-            ? 'You\'re in the Sprint. The next 30 days, you have a 20-year ICU/ER nurse, and a hormone-corner co-coach, in your corner daily. Below: every step of Week 1, your Calendly link, your Skool VIP path, and a heads-up on the WhatsApp office hours. Read the whole thing. It\'s the map for what happens next.'
+            ? 'You\'re in the Sprint. The next 30 days, you have a 20-year ICU/ER nurse in your corner daily. Below: every step of Week 1, your Calendly link, your Skool VIP path, and a heads-up on the WhatsApp office hours. Read the whole thing. It\'s the map for what happens next.'
             : tier === 3
             ? 'You\'re in the 30-Day Challenge. Here\'s your full BraveWorks library. Short teaching emails start tomorrow, and your Skool community access is live now. Weekly group coaching happens in Skool, schedule posted there.'
             : tier === 'vip'
