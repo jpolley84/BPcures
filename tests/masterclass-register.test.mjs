@@ -89,10 +89,10 @@ test('before the class ends: a seat in the dated class and one seat email', asyn
 
   assert.equal(sent.length, 1, 'one email');
   assert.equal(sent[0].to, 'ruth@example.com');
-  assert.equal(sent[0].subject, `Your seat is saved: 4 Hidden Health Mistakes (${MASTERCLASS.dayShort}, 7 PM ET)`);
+  assert.equal(sent[0].subject, `Your seat is saved: The 4 Biggest Mistakes Behind Rising Blood Pressure (${MASTERCLASS.dayShort}, 7 PM ET)`);
   assert.ok(sent[0].html.includes(`${MASTERCLASS.dayLong}, at 7:00 PM Eastern`));
   assert.ok(sent[0].html.includes('Your seat is saved, Ruth.'));
-  assert.ok(sent[0].html.includes('you saved a free seat for the 4 Hidden Health Mistakes masterclass'));
+  assert.ok(sent[0].html.includes('you saved a free seat for the 4 Biggest Mistakes Behind Rising Blood Pressure masterclass'));
 });
 
 test('the same email again: already saved, nothing more sent', async () => {
@@ -157,7 +157,7 @@ test('older undated sign-ups are unchanged: standing seat, standing email', asyn
   assert.ok(store.get('masterclass:reg:old@example.com'));
   assert.equal(store.get(`masterclass:event:${EVENT}:reg:old@example.com`), undefined);
   assert.equal(sent.length, 1);
-  assert.match(sent[0].subject, /^Your seat is saved for Life Beyond the Numbers/);
+  assert.match(sent[0].subject, /^Your seat is saved for The 4 Biggest Mistakes Behind Rising Blood Pressure/);
 });
 
 test('a bad email is refused before anything is saved', async () => {

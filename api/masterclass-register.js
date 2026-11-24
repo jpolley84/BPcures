@@ -40,8 +40,8 @@ import { kv } from '@vercel/kv';
 // other source keeps the default wording for the /masterclass form.
 const PROVENANCE_BY_SOURCE = {
   'kit-oto': 'you saved a free seat right after your BP kit order at bpquiz.com',
-  'masterclass-4-hidden-mistakes': 'you saved a free seat for the 4 Hidden Health Mistakes masterclass',
-  'next-masterclass-oneclick': 'you saved a free seat for the 4 Hidden Health Mistakes masterclass',
+  'masterclass-4-hidden-mistakes': 'you saved a free seat for the 4 Biggest Mistakes Behind Rising Blood Pressure masterclass',
+  'next-masterclass-oneclick': 'you saved a free seat for the 4 Biggest Mistakes Behind Rising Blood Pressure masterclass',
 };
 
 // 2026-11-08: a dated class counts its seats per class, so someone who
