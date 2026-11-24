@@ -103,7 +103,7 @@ export function buildTeaWelcomeEmail({ firstName, unsubUrl, email, issuedMs }) {
 <p style="margin:0 0 1rem;color:#5f574f;font-size:0.92rem;">One thing we will always be straight about: STEADY is an herbal tea, not a medicine. It joins the plan your doctor gave you, it does not replace it. If you are pregnant, nursing, managing a condition, or taking medication, especially blood pressure or hormone medication, check with your healthcare professional first.</p>
 
 <p style="margin:1.4rem 0 0;font-family:Georgia,serif;font-style:italic;color:#5a1725;">Come back to the root.</p>
-<p style="margin:0.3rem 0 0;"><strong>Joel Polley, RN &middot; Annie Chitate, RN</strong><br><span style="color:#9A9A9A;font-size:0.88rem;">Questions? Just reply. We read these ourselves.</span></p>
+<p style="margin:0.3rem 0 0;"><strong>Joel Polley, RN</strong><br><span style="color:#9A9A9A;font-size:0.88rem;">Questions? Just reply. We read these ourselves.</span></p>
 ${oto.html}
 <hr style="margin:1.6rem 0 0.8rem;border:none;border-top:1px solid #e4dace;">
 <p style="color:#9A9A9A;font-size:0.75rem;margin:0;">You are getting this because you ordered STEADY. This is brewing guidance, not a receipt. <a href="${unsubUrl}" style="color:#9A9A9A;">Unsubscribe</a> from tea emails.</p>
@@ -125,7 +125,7 @@ THE PROMISE: if STEADY is not right for you, reply within 30 days of delivery an
 STEADY is an herbal tea, not a medicine. It joins the plan your doctor gave you, it does not replace it. If you are pregnant, nursing, managing a condition, or taking medication, check with your healthcare professional first.
 
 Come back to the root.
-Joel Polley, RN and Annie Chitate, RN
+Joel Polley, RN
 ${oto.text}
 
 Unsubscribe from tea emails: ${unsubUrl}`;

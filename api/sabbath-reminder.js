@@ -83,7 +83,7 @@ export default async function handler(req, res) {
           '',
           'Thank you for respecting our rest. It means more than you know.',
           '',
-          'Joel Polley, RN and Annie Chitate, RN',
+          'Joel Polley, RN',
           '',
           'This is a one-time reminder you requested. There is nothing to unsubscribe from because we will not write to you again unless you ask us to.',
         ].join('\n'),
