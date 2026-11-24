@@ -89,6 +89,11 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <a href="https://www.facebook.com/61569919026849" target="_blank" rel="noopener noreferrer">
+                  Facebook · Joel Polley RN
+                </a>
+              </li>
+              <li>
                 <a href="https://www.skool.com/braveworksrn/about" target="_blank" rel="noopener noreferrer">
                   Skool · How to Be Your Own Doctor
                 </a>

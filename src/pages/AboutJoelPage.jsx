@@ -32,6 +32,8 @@ const SCHEMA = {
       url: 'https://bpquiz.com/about/joel',
       image: 'https://bpquiz.com/headshot.jpg',
       sameAs: [
+        'https://www.instagram.com/joelpolleyrn',
+        'https://www.facebook.com/61569919026849',
         'https://bpquiz.com',
       ],
       knowsAbout: [

@@ -62,6 +62,7 @@ const STATIC_ROUTES = [
           url: 'https://bpquiz.com/about/joel',
           sameAs: [
             'https://www.instagram.com/joelpolleyrn',
+            'https://www.facebook.com/61569919026849',
             'https://bpquiz.com',
           ],
           worksFor: {
