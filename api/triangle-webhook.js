@@ -1034,9 +1034,9 @@ const TEA_RESEARCH = [
   { name: 'Chamomile', corner: 'Stress and Sugar', what: 'A placebo controlled trial studied it for anxiety, and diabetic trials for blood sugar.', url: 'https://pubmed.ncbi.nlm.nih.gov/19593179/' },
   { name: 'Lavender', corner: 'Stress', what: 'A trial in high blood pressure patients studied it for lower blood pressure, heart rate and cortisol. That trial used aromatherapy, not a drink.', url: 'https://pubmed.ncbi.nlm.nih.gov/35708557/' },
   { name: 'Calendula', corner: 'Whole body', what: 'The only human trial of swallowed calendula found it aided the body’s own tissue repair. That study measured wound healing, not blood pressure.', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9827526/' },
-  { name: 'Spearmint', corner: 'New, hormone support', what: 'Two trials in women with PCOS or hirsutism studied spearmint tea for lowering androgens and both found significant drops in testosterone. In the larger trial, the objective hair growth measure did not improve significantly, so no claim is made about unwanted hair.', url: 'https://pubmed.ncbi.nlm.nih.gov/19585478/' },
-  { name: 'Fennel seed', corner: 'New, hormone support', what: 'A meta-analysis of 12 randomized trials studied fennel for period pain, and separate trials in postmenopausal women studied fennel capsules or powder for menopause symptom score and estradiol levels. All used concentrated forms rather than tea. Ask your doctor first if you have a hormone sensitive condition, and skip it in pregnancy or nursing.', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7697926/' },
-  { name: 'Sage', corner: 'New, hormone support', what: 'A placebo controlled trial in 80 women studied sage extract for menopause symptom score and hot flash severity. It was funded by the maker of the tested product, ran four weeks, and used an extract rather than tea. Sage contains thujone: avoid in pregnancy or nursing, and ask your doctor if you have a seizure disorder.', url: 'https://pubmed.ncbi.nlm.nih.gov/33615001/' },
+  { name: 'Spearmint', corner: 'New in 2026', what: 'Two trials in women with PCOS or hirsutism studied spearmint tea for lowering androgens and both found significant drops in testosterone. In the larger trial, the objective hair growth measure did not improve significantly, so no claim is made about unwanted hair.', url: 'https://pubmed.ncbi.nlm.nih.gov/19585478/' },
+  { name: 'Fennel seed', corner: 'New in 2026', what: 'A meta-analysis of 12 randomized trials studied fennel for period pain, and separate trials in postmenopausal women studied fennel capsules or powder for menopause symptom score and estradiol levels. All used concentrated forms rather than tea. Ask your doctor first if you have a hormone sensitive condition, and skip it in pregnancy or nursing.', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7697926/' },
+  { name: 'Sage', corner: 'New in 2026', what: 'A placebo controlled trial in 80 women studied sage extract for menopause symptom score and hot flash severity. It was funded by the maker of the tested product, ran four weeks, and used an extract rather than tea. Sage contains thujone: avoid in pregnancy or nursing, and ask your doctor if you have a seizure disorder.', url: 'https://pubmed.ncbi.nlm.nih.gov/33615001/' },
   { name: 'Red raspberry leaf', corner: 'New, traditional use', what: 'Long traditional use in women’s herbalism, and it rounds out the cup. We did not find a clinical trial we were willing to cite, so we are not citing one.', url: null },
 ];
 
@@ -1098,7 +1098,7 @@ export function buildTeaConfirmationEmail({ firstName, items, amountCents, addre
       body: `Every pouch is hand crafted and packaged with love by my family, so give us a few days. Your order will ship within <b>5 to 7 business days</b>, and you will get a note the moment it is on its way.`,
     }),
     h2('While your tea travels, here is what is in your cup'),
-    p(`Steady is now <strong>twelve</strong> whole botanicals. We reformulated it in 2026: spearmint, fennel seed and sage were added for hormone support, and red raspberry leaf for traditional use. Here is what researchers have studied each for, with the study one tap away, the same research we show on the site, and the same caveats.`),
+    p(`Steady is now <strong>twelve</strong> whole botanicals. We reformulated it in 2026: spearmint, fennel seed and sage were added, and red raspberry leaf for traditional use. Here is what researchers have studied each for, with the study one tap away, the same research we show on the site, and the same caveats.`),
     teaFlyerHtml(),
     p(`<a href="${SITE_URL}/tea/#science" style="color:${PALETTE.clay};font-weight:700;text-decoration:none;">See the full science on the site &rarr;</a>`),
     h2('How to brew it'),
@@ -1123,7 +1123,7 @@ WHEN IT SHIPS
 Every pouch is hand crafted and packaged with love by my family, so give us a few days. Your order will ship within 5 to 7 business days, and you will get a note the moment it is on its way.
 
 WHILE YOUR TEA TRAVELS, HERE IS WHAT IS IN YOUR CUP
-Steady is now TWELVE whole botanicals. We reformulated it in 2026: spearmint, fennel seed and sage were added for hormone support, and red raspberry leaf for traditional use. Here is what researchers have studied each for:
+Steady is now TWELVE whole botanicals. We reformulated it in 2026: spearmint, fennel seed and sage were added, and red raspberry leaf for traditional use. Here is what researchers have studied each for:
 
 ${teaFlyerText()}
 
@@ -2506,10 +2506,8 @@ async function processCheckoutCompleted(event) {
         if (paidFull) {
           L.push('That is it. Your Life Change Activated tuition is paid in full, $2,000, nothing left owing.', '',
                  'I wanted to say that plainly, because a card receipt is not the same as a person telling you it is done.', '',
-                 'PAYING IN FULL UNLOCKS THE BONUSES', '',
-                 'Restore Your Glow, the hair, skin and confidence work.', '',
+                 'PAYING IN FULL UNLOCKS A BONUS', '',
                  "Joel's Lab Hacks, so you walk into an appointment knowing which questions to ask.", '',
-                 'The Skin and Hair fast-action bonus.', '',
                  'AND YOUR PLUS ONE', '',
                  'You get to bring somebody with you. A full seat in the eight weeks, free. The Wednesday calls, the community, the materials, all of it, exactly what you have.', '',
                  'So who are you bringing? Reply with her name and email and I will get her set up.', '',
@@ -2521,7 +2519,7 @@ async function processCheckoutCompleted(event) {
           L.push('Your place in Life Change Activated is secured and your balance is set up.', '',
                  sched, '',
                  'Stripe emails a receipt for each payment, so you will not hear from me about money again. From here it is all coaching.', '',
-                 'One thing worth knowing. Paying the $2,000 in full unlocks the bonus collection, Restore Your Glow, Lab Hacks and the Skin and Hair bonus, plus a plus one, a second full seat in the eight weeks for somebody you choose. That stays available to you the moment your balance is settled, whenever that is.', '');
+                 'One thing worth knowing. Paying the $2,000 in full unlocks the Lab Hacks bonus, plus a plus one, a second full seat in the eight weeks for somebody you choose. That stays available to you the moment your balance is settled, whenever that is.', '');
         }
         L.push('TWO PLACES WE TALK', '',
                'I am adding you to our Life Change Accelerator WhatsApp group, using the number you gave at checkout. That is where the day to day happens, the quick questions between calls. If that is not the best number for WhatsApp, reply and tell me which is.', '',
