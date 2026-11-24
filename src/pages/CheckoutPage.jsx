@@ -322,7 +322,7 @@ const CheckoutPage = () => {
           <div className="inline-flex items-center gap-1.5 mb-4 px-3 py-1 rounded-full" style={{ background: '#F3E8FF', border: '1px solid #E9D5FF' }}>
             <Users size={13} style={{ color: '#6C3483' }} />
             <span style={{ color: '#6C3483', fontSize: '12px', fontWeight: 600, letterSpacing: '0.02em' }}>
-              Read by 1,100+ in the BraveWorks community
+              Read by 1,100+ in Joel's community
             </span>
           </div>
           {/* Hero rework (2026-07-05, Joel): no TikTok phrasing, fast-scan
@@ -585,7 +585,7 @@ const CheckoutPage = () => {
                 normal. Reduced salt, started little exercises. My blood pressure is back to normal, 124/80."
               </p>
               <p className="text-[#9CA3AF] text-[13px] font-medium">
-                BraveWorks reader, shared with permission · July 2026 · Results not typical.
+                Reader, shared with permission · July 2026 · Results not typical.
               </p>
             </div>
 
@@ -768,7 +768,7 @@ const CheckoutPage = () => {
               Pills manage output. Protocol fixes input.
             </p>
             <p className="italic" style={{ color: 'var(--muted-gray)', fontSize: '14px', lineHeight: '1.7', margin: 0 }}>
-              This works alongside your doctor's care, not instead of it. Natural support AND medical guidance. That's the BraveWorks way.
+              This works alongside your doctor's care, not instead of it. Natural support AND medical guidance. That's how Joel works.
             </p>
             <BpTriangle />
           </div>

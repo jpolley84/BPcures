@@ -212,7 +212,7 @@ const QUOTES = [
   },
   {
     text: 'My blood pressure is back to normal: 124/80. Reduced salt, started little exercises.',
-    who: 'BraveWorks community member',
+    who: 'Community member',
     stat: '124/80',
   },
 ];

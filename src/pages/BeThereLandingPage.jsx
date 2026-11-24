@@ -203,7 +203,7 @@ const TRIANGLE_CARDS = [
 const TESTIMONIALS = [
   {
     quote: 'My blood pressure is back to normal, 124/80. Reduced salt, started little exercises. I had a trigger that elevated it, and since then things have got back to normal.',
-    name: 'BraveWorks reader',
+    name: 'Reader',
     note: 'Shared with permission · results not typical',
   },
   // 2026-08-12 (Joel): two public social comments Joel supplied by screenshot.

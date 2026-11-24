@@ -214,7 +214,7 @@ export default function SprintAssessmentPage() {
     <div style={{ minHeight: '100vh', background: 'var(--cream, #FBF8F1)', fontFamily: "'Inter', system-ui, sans-serif", color: 'var(--ink, #121110)' }}>
       <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.6rem', padding: '0.9rem 1rem', borderBottom: '1px solid var(--line, #E5DFD2)', background: '#fff' }}>
         <span style={{ fontWeight: 800 }}>
-          BraveWorks<span style={{ fontStyle: 'italic', marginLeft: '0.12em', color: 'var(--clay, #B85A36)' }}>RN</span>
+          Joel Polley, <span style={{ fontStyle: 'italic', color: 'var(--clay, #B85A36)' }}>RN</span>
         </span>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.8rem', color: 'var(--dark-gray, #555)' }}>
           <Lock size={13} aria-hidden /> Your Sprint assessment · Read by Joel only

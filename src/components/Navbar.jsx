@@ -16,10 +16,10 @@ export default function Navbar() {
     <nav className={`nav-root${scrolled ? ' scrolled' : ''}`}>
       <div className="nav-inner">
         <Link to="/" className="nav-brand">
-          <span className="nav-mark" aria-hidden="true">B</span>
+          <span className="nav-mark" aria-hidden="true">J</span>
           <span className="nav-wordmark">
-            <span className="name">BraveWorks<span style={{ fontStyle: 'italic', marginLeft: '0.15em', color: 'var(--clay)' }}>RN</span></span>
-            <span className="sub">Joel Polley · Reg. Nurse</span>
+            <span className="name">Joel Polley, <span style={{ fontStyle: 'italic', color: 'var(--clay)' }}>RN</span></span>
+            <span className="sub">BPQuiz.com · Registered Nurse</span>
           </span>
         </Link>
 

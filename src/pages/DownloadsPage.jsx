@@ -204,7 +204,7 @@ export default function DownloadsPage() {
         <span className="kicker kicker-dot">Your library</span>
         <h1 className="display-l" style={{ margin: '1rem 0 1rem' }}>Your downloads.</h1>
         <p className="lede" style={{ marginBottom: '0.75rem' }}>
-          Every BraveWorks protocol Joel publishes, ready to download instantly. Click any file to save it to your device.
+          Every protocol Joel publishes, ready to download instantly. Click any file to save it to your device.
         </p>
         <p style={{ color: 'var(--muted)', fontSize: '0.92rem', marginBottom: 'clamp(2.5rem, 4vw, 3.5rem)' }}>
           Bookmark this page. Your access never expires.

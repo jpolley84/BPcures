@@ -481,7 +481,7 @@ function SkoolTrialBanner() {
         animation: 'pulse-dot 2s infinite',
       }} />
       <span>
-        <strong>7-Day FREE Trial</strong> · Live group coaching every Wed 7 PM ET · Join the BraveWorks Skool
+        <strong>7-Day FREE Trial</strong> · Live group coaching every Wed 7 PM ET · Join Joel's Skool
       </span>
       <ArrowRight size={16} style={{ flexShrink: 0 }} />
     </a>
@@ -1727,7 +1727,7 @@ function HowItWorks() {
 const TESTIMONIALS = [
   {
     quote: "I had a trigger that elevated my blood pressure and since then things have got back to normal. Reduced salt, started little exercises. My blood pressure is back to normal, 124/80.",
-    author: 'BraveWorks reader',
+    author: 'Reader',
     meta: 'Shared with permission · July 2026',
   },
 ];

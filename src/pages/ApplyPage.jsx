@@ -598,7 +598,7 @@ export default function ApplyPage() {
                   </select>
                 </Question>
 
-                <Question index={7} label="Have you used any BraveWorks materials yet?" error={errors.materialsUsed}>
+                <Question index={7} label="Have you used any of Joel's materials yet?" error={errors.materialsUsed}>
                   <div style={{ display: 'grid', gap: '0.5rem' }}>
                     {MATERIALS_OPTIONS.map((o) => {
                       const checked = form.materialsUsed.includes(o);

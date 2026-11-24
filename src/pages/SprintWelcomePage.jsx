@@ -64,7 +64,7 @@ export default function SprintWelcomePage() {
                     <h3 className="font-serif text-lg" style={{ color: 'var(--ink)' }}>Text me. Open the WhatsApp office hours</h3>
                   </div>
                   <p style={{ color: 'var(--ink-soft)', fontSize: '15px', lineHeight: 1.65, marginBottom: 8 }}>
-                    Send a text to <strong style={{ color: 'var(--ink)' }}>717-585-9505</strong> from your phone with just the word "Sprint". That gives me your number so I can add you to the BraveWorks Sprint WhatsApp group, where your daily 9 AM-5 PM ET office hours happen.
+                    Send a text to <strong style={{ color: 'var(--ink)' }}>717-585-9505</strong> from your phone with just the word "Sprint". That gives me your number so I can add you to the Sprint WhatsApp group, where your daily 9 AM-5 PM ET office hours happen.
                   </p>
                   <p style={{ color: 'var(--muted)', fontSize: '13px', fontStyle: 'italic' }}>
                     I usually reply within an hour during business hours.

@@ -68,7 +68,7 @@ export default function SuccessPage() {
         </p>
 
         <p style={{ color: 'var(--ink-soft)', fontSize: '0.92rem', margin: '0 auto 1.5rem', maxWidth: '48ch' }}>
-          Want Joel live every week while you run it? The BraveWorks Skool community is free for your first 7 days —{' '}
+          Want Joel live every week while you run it? Joel's Skool community is free for your first 7 days —{' '}
           <a href="https://www.skool.com/braveworksrn/about" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--clay)', fontWeight: 600 }}>
             join the Wednesday 7 PM ET group coaching call →
           </a>

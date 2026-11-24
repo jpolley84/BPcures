@@ -88,7 +88,7 @@ export default function CallBookedPage() {
             <div className="text-center" style={{ background: 'var(--paper-light, #FFFFFF)', border: '1px solid var(--border, #E5DFD3)', borderRadius: 12, padding: '2rem 1.5rem' }}>
               <p className="text-base" style={{ color: 'var(--ink-soft, #2B2824)', lineHeight: 1.6 }}>
                 Your booking link is in the confirmation email Joel just sent (within a few minutes).
-                If it does not arrive, reply to any BraveWorks email and he will send your times directly.
+                If it does not arrive, reply to any email from Joel and he will send your times directly.
               </p>
             </div>
           )}

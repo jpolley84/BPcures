@@ -4,7 +4,7 @@
 // E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness) is
 // the single biggest ranking signal for medical content. This page
 // concentrates every credential Joel has so Google can attribute
-// authorship correctly across every BraveWorks article.
+// authorship correctly across every BPQuiz.com article.
 //
 // Reachable at /about/joel — added to App.jsx route table 2026-05-17.
 // Linked from every blog post byline and from sitemap.xml.
@@ -188,7 +188,7 @@ export default function AboutJoelPage() {
               I spent the next decade in emergency medicine watching the same pattern. The same patients coming back with the same numbers, just on more pills than the last time. By year 15 I'd seen enough that I had to stop and ask a different question. Not "what pill do they need," but "what's actually driving this?"
             </p>
             <p style={{ margin: '0 0 1.25rem' }}>
-              That question is what BraveWorks is. The protocols on this site are what I learned by walking out of the pharmaceutical-only frame and into the herbs, the minerals, the foods, the sleep architecture, the breathing patterns, the gratitude practice, and the lab interpretation that actually move the upstream drivers of high blood pressure.
+              That question is what this work is. The protocols on this site are what I learned by walking out of the pharmaceutical-only frame and into the herbs, the minerals, the foods, the sleep architecture, the breathing patterns, the gratitude practice, and the lab interpretation that actually move the upstream drivers of high blood pressure.
             </p>
             <p style={{ margin: '0 0 1.25rem', fontStyle: 'italic', color: 'var(--ink-soft)', borderLeft: '3px solid var(--sage-deep)', paddingLeft: '1rem' }}>
               Pills manage output. Protocol fixes input. That's the whole sentence.

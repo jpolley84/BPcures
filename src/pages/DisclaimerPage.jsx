@@ -83,7 +83,7 @@ export default function DisclaimerPage() {
 
         <h2 style={h2Style}>6. Affiliate and TikTok Shop disclosure</h2>
         <p style={proseStyle}>
-          Some links on this site and on Joel's social media may earn BraveWorks
+          Some links on this site and on Joel's social media may earn Joel
           a referral commission. Specifically: products on TikTok Shop
           @braveworksrn (MaxCalm and others) compensate Joel as an affiliate. We
           only recommend products we use personally.
