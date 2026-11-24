@@ -313,8 +313,8 @@ function programBlocks(ctx, T) {
       'WHAT YOU OWN',
       '',
       isAcc
-        ? 'The Life Change Accelerator: 90 days of weekly coaching and live Q&A with Joel and Annie, your written plan built from your assessment, monthly one-on-one check-ups, the Easy-Fit plan, and one full year of access to the materials and replays.'
-        : 'Life Change Activated: eight weeks of weekly coaching and live Q&A with Joel and Annie, your written plan built from your assessment, and the classroom with BP Reset, Stress Reset and Sugar Reset.',
+        ? 'The Life Change Accelerator: 90 days of weekly coaching and live Q&A with Joel, your written plan built from your assessment, monthly one-on-one check-ups, the Easy-Fit plan, and one full year of access to the materials and replays.'
+        : 'Life Change Activated: eight weeks of weekly coaching and live Q&A with Joel, your written plan built from your assessment, and the classroom with BP Reset, Stress Reset and Sugar Reset.',
       '',
       ...(ctx.paidInFull
         ? []
@@ -330,13 +330,11 @@ function programBlocks(ctx, T) {
         '',
         LINKS.oneOnOne,
         '',
-        'YOUR PAY-IN-FULL BONUSES',
+        'YOUR PAY-IN-FULL BONUS',
         '',
         'Know Your Labs is ready now. It is Joel\'s plain-language guide to fourteen lab tests, so you know what to ask at your next appointment:',
         '',
         LINKS.labHacks,
-        '',
-        'Restore Your Glow (the Healing Circle sessions) and the Skin and Hair regimen you build with Annie are the other two. Joel and Annie send each one to you directly.',
         '',
       );
     }
@@ -346,7 +344,7 @@ function programBlocks(ctx, T) {
     B.push(
       'WHAT YOU OWN',
       '',
-      'The Healcation: three days and two nights in person with Joel and Annie, a day-one review, hydrotherapy and massage, plant-based meals cooked together, your written plan, and twelve private monthly calls over the year that follows. Your plus one joins you at the retreat at no extra cost.',
+      'The Healcation: three days and two nights in person with Joel, a day-one review, hydrotherapy and massage, plant-based meals cooked together, your written plan, and twelve private monthly calls over the year that follows. Your plus one joins you at the retreat at no extra cost.',
       '',
       'Joel confirms the dates and the place with you directly, and I book your twelve monthly calls with you once the first one is set.',
       '',
@@ -391,8 +389,8 @@ function startBlocks(ctx, T) {
       LINKS.skoolAccelerator,
       '',
       LINKS.whatsapp
-        ? 'The group WhatsApp, where Joel and Annie answer between calls:'
-        : 'Joel adds your mobile number to the group WhatsApp, where he and Annie answer between calls. If the number on your order is not your WhatsApp number, reply with the right one.',
+        ? 'The group WhatsApp, where Joel answers between calls:'
+        : 'Joel adds your mobile number to the group WhatsApp, where he answers between calls. If the number on your order is not your WhatsApp number, reply with the right one.',
       ...(LINKS.whatsapp ? ['', LINKS.whatsapp] : []),
       '',
     );
