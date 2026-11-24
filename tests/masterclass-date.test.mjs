@@ -118,7 +118,7 @@ test('the two browser copies agree with the schedule', () => {
 
 test('the seat email names this class and no other day', () => {
   const { subject, html } = seatSavedEmail({ eventKey: MASTERCLASS.eventKey, firstName: 'Ruth', provenance: 'you saved a free seat for the 4 Hidden Health Mistakes masterclass' });
-  assert.equal(subject, `Your seat is saved: 4 Hidden Health Mistakes (${MASTERCLASS.dayShort}, 7 PM ET)`);
+  assert.equal(subject, `Your seat is saved: The 4 Biggest Mistakes Behind Rising Blood Pressure (${MASTERCLASS.dayShort}, 7 PM ET)`);
   assert.ok(html.includes(`live this <strong>${MASTERCLASS.dayLong}, at 7:00 PM Eastern</strong>`));
   assert.ok(html.includes('Your seat is saved, Ruth.'));
   const dates = [...html.matchAll(new RegExp(`(${MONTHS.join('|')}) (\\d{1,2})`, 'g'))].map((m) => m[0]);
@@ -131,7 +131,7 @@ test('the seat email names this class and no other day', () => {
 
   // Any other registration still gets the standing email.
   const standing = seatSavedEmail({ firstName: 'Ruth' });
-  assert.match(standing.subject, /^Your seat is saved for Life Beyond the Numbers/);
+  assert.match(standing.subject, /^Your seat is saved for The 4 Biggest Mistakes Behind Rising Blood Pressure/);
 });
 
 function callCalendar(query = {}) {
@@ -159,7 +159,7 @@ test('the calendar link: next Monday 6:00 PM Central, 90 minutes, details at /ma
   assert.ok(ics.includes(`DTSTART;TZID=America/Chicago:${key}T180000`), ics.match(/DTSTART[^\r\n]*/)?.[0]);
   assert.ok(ics.includes(`DTEND;TZID=America/Chicago:${key}T193000`), ics.match(/DTEND[^\r\n]*/)?.[0]);
   assert.ok(ics.includes('RRULE:FREQ=WEEKLY;BYDAY=MO'));
-  assert.ok(ics.includes('SUMMARY:Free Live Masterclass with Joel & Annie\\, RNs (Zoom)'));
+  assert.ok(ics.includes('SUMMARY:Free Live Masterclass with Joel Polley\\, RN (Zoom)'));
   const unfolded = ics.replace(/\r\n /g, '');
   assert.ok(unfolded.includes('Class details: https://bpquiz.com/masterclass'), 'details link');
   assert.ok(!unfolded.includes('/masterclass/v3'), 'no link to the October 26 page');

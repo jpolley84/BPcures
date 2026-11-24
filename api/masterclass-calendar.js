@@ -21,13 +21,13 @@ const ZOOM_JOIN_URL = 'https://us06web.zoom.us/j/82851715003?pwd=lIUouxtODo0AbyA
 const ZOOM_MEETING_ID = '828 5171 5003';
 const ZOOM_PASSCODE = '027302';
 const PAGE_URL = 'https://bpquiz.com/masterclass';
-const TITLE = 'Free Live Masterclass with Joel & Annie, RNs (Zoom)';
+const TITLE = 'Free Live Masterclass with Joel Polley, RN (Zoom)';
 const START_HOUR_CT = 18;
 const DURATION_MIN = 90;
 const TZ = 'America/Chicago';
 
 const DESCRIPTION_LINES = [
-  'Free live masterclass with two RNs: Joel Polley (blood pressure & numbers) and Annie Chitate (hormones).',
+  'Free live masterclass with Joel Polley, RN: the 4 biggest mistakes behind rising blood pressure.',
   'Mondays at 6:00 PM Central / 7:00 PM Eastern, live on Zoom.',
   '',
   `Join here: ${ZOOM_JOIN_URL}`,
