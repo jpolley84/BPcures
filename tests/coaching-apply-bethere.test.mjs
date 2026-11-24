@@ -181,3 +181,23 @@ test('The partial capture stores contact and the main problem, and sends no emai
   const key = [...store.keys()].find((k) => k.startsWith('coaching-partial:'));
   assert.equal(store.get(key).bpNow, 'High blood pressure');
 });
+
+test('the applicant acknowledgment is BP only: Life Change Accelerator, Joel, BP homework', async () => {
+  await post(body());
+  const ack = sent.find((m) => m.to === 'test.person@example.com');
+  assert.ok(ack, 'an ack went to the applicant');
+  assert.equal(ack.subject, 'Got your application, Test. Here is your next step');
+  assert.match(ack.html, /Life Change Accelerator/);
+  assert.match(ack.html, /write down your last three blood pressure readings and the medicines you take/);
+  assert.match(ack.html, /We help your doctor get you off blood pressure medications safely and permanently\./);
+  assert.match(ack.html, /Results vary\. Education only, not medical advice\./);
+  assert.doesNotMatch(ack.html, /Be There|Annie|hormone|symptom/i);
+  assert.doesNotMatch(ack.subject + ack.html.replace('<!DOCTYPE html>', ''), /[—–!]/);
+});
+
+test('a COLD applicant gets the honest no, in BP-only words', async () => {
+  await post(body({ serious: 'No. I will pass for now.', cashFlow: '' }));
+  const ack = sent.find((m) => m.to === 'test.person@example.com');
+  assert.equal(ack.subject, 'Your Life Change Accelerator application is in, Test');
+  assert.doesNotMatch(ack.html, /Be There|Annie|hormone|30 day/i);
+});
