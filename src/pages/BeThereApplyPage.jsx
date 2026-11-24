@@ -431,8 +431,8 @@ export default function BeThereApplyPage() {
               </p>
               <p style={{ color: 'var(--ink-soft, #2B2824)', fontSize: '1.02rem', lineHeight: 1.7, maxWidth: '50ch', margin: '0 auto 1.5rem' }}>
                 When it lands, <strong>just reply to it.</strong> That reply is how we find a time to
-                talk. One small thing you can do tonight: write down the three symptoms that bother
-                you most, and when each one is at its worst. Bring that to the call.
+                talk. One small thing you can do tonight: write down your last three blood pressure
+                readings and the medicines you take, and bring them to the call.
               </p>
               <p style={{ color: 'var(--muted, #7A7061)', fontSize: '0.9rem', lineHeight: 1.6, maxWidth: '46ch', margin: '0 auto' }}>
                 Add joel@bpquiz.com to your contacts so it does not slip into spam. That is the only

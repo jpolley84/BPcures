@@ -973,8 +973,8 @@ async function handleBeThere(req, res) {
     const firstName = application.name.split(' ')[0] || 'there';
     const isCold = fitTier === 'COLD';
     const ackSubject = isCold
-      ? `Your Be There application is in, ${firstName}`
-      : `Got your application, ${firstName} — one question before we talk`;
+      ? `Your Life Change Accelerator application is in, ${firstName}`
+      : `Got your application, ${firstName}. Here is your next step`;
 
     // 2026-08-12 REWRITE: the ack is INSTANT again. Speed-to-lead research
     // (5-minute contact ≈ 21x qualification vs 30 minutes) beats the 3-hour
@@ -983,20 +983,21 @@ async function handleBeThere(req, res) {
     // thread (Joel's 07-22 no-booking-page rule stands), plants the "your
     // moment" question, and assigns the BP homework that lifts show rates.
     const movingForwardBody = `
-      <p style="margin:0 0 16px;">Your application for <strong>Be There</strong> just landed in my inbox. Thank you for putting your real story in front of me. I read every one personally, and I will be looking at yours today.</p>
-      <p style="margin:0 0 8px;">While I do, reply to this email and tell me three things:</p>
+      <p style="margin:0 0 16px;">Your application for the <strong>Life Change Accelerator</strong> just landed in my inbox. Thank you for putting your real story in front of me. I read every one myself, and I will read yours today.</p>
+      <p style="margin:0 0 16px;">The Life Change Accelerator is my coaching program for men and women who are ready to invest in their health. We help your doctor get you off blood pressure medications safely and permanently.</p>
+      <p style="margin:0 0 8px;">Your next step is a short Fit Call with me. Reply to this email and tell me three things:</p>
       <ol style="margin:0 0 16px;padding-left:20px;">
         <li style="margin:0 0 6px;"><strong>Phone or Zoom</strong>, whichever you prefer for a short conversation.</li>
         <li style="margin:0 0 6px;">Two or three times over the next week that suit you, and your time zone.</li>
-        <li style="margin:0 0 6px;">And the one I care about most: <strong>what was the moment that made you decide to deal with this now, not someday?</strong> There is always a moment. A reading that scared you. Something a doctor said. Someone you do not want to leave behind. Twenty years in the ICU taught me the people who can name their moment are the ones who follow through.</li>
+        <li style="margin:0 0 6px;">And the one I care about most: <strong>what was the moment that made you decide to deal with this now, not someday?</strong> There is always a moment. A reading that scared you. Something a doctor said. Someone you do not want to leave behind. Twenty years as a nurse taught me that the people who can name their moment are the ones who follow through.</li>
       </ol>
       <p style="margin:0 0 16px;">I will work around your schedule and send the confirmation back. No booking page to wrestle with.</p>
-      <p style="margin:0 0 16px;">One small piece of homework before we talk: take your blood pressure tonight before bed, and again tomorrow morning before coffee. Bring both numbers to the call.</p>
+      <p style="margin:0 0 16px;">One small piece of homework before we talk: write down your last three blood pressure readings and the medicines you take. Bring them to the call.</p>
       <p style="margin:0 0 24px;font-style:italic;color:#4A4A4A;">Whatever we build together works alongside your doctor, never instead of them.</p>`;
 
     const coldBody = `
-      <p style="margin:0 0 16px;">Your application for <strong>Be There</strong> just landed in my inbox. Thank you for putting your real story in front of me.</p>
-      <p style="margin:0 0 16px;">I read every word personally. Based on what you shared, I do not think the 30 day program is the right step for you right now, and I would rather tell you that plainly than take your money for something that is not the fit.</p>
+      <p style="margin:0 0 16px;">Your application for the <strong>Life Change Accelerator</strong> just landed in my inbox. Thank you for putting your real story in front of me.</p>
+      <p style="margin:0 0 16px;">I read every word myself. Based on what you shared, I do not think the Life Change Accelerator is the right step for you right now, and I would rather tell you that plainly than take your money for something that is not the fit.</p>
       <p style="margin:0 0 16px;">That is not the end of it. The free community and the daily emails are open to you, and there is real help in both. If your situation changes, write back and tell me. I will take another look.</p>
       <p style="margin:0 0 24px;font-style:italic;color:#4A4A4A;">Whatever you do next, do it alongside your doctor, never instead of them.</p>`;
 
@@ -1010,7 +1011,7 @@ async function handleBeThere(req, res) {
       ${isCold ? coldBody : movingForwardBody}
       <p style="margin:0 0 4px;color:#2C3E50;font-weight:600;">Joel Polley</p>
       <p style="margin:0 0 24px;font-size:14px;color:#4A4A4A;font-style:italic;">RN, BraveWorks</p>
-      <p style="margin:0;font-size:12px;color:#9C9485;border-top:1px solid #E6DECE;padding-top:12px;">Everything we do is education-based nursing consultation, not medical advice. Your prescriber stays in charge of your medications.</p>
+      <p style="margin:0;font-size:12px;color:#9C9485;border-top:1px solid #E6DECE;padding-top:12px;">Results vary. Education only, not medical advice. Never stop or change a medicine without your doctor.</p>
     </body></html>`,
     });
     if (ackResult.error) console.error('coaching-apply(bethere): applicant ack rejected by Resend', JSON.stringify(ackResult.error));
@@ -1297,9 +1298,9 @@ async function handleCohort(req, res) {
   if (!safe(b.firstName)) return res.status(400).json({ error: 'First name is required' });
   if (!looksLikeValidEmail(b.email)) return res.status(400).json({ error: 'Valid email is required' });
   const phone = normalizePhone(b.phone);
-  if (!phone) return res.status(400).json({ error: 'A phone number is required. Joel or Annie will call you personally if you are selected.' });
+  if (!phone) return res.status(400).json({ error: 'A phone number is required. Joel will call you personally if you are selected.' });
   if (safe(b.cannotFail).length < 10) {
-    return res.status(400).json({ error: 'The "could not fail" answer is required. Joel and Annie read it first.' });
+    return res.status(400).json({ error: 'The "could not fail" answer is required. Joel reads it first.' });
   }
   if (!safe(b.obstacle)) return res.status(400).json({ error: 'The "number one thing standing between you" answer is required.' });
   const commitmentNum = parseInt(String(b.commitment || '').replace(/\D/g, ''), 10);
@@ -1468,16 +1469,16 @@ async function handleCohort(req, res) {
         '<p style="font-size:18px;color:#2C3E50;margin:0 0 16px;">Hi ' + escapeHtml(firstName) + ',</p>' +
         '<p style="margin:0 0 16px;">Your application for <strong>the Life Change Accelerator</strong> just landed with us. Thank you for writing it out honestly — especially the answer about what you would do if you knew you could not fail. That answer is where the whole 12 weeks starts.</p>' +
         (classOpen
-          ? '<p style="margin:0 0 16px;">Joel and Annie read every application personally.</p>'
-          : '<p style="margin:0 0 16px;">Joel and Annie review every application personally. You will hear from us within 48 hours, usually sooner. If it looks like a fit, one of us will reach out by phone or email to talk through the details together.</p>') +
+          ? '<p style="margin:0 0 16px;">Joel reads every application personally.</p>'
+          : '<p style="margin:0 0 16px;">Joel reviews every application personally. You will hear from him within 48 hours, usually sooner. If it looks like a fit, he will reach out by phone or email to talk through the details together.</p>') +
         classBlock +
         (classOpen
           ? '<p style="margin:0 0 16px;">Nothing has been charged and no spot is reserved yet.</p>'
           : '<p style="margin:0 0 16px;">Nothing has been charged and no spot is reserved yet. The next step is just a conversation.</p>') +
         '<p style="margin:0 0 24px;font-style:italic;color:#4A4A4A;">Everything we build together works alongside your doctor, never instead of them.</p>' +
-        '<p style="margin:0 0 4px;color:#2C3E50;font-weight:600;">Joel and Annie</p>' +
-        '<p style="margin:0 0 24px;font-size:14px;color:#4A4A4A;font-style:italic;">RNs, BraveWorks</p>' +
-        '<p style="margin:0;font-size:12px;color:#9C9485;border-top:1px solid #E6DECE;padding-top:12px;">Everything we do is education-based nursing consultation, not medical advice. Your prescriber stays in charge of your medications.</p>' +
+        '<p style="margin:0 0 4px;color:#2C3E50;font-weight:600;">Joel Polley</p>' +
+        '<p style="margin:0 0 24px;font-size:14px;color:#4A4A4A;font-style:italic;">RN, BraveWorks</p>' +
+        '<p style="margin:0;font-size:12px;color:#9C9485;border-top:1px solid #E6DECE;padding-top:12px;">Results vary. Education only, not medical advice. Never stop or change a medicine without your doctor.</p>' +
         '</body></html>',
     });
     if (ackResult.error) console.error('coaching-apply(cohort): applicant ack rejected by Resend', JSON.stringify(ackResult.error));
