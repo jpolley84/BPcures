@@ -30,7 +30,7 @@ export function welcomeText(firstName, seat = 'vip') {
 
 Congratulations. You just did the thing most people only think about: you took the first step.
 
-You've spent years showing up for everyone else. Tonight you showed up for yourself. That decision matters more than you know, and Annie and I are proud of you for making it.
+You've spent years showing up for everyone else. Tonight you showed up for yourself. That decision matters more than you know, and I am proud of you for making it.
 
 Your ${vip ? 'VIP seat' : 'seat'} for the 5-Day Blood Pressure Challenge is paid and saved.
 
@@ -44,28 +44,26 @@ ${ZOOM}
 Meeting ID: 828 5171 5003 · Passcode: 027302
 
 ${vip ? `WHAT YOU GET AS VIP
-- All five live nights with Annie and me
+- All five live nights with me
 - Daily action guides and your 90-Day Personal Life Change Map
 - Live group Q&A, the challenge community, and replays through the following Monday
 - An additional hour of VIP coaching every day of the challenge
 - Instant access to bonus content
-- Instant access to the Skin and Hair Challenge, so you can glow at any age
 
 We'll send your VIP coaching hour times and your bonus access before Monday.` : `WHAT YOU GET
-- All five live nights with Annie and me
+- All five live nights with me
 - Daily action guides and your 90-Day Personal Life Change Map
 - Live group Q&A each night and the challenge community
 - Replays available through the following Monday if you miss a night`}
 
 ONE THING TO DO BEFORE MONDAY
-Hit reply and tell me the one thing you most want to change about your health. Annie and I read every answer, and it shapes what we teach.
+Hit reply and tell me the one thing you most want to change about your health. I read every answer, and it shapes what I teach.
 
 If you take blood pressure medication, keep taking it as prescribed. This challenge is education and coaching. Any change to your medication is a conversation with your prescribing clinician.
 
 The hardest step was the first one, and you already took it. See you Monday night.
 
 Joel Polley, RN
-with Annie Chitate, RN
 Change My Life Challenge`;
 }
 
