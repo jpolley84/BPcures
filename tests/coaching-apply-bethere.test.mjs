@@ -182,14 +182,18 @@ test('The partial capture stores contact and the main problem, and sends no emai
   assert.equal(store.get(key).bpNow, 'High blood pressure');
 });
 
-test('the applicant acknowledgment is BP only: Life Change Accelerator, Joel, BP homework', async () => {
+test('the applicant acknowledgment comes from Claudette, BP only, with the BP homework', async () => {
   await post(body());
   const ack = sent.find((m) => m.to === 'test.person@example.com');
   assert.ok(ack, 'an ack went to the applicant');
   assert.equal(ack.subject, 'Got your application, Test. Here is your next step');
+  assert.equal(ack.from, 'Claudette Michaels <care@bpquiz.com>');
+  assert.equal(ack.replyTo, 'braveworksrn@gmail.com');
+  assert.match(ack.html, /Personal Assistant to Joel Polley, RN/);
   assert.match(ack.html, /Life Change Accelerator/);
-  assert.match(ack.html, /write down your last three blood pressure readings and the medicines you take/);
-  assert.match(ack.html, /We help your doctor get you off blood pressure medications safely and permanently\./);
+  assert.match(ack.html, /Write down your last three blood pressure readings and the medicines you take/);
+  assert.match(ack.html, /Joel helps your doctor get you off blood pressure medications safely and permanently\./);
+  assert.match(ack.html, /Only your doctor changes your medicine\./);
   assert.match(ack.html, /Results vary\. Education only, not medical advice\./);
   assert.doesNotMatch(ack.html, /Be There|Annie|hormone|symptom/i);
   assert.doesNotMatch(ack.subject + ack.html.replace('<!DOCTYPE html>', ''), /[—–!]/);
