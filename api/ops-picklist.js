@@ -93,7 +93,7 @@ export default async function handler(req, res) {
     size: 'LETTER',
     margins: { top: 54, bottom: 54, left: 54, right: 54 },
     bufferPages: true,
-    info: { Title: 'BraveWorks Tea — Order Report', Author: 'BraveWorks RN', Subject: 'All tea orders, fulfilled and unfulfilled' },
+    info: { Title: 'BraveWorks Tea — Order Report', Author: 'Joel Polley, RN', Subject: 'All tea orders, fulfilled and unfulfilled' },
   });
 
   const chunks = [];
@@ -113,7 +113,7 @@ export default async function handler(req, res) {
 
   // ── Header ──
   doc.fillColor(CLAY).font('Helvetica-Bold').fontSize(9)
-    .text('BRAVEWORKS RN · TEA ORDER REPORT', left, 46, { characterSpacing: 1.4 });
+    .text('JOEL POLLEY, RN · TEA ORDER REPORT', left, 46, { characterSpacing: 1.4 });
   doc.fillColor(INK).font('Helvetica-Bold').fontSize(20)
     .text(`${orders.length} order${orders.length === 1 ? '' : 's'} · ${openCount} to ship, ${shippedCount} shipped`, left, 60);
   doc.fillColor(MUTED).font('Helvetica').fontSize(10)

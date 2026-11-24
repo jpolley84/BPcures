@@ -299,7 +299,7 @@ export default function DownloadsPage() {
                   Ready for group coaching?
                 </div>
                 <div style={{ fontSize: '0.82rem', color: 'var(--muted)', marginTop: '0.2rem', lineHeight: 1.45 }}>
-                  Join the BraveWorks RN community: weekly live coaching with Joel, the full library, and a group beside you. $27/mo, first 7 days free.
+                  Join Joel's community: weekly live coaching with Joel, the full library, and a group beside you. $27/mo, first 7 days free.
                 </div>
               </div>
               <span className="btn btn-ink btn-sm" style={{

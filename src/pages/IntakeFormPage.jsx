@@ -697,7 +697,7 @@ export default function IntakeFormPage() {
                 whiteSpace: 'nowrap',
               }}
             >
-              BraveWorks RN
+              Joel Polley, RN
             </span>
             <span style={{ color: line }}>·</span>
             <span style={{ fontSize: '0.78rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: muted }}>

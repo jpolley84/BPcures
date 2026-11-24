@@ -772,7 +772,7 @@ export default function ChallengePage() {
         <div className="wrap">
           <div className="love">Love The Girl You&rsquo;re In</div>
           <p>
-            Everyday Nurse &middot; BraveWorks RN. This challenge is educational and does not replace
+            Everyday Nurse &middot; Joel Polley, RN. This challenge is educational and does not replace
             care from your healthcare provider. Nobody here will tell you to stop or change a
             prescribed medication. Only your doctor does that.
           </p>

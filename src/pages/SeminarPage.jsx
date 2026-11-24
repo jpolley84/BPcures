@@ -454,7 +454,7 @@ function PageFooter() {
     <footer style={{ padding: '2rem 0', background: 'var(--paper-warm)', borderTop: '1px solid var(--line)', textAlign: 'center' }}>
       <div className="shell" style={{ maxWidth: 600 }}>
         <p style={{ fontSize: '0.78rem', color: 'var(--muted, #7a7061)', lineHeight: 1.55, margin: 0 }}>
-          BraveWorks RN &middot; Joel Polley, RN &middot; Annie Chitate, RN<br />
+          Joel Polley, RN &middot; Annie Chitate, RN<br />
           Educational content only. Not medical advice. Always complement, never replace, care from your physician.
         </p>
       </div>

@@ -61,21 +61,21 @@ function tidyName(raw) {
 const unsubUrl = (email) => `https://bpquiz.com/api/unsubscribe?token=${signUnsubToken(email)}`;
 
 const WHY = {
-  waitlist: 'you joined the BraveWorks RN masterclass waitlist',
-  registrant: 'you saved a seat for a BraveWorks RN masterclass',
+  waitlist: 'you joined the Joel Polley, RN masterclass waitlist',
+  registrant: 'you saved a seat for a Joel Polley, RN masterclass',
 };
 
 function footerHtml(email, why) {
   return `<p style="font-size:11px;color:#8a99a8;line-height:1.55;margin:26px 0 0;border-top:1px solid #d9e5ed;padding-top:14px;">
     You're getting this because ${escapeHtml(why)}. Educational content only, not medical advice. Never start, stop, or adjust medication without your doctor.<br />
-    Joel Polley, RN &middot; BraveWorks RN &middot; <a href="https://bpquiz.com" style="color:#8a99a8;">bpquiz.com</a> &middot; <a href="${unsubUrl(email)}" style="color:#8a99a8;">Unsubscribe</a>
+    Joel Polley, RN &middot; <a href="https://bpquiz.com" style="color:#8a99a8;">bpquiz.com</a> &middot; <a href="${unsubUrl(email)}" style="color:#8a99a8;">Unsubscribe</a>
   </p>`;
 }
 
 function footerText(email, why) {
   return `---
 You're getting this because ${why}. Educational content only, not medical advice. Never start, stop, or adjust medication without your doctor.
-Joel Polley, RN · BraveWorks RN · bpquiz.com
+Joel Polley, RN · bpquiz.com
 Unsubscribe: ${unsubUrl(email)}`;
 }
 
@@ -127,7 +127,7 @@ const EMAILS = {
       P('Imagine walking into the new year with more energy, a revived glow, and a body that makes you smile.'),
       { raw: `<p>Bring your friend or daughter. She deserves to thrive. She can save her own seat here: <a href="${REGISTER_URL}" style="color:#a4772d;font-weight:700;">bpquiz.com/masterclass</a></p>`, rawText: `Bring your friend or daughter. She deserves to thrive. She can save her own seat here: ${REGISTER_URL}` },
       P('See you Monday.'),
-      { raw: '<p>Joel Polley, RN<br/>Brave Works RN</p>', rawText: 'Joel Polley, RN\nBrave Works RN' },
+      { raw: '<p>Joel Polley, RN</p>', rawText: 'Joel Polley, RN\nBrave Works RN' },
     ],
   },
   3: {

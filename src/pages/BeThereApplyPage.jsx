@@ -255,7 +255,7 @@ export default function BeThereApplyPage() {
     // The SPA shell ships BPQuiz's title, which is the wrong brand on
     // changemylifechallenge.com/apply. Set it per-route and restore on exit.
     const prev = document.title;
-    document.title = 'Coaching Application | BraveWorks RN';
+    document.title = 'Coaching Application | Joel Polley, RN';
     return () => { document.title = prev; };
   }, []);
 

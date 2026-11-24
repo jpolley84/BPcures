@@ -68,7 +68,6 @@ The hardest step was the first one, and you already took it. See you Sunday nigh
 
 Claudette Michaels
 Personal Assistant to Joel Polley, RN
-BraveWorks RN
 braveworksrn@gmail.com`;
 }
 

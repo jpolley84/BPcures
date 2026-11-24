@@ -407,7 +407,7 @@ function footerHtml({ unsubUrl, provenance }) {
       </table>
       <p style="font-size:11px;line-height:1.65;color:${PALETTE.muted};margin:0;">
         You are getting this because ${esc(provenance)}.${unsubLink}<br/>
-        BraveWorks RN &middot; Joel Polley, RN${POSTAL_ADDRESS ? ` &middot; ${esc(POSTAL_ADDRESS)}` : ''}
+        Joel Polley, RN${POSTAL_ADDRESS ? ` &middot; ${esc(POSTAL_ADDRESS)}` : ''}
       </p>
     </td></tr>
   </table>`;
@@ -418,7 +418,7 @@ function footerText({ unsubUrl, provenance }) {
 ${MED_DISCLAIMER_LINES.join('\n\n')}
 
 You are getting this because ${provenance}.${unsubUrl ? `\nUnsubscribe: ${unsubUrl}` : ''}
-BraveWorks RN . Joel Polley, RN${POSTAL_ADDRESS ? ' . ' + POSTAL_ADDRESS : ''}`;
+Joel Polley, RN . Joel Polley, RN${POSTAL_ADDRESS ? ' . ' + POSTAL_ADDRESS : ''}`;
 }
 
 function unsubUrlFor(email) {
@@ -703,7 +703,7 @@ function interestEmail({ firstName, email, mode }) {
       kicker: 'While you wait',
       body: `The free BP quiz takes about two minutes and tells you which of the three pressures is loudest for you. <a href="${SITE_URL}/quiz" style="color:${PALETTE.clay};font-weight:600;">Take it here</a>.`,
     }),
-    p(`Joel<br/><span style="color:${PALETTE.muted};font-size:14px;">Joel Polley, RN &middot; BraveWorks RN</span>`),
+    p(`Joel<br/><span style="color:${PALETTE.muted};font-size:14px;">Joel Polley, RN</span>`),
   ].join('');
 
   const bodyText = `Hey ${firstName || 'friend'},
@@ -719,7 +719,7 @@ ${
 While you wait, the free BP quiz takes about two minutes and tells you which of the three pressures is loudest for you: ${SITE_URL}/quiz
 
 Joel
-Joel Polley, RN . BraveWorks RN`;
+Joel Polley, RN . Joel Polley, RN`;
 
   return {
     html: emailShell(bodyHtml + footerHtml({ unsubUrl, provenance }), {

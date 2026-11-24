@@ -86,7 +86,7 @@ export default function Cohort2Page() {
       <section className="py-16 sm:py-24" style={{ background: 'var(--paper-light)', borderBottom: '1px solid var(--border)' }}>
         <div className="max-w-3xl mx-auto px-5 text-center">
           <div className="inline-block mb-6 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest" style={{ background: '#FCEED9', color: '#B85A36', letterSpacing: '0.16em' }}>
-            BraveWorks RN · Cohort 2 · Opens Sunday May 24
+            Joel Polley, RN · Cohort 2 · Opens Sunday May 24
           </div>
           <h1 className="font-serif mb-6 leading-tight" style={{ color: 'var(--ink)', fontSize: 'clamp(2rem, 5vw, 3.5rem)', letterSpacing: '-0.02em' }}>
             Imagine the version of you who isn't afraid of her own blood pressure anymore.
@@ -361,7 +361,7 @@ export default function Cohort2Page() {
         <div className="max-w-2xl mx-auto text-center">
           <ShieldCheck size={22} color="var(--muted)" style={{ display: 'block', margin: '0 auto 0.75rem' }} />
           <p className="text-xs" style={{ color: 'var(--muted)', lineHeight: 1.7, maxWidth: '64ch', margin: '0 auto' }}>
-            BraveWorks RN Cohort 2 is a nursing-led group coaching program rooted in twenty years of ICU and emergency medicine. It is education-based, not diagnostic. Your protocol always works alongside your physician, never as a replacement. Never start, stop, or change a prescribed medication without your doctor's supervision.
+            Joel Polley, RN Cohort 2 is a nursing-led group coaching program rooted in twenty years of ICU and emergency medicine. It is education-based, not diagnostic. Your protocol always works alongside your physician, never as a replacement. Never start, stop, or change a prescribed medication without your doctor's supervision.
           </p>
         </div>
       </section>

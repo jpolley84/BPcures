@@ -217,7 +217,7 @@ function headerBand() {
         <tr>
           <td valign="middle" style="padding-right:14px;width:40px;">${triangleMark()}</td>
           <td valign="middle">
-            <div style="font-family:${FONT_HEAD};font-size:21px;font-weight:700;color:${PALETTE.ink};letter-spacing:-0.01em;line-height:1.1;">BraveWorks RN</div>
+            <div style="font-family:${FONT_HEAD};font-size:21px;font-weight:700;color:${PALETTE.ink};letter-spacing:-0.01em;line-height:1.1;">Joel Polley, RN</div>
             <div style="font-family:${FONT_BODY};font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:${PALETTE.sage};margin-top:3px;">The Blood Pressure Triangle</div>
           </td>
         </tr>
@@ -253,7 +253,7 @@ export function complianceFooterHtml(unsubUrl) {
           <p style="font-size:12px;line-height:1.6;color:${PALETTE.muted};margin:0;">${DISCLAIMER}</p>
         </td></tr>
       </table>
-      <p style="font-size:11px;line-height:1.65;color:${PALETTE.muted};margin:0;">${dots}${unsubLine}BraveWorks RN &middot; Joel Polley, RN${POSTAL_ADDRESS ? ` &middot; ${POSTAL_ADDRESS}` : ''}</p>
+      <p style="font-size:11px;line-height:1.65;color:${PALETTE.muted};margin:0;">${dots}${unsubLine}Joel Polley, RN${POSTAL_ADDRESS ? ` &middot; ${POSTAL_ADDRESS}` : ''}</p>
     </td></tr>
   </table>`;
 }
@@ -264,7 +264,7 @@ export function complianceFooterText(unsubUrl) {
 ${DISCLAIMER}
 
 You are getting this because you asked for my BP teaching at bpquiz.com.${unsubLine}
-BraveWorks RN  .  Joel Polley, RN${POSTAL_ADDRESS ? '  .  ' + POSTAL_ADDRESS : ''}`;
+Joel Polley, RN  .  Joel Polley, RN${POSTAL_ADDRESS ? '  .  ' + POSTAL_ADDRESS : ''}`;
 }
 
 // ─── Page shell ───────────────────────────────────────────────────────
@@ -325,7 +325,7 @@ ${pre}
       </td></tr>
     </table>
     <div style="max-width:600px;width:100%;margin:16px auto 0;font-family:${FONT_BODY};font-size:11px;color:${PALETTE.muted};text-align:center;">
-      &copy; BraveWorks RN &middot; Education alongside your doctor, never instead.
+      &copy; Joel Polley, RN &middot; Education alongside your doctor, never instead.
     </div>
   </td></tr>
 </table>

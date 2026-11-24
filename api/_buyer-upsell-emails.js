@@ -48,7 +48,7 @@ const SPRINT_WITH_KIT_CREDIT_LINK =
 function unsubFooter(unsubUrl) {
   return `
     <p style="font-size:11px;color:${PALETTE.muted};line-height:1.6;margin:32px 0 0;text-align:center;">
-      BraveWorks RN · Joel Polley, RN · The Blood Pressure Guy<br/>
+      Joel Polley, RN · The Blood Pressure Guy<br/>
       Educational content only. Not medical advice. Always work alongside your physician.<br/>
       <a href="${unsubUrl}" style="color:${PALETTE.muted};">Unsubscribe from these messages</a>
     </p>
@@ -87,7 +87,7 @@ export const buyerUpsellDay10 = {
   subject: 'Did the kit move your numbers? (one buyer-only door)',
   preview: 'Most kit owners plateau at day 14. Here\'s what to do.',
   html: ({ firstName, unsubUrl }) => emailShell(`
-    <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:${PALETTE.clay};font-weight:700;margin-bottom:6px;">BraveWorks RN · Buyer-only door</div>
+    <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:${PALETTE.clay};font-weight:700;margin-bottom:6px;">Joel Polley, RN · Buyer-only door</div>
 
     <p style="font-size:17px;margin:18px 0 14px;">Hi ${firstName || 'there'},</p>
 
@@ -142,7 +142,7 @@ export const buyerUpsellDay14 = {
   subject: 'Doreen went 142/88 → 128/80. Her cardiologist dropped a pill.',
   preview: 'One personal look. One plan. One conversation with her cardiologist.',
   html: ({ firstName, unsubUrl }) => emailShell(`
-    <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:${PALETTE.clay};font-weight:700;margin-bottom:6px;">BraveWorks RN · One real case</div>
+    <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:${PALETTE.clay};font-weight:700;margin-bottom:6px;">Joel Polley, RN · One real case</div>
 
     <p style="font-size:17px;margin:18px 0 14px;">Hi ${firstName || 'there'},</p>
 
@@ -191,7 +191,7 @@ export const buyerUpsellDay17 = {
   subject: 'Last note from me about the Sprint',
   preview: 'I take 5 new Sprint readers a month. Here\'s the honest sort.',
   html: ({ firstName, unsubUrl }) => emailShell(`
-    <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:${PALETTE.clay};font-weight:700;margin-bottom:6px;">BraveWorks RN · Last note</div>
+    <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:${PALETTE.clay};font-weight:700;margin-bottom:6px;">Joel Polley, RN · Last note</div>
 
     <p style="font-size:17px;margin:18px 0 14px;">Hi ${firstName || 'there'},</p>
 

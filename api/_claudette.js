@@ -24,7 +24,6 @@ export const CLAUDETTE_NAME = 'Claudette Michaels';
 export const CLAUDETTE_SIGNATURE = [
   'Claudette Michaels',
   'Personal Assistant to Joel Polley, RN',
-  'BraveWorks RN',
   'braveworksrn@gmail.com',
 ];
 

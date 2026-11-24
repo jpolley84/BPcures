@@ -28,7 +28,7 @@ const SCHEMA = {
       alternateName: 'The Blood Pressure Guy',
       jobTitle: 'Registered Nurse · Naturopathic-Trained',
       description:
-        'Joel Polley, RN, is an ICU and emergency-medicine nurse of 20 years who turned to naturopathic medicine after seeing the limits of pharmaceutical-only blood-pressure care. He is the founder of BraveWorks RN and the creator of the BP Triangle method.',
+        'Joel Polley, RN, is an ICU and emergency-medicine nurse of 20 years who turned to naturopathic medicine after seeing the limits of pharmaceutical-only blood-pressure care. He is the founder of BPQuiz.com and the creator of the BP Triangle method.',
       url: 'https://bpquiz.com/about/joel',
       image: 'https://bpquiz.com/headshot.jpg',
       sameAs: [
@@ -54,7 +54,7 @@ const SCHEMA = {
       ],
       worksFor: {
         '@type': 'Organization',
-        name: 'BraveWorks RN',
+        name: 'Joel Polley, RN',
         url: 'https://bpquiz.com',
       },
     },
@@ -64,22 +64,22 @@ const SCHEMA = {
       url: 'https://bpquiz.com/about/joel',
       name: 'About Joel Polley, RN. The Blood Pressure Guy',
       description:
-        'Meet Joel Polley, RN. 20 years in ICU and emergency medicine, now teaching natural blood-pressure protocols through BraveWorks RN. Author of every article on bpquiz.com.',
+        'Meet Joel Polley, RN. 20 years in ICU and emergency medicine, now teaching natural blood-pressure protocols at BPQuiz.com. Author of every article on bpquiz.com.',
       mainEntity: { '@id': 'https://bpquiz.com/about/joel#joel' },
       inLanguage: 'en-US',
       isPartOf: {
         '@type': 'WebSite',
         url: 'https://bpquiz.com',
-        name: 'BraveWorks RN. Blood Pressure Natural Remedies',
+        name: 'Joel Polley, RN. Blood Pressure Natural Remedies',
       },
     },
     {
       '@type': 'EducationalOrganization',
-      name: 'BraveWorks RN',
+      name: 'Joel Polley, RN',
       url: 'https://bpquiz.com',
       founder: { '@id': 'https://bpquiz.com/about/joel#joel' },
       description:
-        'BraveWorks RN teaches natural blood-pressure protocols through the BP Triangle: three everyday drivers of every reading, Stress, Sugar, and Sodium.',
+        'Joel Polley, RN teaches natural blood-pressure protocols through the BP Triangle: three everyday drivers of every reading, Stress, Sugar, and Sodium.',
     },
   ],
 };
@@ -146,7 +146,7 @@ export default function AboutJoelPage() {
               I'm Joel. The Blood Pressure Guy.
             </h1>
             <p style={{ fontSize: '1.05rem', color: 'var(--ink-soft)', maxWidth: '52ch', margin: '0 auto', lineHeight: 1.65 }}>
-              Registered Nurse · 20 years in ICU and ER · Naturopathic-trained · Founder of BraveWorks RN
+              Registered Nurse · 20 years in ICU and ER · Naturopathic-trained · Founder of BPQuiz.com
             </p>
           </motion.div>
         </div>

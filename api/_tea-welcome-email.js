@@ -104,7 +104,7 @@ export function buildTeaWelcomeEmail({ firstName, unsubUrl, email, issuedMs }) {
 <p style="margin:0 0 1rem;color:#5f574f;font-size:0.92rem;">One thing Joel will always be straight about: STEADY is an herbal tea, not a medicine. It joins the plan your doctor gave you, it does not replace it. Please keep taking what your doctor prescribed. Only your doctor changes your medicine. If you are pregnant, nursing, managing a condition, or taking medication, especially blood pressure or hormone medication, check with your healthcare professional first.</p>
 
 <p style="margin:1.4rem 0 0;font-family:Georgia,serif;font-style:italic;color:#5a1725;">Come back to the root.</p>
-<p style="margin:0.3rem 0 0;"><strong>Claudette Michaels</strong><br>Personal Assistant to Joel Polley, RN<br>BraveWorks RN<br>braveworksrn@gmail.com<br><span style="color:#9A9A9A;font-size:0.88rem;">Questions? Just reply. I read these myself.</span></p>
+<p style="margin:0.3rem 0 0;"><strong>Claudette Michaels</strong><br>Personal Assistant to Joel Polley, RN<br>braveworksrn@gmail.com<br><span style="color:#9A9A9A;font-size:0.88rem;">Questions? Just reply. I read these myself.</span></p>
 ${oto.html}
 <hr style="margin:1.6rem 0 0.8rem;border:none;border-top:1px solid #e4dace;">
 <p style="color:#9A9A9A;font-size:0.75rem;margin:0;">You are getting this because you ordered STEADY. This is brewing guidance, not a receipt. <a href="${unsubUrl}" style="color:#9A9A9A;">Unsubscribe</a> from tea emails.</p>
@@ -129,7 +129,6 @@ Come back to the root.
 
 Claudette Michaels
 Personal Assistant to Joel Polley, RN
-BraveWorks RN
 braveworksrn@gmail.com
 ${oto.text}
 

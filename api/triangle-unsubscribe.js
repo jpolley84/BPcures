@@ -72,13 +72,13 @@ function confirmationPage({ ok }) {
     : 'This unsubscribe link is invalid or expired. If you keep getting emails you did not ask for, just reply to one and I will take you off by hand.';
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${heading} . BraveWorks RN</title></head>
+<title>${heading} . Joel Polley, RN</title></head>
 <body style="margin:0;background:#FBF8F1;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
   <div style="max-width:520px;margin:0 auto;padding:64px 24px;text-align:center;">
-    <div style="font-size:13px;letter-spacing:0.18em;text-transform:uppercase;color:#4A6741;font-weight:700;margin-bottom:24px;">BraveWorks RN</div>
+    <div style="font-size:13px;letter-spacing:0.18em;text-transform:uppercase;color:#4A6741;font-weight:700;margin-bottom:24px;">Joel Polley, RN</div>
     <h1 style="font-family:Georgia,serif;font-size:26px;color:#2C3E50;margin:0 0 16px;">${heading}</h1>
     <p style="font-size:16px;line-height:1.6;color:#3A3A3A;margin:0;">${body}</p>
-    <p style="font-size:12px;color:#9A9A9A;margin:40px 0 0;">BraveWorks RN &middot; Joel Polley, RN</p>
+    <p style="font-size:12px;color:#9A9A9A;margin:40px 0 0;">Joel Polley, RN</p>
   </div>
 </body></html>`;
 }

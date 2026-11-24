@@ -254,7 +254,7 @@ function MiniHeader() {
         }}
       >
         <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--clay, #B85A36)' }} />
-        BraveWorks RN
+        Joel Polley, RN
       </Link>
       <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--muted, #7A7061)' }}>
         The 5 Hidden Triggers Quiz

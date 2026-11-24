@@ -44,19 +44,19 @@ function joelWrap(bodyHtml, preheader, email) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;border-radius:18px;border:1px solid rgba(0,0,0,0.06);"><tr><td style="padding:30px 28px;font-size:15px;line-height:1.65;color:#2C3E50;">
 ${bodyHtml}
 <p style="font-size:11px;color:#9A9A9A;line-height:1.5;margin:24px 0 0;">
-    BraveWorks RN &middot; Joel Polley, RN &middot; <a href="https://bpquiz.com" style="color:#9A9A9A;">bpquiz.com</a><br />
+    Joel Polley, RN &middot; <a href="https://bpquiz.com" style="color:#9A9A9A;">bpquiz.com</a><br />
     Educational content only. Not medical advice. Always complement, never replace, care from your physician.<br />
-    <a href="${joelUnsubUrl(email)}" style="color:#9A9A9A;">Unsubscribe</a> &middot; You're on the BraveWorks RN list at ${escapeHtml(email)}.
+    <a href="${joelUnsubUrl(email)}" style="color:#9A9A9A;">Unsubscribe</a> &middot; You're on Joel Polley, RN's list at ${escapeHtml(email)}.
   </p>
 </td></tr></table>
 </td></tr></table>
 </body></html>`;
 }
 const joelFooterText = (email) => `---
-BraveWorks RN · Joel Polley, RN · bpquiz.com
+Joel Polley, RN · bpquiz.com
 Educational content only. Not medical advice. Always complement, never replace, care from your physician.
 Unsubscribe: ${joelUnsubUrl(email)}
-You're on the BraveWorks RN list at ${email}.`;
+You're on Joel Polley, RN's list at ${email}.`;
 
 // ---------- Annie wrapper (matches annie-masterclass-broadcast.js) ----------
 const annieUnsubUrl = (email) => `https://restoreherhormones.com/api/unsubscribe?email=${encodeURIComponent(email)}`;

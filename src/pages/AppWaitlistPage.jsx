@@ -25,7 +25,7 @@ function PhonePreview() {
       <div className="wl-phone">
         <div className="wl-screen">
           <div className="wl-screen-top">
-            <span className="wl-screen-brand">BraveWorksRN</span>
+            <span className="wl-screen-brand">Joel Polley, RN</span>
             <span className="wl-screen-date">Today</span>
           </div>
           <div className="wl-reading">
@@ -106,12 +106,12 @@ export default function AppWaitlistPage() {
   const [already, setAlready] = useState(false);
 
   useEffect(() => {
-    document.title = 'The BraveWorksRN App · Join the Waitlist | BPQuiz.com';
+    document.title = 'The Joel Polley, RN App · Join the Waitlist | BPQuiz.com';
     const meta = document.querySelector('meta[name="description"]');
     const prev = meta ? meta.getAttribute('content') : null;
     if (meta) {
       meta.setAttribute('content',
-        'The BraveWorksRN app: log your blood pressure in seconds, see your 30-day pattern, and bring your doctor a one-page report. Coming first to iPhone. Join the waitlist.');
+        'The Joel Polley, RN app: log your blood pressure in seconds, see your 30-day pattern, and bring your doctor a one-page report. Coming first to iPhone. Join the waitlist.');
     }
     track('waitlist_viewed');
     return () => { if (meta && prev !== null) meta.setAttribute('content', prev); };
@@ -166,7 +166,7 @@ export default function AppWaitlistPage() {
         <section className="wl-hero">
           <div className="wl-hero-copy">
             <h1 className="wl-h1">
-              <span className="wl-h1-brand">The BraveWorksRN app.</span>
+              <span className="wl-h1-brand">The Joel Polley, RN app.</span>
               Know your numbers. Show your doctor.
             </h1>
             <p className="wl-sub">
@@ -244,7 +244,7 @@ export default function AppWaitlistPage() {
 
       <footer className="wl-footer">
         <p className="wl-disclaimer">
-          The BraveWorksRN app is an educational tracking tool. It does not diagnose
+          The Joel Polley, RN app is an educational tracking tool. It does not diagnose
           or treat anything. Use it alongside your doctor, never instead of one.
         </p>
         <nav className="wl-footer-links">
@@ -252,7 +252,7 @@ export default function AppWaitlistPage() {
           <Link to="/terms">Terms</Link>
           <Link to="/disclaimer">Disclaimer</Link>
         </nav>
-        <p className="wl-copyright">© 2026 BraveWorks RN</p>
+        <p className="wl-copyright">© 2026 Joel Polley, RN</p>
       </footer>
     </div>
   );

@@ -193,7 +193,6 @@ export function buildBuyerWelcome({ C, md }) {
     '',
     'Claudette Michaels',
     'Personal Assistant to Joel Polley, RN',
-    'BraveWorks RN',
     'braveworksrn@gmail.com',
   );
   if (!paidFull) {

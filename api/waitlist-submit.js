@@ -79,7 +79,7 @@ function buildApplicantEmail(app) {
 <p>The BP Triangle 1:1 cohort is small by design. <strong>I'll be in touch when we have an opening</strong> — typically within 1&ndash;2 weeks. If you don't hear back by then, the cohort is full and you'll be on the list for the next round.</p>
 <p>In the meantime, you should be receiving the BP Triangle starter sequence in your inbox over the next 7 days. Read those — they cover the foundation we'd build on together if we end up working 1:1.</p>
 <p>If anything urgent comes up before I reach out, just reply to this email.</p>
-<p style="margin-top:2rem;">— Joel Polley, RN<br/><span style="color:#9A9A9A;font-size:0.88rem;">BraveWorks RN · BPQuiz.com</span></p>
+<p style="margin-top:2rem;">— Joel Polley, RN · BPQuiz.com</span></p>
 </body></html>`;
 }
 

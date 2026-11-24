@@ -373,8 +373,7 @@ function renderEmail({ name, category, tier, tiers, unsubUrl }) {
   <tr><td align="center" style="padding:32px 16px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;border-radius:18px;border:1px solid rgba(0,0,0,0.06);">
       <tr><td style="padding:32px 28px 8px;">
-        <div style="font-family:Georgia,serif;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#B85A36;">BraveWorks RN</div>
-        <div style="font-size:12px;color:#7A7A7A;margin-top:4px;">Joel Polley, RN · Twenty years ICU &amp; emergency</div>
+        <div style="font-family:Georgia,serif;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#B85A36;">Joel Polley, RN · Twenty years ICU &amp; emergency</div>
       </td></tr>
 
       <tr><td style="padding:18px 28px 0;">
@@ -475,10 +474,10 @@ function renderEmail({ name, category, tier, tiers, unsubUrl }) {
       <tr><td style="padding:0 28px 28px;">
         <hr style="border:none;border-top:1px solid rgba(0,0,0,0.08);margin:20px 0;" />
         <p style="font-size:11px;color:#9A9A9A;line-height:1.5;margin:0;">
-          BraveWorks RN · Joel Polley, RN · Naturopathic practitioner · <a href="${SITE_URL}" style="color:#9A9A9A;">${SITE_URL.replace(/^https?:\/\//, '')}</a>
+          Joel Polley, RN · Naturopathic practitioner · <a href="${SITE_URL}" style="color:#9A9A9A;">${SITE_URL.replace(/^https?:\/\//, '')}</a>
           <br/>Educational content only. Not medical advice. Always complement, never replace, care from your physician.
           <br/>You received this because you completed the BPQuiz assessment.${unsubUrl ? ` <a href="${unsubUrl}" style="color:#9A9A9A;">Unsubscribe</a>` : ''}
-          <br/>${`BraveWorks RN${process.env.BUSINESS_POSTAL_ADDRESS ? ' · ' + process.env.BUSINESS_POSTAL_ADDRESS : ''}` /* CAN-SPAM requires a physical postal address — Joel must set BUSINESS_POSTAL_ADDRESS in Vercel. */}
+          <br/>${`Joel Polley, RN${process.env.BUSINESS_POSTAL_ADDRESS ? ' · ' + process.env.BUSINESS_POSTAL_ADDRESS : ''}` /* CAN-SPAM requires a physical postal address — Joel must set BUSINESS_POSTAL_ADDRESS in Vercel. */}
         </p>
       </td></tr>
     </table>

@@ -904,7 +904,7 @@ export default function CoachingPage() {
           </motion.div>
           <motion.div {...reveal(0.1)}>
             <p className="text-base mb-4" style={{ color: 'var(--ink-soft)', lineHeight: 1.75 }}>
-              Registered Nurse. Twenty-plus years on the floor. ICU first, then emergency medicine. Hypertensive crashes, post-MI care, the conversations cardiology doesn't have time for. Naturopathic practitioner. Founder of BraveWorks RN. Creator of the BP Triangle Method.
+              Registered Nurse. Twenty-plus years on the floor. ICU first, then emergency medicine. Hypertensive crashes, post-MI care, the conversations cardiology doesn't have time for. Naturopathic practitioner. Founder of BPQuiz.com. Creator of the BP Triangle Method.
             </p>
             <p className="text-base mb-5" style={{ color: 'var(--ink-soft)', lineHeight: 1.75, fontStyle: 'italic', borderLeft: '3px solid var(--gold)', paddingLeft: '1rem' }}>
               "Pills manage output. Protocol fixes input. That's the whole sentence."

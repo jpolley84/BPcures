@@ -6,7 +6,7 @@
 // generateImageTool returns "Unsafe URL" or any other failure.
 //
 // Brand: cream background, terracotta clay accent, sage green secondary,
-// Georgia serif headlines, the day's hook centered, "BraveWorks RN ·
+// Georgia serif headlines, the day's hook centered, "Joel Polley, RN ·
 // bpquiz.com" small footer. 1080x1080 square — Instagram + Pinterest friendly.
 //
 // Underscore prefix = private module, not a Vercel endpoint.

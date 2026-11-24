@@ -768,8 +768,7 @@ export function renderPurchaseEmail({ name, tier, apologyMode }) {
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;border-radius:18px;border:1px solid rgba(0,0,0,0.06);">
 
       <tr><td style="padding:32px 28px 8px;">
-        <div style="font-family:Georgia,serif;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#B85A36;">BraveWorks RN</div>
-        <div style="font-size:12px;color:#7A7A7A;margin-top:4px;">Joel Polley, RN · Twenty years ICU &amp; emergency</div>
+        <div style="font-family:Georgia,serif;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#B85A36;">Joel Polley, RN · Twenty years ICU &amp; emergency</div>
       </td></tr>
 
       ${apologyBanner}
@@ -830,7 +829,7 @@ export function renderPurchaseEmail({ name, tier, apologyMode }) {
           Reply to this email with questions about your protocol, your medications, or what to try first. I read what you send and pass it to Joel. Joel is a nurse, not a corporation. Please keep taking what your doctor prescribed. Only your doctor changes your medicine.
         </p>
         <p style="font-size:13px;color:#3A3A3A;line-height:1.55;margin:0;">
-          Claudette Michaels<br/>Personal Assistant to Joel Polley, RN<br/>BraveWorks RN<br/>braveworksrn@gmail.com
+          Claudette Michaels<br/>Personal Assistant to Joel Polley, RN<br/>braveworksrn@gmail.com
         </p>
       </td></tr>
 
@@ -839,7 +838,7 @@ export function renderPurchaseEmail({ name, tier, apologyMode }) {
       <tr><td style="padding:0 28px 28px;">
         <hr style="border:none;border-top:1px solid rgba(0,0,0,0.08);margin:20px 0;" />
         <p style="font-size:11px;color:#9A9A9A;line-height:1.5;margin:0;">
-          BraveWorks RN · Joel Polley, RN · Naturopathic practitioner · <a href="${SITE_URL}" style="color:#9A9A9A;">${SITE_URL.replace(/^https?:\/\//, '')}</a>
+          Joel Polley, RN · Naturopathic practitioner · <a href="${SITE_URL}" style="color:#9A9A9A;">${SITE_URL.replace(/^https?:\/\//, '')}</a>
           <br/>Educational content only. Not medical advice. Always complement, never replace, the care from your physician.
           <br/>You received this because you purchased a BraveWorks health protocol.
         </p>

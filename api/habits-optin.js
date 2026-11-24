@@ -59,7 +59,7 @@ function guideEmail({ firstName, unsubUrl }) {
     p(`And our Facebook group here: <a href="${FB_GROUP_URL}">${FB_GROUP_URL}</a>`),
     p('If you take blood pressure, blood sugar or other prescribed medication, talk with your prescribing '
       + 'clinician before making changes. Never stop or change prescribed medication on your own.'),
-    p('Joel Polley, RN<br>BraveWorks RN'),
+    p('Joel Polley, RN'),
   ].join('');
   const bodyText = [
     `${hello} Here is your NEWSTART 30-Day Guide + Workbook.`,
@@ -68,7 +68,7 @@ function guideEmail({ firstName, unsubUrl }) {
     `And our Facebook group here: ${FB_GROUP_URL}`,
     'If you take blood pressure, blood sugar or other prescribed medication, talk with your prescribing '
     + 'clinician before making changes. Never stop or change prescribed medication on your own.',
-    'Joel Polley, RN, BraveWorks RN',
+    'Joel Polley, RN',
   ].join('\n\n');
   return buildEmail({
     preheader: 'Your NEWSTART 30-Day Workbook + community links are inside.',

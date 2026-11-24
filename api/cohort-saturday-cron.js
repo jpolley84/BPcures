@@ -68,7 +68,7 @@ ${ctaButtonHtml('Apply before Sunday →')}
 <hr style="border:none;border-top:1px solid #E6DECE;margin:0 0 20px;" />
 <p style="font-size:13px;color:#5B564C;line-height:1.7;margin:0 0 12px;font-style:italic;"><strong style="color:#2C2A26;font-style:normal;">P.S.</strong> The first person who applied yesterday started Day 1 of her sleep work last night. That's how fast this moves when you decide it's time.</p>
 `;
-  return wrap({ kicker: 'BraveWorks RN  ·  Founding cohort — 36 hrs left', body, firstName, unsubUrl: u });
+  return wrap({ kicker: 'Joel Polley, RN  ·  Founding cohort — 36 hrs left', body, firstName, unsubUrl: u });
 }
 
 export default async function handler(req, res) {

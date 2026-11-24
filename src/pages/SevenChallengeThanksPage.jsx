@@ -56,7 +56,7 @@ export default function SevenChallengeThanksPage() {
         </div>
       </section>
 
-      <footer><div className="wrap">© 2026 BraveWorks RN · bpquiz.com</div></footer>
+      <footer><div className="wrap">© 2026 Joel Polley, RN · bpquiz.com</div></footer>
     </div>
   );
 }

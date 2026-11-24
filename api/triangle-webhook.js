@@ -1110,7 +1110,7 @@ export function buildTeaConfirmationEmail({ firstName, items, amountCents, addre
     }),
     p(`One honest note from Joel: if you take heart or blood pressure medication, you do not need to skip Steady. Just let your doctor know you are starting it, keep taking your prescriptions exactly as directed, and keep monitoring your numbers. As they come down, tell your doctor, because your dose may need adjusting. Steady joins your doctor's care, it never replaces it. Only your doctor changes your medicine.`),
     p(`Thank you for trusting us with your cup.`),
-    p(`Claudette Michaels<br>Personal Assistant to Joel Polley, RN<br>BraveWorks RN<br>braveworksrn@gmail.com`),
+    p(`Claudette Michaels<br>Personal Assistant to Joel Polley, RN<br>braveworksrn@gmail.com`),
   ].join('');
 
   const bodyText = `Hi ${firstName || 'there'},
@@ -1144,7 +1144,6 @@ Thank you for trusting us with your cup.
 
 Claudette Michaels
 Personal Assistant to Joel Polley, RN
-BraveWorks RN
 braveworksrn@gmail.com`;
 
   // The shared shell says "my"; in this email the voice is Claudette's, so it is Joel's.
@@ -1553,9 +1552,9 @@ async function sendAllInConfirmation({ email, firstName, plan, amountCents = nul
 <p>Watch your inbox over the next day or two for your intake. I personally build your plan around your numbers, your medications, and your history, so I need to see your case first. Fill it out as completely as you can. The more I see, the sharper your plan, and the more we can use your 1:1 for your real questions instead of paperwork.</p>
 <p>This is education and lifestyle support alongside your doctor, never a replacement for them. They make every call about your medication. My job is to help you understand what your body has been trying to tell you, and to walk this with you.</p>
 <p style="margin-top:1.6rem;">I am glad you decided. Send me those two times and we will get your 1:1 on the calendar.</p>
-<p style="margin-top:1.2rem;">&mdash; Joel Polley, RN<br/><span style="color:#9A9A9A;font-size:0.88rem;">BraveWorks RN &middot; BPQuiz.com</span></p>
+<p style="margin-top:1.2rem;">&mdash; Joel Polley, RN &middot; BPQuiz.com</span></p>
 <hr style="margin:1.6rem 0 0.8rem;border:none;border-top:1px solid #E4DACE;">
-<p style="color:#9A9A9A;font-size:0.78rem;margin:0;">Reply to this email any time. Educational content only, not medical advice.${process.env.BUSINESS_POSTAL_ADDRESS ? ` BraveWorks RN &middot; ${escAllIn(process.env.BUSINESS_POSTAL_ADDRESS)}` : ''}</p>
+<p style="color:#9A9A9A;font-size:0.78rem;margin:0;">Reply to this email any time. Educational content only, not medical advice.${process.env.BUSINESS_POSTAL_ADDRESS ? ` Joel Polley, RN &middot; ${escAllIn(process.env.BUSINESS_POSTAL_ADDRESS)}` : ''}</p>
 </body></html>`;
   const text = `Congratulations, ${firstName || 'there'}.
 
@@ -1574,8 +1573,7 @@ This is education and lifestyle support alongside your doctor, never a replaceme
 
 I am glad you decided. Send me those two times and we will get your 1:1 on the calendar.
 
--- Joel Polley, RN
-BraveWorks RN / BPQuiz.com`;
+-- Joel Polley, RN / BPQuiz.com`;
   await getResend().emails.send({
     from: FROM,
     to: String(email).trim(),
@@ -2546,7 +2544,7 @@ async function processCheckoutCompleted(event) {
         if (paidFull) {
           L.push('One more thing. You did not do this the easy way. You put the whole thing down at once, and Joel says that tells him how you intend to show up for the next eight weeks. He is going to hold you to it, kindly.', '');
         }
-        L.push('Please keep taking what your doctor prescribed. Only your doctor changes your medicine.', '', 'Reply to this with anything at all. It comes straight to me, and I will pass it to Joel if he needs to see it.', '', 'Claudette Michaels', 'Personal Assistant to Joel Polley, RN', 'BraveWorks RN', 'braveworksrn@gmail.com');
+        L.push('Please keep taking what your doctor prescribed. Only your doctor changes your medicine.', '', 'Reply to this with anything at all. It comes straight to me, and I will pass it to Joel if he needs to see it.', '', 'Claudette Michaels', 'Personal Assistant to Joel Polley, RN', 'Joel Polley, RN', 'braveworksrn@gmail.com');
         const bText = L.join('\n');
         const bEsc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const bHtml = '<!doctype html><html><body style="margin:0;background:#f6f7f4">'

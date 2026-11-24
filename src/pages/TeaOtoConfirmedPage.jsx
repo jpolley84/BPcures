@@ -141,7 +141,7 @@ export default function TeaOtoConfirmedPage() {
 
         <p style={{ margin: 0 }}>
           <a href="/" style={{ color: MUTED, fontSize: '0.95rem' }}>
-            Back to BraveWorks RN
+            Back to Joel Polley, RN
           </a>
         </p>
       </div>

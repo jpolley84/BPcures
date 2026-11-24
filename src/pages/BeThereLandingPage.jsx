@@ -791,7 +791,7 @@ export default function BeThereLandingPage() {
       {/* ===== minimal brand row ===== */}
       <div className="topbrand">
         <span className="dot" aria-hidden="true" />
-        <b>BraveWorks RN</b>
+        <b>Joel Polley, RN</b>
         <span>· Life Beyond the Numbers</span>
       </div>
 
@@ -1343,7 +1343,7 @@ export default function BeThereLandingPage() {
             className="apply-banner"
             data-rv
             src="/coaching/banner-lbn.jpg"
-            alt="Life Beyond the Numbers. Joel Polley, BraveWorks RN. Get your life back."
+            alt="Life Beyond the Numbers. Joel Polley, Joel Polley, RN. Get your life back."
             loading="lazy"
           />
           <span className="eyebrow" data-rv>The Next Step</span>
@@ -1434,7 +1434,7 @@ export default function BeThereLandingPage() {
         <p>
           Life Beyond the Numbers is health education and coaching. It is not medical treatment,
           and it does not replace your doctor. Joining this program does not make Joel Polley or
-          BraveWorks RN your doctor. Keep following your own doctor&rsquo;s advice. Never stop or
+          Joel Polley, RN your doctor. Keep following your own doctor&rsquo;s advice. Never stop or
           change your medicine unless your doctor tells you to.
         </p>
         <p>

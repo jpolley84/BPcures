@@ -525,14 +525,14 @@ export default function TriggerLanding() {
             <div>
               <div style={{ ...serif, fontSize: '1.02rem' }}>Joel Polley, RN</div>
               <div style={{ fontSize: '0.78rem', color: 'var(--muted, #7A7061)' }}>
-                ICU &amp; Emergency Medicine · 20 Years · Founder, BraveWorks RN
+                ICU &amp; Emergency Medicine · 20 Years · Founder, Joel Polley, RN
               </div>
             </div>
           </div>
           <p style={{ fontSize: '0.9rem', lineHeight: 1.65, color: 'var(--ink-soft, #2B2824)', margin: 0 }}>
             Joel spent 20 years as a nurse in the ICU and the ER. He saw the same story over
             and over: people doing everything right, and their numbers still climbing. No one
-            showed them where to look. He built BraveWorks RN to fix that. Plain words. Real
+            showed them where to look. He built BPQuiz.com to fix that. Plain words. Real
             help. Made by a nurse.
           </p>
         </div>

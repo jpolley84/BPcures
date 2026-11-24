@@ -43,7 +43,7 @@ import { MASTERCLASS } from './_masterclass-schedule.js';
 import { CLAUDETTE_FROM, CLAUDETTE_REPLY_TO } from './_claudette.js';
 const FROM_ADDRESS = CLAUDETTE_FROM;
 const REPLY_TO = CLAUDETTE_REPLY_TO;
-const CLAUDETTE_SIG = '<p style="margin-top:2rem;">Claudette Michaels<br/>Personal Assistant to Joel Polley, RN<br/>BraveWorks RN<br/>braveworksrn@gmail.com</p>';
+const CLAUDETTE_SIG = '<p style="margin-top:2rem;">Claudette Michaels<br/>Personal Assistant to Joel Polley, RN<br/>braveworksrn@gmail.com</p>';
 
 // Weekly Zoom (Mondays 7pm ET / 6pm CT, moved 2026-08-03), provided by Joel 2026-07-20.
 // 2026-08-09: room 81893444167 was a personal room carrying an individual's
@@ -93,7 +93,7 @@ function confirmationEmail({ firstName, provenance }) {
   const name = firstName ? escapeHtml(firstName) : 'friend';
   const why = escapeHtml(clean(provenance, 160) || DEFAULT_PROVENANCE);
   const postal = process.env.BUSINESS_POSTAL_ADDRESS
-    ? `<p style="color:#9A9A9A;font-size:0.78rem;margin-top:0.4rem;">BraveWorks RN &middot; ${escapeHtml(process.env.BUSINESS_POSTAL_ADDRESS)}</p>`
+    ? `<p style="color:#9A9A9A;font-size:0.78rem;margin-top:0.4rem;">Joel Polley, RN &middot; ${escapeHtml(process.env.BUSINESS_POSTAL_ADDRESS)}</p>`
     : '';
   return `<!doctype html>
 <html><body style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-width:560px;margin:0 auto;padding:1.5rem;color:#1E2B2A;line-height:1.6;background:#FAF6EF;">
@@ -135,7 +135,7 @@ function hiddenMistakesEmail({ firstName, provenance, cls = MASTERCLASS }) {
   const name = firstName ? escapeHtml(firstName) : 'friend';
   const why = escapeHtml(clean(provenance, 160) || DEFAULT_PROVENANCE);
   const postal = process.env.BUSINESS_POSTAL_ADDRESS
-    ? `<p style="color:#9A9A9A;font-size:0.78rem;margin-top:0.4rem;">BraveWorks RN &middot; ${escapeHtml(process.env.BUSINESS_POSTAL_ADDRESS)}</p>`
+    ? `<p style="color:#9A9A9A;font-size:0.78rem;margin-top:0.4rem;">Joel Polley, RN &middot; ${escapeHtml(process.env.BUSINESS_POSTAL_ADDRESS)}</p>`
     : '';
   return `<!doctype html>
 <html><body style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-width:560px;margin:0 auto;padding:1.5rem;color:#102b47;line-height:1.6;background:#FFFFFF;">

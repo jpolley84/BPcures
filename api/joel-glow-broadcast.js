@@ -59,18 +59,18 @@ function unsubUrl(email) {
 function disclaimerHtml(email) {
   const safeUnsub = unsubUrl(email);
   return `<p style="font-size:11px;color:#9A9A9A;line-height:1.5;margin:24px 0 0;">
-    BraveWorks RN &middot; Joel Polley, RN &middot; <a href="https://bpquiz.com" style="color:#9A9A9A;">bpquiz.com</a><br />
+    Joel Polley, RN &middot; <a href="https://bpquiz.com" style="color:#9A9A9A;">bpquiz.com</a><br />
     Educational content only. Not medical advice. Always complement &mdash; never replace &mdash; care from your physician.<br />
-    <a href="${safeUnsub}" style="color:#9A9A9A;">Unsubscribe</a> &middot; You're on the BraveWorks RN list at ${escapeHtml(email)}.
+    <a href="${safeUnsub}" style="color:#9A9A9A;">Unsubscribe</a> &middot; You're on Joel Polley, RN's list at ${escapeHtml(email)}.
   </p>`;
 }
 
 function disclaimerText(email) {
   return `---
-BraveWorks RN · Joel Polley, RN · bpquiz.com
+Joel Polley, RN · bpquiz.com
 Educational content only. Not medical advice. Always complement — never replace — care from your physician.
 Unsubscribe: ${unsubUrl(email)}
-You're on the BraveWorks RN list at ${email}.`;
+You're on Joel Polley, RN's list at ${email}.`;
 }
 
 function wrapHtml(bodyHtml, preheader, email) {

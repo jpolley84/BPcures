@@ -54,7 +54,7 @@ async function readJsonBody(req) {
 export function confirmationEmail({ firstName }) {
   const name = firstName ? escapeHtml(firstName) : 'Friend';
   const postal = process.env.BUSINESS_POSTAL_ADDRESS
-    ? `<p style="color:#9A9A9A;font-size:0.78rem;margin-top:0.4rem;">BraveWorks RN &middot; ${escapeHtml(process.env.BUSINESS_POSTAL_ADDRESS)}</p>`
+    ? `<p style="color:#9A9A9A;font-size:0.78rem;margin-top:0.4rem;">Joel Polley, RN &middot; ${escapeHtml(process.env.BUSINESS_POSTAL_ADDRESS)}</p>`
     : '';
   // Copy: SecondBrain/email-marketing/outputs/2026-09-17-birthday-masterclass-FIRE-rework.md, section C.
   // Until Joel names the prize, the giveaway line stays generic.

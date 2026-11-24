@@ -50,8 +50,7 @@ function renderHtml(firstName, email) {
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;border-radius:18px;border:1px solid rgba(0,0,0,0.06);">
 
       <tr><td style="padding:32px 28px 8px;">
-        <div style="font-family:Georgia,serif;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#B85A36;">BraveWorks RN</div>
-        <div style="font-size:12px;color:#7A7A7A;margin-top:4px;">Joel Polley, RN &middot; The Blood Pressure Guy</div>
+        <div style="font-family:Georgia,serif;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#B85A36;">Joel Polley, RN &middot; The Blood Pressure Guy</div>
       </td></tr>
 
       <tr><td style="padding:24px 28px 0;">
@@ -99,9 +98,9 @@ function renderHtml(firstName, email) {
       <tr><td style="padding:0 28px 28px;">
         <hr style="border:none;border-top:1px solid rgba(0,0,0,0.08);margin:20px 0;" />
         <p style="font-size:11px;color:#9A9A9A;line-height:1.5;margin:0;">
-          BraveWorks RN &middot; Joel Polley, RN &middot; <a href="https://bpquiz.com" style="color:#9A9A9A;">bpquiz.com</a><br />
+          Joel Polley, RN &middot; <a href="https://bpquiz.com" style="color:#9A9A9A;">bpquiz.com</a><br />
           Educational content only. Not medical advice. Always complement &mdash; never replace &mdash; care from your physician.<br />
-          <a href="${safeUnsub}" style="color:#9A9A9A;">Unsubscribe</a> &middot; You're on the BraveWorks RN list at ${escapeHtml(email)}.
+          <a href="${safeUnsub}" style="color:#9A9A9A;">Unsubscribe</a> &middot; You're on Joel Polley, RN's list at ${escapeHtml(email)}.
         </p>
       </td></tr>
 
@@ -132,7 +131,7 @@ P.S. If you can't make today's call live, the link still gets you into the next 
 
 ---
 Unsubscribe: ${unsubUrl(email)}
-You're on the BraveWorks RN list at ${email}.`;
+You're on Joel Polley, RN's list at ${email}.`;
 }
 
 export default async function handler(req, res) {

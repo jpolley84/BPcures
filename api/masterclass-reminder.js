@@ -53,7 +53,7 @@ function reminderEmail({ firstName, stage }) {
     : `We start in about ten minutes. Grab your spot now so you are settled before I begin. The first few minutes are where the whole thing gets framed, so getting in early matters.`;
   const btnLabel = sixty ? 'Save Your Spot / Join Zoom &rarr;' : 'Join the Masterclass Now &rarr;';
   const postal = process.env.BUSINESS_POSTAL_ADDRESS
-    ? `<p style="color:#9A9A9A;font-size:0.78rem;margin-top:0.4rem;">BraveWorks RN &middot; ${escapeHtml(process.env.BUSINESS_POSTAL_ADDRESS)}</p>` : '';
+    ? `<p style="color:#9A9A9A;font-size:0.78rem;margin-top:0.4rem;">Joel Polley, RN &middot; ${escapeHtml(process.env.BUSINESS_POSTAL_ADDRESS)}</p>` : '';
   return `<!doctype html>
 <html><body style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-width:560px;margin:0 auto;padding:1.5rem;color:#1E2B2A;line-height:1.6;background:#FAF6EF;">
 <p style="font-size:0.8rem;letter-spacing:0.14em;text-transform:uppercase;color:#B93C20;font-weight:700;margin:0 0 1rem;">${sixty ? '🔴 Life Beyond the Numbers &middot; One Hour Out' : '🔴 Life Beyond the Numbers &middot; Starting Now'}</p>
@@ -64,7 +64,7 @@ function reminderEmail({ firstName, stage }) {
   <p style="margin:0;color:#4A5A58;font-size:0.9rem;">Meeting ID: <strong>${ZOOM_MEETING_ID}</strong> &middot; Passcode: <strong>${ZOOM_PASSCODE}</strong></p>
 </div>
 <p>${sixty ? 'Bring a pen. You will want to write down which of the three is loudest for you.' : 'See you in there.'}</p>
-<p style="margin-top:1.6rem;">&mdash; Joel Polley, RN<br/><span style="color:#9A9A9A;font-size:0.88rem;">BraveWorks RN &middot; BPQuiz.com</span></p>
+<p style="margin-top:1.6rem;">&mdash; Joel Polley, RN &middot; BPQuiz.com</span></p>
 <hr style="margin:1.6rem 0 0.8rem;border:none;border-top:1px solid #E4DACE;">
 <p style="color:#9A9A9A;font-size:0.78rem;margin:0;">You saved a seat at bpquiz.com/masterclass. Educational content only, not medical advice. Reply "remove" to stop class emails.</p>
 ${postal}

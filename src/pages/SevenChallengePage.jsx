@@ -242,7 +242,7 @@ export default function SevenChallengePage() {
         </div>
       </section>
 
-      <footer><div className="wrap">© 2026 BraveWorks RN · bpquiz.com · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div></footer>
+      <footer><div className="wrap">© 2026 Joel Polley, RN · bpquiz.com · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div></footer>
     </div>
   );
 }

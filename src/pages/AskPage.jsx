@@ -60,7 +60,7 @@ export default function AskPage() {
   return (
     <div className="min-h-screen bg-[#f7f4ee] text-[#2c2a26]" style={{ fontFamily: 'Georgia, serif' }}>
       <div className="mx-auto max-w-xl px-5 py-12">
-        <p className="text-xs uppercase tracking-[0.2em] text-[#8a6d3b] font-semibold">BraveWorks RN</p>
+        <p className="text-xs uppercase tracking-[0.2em] text-[#8a6d3b] font-semibold">Joel Polley, RN</p>
         <h1 className="mt-2 text-3xl sm:text-4xl leading-tight">Ask me properly.</h1>
         <p className="mt-4 leading-relaxed text-[#4a463f]">
           I can&apos;t answer personal medical questions in a DM — you deserve better than a guess

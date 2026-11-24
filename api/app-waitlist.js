@@ -68,7 +68,7 @@ function confirmationEmail({ firstName, position }) {
   // one-time transactional confirm; ongoing sends happen via send-campaign
   // which carries its own unsubscribe + postal machinery.
   const postal = process.env.BUSINESS_POSTAL_ADDRESS
-    ? `<p style="color:#9A9A9A;font-size:0.78rem;margin-top:0.4rem;">BraveWorks RN &middot; ${escapeHtml(process.env.BUSINESS_POSTAL_ADDRESS)}</p>`
+    ? `<p style="color:#9A9A9A;font-size:0.78rem;margin-top:0.4rem;">Joel Polley, RN &middot; ${escapeHtml(process.env.BUSINESS_POSTAL_ADDRESS)}</p>`
     : '';
   return `<!doctype html>
 <html><body style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-width:560px;margin:0 auto;padding:1.5rem;color:#2C3E50;line-height:1.6;background:#FBF8F1;">
@@ -78,7 +78,7 @@ function confirmationEmail({ firstName, position }) {
 <p><strong>What the app does:</strong> log your blood pressure in seconds, watch your 30-day pattern, and print a one-page Doctor Report for your next appointment. Everything stays on your phone. No account.</p>
 <p><strong>While you wait:</strong> if you haven't taken the BP quiz yet, that's the best 2 minutes you can spend today &mdash; it tells you which of the Three Pressures is loudest for you. <a href="https://bpquiz.com/quiz" style="color:#B85A36;">Take it here</a>.</p>
 <p>Questions? Just reply. I read these myself.</p>
-<p style="margin-top:2rem;">&mdash; Joel Polley, RN<br/><span style="color:#9A9A9A;font-size:0.88rem;">BraveWorks RN &middot; BPQuiz.com</span></p>
+<p style="margin-top:2rem;">&mdash; Joel Polley, RN &middot; BPQuiz.com</span></p>
 <hr style="margin:1.6rem 0 0.8rem;border:none;border-top:1px solid #E8E2D4;">
 <p style="color:#9A9A9A;font-size:0.78rem;margin:0;">You're getting this because you joined the app waitlist at bpquiz.com/waitlist. Don't want launch updates? Reply "remove" and I'll take you off.</p>
 ${postal}

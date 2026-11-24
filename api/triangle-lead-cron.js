@@ -152,7 +152,7 @@ const day2 = {
     p('What most people do not realize, and what I want you sitting with today, is that the #1 is rarely acting alone. It usually has one or two quieter triggers riding along with it, making it worse.'),
     p('We will get to those. For now, just start with the one you know.'),
     signoff(),
-    p('P.S. Hit reply with the word STACKED if you recognized a second trigger riding along with your first. One word is plenty. In my next note I want to tell you about a patient I have never been able to forget. She is part of why BraveWorks RN exists at all.'),
+    p('P.S. Hit reply with the word STACKED if you recognized a second trigger riding along with your first. One word is plenty. In my next note I want to tell you about a patient I have never been able to forget. She is part of why Joel Polley, RN exists at all.'),
   ].join(''),
   textBody: (ctx) => `${ctx.firstName ? `${ctx.firstName}, can` : 'Can'} I tell you something that took me years to see clearly?
 
@@ -170,7 +170,7 @@ What most people do not realize is that the #1 is rarely acting alone. It usuall
 
 ${SIGNOFF_TEXT}
 
-P.S. Hit reply with the word STACKED if you recognized a second trigger riding along with your first. One word is plenty. In my next note I want to tell you about a patient I have never been able to forget. She is part of why BraveWorks RN exists at all.`,
+P.S. Hit reply with the word STACKED if you recognized a second trigger riding along with your first. One word is plenty. In my next note I want to tell you about a patient I have never been able to forget. She is part of why Joel Polley, RN exists at all.`,
 };
 
 // ─── DAY 4 — Joel's story (epiphany bridge, zero offer) ───────────────
@@ -187,7 +187,7 @@ const day4 = {
     p('That conversation happened more times than I can count over 20 years in ICU and emergency medicine. Different faces. Same question. Same helpless feeling on my end, handing out generic advice that was not built for anyone’s specific pattern.'),
     p('At some point I stopped accepting that as just how it is.'),
     p('I started paying attention to what actually separated the people whose numbers improved from the people whose numbers did not. And it was never willpower. It was whether someone had ever shown them which trigger was actually theirs.'),
-    p('That is the entire idea behind BraveWorks RN. Not another generic checklist. A way to actually find your own pattern, in minutes, instead of guessing for years.'),
+    p('That is the entire idea behind Joel Polley, RN. Not another generic checklist. A way to actually find your own pattern, in minutes, instead of guessing for years.'),
     p(`You have already done that part. Your Blueprint is sitting in your inbox right now. <a href="${BLUEPRINT_URL}" style="color:${PALETTE.accentClay};font-weight:700;">(Or grab a fresh copy here.)</a>`),
     p('The next step, actually building a plan around your trigger instead of managing it alone, is something I built specifically for this. I will show you in my next note.'),
     signoff(),
@@ -205,7 +205,7 @@ That conversation happened more times than I can count over 20 years in ICU and 
 
 At some point I stopped accepting that as just how it is. I started paying attention to what actually separated the people whose numbers improved from the people whose numbers did not. And it was never willpower. It was whether someone had ever shown them which trigger was actually theirs.
 
-That is the entire idea behind BraveWorks RN. Not another generic checklist. A way to actually find your own pattern, in minutes, instead of guessing for years.
+That is the entire idea behind Joel Polley, RN. Not another generic checklist. A way to actually find your own pattern, in minutes, instead of guessing for years.
 
 You have already done that part. Your Blueprint is in your inbox (fresh copy: ${BLUEPRINT_URL}).
 
@@ -421,7 +421,7 @@ const day15 = {
       p('For some people, that is genuinely enough. You take what you learned, you apply it, and you check back in with your doctor in a few months with better numbers and better questions. If that is you: that is a win. Truly.'),
       p('But some people read all of this and think: <em>I know what I need to do. I just do not want to do it alone, and I do not trust myself to stay consistent without someone checking in.</em>'),
       p('If that is you, I want you to know there is more available than what is in your inbox.'),
-      p('I work with a small number of people directly, alongside the broader BraveWorks RN community. Real accountability, real check-ins, not just another course sitting unfinished on a hard drive.'),
+      p('I work with a small number of people directly, alongside the broader Joel Polley, RN community. Real accountability, real check-ins, not just another course sitting unfinished on a hard drive.'),
       p('It is not for everyone, and it is not something I offer to everyone who takes the quiz. But if this resonates, I would rather you know it exists than wonder later if you missed it.'),
       ctaButton('Learn more and apply here', COACHING_URL),
       p('Whatever you decide: thank you for trusting me with this. I do not take that lightly.'),
@@ -447,7 +447,7 @@ For some people, that is genuinely enough. You take what you learned, you apply 
 
 But some people read all of this and think: I know what I need to do. I just do not want to do it alone, and I do not trust myself to stay consistent without someone checking in.
 
-If that is you, I want you to know there is more available than what is in your inbox. I work with a small number of people directly, alongside the broader BraveWorks RN community. Real accountability, real check-ins, not just another course sitting unfinished on a hard drive.
+If that is you, I want you to know there is more available than what is in your inbox. I work with a small number of people directly, alongside the broader Joel Polley, RN community. Real accountability, real check-ins, not just another course sitting unfinished on a hard drive.
 
 It is not for everyone, and it is not something I offer to everyone who takes the quiz. But if this resonates, I would rather you know it exists than wonder later if you missed it:
 ${COACHING_URL}

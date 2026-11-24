@@ -170,7 +170,7 @@ export const MODULES = {
 };
 
 // ─── Existing-asset BONUSES (cumulative, on top of the core corner kit) ──
-// These are already-built BraveWorks RN assets reused as tier bonuses. They do
+// These are already-built Joel Polley, RN assets reused as tier bonuses. They do
 // NOT overlap the core corner protocols/formularies/doctor sheets. Each is
 // flagged `bonus: true` so the delivery page and email render them under their
 // own "Your bonuses" heading, separate from the core kit. The first four live

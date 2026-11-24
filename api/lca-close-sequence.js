@@ -34,7 +34,7 @@ import { Resend } from './_resend.js';
 import { isAuthorizedCron } from './_cron-auth.js';
 import { excludeNeverSend } from './_never_send.js';
 
-const FROM = 'Annie & Joel, BraveWorks RN <joel@bpquiz.com>';
+const FROM = 'Annie & Joel, Joel Polley, RN <joel@bpquiz.com>';
 const REPLY_TO = 'braveworksrn@gmail.com';
 const COHORT = '2026-10-19';
 const LINK = 'https://bpquiz.com/life-change-activated';
@@ -248,7 +248,7 @@ function html(text) {
     + '<div style="max-width:560px;margin:0 auto;padding:30px 22px;'
     + 'font-family:-apple-system,Segoe UI,Arial,sans-serif">' + paras
     + '<p style="margin:26px 0 0;font-size:12px;line-height:1.5;color:#8a8f98">'
-    + 'BraveWorks RN &middot; Joel Polley, RN &amp; Annie Chitate, RN &middot; Educational content only. '
+    + 'Joel Polley, RN &amp; Annie Chitate, RN &middot; Educational content only. '
     + 'Not medical advice. Always complement, never replace, care from your physician.'
     + '</p></div></body></html>';
 }

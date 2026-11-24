@@ -56,7 +56,7 @@ export function checklistEmail({ firstName, unsubUrl }) {
       + 'We will email you the details before Black Friday.'),
     p('This checklist is education, not medical advice. If you take blood pressure, blood sugar or other '
       + 'medicine, talk with your doctor before you change how you eat. Never stop or change a medicine on your own.'),
-    p('Joel Polley, RN<br>BraveWorks RN'),
+    p('Joel Polley, RN'),
   ].join('');
   const bodyText = [
     `${hello} is your 90-Day Health Prep Checklist.`,
@@ -69,7 +69,7 @@ export function checklistEmail({ firstName, unsubUrl }) {
     + 'We will email you the details before Black Friday.',
     'This checklist is education, not medical advice. If you take blood pressure, blood sugar or other '
     + 'medicine, talk with your doctor before you change how you eat. Never stop or change a medicine on your own.',
-    'Joel Polley, RN, BraveWorks RN',
+    'Joel Polley, RN',
   ].join('\n\n');
   return buildEmail({
     preheader: 'Your 90-Day Health Prep Checklist is inside.',

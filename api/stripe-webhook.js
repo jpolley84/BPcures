@@ -231,8 +231,7 @@ Here's what happens next:
 
 Watch for the Calendly link in your inbox shortly. Reply here if anything urgent comes up.
 
-Joel Polley, RN
-BraveWorks RN | bpquiz.com`;
+Joel Polley, RN | bpquiz.com`;
   } else if (tierSlug === 'starter') {
     body = `${greet}
 
@@ -248,8 +247,7 @@ Here's what happens next:
 
 Watch for the Calendly link in your inbox shortly. Reply here with anything urgent.
 
-Joel Polley, RN
-BraveWorks RN | bpquiz.com`;
+Joel Polley, RN | bpquiz.com`;
   } else if (tierSlug === 'launcher-standard') {
     body = `${greet}
 
@@ -265,8 +263,7 @@ Here's what happens next:
 
 Watch for the Calendly link in your inbox shortly. Reply here with anything urgent.
 
-Joel Polley, RN
-BraveWorks RN | bpquiz.com`;
+Joel Polley, RN | bpquiz.com`;
   } else if (tierSlug === 'revshare-setup') {
     body = `${greet}
 
@@ -282,8 +279,7 @@ Here's what happens next:
 
 Watch for both emails in your inbox shortly. Reply here with anything urgent.
 
-Joel Polley, RN
-BraveWorks RN | bpquiz.com`;
+Joel Polley, RN | bpquiz.com`;
   } else {
     // Fallback — should not be hit since we filter to known tiers, but safe.
     body = `${greet}
@@ -294,8 +290,7 @@ Within the next 24 hours, I'll send you a Calendly link to book your voice intak
 
 Watch for the link shortly. Reply here with anything urgent.
 
-Joel Polley, RN
-BraveWorks RN | bpquiz.com`;
+Joel Polley, RN | bpquiz.com`;
   }
 
   // Plain-text body wrapped in minimal HTML for Resend (preserves line breaks
@@ -1527,7 +1522,7 @@ function renderCartRecoveryEmail(offer) {
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFDF7;border-radius:12px;border:1px solid #E6DECE;">
         <tr><td style="padding:32px 28px 8px;">
           <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#B85A36;font-weight:600;margin-bottom:6px;">
-            BraveWorks RN
+            Joel Polley, RN
           </div>
           <p style="font-size:17px;margin:18px 0 14px;">Hey,</p>
           <p style="font-size:15px;margin:0 0 14px;">
@@ -1546,7 +1541,7 @@ function renderCartRecoveryEmail(offer) {
         </td></tr>
       </table>
       <p style="font-size:11px;color:#9C9485;margin:14px 0 0;">
-        BraveWorks RN · braveworksrn@gmail.com · bpquiz.com
+        Joel Polley, RN · braveworksrn@gmail.com · bpquiz.com
       </p>
     </td></tr>
   </table>

@@ -42,7 +42,7 @@ const SPRINT_WITH_CREDIT_LINK =
 function unsubFooter(unsubUrl) {
   return `
     <p style="font-size:11px;color:${PALETTE.muted};line-height:1.6;margin:32px 0 0;text-align:center;">
-      BraveWorks RN · Joel Polley, RN · The Blood Pressure Guy<br/>
+      Joel Polley, RN · The Blood Pressure Guy<br/>
       Educational content only. Not medical advice. Always work alongside your physician.<br/>
       <a href="${unsubUrl}" style="color:${PALETTE.muted};">Unsubscribe from these messages</a>
     </p>
@@ -105,7 +105,7 @@ export const diagnosticDripDay1 = {
     <p style="margin:18px 0 4px;">— Joel</p>
 
     ${unsubFooter(unsubUrl)}
-  `, 'BraveWorks RN · Prep'),
+  `, 'Joel Polley, RN · Prep'),
 };
 
 // ─────────────────────────────────────────────────────────────────────
@@ -141,7 +141,7 @@ export const diagnosticDripDay3 = {
     <p style="font-size:13px;color:${PALETTE.textSoft};font-style:italic;margin:0 0 12px;">P.S. Patricia is an anonymized first name. Real case. Real numbers. I don't use real names in these emails — it protects my clients and keeps the focus where it belongs.</p>
 
     ${unsubFooter(unsubUrl)}
-  `, 'BraveWorks RN · Why the diagnostic'),
+  `, 'Joel Polley, RN · Why the diagnostic'),
 };
 
 // ─────────────────────────────────────────────────────────────────────
@@ -180,7 +180,7 @@ export const diagnosticDripDay5 = {
     <p style="margin:18px 0 4px;">— Joel</p>
 
     ${unsubFooter(unsubUrl)}
-  `, 'BraveWorks RN · After the diagnostic'),
+  `, 'Joel Polley, RN · After the diagnostic'),
 };
 
 // ─────────────────────────────────────────────────────────────────────
@@ -226,7 +226,7 @@ export const diagnosticDripDay7 = {
     <p style="margin:18px 0 4px;">— Joel</p>
 
     ${unsubFooter(unsubUrl)}
-  `, 'BraveWorks RN · Cohort 2'),
+  `, 'Joel Polley, RN · Cohort 2'),
 };
 
 // ─────────────────────────────────────────────────────────────────────
@@ -261,7 +261,7 @@ export const diagnosticDripDay9 = {
     <p style="margin:18px 0 4px;">— Joel</p>
 
     ${unsubFooter(unsubUrl)}
-  `, 'BraveWorks RN · A real 30-day month'),
+  `, 'Joel Polley, RN · A real 30-day month'),
 };
 
 // ─────────────────────────────────────────────────────────────────────
@@ -296,7 +296,7 @@ export const diagnosticDripDay11 = {
     <p style="margin:18px 0 4px;">— Joel</p>
 
     ${unsubFooter(unsubUrl)}
-  `, 'BraveWorks RN · Future-self'),
+  `, 'Joel Polley, RN · Future-self'),
 };
 
 // ─────────────────────────────────────────────────────────────────────
@@ -346,7 +346,7 @@ export const diagnosticDripDay14 = {
     <p style="font-size:13px;color:${PALETTE.textSoft};font-style:italic;margin:0 0 12px;">P.S. After the 30-day window closes, anyone who wants Cohort 2 pays $1,997 flat. No exceptions. The diagnostic credit is the only way it's $1,700.</p>
 
     ${unsubFooter(unsubUrl)}
-  `, 'BraveWorks RN · Cohort 2 window'),
+  `, 'Joel Polley, RN · Cohort 2 window'),
 };
 
 // ─────────────────────────────────────────────────────────────────────

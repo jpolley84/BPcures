@@ -49,18 +49,18 @@ function unsubUrl(email) {
 function disclaimerHtml(email) {
   const safeUnsub = unsubUrl(email);
   return `<p style="font-size:11px;color:#9A9A9A;line-height:1.5;margin:24px 0 0;">
-    BraveWorks RN &middot; Joel Polley, RN &middot; <a href="https://bpquiz.com" style="color:#9A9A9A;">bpquiz.com</a><br />
+    Joel Polley, RN &middot; <a href="https://bpquiz.com" style="color:#9A9A9A;">bpquiz.com</a><br />
     Educational content only. Not medical advice. Always complement &mdash; never replace &mdash; care from your physician.<br />
-    <a href="${safeUnsub}" style="color:#9A9A9A;">Unsubscribe</a> &middot; You're on the BraveWorks RN list at ${escapeHtml(email)}.
+    <a href="${safeUnsub}" style="color:#9A9A9A;">Unsubscribe</a> &middot; You're on Joel Polley, RN's list at ${escapeHtml(email)}.
   </p>`;
 }
 
 function disclaimerText(email) {
   return `---
-BraveWorks RN · Joel Polley, RN · bpquiz.com
+Joel Polley, RN · bpquiz.com
 Educational content only. Not medical advice. Always complement — never replace — care from your physician.
 Unsubscribe: ${unsubUrl(email)}
-You're on the BraveWorks RN list at ${email}.`;
+You're on Joel Polley, RN's list at ${email}.`;
 }
 
 function wrapHtml(bodyHtml, preheader, email) {
@@ -102,7 +102,7 @@ const EMAILS = {
 <p>And together, we're going to show you what may have been getting missed.</p>
 <p style="text-align:center;margin:24px 0;"><a href="${REGISTER_URL}" style="display:inline-block;background:#C9A85C;color:#10312A;padding:15px 30px;border-radius:8px;text-decoration:none;font-weight:800;">REGISTER HERE &rarr;</a></p>
 <p>Come live if you can.</p>
-<p>Joel Polley, RN<br>BraveWorks RN</p>
+<p>Joel Polley, RN</p>
 <p>P.S. Annie is also my wife. So yes, we talk about blood pressure and hormones at home too. 😂</p>`, 'Free pop-up masterclass today at 6 PM Central.', email),
     text: (name, email) => `${name},
 
@@ -131,7 +131,6 @@ REGISTER HERE: ${REGISTER_URL}
 Come live if you can.
 
 Joel Polley, RN
-BraveWorks RN
 
 P.S. Annie is also my wife. So yes, we talk about blood pressure and hormones at home too.
 ${disclaimerText(email)}`,
@@ -157,7 +156,7 @@ ${disclaimerText(email)}`,
 <p>Tonight at <strong>6 PM Central / 7 PM Eastern</strong>, we're breaking down the <strong>4 biggest mistakes</strong> people make when their symptoms and their numbers start moving in the wrong direction.</p>
 <p style="text-align:center;margin:24px 0;"><a href="${REGISTER_URL}" style="display:inline-block;background:#C9A85C;color:#10312A;padding:15px 30px;border-radius:8px;text-decoration:none;font-weight:800;">JOIN THE LIVE MASTERCLASS &rarr;</a></p>
 <p>Come a few minutes early. Bring your questions.</p>
-<p>Joel Polley, RN<br>BraveWorks RN</p>
+<p>Joel Polley, RN</p>
 <p>P.S. If you have ever thought, <strong>"Why are my numbers changing when I'm already doing the right things?"</strong> this is the room to be in.</p>`, 'We go live at 6 PM Central.', email),
     text: (name, email) => `${name},
 
@@ -182,7 +181,6 @@ JOIN THE LIVE MASTERCLASS: ${REGISTER_URL}
 Come a few minutes early. Bring your questions.
 
 Joel Polley, RN
-BraveWorks RN
 
 P.S. If you have ever thought, "Why are my numbers changing when I'm already doing the right things?" this is the room to be in.
 ${disclaimerText(email)}`,

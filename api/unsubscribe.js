@@ -188,7 +188,7 @@ async function unsubscribeInKV({ email, tag }) {
 const CONFIRMATION_HTML = (email) => `<!doctype html>
 <html><head>
 <meta charset="utf-8" />
-<title>Unsubscribed — BraveWorks RN</title>
+<title>Unsubscribed — Joel Polley, RN</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <style>
   body { font-family: Georgia, serif; background: #FBF8F1; color: #2C3E50; margin: 0; padding: 32px 16px; }
@@ -202,7 +202,7 @@ const CONFIRMATION_HTML = (email) => `<!doctype html>
 <body>
   <div class="card">
     <h1>You're unsubscribed.</h1>
-    <p>The address <span class="email">${email}</span> has been removed from BraveWorks RN emails.</p>
+    <p>The address <span class="email">${email}</span> has been removed from Joel Polley, RN emails.</p>
     <p style="font-size: 13px; color: #5A5A5A;">If this was a mistake, just take the BP quiz again at <a href="https://bpquiz.com">bpquiz.com</a> to resubscribe.</p>
     <p style="font-size: 13px; color: #5A5A5A;">— Joel</p>
   </div>

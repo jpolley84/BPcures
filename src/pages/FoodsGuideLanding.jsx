@@ -297,8 +297,7 @@ export default function FoodsGuideLanding({ showBanner = true }) {
           }}
         >
           <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--clay, #B85A36)' }} />
-          <span style={{ ...serif, fontSize: '0.9rem', color: 'var(--sage-deep, #2E3A30)' }}>BraveWorks RN</span>
-          <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--muted, #7A7061)' }}>· Joel Polley, RN</span>
+          <span style={{ ...serif, fontSize: '0.9rem', color: 'var(--sage-deep, #2E3A30)' }}>Joel Polley, RN</span>
         </div>
 
         <span style={eyebrowStyle}>

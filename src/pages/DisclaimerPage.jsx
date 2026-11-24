@@ -61,7 +61,7 @@ export default function DisclaimerPage() {
         <h2 style={h2Style}>3. Never stop your medication</h2>
         <p style={proseStyle}>
           Never start, stop, or adjust medication based on anything you read or
-          watch from BraveWorks RN. Always work in coordination with the physician
+          watch from Joel Polley, RN. Always work in coordination with the physician
           who prescribed it. Sudden medication changes can be dangerous.
           Coordination with your prescriber is the only safe path.
         </p>

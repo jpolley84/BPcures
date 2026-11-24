@@ -114,7 +114,7 @@ function outcomeRider() {
 
 // CAN-SPAM requires a physical postal address — Joel must set
 // BUSINESS_POSTAL_ADDRESS in Vercel.
-const POSTAL_LINE = `BraveWorks RN${process.env.BUSINESS_POSTAL_ADDRESS ? ' · ' + process.env.BUSINESS_POSTAL_ADDRESS : ''}`;
+const POSTAL_LINE = `Joel Polley, RN${process.env.BUSINESS_POSTAL_ADDRESS ? ' · ' + process.env.BUSINESS_POSTAL_ADDRESS : ''}`;
 
 // In-body unsubscribe + postal address (16 CFR 316.5). unsubUrl comes
 // from _state-cron.js ctx; if it is ever missing we omit the link rather

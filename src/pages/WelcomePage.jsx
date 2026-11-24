@@ -545,11 +545,11 @@ export default function WelcomePage() {
         </p>
       </div>
 
-      {/* ---- BraveWorks RN app waitlist (founder perks) ---- */}
+      {/* ---- Joel Polley, RN app waitlist (founder perks) ---- */}
       <div style={{ ...CARD, borderTop: '4px solid var(--sage, #4A5D4E)', textAlign: 'center' }}>
         <span style={KICKER}>Coming soon</span>
         <h2 style={{ fontSize: '1.25rem', margin: '0.5rem 0 0.4rem', color: 'var(--ink, #121110)' }}>
-          The BraveWorks RN app is coming.
+          The Joel Polley, RN app is coming.
         </h2>
         <p style={{ margin: '0 auto 0.9rem', maxWidth: '46ch', color: 'var(--ink-soft, #2B2824)', fontSize: 'var(--step--1, 0.82rem)', lineHeight: 1.6 }}>
           Your Triangle in your pocket. Want founder perks when it launches? Join the waitlist, it takes ten seconds.

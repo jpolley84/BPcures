@@ -116,7 +116,7 @@ export default function SabbathGate() {
   return (
     <div role="dialog" aria-label="Closed for the Sabbath" style={S.overlay}>
       <div style={S.card}>
-        <div style={S.wordmark}>BraveWorks RN&nbsp;·&nbsp;BPQuiz.com</div>
+        <div style={S.wordmark}>Joel Polley, RN&nbsp;·&nbsp;BPQuiz.com</div>
 
         {/* Setting sun */}
         <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true" style={{ margin: '4px auto 14px', display: 'block' }}>

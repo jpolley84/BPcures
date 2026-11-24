@@ -175,7 +175,7 @@ function renderEmail({ fname, zoomUrl }) {
         <tr><td style="padding:0 36px 28px 36px;">
           <hr style="border:none;border-top:1px solid #EAE3D5;margin:10px 0 16px 0;" />
           <p style="font-size:11px;color:#9A9A9A;line-height:1.6;margin:0;">
-            BraveWorks RN · Joel Polley, RN · Naturopathic practitioner · <a href="https://bpquiz.com" style="color:#9A9A9A;">bpquiz.com</a>
+            Joel Polley, RN · Naturopathic practitioner · <a href="https://bpquiz.com" style="color:#9A9A9A;">bpquiz.com</a>
             <br/>Sent to BP Triangle Challenge members. Educational content only. Not medical advice.
           </p>
         </td></tr>

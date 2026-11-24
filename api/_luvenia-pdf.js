@@ -43,7 +43,7 @@ export function generateLuveniaPDF({ answers, submittedAt }) {
         .fillColor(CLAY)
         .font('Helvetica-Bold')
         .fontSize(9)
-        .text('BRAVEWORKS RN · PRE-CALL INTAKE', 60, 50, { characterSpacing: 1.5 });
+        .text('JOEL POLLEY, RN · PRE-CALL INTAKE', 60, 50, { characterSpacing: 1.5 });
 
       doc
         .fillColor(INK)
@@ -140,7 +140,7 @@ export function generateLuveniaPDF({ answers, submittedAt }) {
           .strokeColor(BORDER).lineWidth(0.5).stroke();
         doc.fillColor(MUTED).font('Helvetica').fontSize(8);
         doc.text(
-          'BraveWorks RN  ·  Joel Polley, RN  ·  braveworksrn@gmail.com  ·  bpquiz.com',
+          'Joel Polley, RN  ·  braveworksrn@gmail.com  ·  bpquiz.com',
           60, fy + 8,
           { width: doc.page.width - 220, align: 'left', lineBreak: false }
         );

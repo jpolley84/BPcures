@@ -287,7 +287,7 @@ const CheckoutPage = () => {
                   treatment as the socials, with a tiny "coming soon" caption. */}
               <Link
                 to="/waitlist"
-                aria-label="BraveWorks RN app, coming soon. Join the waitlist"
+                aria-label="Joel Polley, RN app, coming soon. Join the waitlist"
                 onClick={() => track('waitlist_cta_click', { source: 'social_strip' })}
                 className="inline-flex items-center gap-2"
                 style={{ textDecoration: 'none' }}
@@ -956,14 +956,14 @@ const CheckoutPage = () => {
           </div>
         </div>
 
-      {/* BraveWorks RN app waitlist — simple founder-perks CTA (2026-07-05). */}
+      {/* Joel Polley, RN app waitlist — simple founder-perks CTA (2026-07-05). */}
       <div className="py-10" style={{ backgroundColor: 'var(--white)', borderTop: '1px solid var(--light-gray)' }}>
         <div className="container-mobile-first text-center">
           <p className="mb-1" style={{ color: 'var(--muted-gray)', fontSize: '12px', letterSpacing: '0.16em', textTransform: 'uppercase', fontWeight: 700 }}>
             Coming soon
           </p>
           <h3 className="mb-2" style={{ color: 'var(--navy)', fontSize: '21px', fontWeight: 700 }}>
-            The BraveWorks RN app is coming.
+            The Joel Polley, RN app is coming.
           </h3>
           <p className="mb-5 mx-auto" style={{ color: 'var(--dark-gray)', fontSize: '15px', lineHeight: 1.6, maxWidth: '420px' }}>
             Want to join the waitlist for founder perks? It takes ten seconds.
@@ -1015,7 +1015,7 @@ const CheckoutPage = () => {
               <a href="/privacy" style={{ color: 'var(--muted-gray)', textDecoration: 'underline', textUnderlineOffset: '2px' }}>Privacy</a>
             </p>
             <p style={{ margin: 0 }}>
-              &copy; 2026 BraveWorks RN. All rights reserved.
+              &copy; 2026 Joel Polley, RN. All rights reserved.
             </p>
           </div>
         </div>

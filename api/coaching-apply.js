@@ -73,7 +73,7 @@ const FROM = 'Joel Polley, RN <joel@bpquiz.com>';
 // 2026-11-24 (Joel: "go as claudette tho"): every applicant acknowledgment
 // comes from Claudette Michaels, Joel's personal assistant. She relays; every
 // clinical line is Joel's. Joel's own notify emails above keep FROM.
-const CLAUDETTE_SIG_HTML = '<p style="margin:0 0 24px;color:#2C3E50;"><strong>Claudette Michaels</strong><br>Personal Assistant to Joel Polley, RN<br>BraveWorks RN<br>braveworksrn@gmail.com</p>';
+const CLAUDETTE_SIG_HTML = '<p style="margin:0 0 24px;color:#2C3E50;"><strong>Claudette Michaels</strong><br>Personal Assistant to Joel Polley, RN<br>braveworksrn@gmail.com</p>';
 const ACK_FOOTER_HTML = '<p style="margin:0;font-size:12px;color:#9C9485;border-top:1px solid #E6DECE;padding-top:12px;">Results vary. Education only, not medical advice. Never stop or change a medicine without your doctor.</p>';
 
 // 2026-06-09: canonical tier catalog for the /apply questionnaire. The page

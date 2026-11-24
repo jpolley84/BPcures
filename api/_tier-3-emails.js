@@ -29,7 +29,7 @@
 // Pitch direction (HARD): Cohort 2 only. Never the $97 Challenge (sideways).
 // Never the $27/$47 kits (they have what those teach).
 //
-// Author: BraveWorks RN · state-machine email rebuild · 2026-05-18
+// Author: Joel Polley, RN · state-machine email rebuild · 2026-05-18
 
 import { youtubePrimaryCTA, skoolTiersFooter, premiumVipBodyPitch, appLaunchHero, appLaunchHeroText } from './_email-shared.js';
 
@@ -141,7 +141,7 @@ function upsellFooter({ kicker, body, ctaLabel, ctaUrl }) {
 // Unsub strip — appended to every email. The cron passes in `unsubUrl`.
 function unsubStrip(unsubUrl) {
   return `<p style="font-size:11px;color:#9C9485;line-height:1.6;margin:20px 0 0;text-align:center;">
-    BraveWorks RN · Joel Polley, RN · Educational content only. Not medical advice. Always work alongside your physician.<br/>
+    Joel Polley, RN · Educational content only. Not medical advice. Always work alongside your physician.<br/>
     <a href="${unsubUrl}" style="color:#9C9485;">Unsubscribe from these messages</a>
   </p>`;
 }

@@ -135,7 +135,7 @@ export default function TeaOtoPage() {
     return (
       <main style={page}>
         <div style={wrap}>
-          <p style={eyebrow}>BraveWorks RN</p>
+          <p style={eyebrow}>Joel Polley, RN</p>
           <h1 style={{ ...serif, fontSize: 'clamp(1.9rem, 6vw, 2.6rem)', color: WINE, margin: '0 0 1rem' }}>
             {headline}
           </h1>

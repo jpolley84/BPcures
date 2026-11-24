@@ -75,7 +75,7 @@ ${ctaButtonHtml('Apply before 11:59 PM tonight →')}
 <hr style="border:none;border-top:1px solid #E6DECE;margin:0 0 20px;" />
 <p style="font-size:13px;color:#B85A36;line-height:1.7;margin:0 0 12px;font-weight:600;">P.S. 11:59 PM Eastern. Tonight. The math will never look like this again.</p>
 `;
-  return wrap({ kicker: 'BraveWorks RN  ·  Door closes tonight', body, firstName, unsubUrl: u });
+  return wrap({ kicker: 'Joel Polley, RN  ·  Door closes tonight', body, firstName, unsubUrl: u });
 }
 
 export default async function handler(req, res) {

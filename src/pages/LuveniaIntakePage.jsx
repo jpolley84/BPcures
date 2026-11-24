@@ -1317,7 +1317,7 @@ export default function LuveniaIntakePage() {
       </form>
 
       <footer style={{ borderTop: `1px solid ${BORDER}`, padding: '1.5rem', textAlign: 'center', color: MUTED, fontSize: '0.82rem' }}>
-        BraveWorks RN · Joel Polley, RN · braveworksrn@gmail.com
+        Joel Polley, RN · braveworksrn@gmail.com
       </footer>
     </main>
   );

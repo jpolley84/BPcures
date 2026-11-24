@@ -140,7 +140,7 @@ export function wrap({ kicker, body, firstName, unsubUrl: u }) {
       </td></tr>
     </table>
     <p style="font-size:11px;color:#9C9485;margin:18px 0 0;font-family:-apple-system,sans-serif;">
-      BraveWorks RN  ·  braveworksrn@gmail.com  ·  <a href="${SITE_URL}" style="color:#9C9485;">bpquiz.com</a>
+      Joel Polley, RN  ·  braveworksrn@gmail.com  ·  <a href="${SITE_URL}" style="color:#9C9485;">bpquiz.com</a>
     </p>
     <p style="font-size:10px;color:#B5AC9C;margin:8px 0 0;font-family:-apple-system,sans-serif;">
       <a href="${u}" style="color:#B5AC9C;">Unsubscribe</a>

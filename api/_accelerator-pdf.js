@@ -123,7 +123,7 @@ export function generateAcceleratorPDF({ answers, submittedAt }) {
           .strokeColor(BORDER).lineWidth(0.5).stroke();
         doc.fillColor(MUTED).font('Helvetica').fontSize(8);
         doc.text(
-          'BraveWorks RN  ·  Life Change Accelerator  ·  Confidential client intake',
+          'Joel Polley, RN  ·  Life Change Accelerator  ·  Confidential client intake',
           60, fy + 8,
           { width: doc.page.width - 220, align: 'left', lineBreak: false }
         );
