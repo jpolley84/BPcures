@@ -91,7 +91,7 @@ const TIERS = {
     funnel: 'cmlc-vip-oct', offer: 'challenge', source: 'cmlc-oct19-page',
     origin: 'https://changemylifechallenge.com',
     until: Date.parse('2026-10-20T23:59:59-04:00'), // Joel 10-20: doors close midnight ET tonight
-    lineItem: { amount: 9700, name: 'Change My Life Challenge: General Admission', description: '5-day LIVE Blood Pressure Challenge with Joel Polley, RN. Monday, October 19 to Friday, October 23, 7:00 PM Eastern.' },
+    lineItem: { amount: 9700, name: 'Change My Life Challenge: General Admission', description: '5-day LIVE Blood Pressure Challenge with Joel Polley, RN. Sunday, December 13 to Thursday, December 17, 7:00 PM Eastern.' },
   },
   'cmlc-oct-vip': {
     price: 'inline', plan: 'challenge-vip', mode: 'payment',
@@ -99,7 +99,7 @@ const TIERS = {
     funnel: 'cmlc-vip-oct', offer: 'challenge-vip', source: 'cmlc-oct19-page',
     origin: 'https://changemylifechallenge.com',
     until: Date.parse('2026-10-20T23:59:59-04:00'), // Joel 10-20: doors close midnight ET tonight
-    lineItem: { amount: 19700, name: 'Change My Life Challenge: VIP Experience', description: '5-day LIVE Blood Pressure Challenge with Joel Polley, RN, October 19 to 23, 7:00 PM Eastern. VIP: extended coaching and Q&A room, priority questions, bonus numbers session, VIP workbook.' },
+    lineItem: { amount: 19700, name: 'Change My Life Challenge: VIP Experience', description: '5-day LIVE Blood Pressure Challenge with Joel Polley, RN, December 13 to 17, 7:00 PM Eastern. VIP: extended coaching and Q&A room, priority questions, bonus numbers session, VIP workbook.' },
   },
   // 2026-10-19 (Joel): bpquiz.com/777, the $7 7-7-7 Challenge, Oct 21 to 27.
   // Inline amount, so no Stripe object is created. Its own funnel marker:

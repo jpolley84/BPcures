@@ -987,13 +987,10 @@ async function handleBeThere(req, res) {
       <p style="margin:0 0 16px;">My name is Claudette Michaels. I am Joel Polley's personal assistant.</p>
       <p style="margin:0 0 16px;">Joel asked me to tell you that your application for the <strong>Life Change Accelerator</strong> just came in. Thank you for sharing your real story. Joel reads every application himself, and he will read yours today.</p>
       <p style="margin:0 0 16px;">The Life Change Accelerator is Joel's coaching program for men and women who are ready to invest in their health. Joel helps your doctor get you off blood pressure medications safely and permanently.</p>
-      <p style="margin:0 0 8px;">Your next step is a short Fit Call with Joel. Please reply to this email and tell me three things:</p>
-      <ol style="margin:0 0 16px;padding-left:20px;">
-        <li style="margin:0 0 6px;"><strong>Phone or Zoom</strong>, whichever you prefer.</li>
-        <li style="margin:0 0 6px;">Two or three times over the next week that suit you, and your time zone.</li>
-        <li style="margin:0 0 6px;">The moment that made you decide to deal with this now, not someday. Joel always says there is a moment. A reading that scared you. Something a doctor said. Someone you do not want to leave behind. After 20 years as a nurse, Joel says the people who can name that moment are the ones who follow through.</li>
-      </ol>
-      <p style="margin:0 0 16px;">I will work around your schedule and send the confirmation back. There is no booking page to deal with.</p>
+      <p style="margin:0 0 12px;">Your next step is a short Fit Call with Joel. Pick the time that suits you best here:</p>
+      <p style="margin:0 0 16px;"><a href="${FIT_CALL_URL}" style="display:inline-block;background:#1E3A5F;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:6px;">Book your Fit Call with Joel</a></p>
+      <p style="margin:0 0 16px;">If none of those times work, reply to this email with two or three times that suit you and your time zone. I will work around your schedule.</p>
+      <p style="margin:0 0 16px;">Before the call, think about one thing. What was the moment that made you decide to deal with this now, not someday? Joel always says there is a moment. A reading that scared you. Something a doctor said. Someone you do not want to leave behind. After 20 years as a nurse, Joel says the people who can name that moment are the ones who follow through.</p>
       <p style="margin:0 0 16px;">One small thing to do before the call. Write down your last three blood pressure readings and the medicines you take. Bring them to the call with Joel.</p>
       <p style="margin:0 0 24px;font-style:italic;color:#4A4A4A;">Please keep taking what your doctor prescribed. Only your doctor changes your medicine.</p>`;
 
