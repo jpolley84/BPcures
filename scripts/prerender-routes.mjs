@@ -47,7 +47,7 @@ const STATIC_ROUTES = [
     route: '/about/joel',
     title: 'Joel Polley, RN. The Blood Pressure Guy | About',
     description:
-      'Joel Polley, RN. 20 years ICU and emergency medicine, naturopathic-trained, founder of BraveWorks RN. Author of the BP Triangle Method and the BP Reset Kit. Featured on TikTok @braveworksrn (155K+).',
+      'Joel Polley, RN. 20 years ICU and emergency medicine, naturopathic-trained, founder of BPQuiz.com. Author of the BP Triangle Method and the BP Reset Kit.',
     ogType: 'profile',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -58,16 +58,15 @@ const STATIC_ROUTES = [
           name: 'Joel Polley',
           jobTitle: 'Registered Nurse, Naturopathic-Trained',
           description:
-            '20 years in ICU and emergency medicine. Founder of BraveWorks RN and The Blood Pressure Guy. Naturopathic-trained educator specializing in cardiovascular and metabolic health.',
+            '20 years in ICU and emergency medicine. Founder of BPQuiz.com and The Blood Pressure Guy. Naturopathic-trained educator specializing in cardiovascular and metabolic health.',
           url: 'https://bpquiz.com/about/joel',
           sameAs: [
-            'https://www.tiktok.com/@braveworksrn',
-            'https://www.instagram.com/braveworksrn',
+            'https://www.instagram.com/joelpolleyrn',
             'https://bpquiz.com',
           ],
           worksFor: {
             '@type': 'Organization',
-            name: 'BraveWorks RN',
+            name: 'BPQuiz.com',
             url: 'https://bpquiz.com',
           },
           knowsAbout: [
@@ -81,7 +80,7 @@ const STATIC_ROUTES = [
         },
         {
           '@type': 'EducationalOrganization',
-          name: 'BraveWorks RN',
+          name: 'BPQuiz.com',
           url: 'https://bpquiz.com',
           founder: { '@id': 'https://bpquiz.com/about/joel#person' },
         },
@@ -124,8 +123,8 @@ function loadBlogRoutes() {
   for (const slug of slugs) {
     try {
       const post = JSON.parse(fs.readFileSync(path.join(blogDir, slug, 'index.json'), 'utf-8'));
-      const title = post.title ? `${post.title} | BraveWorks RN` : `${slug} | BraveWorks RN`;
-      const description = post.excerpt || 'BraveWorks RN: natural blood pressure protocols by Joel Polley, RN.';
+      const title = post.title ? `${post.title} | Joel Polley, RN` : `${slug} | Joel Polley, RN`;
+      const description = post.excerpt || 'Natural blood pressure protocols by Joel Polley, RN.';
 
       // Pull the JSON-LD <script> block out of the body markdown so we
       // can inject it into <head>. Crawlers find structured data faster
