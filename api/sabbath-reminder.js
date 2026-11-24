@@ -8,7 +8,8 @@
 // CLAMPS it to a sane window so a forged timestamp cannot schedule mail weeks
 // out or in the past.
 
-const FROM = 'Joel Polley, RN <joel@bpquiz.com>';
+// 2026-11-24 (Joel: "go as claudette tho"): the reminder comes from Claudette Michaels.
+const FROM = 'Claudette Michaels <care@bpquiz.com>';
 const ALLOWED_ORIGINS = new Set([
   'https://bpquiz.com', 'https://www.bpquiz.com',
   'https://changemylifechallenge.com', 'https://www.changemylifechallenge.com',
@@ -77,13 +78,18 @@ export default async function handler(req, res) {
         text: [
           'Hi,',
           '',
+          "My name is Claudette Michaels. I am Joel Polley's personal assistant.",
+          '',
           'You asked us to let you know when the Sabbath ended. It just did, and everything is open again.',
           '',
           `${link.label}: ${link.url}`,
           '',
-          'Thank you for respecting our rest. It means more than you know.',
+          'Joel asked me to say thank you for respecting the rest. It means more than you know.',
           '',
-          'Joel Polley, RN',
+          'Claudette Michaels',
+          'Personal Assistant to Joel Polley, RN',
+          'BraveWorks RN',
+          'braveworksrn@gmail.com',
           '',
           'This is a one-time reminder you requested. There is nothing to unsubscribe from because we will not write to you again unless you ask us to.',
         ].join('\n'),

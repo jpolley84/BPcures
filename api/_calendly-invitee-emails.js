@@ -33,8 +33,14 @@ export const ALLOWED_EVENTS = ['Discovery Call', 'Coaching Fit Call'];
 // advice on this call"), so it stays Discovery Call only.
 export const RESCHEDULE_EVENTS = ['Discovery Call'];
 
-export const FROM = 'Joel Polley, RN <joel@bpquiz.com>';
-export const REPLY_TO = 'braveworksrn@gmail.com';
+// 2026-11-24 (Joel: "go as claudette tho"): these notes come from Claudette
+// Michaels, Joel's personal assistant. She relays; every clinical line is
+// Joel's. Sender and reply-to match api/_claudette.js.
+import { CLAUDETTE_FROM, CLAUDETTE_REPLY_TO, CLAUDETTE_SIGNATURE } from './_claudette.js';
+export const FROM = CLAUDETTE_FROM;
+export const REPLY_TO = CLAUDETTE_REPLY_TO;
+const INTRO = 'My name is Claudette Michaels. I am Joel Polley\'s personal assistant.';
+const MEDS = 'Please keep taking what your doctor prescribed. Only your doctor changes your medicine.';
 
 // Calendly mints a NEW Zoom meeting for every single booking, so the join link
 // is per-person and must never be hardcoded. On 2026-10-28 Joel sent one
@@ -126,7 +132,7 @@ export function concernOf(invitee) {
 export function personalLine(invitee) {
   const c = concernOf(invitee);
   if (!c) return '';
-  return `You told me what you want to work on: ${lowerFirst(c)}. I read it, and that is where I will start.`;
+  return `You told Joel what you want to work on: ${lowerFirst(c)}. He read it, and that is where he will start.`;
 }
 
 // True when she explained why she cancelled. A written reason is usually a
@@ -183,14 +189,14 @@ export function buildConfirmation(invitee, startIso, joinUrl = '') {
   const when = fmtWhen(startIso, invitee.timezone);
   const personal = personalLine(invitee);
 
-  const L = [`Hey ${first},`, '',
-    'I am so glad you booked a call with me.', '',
-    'I am looking forward to getting to know you, hearing your story, '
+  const L = [`Hi ${first},`, '', INTRO, '',
+    'Joel asked me to tell you that your call with him is booked.', '',
+    'Joel is looking forward to getting to know you, hearing your story, '
     + 'and talking through what is possible for your blood pressure and your health.', ''];
 
   if (personal) L.push(personal, '');
 
-  L.push('Our time together is about you. Where you are now, where you would love '
+  L.push('Joel says the call is about you. Where you are now, where you would love '
     + 'to be, and what it would actually take to close that gap.', '');
 
   if (when) {
@@ -201,18 +207,19 @@ export function buildConfirmation(invitee, startIso, joinUrl = '') {
   if (joinUrl) {
     L.push(`JOIN HERE: ${joinUrl}`, '',
       'That link is just for your call. I will send it again about half an '
-      + 'hour before we start, and once more when I open the room, so you do '
+      + 'hour before the call starts, and once more when Joel opens the room, so you do '
       + 'not have to keep this email.', '');
   }
 
-  L.push('Come with your questions. If you have recent numbers, a blood pressure '
+  L.push('Come with your questions for Joel. If you have recent numbers, a blood pressure '
     + 'log or a lab result, have them nearby. You do not need to prepare anything '
     + 'else.', '',
-    'See you soon.', '', 'Joel Polley, RN');
+    MEDS, '',
+    'See you soon.', '', ...CLAUDETTE_SIGNATURE);
 
   const text = L.join('\n');
   return {
-    subject: 'Your call is booked. I am looking forward to it.',
+    subject: 'Your call with Joel is booked',
     text,
     html: wrap(text, joinUrl ? [joinUrl] : []),
   };
@@ -220,10 +227,9 @@ export function buildConfirmation(invitee, startIso, joinUrl = '') {
 
 // ------------------------------------------------------- reminder / in-room
 // Two notes, because Joel asked for both on 2026-10-28: the link about half an
-// hour out so she can find it in advance, and "I'm in the room" at start time
-// so a late arrival still has one click in front of her. Sylvia Denson missed
-// her 10 AM on 2026-10-28 for exactly this reason: she emailed asking for the
-// link and we did not answer in time.
+// hour out so she can find it in advance, and "Joel is in the room" at start
+// time so a late arrival still has one click in front of her. Sylvia Denson
+// missed her 10 AM on 2026-10-28 for exactly this reason.
 //
 // Both are deliberately identity-neutral. They say when the call is and where
 // to click and nothing else, so they are correct for a paying client as well
@@ -233,7 +239,7 @@ function callNote(invitee, startIso, joinUrl, { subject, opening, closing }) {
   const first = firstNameOf(invitee) || 'there';
   const when = fmtWhen(startIso, invitee.timezone);
 
-  const L = [`Hey ${first},`, '', opening, ''];
+  const L = [`Hi ${first},`, '', INTRO, '', opening, ''];
   if (when) L.push(`YOUR CALL: ${when}`, '');
   if (joinUrl) L.push(`JOIN HERE: ${joinUrl}`, '');
   if (joinUrl) L.push('That link is yours for this call.', '');
@@ -241,8 +247,8 @@ function callNote(invitee, startIso, joinUrl, { subject, opening, closing }) {
   L.push('If you have recent numbers, a blood pressure log or a lab result, '
     + 'have them nearby. There is nothing else to prepare.', '',
     'If something came up and today will not work, reply to this email and I '
-    + 'will find you another time. No problem at all.', '',
-    closing, '', 'Joel Polley, RN');
+    + 'will find you another time with Joel. No problem at all.', '',
+    closing, '', ...CLAUDETTE_SIGNATURE);
 
   const text = L.join('\n');
   return { subject, text, html: wrap(text, joinUrl ? [joinUrl] : []) };
@@ -250,8 +256,8 @@ function callNote(invitee, startIso, joinUrl, { subject, opening, closing }) {
 
 export function buildReminder(invitee, startIso, joinUrl = '') {
   return callNote(invitee, startIso, joinUrl, {
-    subject: 'Your call is coming up. Here is your link.',
-    opening: 'Your call with me starts in about half an hour. Here is your '
+    subject: 'Your call with Joel is coming up. Here is your link.',
+    opening: 'Joel asked me to remind you that your call with him starts in about half an hour. Here is your '
       + 'link so you have it ready.',
     closing: 'See you shortly.',
   });
@@ -259,8 +265,8 @@ export function buildReminder(invitee, startIso, joinUrl = '') {
 
 export function buildInRoom(invitee, startIso, joinUrl = '') {
   return callNote(invitee, startIso, joinUrl, {
-    subject: 'I am in the room. Here is your link.',
-    opening: 'I am in the room now. Join whenever you are ready.',
+    subject: 'Joel is in the room. Here is your link.',
+    opening: 'Joel is in the room now. Join whenever you are ready.',
     closing: 'See you in a minute.',
   });
 }
@@ -271,34 +277,34 @@ export function buildReschedule(invitee) {
   const link = invitee.reschedule_url || '';
   const personal = concernOf(invitee);
 
-  const L = [`Hey ${first},`, '',
-    'I saw your call was canceled, and I wanted to reach out myself rather '
+  const L = [`Hi ${first},`, '', INTRO, '',
+    'I saw that your call with Joel was canceled, and I wanted to reach out myself rather '
     + 'than let it pass quietly.', '',
     'Life happens. No explanation needed.', ''];
 
   if (personal) {
-    L.push('I did want to say one thing, though. When you booked, you told me what '
+    L.push('Joel did want you to know one thing. When you booked, you told him what '
       + `you wanted to work on: ${lowerFirst(personal)}.`, '',
-      'I have not forgotten that, and I still think there is something useful I '
+      'Joel has not forgotten that, and he still thinks there is something useful he '
       + 'could tell you.', '');
   } else {
-    L.push('I would still like to hear your story, even if today was the wrong day '
+    L.push('Joel would still like to hear your story, even if today was the wrong day '
       + 'for it.', '');
   }
 
-  L.push('Even if I find I am not the right fit for you, you would leave the call '
+  L.push('Joel says that even if he is not the right fit for you, you would leave the call '
     + 'with a couple of things you can start on by yourself. That part costs you '
     + 'nothing either way.', '',
     'Would you like to pick another time?', '');
 
   if (link) L.push(link, '');
 
-  L.push('And if the answer is no, that is a real answer, and I am glad you came '
-    + 'this far with me.', '', 'Joel Polley, RN');
+  L.push('And if the answer is no, that is a real answer. Joel is glad you came '
+    + 'this far.', '', MEDS, '', ...CLAUDETTE_SIGNATURE);
 
   const text = L.join('\n');
   return {
-    subject: 'Would you like to pick another time?',
+    subject: 'Would you like to pick another time with Joel?',
     text,
     html: wrap(text, link ? [link] : []),
   };

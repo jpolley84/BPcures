@@ -1089,16 +1089,17 @@ export function buildTeaConfirmationEmail({ firstName, items, amountCents, addre
   const bodyHtml = [
     `<div style="display:inline-block;font-size:12px;font-weight:700;color:${PALETTE.accentSage};border:1px solid ${PALETTE.accentSage};border-radius:999px;padding:5px 12px;margin-bottom:18px;font-family:${TEA_EMAIL_FONT};">Order confirmed</div>`,
     p(`Hi ${firstName || 'there'},`),
+    p(`My name is Claudette Michaels. I am Joel Polley's personal assistant, and Joel asked me to confirm your order.`),
     p(`Thank you for your order of <b>SVUTU Steady</b>, the daily ruby tea from The BP Triangle Method. Your payment went through and your order is confirmed.`),
     h2('Your order'),
     teaOrderSummaryHtml(items, amountCents),
     teaShipToHtml(address, name),
     callout({
       kicker: 'When it ships',
-      body: `Every pouch is hand crafted and packaged with love by my family, so give us a few days. Your order will ship within <b>5 to 7 business days</b>, and you will get a note the moment it is on its way.`,
+      body: `Every pouch is hand crafted and packaged with love by Joel's family, so please give us a few days. Your order will ship within <b>5 to 7 business days</b>, and you will get a note the moment it is on its way.`,
     }),
     h2('While your tea travels, here is what is in your cup'),
-    p(`Steady is now <strong>twelve</strong> whole botanicals. We reformulated it in 2026: spearmint, fennel seed and sage were added, and red raspberry leaf for traditional use. Here is what researchers have studied each for, with the study one tap away, the same research we show on the site, and the same caveats.`),
+    p(`Steady is now <strong>twelve</strong> whole botanicals. Joel's family reformulated it in 2026: spearmint, fennel seed and sage were added, and red raspberry leaf for traditional use. Here is what researchers have studied each for, with the study one tap away, the same research we show on the site, and the same caveats.`),
     teaFlyerHtml(),
     p(`<a href="${SITE_URL}/tea/#science" style="color:${PALETTE.clay};font-weight:700;text-decoration:none;">See the full science on the site &rarr;</a>`),
     h2('How to brew it'),
@@ -1107,12 +1108,14 @@ export function buildTeaConfirmationEmail({ firstName, items, amountCents, addre
       kicker: 'Your 60 day guarantee',
       body: `Give Steady an honest 60 days, drinking it every day the way the research was run. If you have done that and you are still not glad you did, reply to this email and we will refund your order in full.`,
     }),
-    p(`One honest note: if you take heart or blood pressure medication, you do not need to skip Steady. Just let your doctor know you are starting it, keep taking your prescriptions exactly as directed, and keep monitoring your numbers. As they come down, tell your doctor, because your dose may need adjusting. Steady joins your doctor's care, it never replaces it.`),
+    p(`One honest note from Joel: if you take heart or blood pressure medication, you do not need to skip Steady. Just let your doctor know you are starting it, keep taking your prescriptions exactly as directed, and keep monitoring your numbers. As they come down, tell your doctor, because your dose may need adjusting. Steady joins your doctor's care, it never replaces it. Only your doctor changes your medicine.`),
     p(`Thank you for trusting us with your cup.`),
-    p(`Joel Polley, RN, and the family behind SVUTU`),
+    p(`Claudette Michaels<br>Personal Assistant to Joel Polley, RN<br>BraveWorks RN<br>braveworksrn@gmail.com`),
   ].join('');
 
   const bodyText = `Hi ${firstName || 'there'},
+
+My name is Claudette Michaels. I am Joel Polley's personal assistant, and Joel asked me to confirm your order.
 
 Thank you for your order of SVUTU Steady, the daily ruby tea from The BP Triangle Method. Your payment went through and your order is confirmed.
 
@@ -1120,10 +1123,10 @@ YOUR ORDER
 ${teaOrderLines(items).map((i) => `${i.qty} x ${i.name}`).join('\n')}${typeof amountCents === 'number' && amountCents > 0 ? `\nTotal paid: $${(amountCents / 100).toFixed(2)}` : ''}
 
 WHEN IT SHIPS
-Every pouch is hand crafted and packaged with love by my family, so give us a few days. Your order will ship within 5 to 7 business days, and you will get a note the moment it is on its way.
+Every pouch is hand crafted and packaged with love by Joel's family, so please give us a few days. Your order will ship within 5 to 7 business days, and you will get a note the moment it is on its way.
 
 WHILE YOUR TEA TRAVELS, HERE IS WHAT IS IN YOUR CUP
-Steady is now TWELVE whole botanicals. We reformulated it in 2026: spearmint, fennel seed and sage were added, and red raspberry leaf for traditional use. Here is what researchers have studied each for:
+Steady is now TWELVE whole botanicals. Joel's family reformulated it in 2026: spearmint, fennel seed and sage were added, and red raspberry leaf for traditional use. Here is what researchers have studied each for:
 
 ${teaFlyerText()}
 
@@ -1135,12 +1138,21 @@ One heaping teaspoon per cup, water just off the boil. Cover and steep 7 to 9 mi
 YOUR 60 DAY GUARANTEE
 Give Steady an honest 60 days, drinking it every day the way the research was run. If you have done that and you are still not glad you did, reply to this email and we will refund your order in full.
 
-One honest note: if you take heart or blood pressure medication, you do not need to skip Steady. Just let your doctor know you are starting it, keep taking your prescriptions exactly as directed, and keep monitoring your numbers. As they come down, tell your doctor, because your dose may need adjusting. Steady joins your doctor's care, it never replaces it.
+One honest note from Joel: if you take heart or blood pressure medication, you do not need to skip Steady. Just let your doctor know you are starting it, keep taking your prescriptions exactly as directed, and keep monitoring your numbers. As they come down, tell your doctor, because your dose may need adjusting. Steady joins your doctor's care, it never replaces it. Only your doctor changes your medicine.
 
 Thank you for trusting us with your cup.
-Joel Polley, RN, and the family behind SVUTU`;
 
-  return buildEmail({ preheader, bodyHtml, bodyText, unsubUrl });
+Claudette Michaels
+Personal Assistant to Joel Polley, RN
+BraveWorks RN
+braveworksrn@gmail.com`;
+
+  // The shared shell says "my"; in this email the voice is Claudette's, so it is Joel's.
+  const built = buildEmail({ preheader, bodyHtml, bodyText, unsubUrl });
+  const joels = (t) => t
+    .split('my latest videos').join("Joel's latest videos")
+    .split('asked for my BP teaching').join("asked for Joel's BP teaching");
+  return { html: joels(built.html), text: joels(built.text) };
 }
 
 // Send the tea buyer their confirmation + flyer. Best-effort, never throws.
@@ -1150,9 +1162,9 @@ async function sendTeaConfirmation({ email, firstName, items, amountCents, addre
   const unsubUrl = `${SITE_URL}/api/triangle-unsubscribe?token=${unsubToken}`;
   const { html, text } = buildTeaConfirmationEmail({ firstName, items, amountCents, address, name, unsubUrl });
   await getResend().emails.send({
-    from: FROM,
+    from: 'Claudette Michaels <care@bpquiz.com>',
     to: String(email).trim(),
-    replyTo: REPLY_TO,
+    replyTo: 'braveworksrn@gmail.com',
     campaign: 'tea-steady-order-confirmed',
     subject: 'Your SVUTU Steady order is confirmed',
     html,
@@ -2502,7 +2514,7 @@ async function processCheckoutCompleted(event) {
         const ASSESS = 'https://bpquiz.com/accelerator-assessment';
         const ZOOM = 'https://us06web.zoom.us/j/89350950543?pwd=toPU7vNDWN5Hgib57aZ4EyxrIH1cB2.1';
         const L = [];
-        L.push(first + ',', '');
+        L.push(first + ',', '', "My name is Claudette Michaels. I am Joel Polley's personal assistant.", '');
         if (paidFull) {
           L.push('That is it. Your Life Change Activated tuition is paid in full, $2,000, nothing left owing.', '',
                  'I wanted to say that plainly, because a card receipt is not the same as a person telling you it is done.', '',
@@ -2526,15 +2538,15 @@ async function processCheckoutCompleted(event) {
                'And here is the Skool community, where the materials and replays live:', '',
                SKOOL, '',
                'TWO THINGS TO DO', '',
-               'Your assessment. This is how I learn your numbers, your history and what you are actually working with, so your plan is yours and not a template.', '',
+               'Your assessment. This is how Joel learns your numbers, your history and what you are actually working with, so your plan is yours and not a template.', '',
                ASSESS, '',
                'And your coaching call is Wednesdays, 11:00 AM Central, 12:00 PM Eastern.', '',
                ZOOM, 'Meeting ID: 893 5095 0543', '',
                'You get a reminder with that link 30 minutes before every call, so you do not need to keep this email.', '');
         if (paidFull) {
-          L.push('One more thing. You did not do this the easy way. You put the whole thing down at once, and that tells me something about how you intend to show up for the next eight weeks. I am going to hold you to it, kindly.', '');
+          L.push('One more thing. You did not do this the easy way. You put the whole thing down at once, and Joel says that tells him how you intend to show up for the next eight weeks. He is going to hold you to it, kindly.', '');
         }
-        L.push('Reply to this with anything at all. It comes straight to me.', '', 'Joel Polley, RN');
+        L.push('Please keep taking what your doctor prescribed. Only your doctor changes your medicine.', '', 'Reply to this with anything at all. It comes straight to me, and I will pass it to Joel if he needs to see it.', '', 'Claudette Michaels', 'Personal Assistant to Joel Polley, RN', 'BraveWorks RN', 'braveworksrn@gmail.com');
         const bText = L.join('\n');
         const bEsc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const bHtml = '<!doctype html><html><body style="margin:0;background:#f6f7f4">'
@@ -2551,7 +2563,7 @@ async function processCheckoutCompleted(event) {
           method: 'POST',
           headers: { Authorization: 'Bearer ' + bKey, 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            from: 'Joel Polley, RN <joel@bpquiz.com>',
+            from: 'Claudette Michaels <care@bpquiz.com>',
             to: [customerEmail],
             reply_to: 'braveworksrn@gmail.com',
             subject: paidFull ? 'Paid in full. Here is everything that just unlocked.' : 'Your place is secured',

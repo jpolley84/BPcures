@@ -25,6 +25,7 @@ import { kv } from '@vercel/kv';
 import { looksLikeValidEmail } from './_email-validation.js';
 import { normalizePhone } from './_phone.js';
 import { captureEvent } from './_posthog.js';
+import { CLAUDETTE_FROM, CLAUDETTE_REPLY_TO } from './_claudette.js';
 
 let _resend = null;
 function getResend() {
@@ -68,6 +69,12 @@ const JOEL_SMS = process.env.JOEL_SMS || 'braveworksrn@gmail.com';
 // instead, and the send-result checks added below make a future failure
 // loud instead of silent.
 const FROM = 'Joel Polley, RN <joel@bpquiz.com>';
+
+// 2026-11-24 (Joel: "go as claudette tho"): every applicant acknowledgment
+// comes from Claudette Michaels, Joel's personal assistant. She relays; every
+// clinical line is Joel's. Joel's own notify emails above keep FROM.
+const CLAUDETTE_SIG_HTML = '<p style="margin:0 0 24px;color:#2C3E50;"><strong>Claudette Michaels</strong><br>Personal Assistant to Joel Polley, RN<br>BraveWorks RN<br>braveworksrn@gmail.com</p>';
+const ACK_FOOTER_HTML = '<p style="margin:0;font-size:12px;color:#9C9485;border-top:1px solid #E6DECE;padding-top:12px;">Results vary. Education only, not medical advice. Never stop or change a medicine without your doctor.</p>';
 
 // 2026-06-09: canonical tier catalog for the /apply questionnaire. The page
 // sends tierName/tierPrice too, but we resolve from the slug server-side so
@@ -976,42 +983,37 @@ async function handleBeThere(req, res) {
       ? `Your Life Change Accelerator application is in, ${firstName}`
       : `Got your application, ${firstName}. Here is your next step`;
 
-    // 2026-08-12 REWRITE: the ack is INSTANT again. Speed-to-lead research
-    // (5-minute contact ≈ 21x qualification vs 30 minutes) beats the 3-hour
-    // "look human" delay, and this body no longer claims Joel already read
-    // the application, so instant delivery is honest. It opens the reply
-    // thread (Joel's 07-22 no-booking-page rule stands), plants the "your
-    // moment" question, and assigns the BP homework that lifts show rates.
     const movingForwardBody = `
-      <p style="margin:0 0 16px;">Your application for the <strong>Life Change Accelerator</strong> just landed in my inbox. Thank you for putting your real story in front of me. I read every one myself, and I will read yours today.</p>
-      <p style="margin:0 0 16px;">The Life Change Accelerator is my coaching program for men and women who are ready to invest in their health. We help your doctor get you off blood pressure medications safely and permanently.</p>
-      <p style="margin:0 0 8px;">Your next step is a short Fit Call with me. Reply to this email and tell me three things:</p>
+      <p style="margin:0 0 16px;">My name is Claudette Michaels. I am Joel Polley's personal assistant.</p>
+      <p style="margin:0 0 16px;">Joel asked me to tell you that your application for the <strong>Life Change Accelerator</strong> just came in. Thank you for sharing your real story. Joel reads every application himself, and he will read yours today.</p>
+      <p style="margin:0 0 16px;">The Life Change Accelerator is Joel's coaching program for men and women who are ready to invest in their health. Joel helps your doctor get you off blood pressure medications safely and permanently.</p>
+      <p style="margin:0 0 8px;">Your next step is a short Fit Call with Joel. Please reply to this email and tell me three things:</p>
       <ol style="margin:0 0 16px;padding-left:20px;">
-        <li style="margin:0 0 6px;"><strong>Phone or Zoom</strong>, whichever you prefer for a short conversation.</li>
+        <li style="margin:0 0 6px;"><strong>Phone or Zoom</strong>, whichever you prefer.</li>
         <li style="margin:0 0 6px;">Two or three times over the next week that suit you, and your time zone.</li>
-        <li style="margin:0 0 6px;">And the one I care about most: <strong>what was the moment that made you decide to deal with this now, not someday?</strong> There is always a moment. A reading that scared you. Something a doctor said. Someone you do not want to leave behind. Twenty years as a nurse taught me that the people who can name their moment are the ones who follow through.</li>
+        <li style="margin:0 0 6px;">The moment that made you decide to deal with this now, not someday. Joel always says there is a moment. A reading that scared you. Something a doctor said. Someone you do not want to leave behind. After 20 years as a nurse, Joel says the people who can name that moment are the ones who follow through.</li>
       </ol>
-      <p style="margin:0 0 16px;">I will work around your schedule and send the confirmation back. No booking page to wrestle with.</p>
-      <p style="margin:0 0 16px;">One small piece of homework before we talk: write down your last three blood pressure readings and the medicines you take. Bring them to the call.</p>
-      <p style="margin:0 0 24px;font-style:italic;color:#4A4A4A;">Whatever we build together works alongside your doctor, never instead of them.</p>`;
+      <p style="margin:0 0 16px;">I will work around your schedule and send the confirmation back. There is no booking page to deal with.</p>
+      <p style="margin:0 0 16px;">One small thing to do before the call. Write down your last three blood pressure readings and the medicines you take. Bring them to the call with Joel.</p>
+      <p style="margin:0 0 24px;font-style:italic;color:#4A4A4A;">Please keep taking what your doctor prescribed. Only your doctor changes your medicine.</p>`;
 
     const coldBody = `
-      <p style="margin:0 0 16px;">Your application for the <strong>Life Change Accelerator</strong> just landed in my inbox. Thank you for putting your real story in front of me.</p>
-      <p style="margin:0 0 16px;">I read every word myself. Based on what you shared, I do not think the Life Change Accelerator is the right step for you right now, and I would rather tell you that plainly than take your money for something that is not the fit.</p>
-      <p style="margin:0 0 16px;">That is not the end of it. The free community and the daily emails are open to you, and there is real help in both. If your situation changes, write back and tell me. I will take another look.</p>
-      <p style="margin:0 0 24px;font-style:italic;color:#4A4A4A;">Whatever you do next, do it alongside your doctor, never instead of them.</p>`;
+      <p style="margin:0 0 16px;">My name is Claudette Michaels. I am Joel Polley's personal assistant.</p>
+      <p style="margin:0 0 16px;">Joel asked me to tell you that your application for the <strong>Life Change Accelerator</strong> came in. Thank you for sharing your real story.</p>
+      <p style="margin:0 0 16px;">Based on what you shared, the Life Change Accelerator does not look like the right step for you right now. Joel would rather say that plainly than take your money for something that is not the fit.</p>
+      <p style="margin:0 0 16px;">That is not the end of it. The free community and the daily emails are open to you, and there is real help in both. If your situation changes, reply to this email and tell me. I will pass it to Joel so he can take another look.</p>
+      <p style="margin:0 0 24px;font-style:italic;color:#4A4A4A;">Please keep taking what your doctor prescribed. Only your doctor changes your medicine.</p>`;
 
     const ackResult = await getResend().emails.send({
-      from: 'Joel Polley, RN <joel@bpquiz.com>',
+      from: CLAUDETTE_FROM,
       to: trimmedEmail,
-      replyTo: 'braveworksrn@gmail.com',
+      replyTo: CLAUDETTE_REPLY_TO,
       subject: ackSubject,
       html: `<!DOCTYPE html><html><body style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-width:560px;margin:0 auto;padding:32px 24px;color:#2C3E50;line-height:1.6;">
       <p style="font-size:18px;color:#2C3E50;margin:0 0 16px;">Hi ${escapeHtml(firstName)},</p>
       ${isCold ? coldBody : movingForwardBody}
-      <p style="margin:0 0 4px;color:#2C3E50;font-weight:600;">Joel Polley</p>
-      <p style="margin:0 0 24px;font-size:14px;color:#4A4A4A;font-style:italic;">RN, BraveWorks</p>
-      <p style="margin:0;font-size:12px;color:#9C9485;border-top:1px solid #E6DECE;padding-top:12px;">Results vary. Education only, not medical advice. Never stop or change a medicine without your doctor.</p>
+      ${CLAUDETTE_SIG_HTML}
+      ${ACK_FOOTER_HTML}
     </body></html>`,
     });
     if (ackResult.error) console.error('coaching-apply(bethere): applicant ack rejected by Resend', JSON.stringify(ackResult.error));
@@ -1460,25 +1462,25 @@ async function handleCohort(req, res) {
         + '<p style="margin:0 0 16px;">If you cannot make it tonight, just reply to this email and one of us will reach out so you do not miss it.</p>'
       : '';
     const ackResult = await getResend().emails.send({
-      from: 'Joel Polley, RN <joel@bpquiz.com>',
+      from: CLAUDETTE_FROM,
       to: trimmedEmail,
-      replyTo: 'braveworksrn@gmail.com',
+      replyTo: CLAUDETTE_REPLY_TO,
       subject: 'We got your application, ' + firstName,
       html:
         '<!DOCTYPE html><html><body style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-width:560px;margin:0 auto;padding:32px 24px;color:#2C3E50;line-height:1.6;">' +
         '<p style="font-size:18px;color:#2C3E50;margin:0 0 16px;">Hi ' + escapeHtml(firstName) + ',</p>' +
-        '<p style="margin:0 0 16px;">Your application for <strong>the Life Change Accelerator</strong> just landed with us. Thank you for writing it out honestly — especially the answer about what you would do if you knew you could not fail. That answer is where the whole 12 weeks starts.</p>' +
+        '<p style="margin:0 0 16px;">My name is Claudette Michaels. I am Joel Polley\'s personal assistant.</p>' +
+        '<p style="margin:0 0 16px;">Joel asked me to tell you that your application for <strong>the Life Change Accelerator</strong> just came in. Thank you for writing it out honestly, especially your answer about what you would do if you knew you could not fail. Joel says that answer is where the whole 12 weeks starts.</p>' +
         (classOpen
-          ? '<p style="margin:0 0 16px;">Joel reads every application personally.</p>'
-          : '<p style="margin:0 0 16px;">Joel reviews every application personally. You will hear from him within 48 hours, usually sooner. If it looks like a fit, he will reach out by phone or email to talk through the details together.</p>') +
+          ? '<p style="margin:0 0 16px;">Joel reads every application himself.</p>'
+          : '<p style="margin:0 0 16px;">Joel reads every application himself. You will hear from us within 48 hours, usually sooner. If it looks like a fit, Joel or I will reach out by phone or email to talk through the details.</p>') +
         classBlock +
         (classOpen
           ? '<p style="margin:0 0 16px;">Nothing has been charged and no spot is reserved yet.</p>'
           : '<p style="margin:0 0 16px;">Nothing has been charged and no spot is reserved yet. The next step is just a conversation.</p>') +
-        '<p style="margin:0 0 24px;font-style:italic;color:#4A4A4A;">Everything we build together works alongside your doctor, never instead of them.</p>' +
-        '<p style="margin:0 0 4px;color:#2C3E50;font-weight:600;">Joel Polley</p>' +
-        '<p style="margin:0 0 24px;font-size:14px;color:#4A4A4A;font-style:italic;">RN, BraveWorks</p>' +
-        '<p style="margin:0;font-size:12px;color:#9C9485;border-top:1px solid #E6DECE;padding-top:12px;">Results vary. Education only, not medical advice. Never stop or change a medicine without your doctor.</p>' +
+        '<p style="margin:0 0 24px;font-style:italic;color:#4A4A4A;">Please keep taking what your doctor prescribed. Only your doctor changes your medicine.</p>' +
+        CLAUDETTE_SIG_HTML +
+        ACK_FOOTER_HTML +
         '</body></html>',
     });
     if (ackResult.error) console.error('coaching-apply(cohort): applicant ack rejected by Resend', JSON.stringify(ackResult.error));

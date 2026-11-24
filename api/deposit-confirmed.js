@@ -15,7 +15,8 @@ import Stripe from 'stripe';
 import { kv } from '@vercel/kv';
 import { PROGRAMS } from './create-deposit-payment-intent.js';
 // 2026-11-11: the agreement, the plus-one intake and the follow-ups moved to
-// Claudette (api/_buyer-onboarding.js). Joel's welcome stays his voice.
+// Claudette (api/_buyer-onboarding.js). 2026-11-24 (Joel: "go as claudette tho"):
+// this welcome now comes from Claudette too, with Joel's lines attributed to him.
 import { enrollBuyer } from './_buyer-onboarding.js';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
@@ -38,14 +39,14 @@ const COPY = {
     kvPrefix: 'bwbp:allin:',
     nextSteps: [
       'WE START RIGHT AWAY. TWO THINGS TO DO.', '',
-      '1. Fill out your assessment. This is how I learn your numbers, your history and what you are actually working with, so your plan is yours and not a template.', '',
+      '1. Fill out your assessment. This is how Joel learns your numbers, your history and what you are actually working with, so your plan is yours and not a template.', '',
       'https://bpquiz.com/accelerator-assessment', '',
       'Do it before Wednesday if you can.', '',
       '2. Your first coaching call is Wednesday, 11:00 AM Central, 12:00 PM Eastern.', '',
       'https://us06web.zoom.us/j/89350950543?pwd=toPU7vNDWN5Hgib57aZ4EyxrIH1cB2.1',
       'Meeting ID: 893 5095 0543', '',
       'You will get a reminder with that link 30 minutes before every call, so you do not have to keep this email. Bring your questions and your numbers.', '',
-      'One thing I want you to hear, because you just put real money on yourself. The people who get the most out of this are not the ones with the best starting numbers. They are the ones who show up and tell the truth about where they are. You already did the hard part.',
+      'One thing Joel wants you to hear, because you just put real money on yourself. Joel says the people who get the most out of this are not the ones with the best starting numbers. They are the ones who show up and tell the truth about where they are. You already did the hard part.',
     ],
     links: ['https://bpquiz.com/accelerator-assessment', 'https://us06web.zoom.us/j/89350950543?pwd=toPU7vNDWN5Hgib57aZ4EyxrIH1cB2.1'],
     // 2026-11-04: paying in full on the HEALTH programs unlocks the plus one,
@@ -66,7 +67,7 @@ const COPY = {
       'https://calendly.com/braveworksrn/discovery-call', '',
       '2. Reply to this email with two lines: who you help, in their words, and the transformation you deliver. Rough is fine. We fix it together on the call.', '',
       'You will get the weekly call link and the WhatsApp group invite after the kickoff. Bring your offer, your numbers, and your questions.', '',
-      'One thing I want you to hear, because you just put real money on yourself. We made our first $16,000 running a play we were still learning. You already have the gift. Now we build the play around it.',
+      'One thing Joel wants you to hear, because you just put real money on yourself. Joel says they made their first $16,000 running a play they were still learning. You already have the gift. Now you build the play around it.',
     ],
     links: ['https://calendly.com/braveworksrn/discovery-call'],
   },
@@ -116,7 +117,9 @@ export function buildBuyerWelcome({ C, md }) {
   const lines = [
     `${first},`,
     '',
-    `Your spot in ${C.name} is reserved. Welcome.`,
+    'My name is Claudette Michaels. I am Joel Polley\'s personal assistant.',
+    '',
+    `Joel asked me to tell you that your spot in ${C.name} is reserved. Welcome.`,
     '',
     paidFull
       ? (withPlusOne
@@ -143,21 +146,21 @@ export function buildBuyerWelcome({ C, md }) {
       '2. Their email address',
       '3. The best mobile number for them',
       '',
-      'Claudette, my assistant, is emailing you a one-minute link to sign your agreement, and there is a place for those three lines right on it. Or reply to this email with them.',
+      'I am also emailing you a separate one-minute link to sign your agreement, and there is a place for those three lines right on it. Or reply to this email with them.',
       '',
       'Think about who comes to mind first. Usually it is the person you have been quietly worried about.',
       '',
       'YOUR ONE-ON-ONE SESSION',
       '',
-      'Sixty minutes on Zoom, yours as part of the program. Everybody gets one, and you pick the time:',
+      'Sixty minutes on Zoom with Joel, yours as part of the program. Everybody gets one, and you pick the time:',
       '',
       'https://calendly.com/braveworksrn/60min',
       '',
       'YOUR PAY-IN-FULL BONUS',
       '',
-      'This is separate from the Skool classroom and it comes from me directly.',
+      'This is separate from the Skool classroom and it comes from Joel directly.',
       '',
-      'You can have the first one right now. Lab Hacks is my plain-language guide to fourteen lab tests, so you know which questions to ask at your next appointment:',
+      'You can have the first one right now. Lab Hacks is Joel\'s plain-language guide to fourteen lab tests, so you know which questions to ask at your next appointment:',
       '',
       'https://bpquiz.com/downloads/joel-lab-hacks.pdf',
       '',
@@ -165,7 +168,7 @@ export function buildBuyerWelcome({ C, md }) {
     lines.push(
       'YOUR AGREEMENT',
       '',
-      `Claudette sends it in a separate email, already filled in with your name, your ${C.tuition} paid in full, and a zero balance. Read it through, especially the Important Health Notice, then sign it at the link she gives you. One minute, and you get a signed copy back.`,
+      `I send it in a separate email, already filled in with your name, your ${C.tuition} paid in full, and a zero balance. Read it through, especially the Important Health Notice, then sign it at the link I give you. One minute, and you get a signed copy back.`,
       '',
     );
     // nextSteps ends with the "One thing I want you to hear" closer. The Skool
@@ -184,9 +187,14 @@ export function buildBuyerWelcome({ C, md }) {
   }
   lines.push(
     '',
-    'Reply straight to this email with anything at all. It comes to me.',
+    'Please keep taking what your doctor prescribed. Only your doctor changes your medicine.',
     '',
-    'Joel Polley, RN',
+    'Reply straight to this email with anything at all. It comes to me, and I will pass it to Joel if he needs to see it.',
+    '',
+    'Claudette Michaels',
+    'Personal Assistant to Joel Polley, RN',
+    'BraveWorks RN',
+    'braveworksrn@gmail.com',
   );
   if (!paidFull) {
     lines.push('', `P.S. Your ${C.deposit} deposit is non-refundable and is credited toward your ${C.tuition} tuition.`);
@@ -284,7 +292,7 @@ export default async function handler(req, res) {
         method: 'POST',
         headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          from: 'Joel Polley, RN <joel@bpquiz.com>',
+          from: 'Claudette Michaels <care@bpquiz.com>',
           to: [md.email],
           reply_to: 'braveworksrn@gmail.com',
           subject,

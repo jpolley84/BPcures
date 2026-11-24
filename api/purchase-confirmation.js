@@ -11,7 +11,8 @@ import { looksLikeValidEmail as sharedLooksLikeValidEmail } from './_email-valid
 const SITE_URL = process.env.VITE_SITE_URL || 'https://bpquiz.com';
 // Resend requires a verified sender domain. gmail.com is NOT verified —
 // bpquiz.com IS. Replies still route to braveworksrn@gmail.com via REPLY_TO.
-const FROM_ADDRESS = 'Joel Polley, RN <joel@bpquiz.com>';
+// 2026-11-24 (Joel: "go as claudette tho"): purchase confirmations come from Claudette Michaels.
+const FROM_ADDRESS = 'Claudette Michaels <care@bpquiz.com>';
 const REPLY_TO = 'braveworksrn@gmail.com';
 
 const DOWNLOADS = {
@@ -327,7 +328,7 @@ export const TIER_CONFIG = {
     includesChallenge: false,
     upgradeUrl: 'https://bpquiz.com',
     upgradeLabel: 'Take the free BP quiz',
-    upgradeDesc: 'While I set up your 1:1 scheduling, take the free BP quiz so you walk in knowing your loudest Pressure and where to start. Have your home BP log, prescription list, supplements, and any recent labs handy.',
+    upgradeDesc: 'While I set up your scheduling with Joel, take the free BP quiz so you walk in knowing your loudest Pressure and where to start. Have your home BP log, prescription list, supplements, and any recent labs handy.',
     upgradeCta: 'Take the free BP quiz →',
   },
 
@@ -524,14 +525,14 @@ export function renderPurchaseEmail({ name, tier, apologyMode }) {
           <div>
             <div style="font-family:Georgia,serif;font-size:18px;color:#FFFFFF;margin-bottom:6px;font-weight:500;">Your teaching emails start tomorrow</div>
             <p style="font-size:14px;line-height:1.55;color:rgba(255,255,255,0.9);margin:0;">
-              Starting tomorrow, I will send you a short teaching email most days for the next three weeks. About ten in all. These are not sales emails. Each one teaches you the next piece of the protocol: which herb, which meal, the timing, and why. Open them. That is where the real change happens.
+              Starting tomorrow, Joel will send you a short teaching email most days for the next three weeks. About ten in all. These are not sales emails. Each one teaches you the next piece of the protocol: which herb, which meal, the timing, and why. Open them. That is where the real change happens.
             </p>
           </div>
           ${config.includesWeeklyResetHero ? '' : `
           <div style="margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.15);">
             <div style="font-family:Georgia,serif;font-size:18px;color:#FFFFFF;margin-bottom:10px;font-weight:500;">Your community access, one step</div>
             <p style="font-size:14px;line-height:1.55;color:rgba(255,255,255,0.9);margin:0 0 12px;">
-              Join The Weekly Reset, live group coaching with me inside the BraveWorks community on Skool. Bring your numbers, your med list, and your questions to the next live session. Your first 7 days are free. Not for you? Cancel inside the first 7 days and pay nothing.
+              Join The Weekly Reset, live group coaching with Joel inside the BraveWorks community on Skool. Bring your numbers, your med list, and your questions to the next live session. Your first 7 days are free. Not for you? Cancel inside the first 7 days and pay nothing.
             </p>
             <a href="${SKOOL_URL}" style="display:inline-block;background:#FFFFFF;color:#4A6741;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;">
               Join The Weekly Reset &rarr;
@@ -566,9 +567,9 @@ export function renderPurchaseEmail({ name, tier, apologyMode }) {
     <tr><td style="padding:6px 28px 8px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF5E5;border:2px solid #B85A36;border-radius:14px;">
         <tr><td style="padding:24px;">
-          <div style="font-family:Georgia,serif;font-size:20px;line-height:1.35;color:#2C3E50;margin-bottom:10px;font-weight:500;">Your next step. The Weekly Reset, live group coaching with me.</div>
+          <div style="font-family:Georgia,serif;font-size:20px;line-height:1.35;color:#2C3E50;margin-bottom:10px;font-weight:500;">Your next step. The Weekly Reset, live group coaching with Joel.</div>
           <p style="font-size:14px;line-height:1.6;color:#3A3A3A;margin:0 0 12px;">
-            The kit shows you what to do. If you want me walking with you while you do it, this is for you. Every week I go live with our group. You bring your numbers, your med list, your questions. I walk you through what to do next, in plain language, on camera. In your first month that is 4 live sessions with me, plus my full ebook library and a group of people doing exactly what you are doing.
+            The kit shows you what to do. If you want Joel walking with you while you do it, this is for you. Every week Joel goes live with the group. You bring your numbers, your med list, your questions. Joel walks you through what to do next, in plain language, on camera. In your first month that is 4 live sessions with Joel, plus his full ebook library and a group of people doing exactly what you are doing.
           </p>
           <p style="font-size:14px;line-height:1.6;color:#3A3A3A;margin:0 0 14px;">
             It runs inside our BraveWorks community on Skool. It is $27 a month, and your first 7 days are free, so your first session costs you nothing. Stay if it helps. Leave anytime. Not for you? Cancel inside the first 7 days and pay nothing.
@@ -581,13 +582,13 @@ export function renderPurchaseEmail({ name, tier, apologyMode }) {
     </td></tr>
     <tr><td style="padding:0 28px 18px;">
       <p style="font-size:13px;line-height:1.6;color:#5A5A5A;margin:8px 0 0;">
-        Prefer it built with you, not on your own? My 30-Day Personalized Sprint is the 4 live sessions plus a day-by-day plan I write for your numbers and walk you through. It is education and coaching, alongside your doctor, never instead of your doctor. Your kit purchase applies as a credit, so you pay $280, not $297.
+        Prefer it built with you, not on your own? Joel's 30-Day Personalized Sprint is the 4 live sessions plus a day-by-day plan Joel writes for your numbers and walks you through. It is education and coaching, alongside your doctor, never instead of your doctor. Your kit purchase applies as a credit, so you pay $280, not $297.
         <a href="https://buy.stripe.com/7sY9ATeIra1Uajx9ZvfnO0P" style="color:#B85A36;font-weight:600;">See the Personalized Sprint &rarr;</a>
       </p>
     </td></tr>
     <tr><td style="padding:0 28px 18px;">
       <p style="font-size:13px;line-height:1.6;color:#5A5A5A;margin:0;">
-        And if you want the research behind every remedy in the kit, my book, The 10-Day Nurse's Reset Companion, lays out the claim, the dose, and the exact question to take to your prescriber for each one. It is $12.99, about the price of one supplement bottle you might have wasted on a guess.
+        And if you want the research behind every remedy in the kit, Joel's book, The 10-Day Nurse's Reset Companion, lays out the claim, the dose, and the exact question to take to your prescriber for each one. It is $12.99, about the price of one supplement bottle you might have wasted on a guess.
         <a href="https://buy.stripe.com/bJe4gzeIrfme9ft3B7fnO02" style="color:#B85A36;font-weight:600;">Get the Companion ($12.99) &rarr;</a>
       </p>
     </td></tr>
@@ -611,9 +612,9 @@ export function renderPurchaseEmail({ name, tier, apologyMode }) {
           <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.8);margin-bottom:18px;">Your 30-Day Sprint. Week 1 starts now</div>
 
           <div style="margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,0.15);">
-            <div style="font-family:Georgia,serif;font-size:19px;color:#FFFFFF;margin-bottom:8px;font-weight:500;">Step 1. Take the free BP quiz, then I'll set your kickoff</div>
+            <div style="font-family:Georgia,serif;font-size:19px;color:#FFFFFF;margin-bottom:8px;font-weight:500;">Step 1. Take the free BP quiz, then I set your kickoff with Joel</div>
             <p style="font-size:14px;line-height:1.6;color:rgba(255,255,255,0.9);margin:0 0 12px;">
-              Start with the free BP quiz so we both know your loudest Pressure going in. I personally schedule your 60-minute kickoff and full lab review once you're in (watch for my text and welcome email). Have your home BP log, prescription list, supplements, and any labs from the last year handy.
+              Start with the free BP quiz so we both know your loudest Pressure going in. I schedule your 60-minute kickoff and full lab review with Joel once you're in (watch for a text and a welcome email from me). Have your home BP log, prescription list, supplements, and any labs from the last year handy.
             </p>
             <a href="https://bpquiz.com" style="display:inline-block;background:#FFFFFF;color:#3F5A3C;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;">
               Take the free BP quiz →
@@ -623,10 +624,10 @@ export function renderPurchaseEmail({ name, tier, apologyMode }) {
           <div style="margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,0.15);">
             <div style="font-family:Georgia,serif;font-size:19px;color:#FFFFFF;margin-bottom:8px;font-weight:500;">Step 2. Daily WhatsApp office hours</div>
             <p style="font-size:14px;line-height:1.6;color:rgba(255,255,255,0.9);margin:0 0 8px;">
-              Sun–Thu, 9 AM–5 PM ET. Send me a question, a photo of a confusing lab, a "should I take this today". I answer same-day. The WhatsApp group invite arrives in a separate text from <strong>717-585-9505</strong> once your kickoff call is on the calendar.
+              Sun–Thu, 9 AM–5 PM ET. Send a question, a photo of a confusing lab, a "should I take this today". Joel answers same-day. The WhatsApp group invite arrives in a separate text from <strong>717-585-9505</strong> once your kickoff call is on the calendar.
             </p>
             <p style="font-size:13px;line-height:1.6;color:rgba(255,255,255,0.75);margin:0;">
-              Text me from your phone first so I have your number to add. One word, "Sprint", is enough.
+              Text from your phone first so we have your number to add. One word, "Sprint", is enough.
             </p>
           </div>
 
@@ -640,7 +641,7 @@ export function renderPurchaseEmail({ name, tier, apologyMode }) {
           <div style="margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,0.15);">
             <div style="font-family:Georgia,serif;font-size:19px;color:#FFFFFF;margin-bottom:8px;font-weight:500;">Step 4. Skool VIP access</div>
             <p style="font-size:14px;line-height:1.6;color:rgba(255,255,255,0.9);margin:0 0 12px;">
-              Join the &ldquo;How to Be Your Own Doctor&rdquo; community. Once you're in, DM me, and I grant Sprint clients VIP access where the weekly group calls + protocol library live.
+              Join the &ldquo;How to Be Your Own Doctor&rdquo; community. Once you're in, send Joel a DM, and he grants Sprint clients VIP access where the weekly group calls + protocol library live.
             </p>
             <a href="${FREE_SKOOL_URL}" style="display:inline-block;background:#FFFFFF;color:#3F5A3C;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;">
               Join the Skool community →
@@ -648,9 +649,9 @@ export function renderPurchaseEmail({ name, tier, apologyMode }) {
           </div>
 
           <div>
-            <div style="font-family:Georgia,serif;font-size:19px;color:#FFFFFF;margin-bottom:8px;font-weight:500;">What I'm preparing before our kickoff</div>
+            <div style="font-family:Georgia,serif;font-size:19px;color:#FFFFFF;margin-bottom:8px;font-weight:500;">What Joel is preparing before your kickoff</div>
             <p style="font-size:14px;line-height:1.6;color:rgba(255,255,255,0.9);margin:0 0 6px;">
-              While you're booking, I'm already reading your file. By the time we meet, I'll have:
+              While you're booking, Joel is already reading your file. By the time you meet, he will have:
             </p>
             <ul style="font-size:14px;line-height:1.65;color:rgba(255,255,255,0.9);margin:8px 0 0;padding-left:20px;">
               <li>Your Week 1 protocol drafted (gratitudes practice, hydration with mineral salt, the one supplement to consider, the one to drop)</li>
@@ -708,7 +709,7 @@ export function renderPurchaseEmail({ name, tier, apologyMode }) {
             <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:6px;">Bonus 1. Live Event</div>
             <div style="font-family:Georgia,serif;font-size:19px;color:#FFFFFF;margin-bottom:8px;font-weight:500;">Barbara O'Neill LIVE, June 24–25, 2026</div>
             <p style="font-size:14px;line-height:1.55;color:rgba(255,255,255,0.9);margin:0 0 10px;">
-              Your virtual ticket is on me. I'll personally purchase your ticket at <a href="https://www.everydaynurse.com/event-virtual" style="color:#FFFFFF;text-decoration:underline;">everydaynurse.com/event-virtual</a> and email your registration confirmation within 48 hours.
+              Your virtual ticket is covered. I will purchase your ticket at <a href="https://www.everydaynurse.com/event-virtual" style="color:#FFFFFF;text-decoration:underline;">everydaynurse.com/event-virtual</a> and email your registration confirmation within 48 hours.
             </p>
             <p style="font-size:13px;line-height:1.55;color:rgba(255,255,255,0.75);margin:0;">
               Block <strong style="color:#FFFFFF;">June 24 &amp; 25, 2026</strong> on your calendar now.
@@ -761,7 +762,7 @@ export function renderPurchaseEmail({ name, tier, apologyMode }) {
 
   return `<!doctype html>
 <html><body style="margin:0;padding:0;background:#FBF8F1;">
-<div style="display:none;max-height:0;overflow:hidden;">Your PDFs are ready to download right now, plus a short note on what comes next from me.</div>
+<div style="display:none;max-height:0;overflow:hidden;">Your PDFs are ready to download right now, plus a short note on what comes next from Claudette, Joel's assistant.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF8F1;">
   <tr><td align="center" style="padding:32px 16px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;border-radius:18px;border:1px solid rgba(0,0,0,0.06);">
@@ -780,6 +781,9 @@ export function renderPurchaseEmail({ name, tier, apologyMode }) {
         <h1 style="font-family:Georgia,serif;font-size:26px;line-height:1.25;color:#2C3E50;margin:0 0 12px;font-weight:500;">
           ${greeting} you just did something most people never do.
         </h1>
+        <p style="font-size:15px;line-height:1.6;color:#3A3A3A;margin:0 0 10px;">
+          My name is Claudette Michaels. I am Joel Polley's personal assistant, and Joel asked me to send you this.
+        </p>
         <p style="font-size:15px;line-height:1.6;color:#3A3A3A;margin:0 0 6px;">
           You took your health into your own hands. That decision matters more than any single herb or protocol. Here's everything you now have access to:
         </p>
@@ -800,7 +804,7 @@ export function renderPurchaseEmail({ name, tier, apologyMode }) {
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF9E6;border:1px solid #F6E05E;border-radius:10px;margin-bottom:4px;">
           <tr><td style="padding:12px 16px;">
             <p style="font-size:13px;line-height:1.5;color:#744210;margin:0;">
-              <strong>Do this first.</strong> Add <strong>braveworksrn@gmail.com</strong> to your contacts or address book right now, and if you use Gmail, drag this email to your Primary tab. If you skip this, my teaching emails and protocol updates may quietly land in spam or promotions. It takes about ten seconds.
+              <strong>Do this first.</strong> Add <strong>braveworksrn@gmail.com</strong> to your contacts or address book right now, and if you use Gmail, drag this email to your Primary tab. If you skip this, Joel's teaching emails and protocol updates may quietly land in spam or promotions. It takes about ten seconds.
             </p>
           </td></tr>
         </table>
@@ -823,10 +827,10 @@ export function renderPurchaseEmail({ name, tier, apologyMode }) {
 
       <tr><td style="padding:4px 28px 24px;">
         <p style="font-size:13px;color:#3A3A3A;line-height:1.55;margin:0 0 10px;">
-          Reply to this email with questions about your protocol, your medications, or what to try first. I read what you send. I am a nurse, not a corporation.
+          Reply to this email with questions about your protocol, your medications, or what to try first. I read what you send and pass it to Joel. Joel is a nurse, not a corporation. Please keep taking what your doctor prescribed. Only your doctor changes your medicine.
         </p>
         <p style="font-size:13px;color:#3A3A3A;line-height:1.55;margin:0;">
-          Joel Polley, RN<br/>BraveWorks RN
+          Claudette Michaels<br/>Personal Assistant to Joel Polley, RN<br/>BraveWorks RN<br/>braveworksrn@gmail.com
         </p>
       </td></tr>
 

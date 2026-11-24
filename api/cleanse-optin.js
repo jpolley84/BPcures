@@ -24,7 +24,10 @@ const GUIDE_URL = `${SITE_URL}/downloads/lemonade-detox-guide.pdf`;
 const CLUB_URL = 'https://www.skool.com/braveworksrn/about';
 const CLUB_IMG = `${SITE_URL}/cleanse/img/lemonade-club-offer.jpg`;
 const CLUB_QR = `${SITE_URL}/cleanse/img/lemonade-club-qr.png`;
-const FROM = process.env.RESEND_FROM || 'Joel Polley, RN <joel@bpquiz.com>';
+// 2026-11-24 (Joel: "go as claudette tho"): the guide email comes from Claudette,
+// Joel's personal assistant. Sender and reply-to match api/_claudette.js.
+const FROM = 'Claudette Michaels <care@bpquiz.com>';
+const REPLY_TO = 'braveworksrn@gmail.com';
 
 // Tags every cleanse lead carries on both rails, so this funnel stays
 // separable in later segmentation. 'no-quiz' matches the 101 Foods convention:
@@ -52,42 +55,46 @@ function cleanPhone(raw) {
 function guideEmail({ firstName, unsubUrl }) {
   const hello = firstName ? `${firstName}, here` : 'Here';
   const bodyHtml = [
-    p(`${hello} is your <strong>Complete Lemonade Detox Guide</strong>, the full 10 day protocol in one PDF.`),
+    p(`${hello} is your <strong>Complete Lemonade Detox Guide</strong> from Joel, the full 10 day protocol in one PDF. My name is Claudette Michaels. I am Joel Polley's personal assistant, and Joel asked me to send it to you.`),
     p('Inside you have the exact recipe, what to do each day, how to prepare before day 1, how to come off it '
-      + 'safely, and what to do about the parts nobody warns you about.'),
+      + 'safely, and what Joel says to do about the parts nobody warns you about.'),
     ctaButton('Download the guide', GUIDE_URL, { accent: PALETTE.accentClay }),
     p('Save the file somewhere you will find it again. The link stays live, so you can come back to it.'),
-    p('Read the guide before you start, especially the section on who should not do this cleanse. If you take '
+    p('Joel asks you to read the guide before you start, especially the section on who should not do this cleanse. If you take '
       + 'blood pressure, blood sugar or other prescribed medication, talk with your prescribing clinician first. '
-      + 'Never stop or change prescribed medication on your own.'),
-    p('<strong>You are invited: the Lemonade Detox Club.</strong> Do not do your 10 days alone. Do them with me, '
+      + 'Please keep taking what your doctor prescribed. Only your doctor changes your medicine.'),
+    p('<strong>You are invited: the Lemonade Detox Club.</strong> Joel does not want you to do your 10 days alone. Do them with Joel, '
       + 'and a group of people doing it right beside you. You get every BraveWorks RN challenge free, group coaching, '
       + 'daily check-ins, step-by-step guidance, the full Master Cleanse ebook, and 6 bonuses. $47 a month, cancel any time.'),
     `<p style="margin:0 0 16px"><a href="${CLUB_URL}"><img src="${CLUB_IMG}" alt="The Lemonade Detox Club, $47 a month" width="560" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:8px"></a></p>`,
     ctaButton('Join the Lemonade Detox Club', CLUB_URL, { accent: PALETTE.accentClay }),
     `<p style="margin:0 0 16px;font-size:14px;color:#555">Reading this on a computer? Scan this with your phone camera to join from your phone.<br><img src="${CLUB_QR}" alt="QR code to join the Lemonade Detox Club" width="120" height="120" style="display:block;margin-top:8px;border:0"></p>`,
-    p('Joel Polley, RN<br>BraveWorks RN'),
+    p('Claudette Michaels<br>Personal Assistant to Joel Polley, RN<br>BraveWorks RN<br>braveworksrn@gmail.com'),
     // 2026-10-15 (Joel): P.S. invites to the free live masterclass.
-    p('P.S. Want to know what to do after your 10 days? I teach a free live masterclass, <strong>The 4 Biggest Mistakes Behind Rising Blood Pressure</strong>, on why your numbers keep rising even when you do what you were told. '
+    p('P.S. Want to know what to do after your 10 days? Joel teaches a free live masterclass, <strong>The 4 Biggest Mistakes Behind Rising Blood Pressure</strong>, on why your numbers keep rising even when you do what you were told. '
       + '<a href="https://bpquiz.com/masterclass?utm_source=cleanse&utm_medium=email&utm_campaign=guide-ps">Save your free seat here</a>.'),
   ].join('');
   const bodyText = [
-    `${hello} is your Complete Lemonade Detox Guide, the full 10 day protocol in one PDF.`,
+    `${hello} is your Complete Lemonade Detox Guide from Joel, the full 10 day protocol in one PDF. My name is Claudette Michaels. I am Joel Polley's personal assistant, and Joel asked me to send it to you.`,
     `Download: ${GUIDE_URL}`,
-    'Read the guide before you start, especially the section on who should not do this cleanse. If you take '
+    'Joel asks you to read the guide before you start, especially the section on who should not do this cleanse. If you take '
     + 'blood pressure, blood sugar or other prescribed medication, talk with your prescribing clinician first. '
-    + 'Never stop or change prescribed medication on your own.',
-    'You are invited: the Lemonade Detox Club. Do not do your 10 days alone. Do them with me, and a group of people doing it right beside you. You get every BraveWorks RN challenge free, group coaching, daily check-ins, step-by-step guidance, the full Master Cleanse ebook, and 6 bonuses. $47 a month, cancel any time.',
+    + 'Please keep taking what your doctor prescribed. Only your doctor changes your medicine.',
+    'You are invited: the Lemonade Detox Club. Joel does not want you to do your 10 days alone. Do them with Joel, and a group of people doing it right beside you. You get every BraveWorks RN challenge free, group coaching, daily check-ins, step-by-step guidance, the full Master Cleanse ebook, and 6 bonuses. $47 a month, cancel any time.',
     `Join the Lemonade Detox Club: ${CLUB_URL}`,
-    'Joel Polley, RN, BraveWorks RN',
-    'P.S. Want to know what to do after your 10 days? I teach a free live masterclass, The 4 Biggest Mistakes Behind Rising Blood Pressure, on why your numbers keep rising even when you do what you were told. Save your free seat here: https://bpquiz.com/masterclass?utm_source=cleanse&utm_medium=email&utm_campaign=guide-ps',
+    'Claudette Michaels\nPersonal Assistant to Joel Polley, RN\nBraveWorks RN\nbraveworksrn@gmail.com',
+    'P.S. Want to know what to do after your 10 days? Joel teaches a free live masterclass, The 4 Biggest Mistakes Behind Rising Blood Pressure, on why your numbers keep rising even when you do what you were told. Save your free seat here: https://bpquiz.com/masterclass?utm_source=cleanse&utm_medium=email&utm_campaign=guide-ps',
   ].join('\n\n');
-  return buildEmail({
+  const built = buildEmail({
     preheader: 'Your Complete Lemonade Detox Guide is inside.',
     bodyHtml,
     bodyText,
     unsubUrl,
   });
+  const joels = (t) => t
+    .split('my latest videos').join("Joel's latest videos")
+    .split('asked for my BP teaching').join("asked for Joel's BP teaching");
+  return { html: joels(built.html), text: joels(built.text) };
 }
 
 export default async function handler(req, res) {
@@ -226,8 +233,9 @@ export default async function handler(req, res) {
         const resend = new Resend(process.env.RESEND_API_KEY);
         await resend.emails.send({
           from: FROM,
+          reply_to: REPLY_TO,
           to: email,
-          subject: 'Your Complete Lemonade Detox Guide',
+          subject: 'Your Complete Lemonade Detox Guide from Joel',
           html,
           text,
         });

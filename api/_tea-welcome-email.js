@@ -19,7 +19,8 @@ import { Resend } from './_resend.js';
 import { signUnsubToken } from './triangle-unsubscribe.js';
 import { otoStatus, otoUrl, OTO_PRICE, OTO_ANCHOR, OTO_WINDOW_HOURS } from './_challenge-oto.js';
 
-export const FROM = 'Joel Polley, RN <joel@bpquiz.com>';
+// 2026-11-24 (Joel: "go as claudette tho"): the welcome comes from Claudette Michaels.
+export const FROM = 'Claudette Michaels <care@bpquiz.com>';
 export const REPLY_TO = 'braveworksrn@gmail.com';
 export const SITE_URL = process.env.VITE_SITE_URL || 'https://bpquiz.com';
 
@@ -86,7 +87,7 @@ export function buildTeaWelcomeEmail({ firstName, unsubUrl, email, issuedMs }) {
 
 <h2 style="font-family:Georgia,serif;font-weight:400;color:#5a1725;margin:0 0 1rem;">How to make your first cup.</h2>
 
-<p style="margin:0 0 1rem;">${hi} your order is in and we are packing it by hand. Your receipt came separately from the shop. This one is the part that actually matters: how to brew it so you look forward to it.</p>
+<p style="margin:0 0 1rem;">${hi} my name is Claudette Michaels. I am Joel Polley's personal assistant. Your order is in and we are packing it by hand. Your receipt came separately from the shop. This one is the part that actually matters: how to brew it so you look forward to it.</p>
 
 <div style="background:#fff;border-left:3px solid #c6a05e;border-radius:10px;padding:1.1rem 1.2rem;margin:1.2rem 0;">
   <p style="margin:0 0 0.7rem;font-weight:700;">The method</p>
@@ -100,17 +101,17 @@ export function buildTeaWelcomeEmail({ firstName, unsubUrl, email, issuedMs }) {
 
 <p style="margin:0 0 1rem;"><strong>The promise.</strong> If STEADY is not right for you, reply to this email within 30 days of delivery and we will make it right with a refund or an exchange. An opened pouch still qualifies. We would rather you tell us it missed.</p>
 
-<p style="margin:0 0 1rem;color:#5f574f;font-size:0.92rem;">One thing we will always be straight about: STEADY is an herbal tea, not a medicine. It joins the plan your doctor gave you, it does not replace it. If you are pregnant, nursing, managing a condition, or taking medication, especially blood pressure or hormone medication, check with your healthcare professional first.</p>
+<p style="margin:0 0 1rem;color:#5f574f;font-size:0.92rem;">One thing Joel will always be straight about: STEADY is an herbal tea, not a medicine. It joins the plan your doctor gave you, it does not replace it. Please keep taking what your doctor prescribed. Only your doctor changes your medicine. If you are pregnant, nursing, managing a condition, or taking medication, especially blood pressure or hormone medication, check with your healthcare professional first.</p>
 
 <p style="margin:1.4rem 0 0;font-family:Georgia,serif;font-style:italic;color:#5a1725;">Come back to the root.</p>
-<p style="margin:0.3rem 0 0;"><strong>Joel Polley, RN</strong><br><span style="color:#9A9A9A;font-size:0.88rem;">Questions? Just reply. We read these ourselves.</span></p>
+<p style="margin:0.3rem 0 0;"><strong>Claudette Michaels</strong><br>Personal Assistant to Joel Polley, RN<br>BraveWorks RN<br>braveworksrn@gmail.com<br><span style="color:#9A9A9A;font-size:0.88rem;">Questions? Just reply. I read these myself.</span></p>
 ${oto.html}
 <hr style="margin:1.6rem 0 0.8rem;border:none;border-top:1px solid #e4dace;">
 <p style="color:#9A9A9A;font-size:0.75rem;margin:0;">You are getting this because you ordered STEADY. This is brewing guidance, not a receipt. <a href="${unsubUrl}" style="color:#9A9A9A;">Unsubscribe</a> from tea emails.</p>
 ${postalBlock()}
 </body></html>`;
 
-  const text = `${hi} your order is in and we are packing it by hand. Your receipt came separately from the shop. This one is how to brew it.
+  const text = `${hi} my name is Claudette Michaels. I am Joel Polley's personal assistant. Your order is in and we are packing it by hand. Your receipt came separately from the shop. This one is how to brew it.
 
 THE METHOD
 1. Add 2 teaspoons of loose-leaf STEADY to an infuser, teapot or cup.
@@ -122,10 +123,14 @@ Your pouch is 150 g, about 60 cups.
 
 THE PROMISE: if STEADY is not right for you, reply within 30 days of delivery and we will make it right with a refund or an exchange. An opened pouch still qualifies.
 
-STEADY is an herbal tea, not a medicine. It joins the plan your doctor gave you, it does not replace it. If you are pregnant, nursing, managing a condition, or taking medication, check with your healthcare professional first.
+STEADY is an herbal tea, not a medicine. It joins the plan your doctor gave you, it does not replace it. Please keep taking what your doctor prescribed. Only your doctor changes your medicine. If you are pregnant, nursing, managing a condition, or taking medication, check with your healthcare professional first.
 
 Come back to the root.
-Joel Polley, RN
+
+Claudette Michaels
+Personal Assistant to Joel Polley, RN
+BraveWorks RN
+braveworksrn@gmail.com
 ${oto.text}
 
 Unsubscribe from tea emails: ${unsubUrl}`;
