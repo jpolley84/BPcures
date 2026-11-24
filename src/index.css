@@ -1234,7 +1234,7 @@ em.ital-display {
 }
 
 .footer-root::before {
-  content: "BraveWorks";
+  content: "Joel Polley";
   position: absolute;
   bottom: -3.5vw;
   left: 50%;
