@@ -592,9 +592,12 @@ em.ital-display {
   min-height: 44px;
 }
 .nav-actions .nav-assess { min-height: 44px; }
+.nav-skool-short { display: none; }
 @media (max-width: 639px) {
   .nav-inner { gap: 0.5rem; grid-template-columns: minmax(0, 1fr) auto; }
   .nav-actions .nav-assess { display: none; }
+  .nav-skool-long { display: none; }
+  .nav-skool-short { display: inline; }
   .nav-actions .nav-skool {
     white-space: normal;
     max-width: 9rem;

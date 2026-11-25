@@ -40,7 +40,8 @@ export default function Navbar() {
             rel="noopener noreferrer"
             className="btn btn-clay btn-sm nav-skool"
           >
-            <span>Join <span style={{ whiteSpace: 'nowrap' }}>Blood Pressure Support</span></span>
+            <span className="nav-skool-long">Join Blood Pressure Support</span>
+            <span className="nav-skool-short">Join BP Support</span>
             <ArrowUpRight size={14} className="arrow" />
           </a>
           <Link to="/" className="btn btn-ink btn-sm nav-assess">

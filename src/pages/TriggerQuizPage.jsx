@@ -230,6 +230,35 @@ function TeaFirstOffer({ trigger, onDecline, onTeaClick }) {
   );
 }
 
+const FIT_CALL_URL = 'https://calendly.com/braveworksrn/coaching-fit-call?utm_source=bpquiz&utm_medium=quiz&utm_content=trigger-result';
+function CallFirstBlock({ trigger }) {
+  const btn = {
+    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.45rem',
+    width: '100%', boxSizing: 'border-box', borderRadius: 10, fontWeight: 700,
+    fontSize: '1rem', padding: '0.95rem 1rem', textDecoration: 'none', fontFamily: 'inherit',
+  };
+  return (
+    <div style={{ margin: '0 0 1.6rem' }}>
+      <a
+        href={FIT_CALL_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => track('fit_call_clicked', { source: 'trigger-quiz-result', trigger })}
+        style={{ ...btn, background: 'var(--clay, #B85A36)', color: '#fff', marginBottom: '0.7rem' }}
+      >
+        Book a free call with Joel <ArrowRight size={18} />
+      </a>
+      <a
+        href="/masterclass"
+        onClick={() => track('masterclass_clicked', { source: 'trigger-quiz-result', trigger })}
+        style={{ ...btn, background: 'transparent', color: 'var(--ink, #121110)', border: '1.5px solid var(--ink, #121110)' }}
+      >
+        Save my seat at the free Monday masterclass
+      </a>
+    </div>
+  );
+}
+
 function MiniHeader() {
   return (
     <div
@@ -824,6 +853,12 @@ export default function TriggerQuizPage() {
               Your full write-up on {t.name.replace('The ', 'the ')}, plus the complete 5-trigger Blueprint, is
               landing in your inbox right now.
             </p>
+
+            {/* 2026-11-25 (Coach Brian 11-23; Joel 11-24 "change that quiz", then
+                "Call first, tea and kit stay below"): the result invites a call
+                first, the free Monday masterclass second. The tea, then kit
+                sequence (Joel 11-08) stays underneath. */}
+            <CallFirstBlock trigger={t.slug} />
 
             {offerStep === 'tea' && (
               <TeaFirstOffer
