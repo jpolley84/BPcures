@@ -169,20 +169,37 @@ export default function ScorePage() {
         a medical measurement, and it can change as your habits change.
       </p>
 
-      {/* ---- Next steps ---- */}
+      {/* ---- Next steps (2026-11-25, Coach Brian / Joel 11-24): book a call
+          first, the Monday masterclass second, the $17 kit as a text link. ---- */}
       <div style={{ display: 'grid', gap: '0.75rem', margin: '1.5rem 0 0' }}>
         <a
-          href={`/pay?tier=corner&corner=${result.corner}`}
+          href="https://calendly.com/braveworksrn/coaching-fit-call?utm_source=bpquiz&utm_medium=score&utm_content=result"
+          target="_blank"
+          rel="noopener noreferrer"
           style={BTN_CLAY}
+          onClick={() => track('fit_call_clicked', { source: 'score-page', corner: result.corner })}
+        >
+          Book a free call with Joel
+          <ArrowRight size={17} strokeWidth={2} />
+        </a>
+        <a
+          href="/masterclass"
+          style={BTN_QUIET}
+          onClick={() => track('masterclass_clicked', { source: 'score-page', corner: result.corner })}
+        >
+          Save my seat at the free Monday masterclass
+        </a>
+      </div>
+      <p style={{ ...SMALL, textAlign: 'center', margin: '0.85rem 0 0' }}>
+        Want to start on your own?{' '}
+        <a
+          href={`/pay?tier=corner&corner=${result.corner}`}
+          style={{ color: 'var(--clay, #B85A36)', fontWeight: 700 }}
           onClick={() => track('checkout_clicked', { product: 'bp-corner-reset', corner: result.corner, source: 'score-page' })}
         >
           Start my {label} reset, $17
-          <ArrowRight size={17} strokeWidth={2} />
         </a>
-        <Link to="/quiz" style={BTN_QUIET}>
-          Retake the 90-second quiz
-        </Link>
-      </div>
+      </p>
 
       {/* ---- Compliance spine ---- */}
       <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start', margin: '1.75rem 0 0' }}>

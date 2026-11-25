@@ -33,14 +33,14 @@ export default function Navbar() {
             so it never left the page; it is now a real link to the quiz home.
             Styles live in index.css (.nav-skool, .nav-assess). */}
         <div className="nav-actions">
-          {/* 2026-06-04 — Skool 7-day trial CTA in header for the new $27/mo group coaching offer */}
+          {/* 2026-11-25 (Joel 11-24): free Skool group "Blood Pressure Support", BP-only. Was the Lemonade Detox Club 7-day trial. */}
           <a
-            href="https://www.skool.com/braveworksrn/about"
+            href="https://www.skool.com/how-to-be-your-own-doctor-8010"
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-clay btn-sm nav-skool"
           >
-            <span>Join Skool · <span style={{ whiteSpace: 'nowrap' }}>7-day free</span></span>
+            <span>Join <span style={{ whiteSpace: 'nowrap' }}>Blood Pressure Support</span></span>
             <ArrowUpRight size={14} className="arrow" />
           </a>
           <Link to="/" className="btn btn-ink btn-sm nav-assess">

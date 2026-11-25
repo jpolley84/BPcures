@@ -441,6 +441,42 @@ export default function QuizPage() {
   );
 }
 
+// 2026-11-25 (Coach Brian 11-23, Joel 11-24 "change that quiz"): the quiz
+// captures the lead, then invites a call. Primary = book a Fit Call, second =
+// the free Monday masterclass. The $17 Complete BP Reset stays as a small text
+// link (44 paid sales 2026-09-26 to 2026-11-25, Stripe read).
+const FIT_CALL_URL = 'https://calendly.com/braveworksrn/coaching-fit-call?utm_source=bpquiz&utm_medium=quiz&utm_content=result';
+function ResultNextSteps({ bpBuyHref, onBuyClick, kitPrice, placement }) {
+  return (
+    <div style={{ margin: placement === 'top' ? '0 0 1.5rem' : '0.5rem 0 1.5rem' }}>
+      <a
+        href={FIT_CALL_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn btn-lg"
+        onClick={() => track('fit_call_clicked', { source: 'quiz-result', placement })}
+        style={{ background: 'var(--clay)', color: 'var(--cream)', width: '100%', fontSize: '1.05rem', padding: '1rem', marginBottom: '0.75rem' }}
+      >
+        Book a free call with Joel <ArrowRight size={16} className="arrow" />
+      </a>
+      <a
+        href="/masterclass"
+        className="btn btn-lg"
+        onClick={() => track('masterclass_clicked', { source: 'quiz-result', placement })}
+        style={{ background: 'transparent', color: 'var(--ink)', border: '1.5px solid var(--ink)', width: '100%', fontSize: '1rem', padding: '0.9rem' }}
+      >
+        Save my seat at the free Monday masterclass <ArrowRight size={16} className="arrow" />
+      </a>
+      <p style={{ textAlign: 'center', fontSize: '0.8rem', color: 'var(--muted)', margin: '0.85rem 0 0' }}>
+        Want to start on your own?{' '}
+        <a href={bpBuyHref} rel="noopener" onClick={onBuyClick} style={{ color: 'var(--clay)', fontWeight: 600 }}>
+          Get the 10-Day Reset Kit, {kitPrice}
+        </a>
+      </p>
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------------
    Hero — editorial layout with integrated assessment quiz
    ------------------------------------------------------------------ */
@@ -1016,7 +1052,7 @@ function QuizModule({ products }) {
                   A/B test). Renders right under the score reveal, ABOVE the
                   offer, only when the sticky homepage assignment is 'b'.
                   Variant 'a' renders nothing here (unchanged behavior). */}
-              {readHomeVariant() === 'b' && (
+              {(
                 <div style={{
                   padding: '1.25rem',
                   margin: '0 0 1.25rem',
@@ -1080,117 +1116,7 @@ function QuizModule({ products }) {
                   $47 BP Reset Kit upsell at the end was replaced by the
                   Skool 7-day free trial. */}
 
-              {/* ─── BUY BUTTON FIRST (at the very top) ─────────────────────
-                  2026-07-03: always renders (no longer gated on the products
-                  fetch) and always routes to the inline /pay checkout. */}
-              <a
-                href={bpBuyHref}
-                className="btn btn-lg"
-                rel="noopener"
-                onClick={handleBuyClick}
-                style={{
-                  background: 'var(--clay)',
-                  color: 'var(--cream)',
-                  width: '100%',
-                  marginBottom: '1.25rem',
-                  fontSize: '1.05rem',
-                  padding: '1rem',
-                }}
-              >
-                Get my full 10-Day Reset Kit: {kitPrice} <ArrowRight size={16} className="arrow" />
-              </a>
-
-              {/* ─── KIT STACK — Vacation-style offer at the top ──────────── */}
-              <div style={{
-                padding: '1.5rem',
-                background: 'var(--cream)',
-                border: '1px solid var(--ink)',
-                borderRadius: 18,
-                marginBottom: '1rem',
-              }}>
-                <div style={{ fontSize: '0.7rem', letterSpacing: '0.18em', textTransform: 'uppercase', opacity: 0.55, fontWeight: 500, marginBottom: '0.75rem' }}>
-                  Over 1,200 people are already on this path
-                </div>
-                <h3 style={{ fontFamily: 'Fraunces, serif', fontSize: '1.35rem', lineHeight: 1.2, marginBottom: '0.75rem', fontWeight: 500 }}>
-                  Picture your life <em style={{ color: 'var(--clay)' }}>without</em> blood pressure worry.
-                </h3>
-                <p style={{ fontSize: '0.9rem', lineHeight: 1.55, color: 'var(--ink-soft)', margin: '0 0 1.25rem' }}>
-                  You wake up. Feel good. No worry in your chest. You check in with your body and it says <strong style={{ color: 'var(--ink)' }}>I'm good.</strong> That is the direction this plan takes you. And down the road, fewer pills is a conversation you and your doctor can have. <strong style={{ color: 'var(--ink)' }}>Just living your life.</strong> Your first step starts today.
-                </p>
-
-                <div style={{ display: 'grid', gap: '0.6rem', marginBottom: '1.25rem' }}>
-                  {[
-                    { icon: '📋', label: 'Your 10-day plan: what to do each morning, step by step', sub: 'Every morning laid out for you. No guesswork.' },
-                    { icon: '🌿', label: '7 herbs that help blood pressure: names, amounts, what to skip if you take pills', sub: 'Each herb with its dose and cautions, nurse-vetted.' },
-                    { icon: '🗣️', label: 'What to say to your doctor, word for word', sub: 'So they support your plan instead of adding more pills.' },
-                    { icon: '🍽️', label: 'Cook For Life: 45 plant-based meals (free bonus)', sub: 'The 7 foods that help all three root causes. Easy to make. Easy to love.' },
-                    { icon: '👥', label: 'The community: over 1,200 people on the same path', sub: 'You are not doing this alone.' },
-                  ].map((item, i) => (
-                    <div key={i} style={{ display: 'flex', gap: '0.7rem', alignItems: 'flex-start' }}>
-                      <span style={{ fontSize: '1.1rem', lineHeight: 1.4, flexShrink: 0 }}>{item.icon}</span>
-                      <div>
-                        <div style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--ink)', lineHeight: 1.3 }}>{item.label}</div>
-                        <div style={{ fontSize: '0.78rem', color: 'var(--muted)', lineHeight: 1.4, marginTop: '0.1rem' }}>{item.sub}</div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <p style={{ fontSize: '0.82rem', lineHeight: 1.5, color: 'var(--ink-soft)', margin: '0 0 0.75rem' }}>
-                  One doctor visit: $150 to $300. One month of pills: $80 to $200. {kitName}, built around your loudest corner, in your inbox today: <strong style={{ color: 'var(--ink)' }}>{kitPrice}</strong>. One time. No refills. No monthly cost.
-                </p>
-
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.6rem', marginBottom: '0.5rem' }}>
-                  <span style={{ fontFamily: 'Fraunces, serif', fontSize: '2.2rem', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1, color: 'var(--ink)' }}>
-                    {kitPrice}
-                  </span>
-                </div>
-
-                <div style={{
-                  padding: '0.75rem 1rem',
-                  background: 'rgba(74, 103, 65, 0.08)',
-                  border: '1px solid var(--sage)',
-                  borderRadius: 10,
-                  marginBottom: '0.75rem',
-                }}>
-                  <p style={{ fontSize: '0.82rem', lineHeight: 1.45, color: 'var(--sage-deep)', margin: 0, fontWeight: 500 }}>
-                    Joel's promise: Run the full 10-day plan. If you don't feel a difference, reply with the word REFUND and your money comes back. Keep the books either way. No hoops, no doctor visits, no fine print.
-                  </p>
-                </div>
-
-                <a
-                  href={bpBuyHref}
-                  className="btn btn-lg"
-                  rel="noopener"
-                  onClick={handleBuyClick}
-                  style={{
-                    background: 'var(--ink)',
-                    color: 'var(--cream)',
-                    width: '100%',
-                  }}
-                >
-                  Yes, I want the full 10-day kit ({kitPrice}) <ArrowRight size={16} className="arrow" />
-                </a>
-                <p style={{ fontSize: '0.72rem', color: 'var(--muted)', marginTop: '0.6rem', textAlign: 'center' }}>
-                  In your inbox in 60 seconds · Community included · One-time. No subscription.
-                </p>
-              </div>
-
-              {/* ─── SCROLL PROMPT — bridge from offer to personalized read ── */}
-              <div style={{
-                textAlign: 'center',
-                padding: '1.5rem 1rem',
-                margin: '0.75rem 0 1.25rem',
-                borderTop: '1px dashed var(--line)',
-                borderBottom: '1px dashed var(--line)',
-              }}>
-                <div style={{ fontSize: '0.7rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--muted)', fontWeight: 600, marginBottom: '0.4rem' }}>
-                  Want the full breakdown?
-                </div>
-                <div style={{ fontFamily: 'Fraunces, serif', fontSize: '1.05rem', color: 'var(--ink)', lineHeight: 1.3 }}>
-                  Keep scrolling for your personalized assessment ↓
-                </div>
-              </div>
+              <ResultNextSteps bpBuyHref={bpBuyHref} onBuyClick={handleBuyClick} kitPrice={kitPrice} placement="top" />
 
               {/* ─── PERSONALIZED ASSESSMENT (below the offer) ────────────── */}
               {/* Risk score gauge */}
@@ -1324,24 +1250,7 @@ function QuizModule({ products }) {
                 </div>
               )}
 
-              {/* ─── SECOND BUY CTA — after personalized results ──────────── */}
-              <a
-                href={bpBuyHref}
-                className="btn btn-lg"
-                rel="noopener"
-                onClick={handleBuyClick}
-                style={{
-                  background: 'var(--clay)',
-                  color: 'var(--cream)',
-                  width: '100%',
-                  marginTop: '0.5rem',
-                  marginBottom: '1.5rem',
-                  fontSize: '1.05rem',
-                  padding: '1rem',
-                }}
-              >
-                Yes, solve my {pressureCopy.label}: 10-Day Reset Kit, {kitPrice} <ArrowRight size={16} className="arrow" />
-              </a>
+              <ResultNextSteps bpBuyHref={bpBuyHref} onBuyClick={handleBuyClick} kitPrice={kitPrice} placement="bottom" />
 
               {/* ─── SUB-$20 BOOK RUNG — The Companion ($12.99) ───────────────
                   Phase 1 canon cheap rung. 2026-07-13 panel: moved BELOW the

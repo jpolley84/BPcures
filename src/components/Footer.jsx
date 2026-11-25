@@ -76,7 +76,7 @@ export default function Footer() {
               <li><Link to="/library"><strong>Already bought? Get your downloads →</strong></Link></li>
               <li><Link to="/about/joel">The Method</Link></li>
               <li><Link to="/blog">Journal</Link></li>
-              <li><a href="https://www.skool.com/braveworksrn/about" target="_blank" rel="noopener noreferrer">Skool community</a></li>
+              <li><a href="https://www.skool.com/how-to-be-your-own-doctor-8010" target="_blank" rel="noopener noreferrer">Blood Pressure Support (free group)</a></li>
             </ul>
           </div>
 
@@ -94,8 +94,8 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="https://www.skool.com/braveworksrn/about" target="_blank" rel="noopener noreferrer">
-                  Skool · How to Be Your Own Doctor
+                <a href="https://www.skool.com/how-to-be-your-own-doctor-8010" target="_blank" rel="noopener noreferrer">
+                  Skool · Blood Pressure Support
                 </a>
               </li>
               <li>
