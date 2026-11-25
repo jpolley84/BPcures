@@ -68,9 +68,9 @@ const TIERS = [
     tag: 'The full program',
     featured: true,
     // 2026-11-10 Grand Slam rebuild (Joel: "lets make these changes"): sell the promise, not the stack.
-    blurb: "In 90 days you walk into your doctor's office with a 90-day log, habits you like, and a plan you both can read. Joel, an RN, beside you the whole way, alongside your doctor, never instead of.",
+    blurb: "Over a full year of weekly coaching, you walk into your doctor's office with your numbers, a log your doctor can read, habits you like, and a plan you both understand. Joel, an RN, beside you the whole way, alongside your doctor, never instead of your doctor.",
     yes: [
-      '90 days of weekly coaching + live Q&A',
+      '12 months of weekly coaching + live Q&A',
       'All three phases and the Easy-Fit System',
       'Exclusive access to the expert team',
       'Your doctor in the loop: a doctor printout of your 90-day log',
@@ -236,7 +236,7 @@ const STACK = [
 ];
 
 const BONUSES = [
-  ['One Year of Access', '$4,000', 'The coaching is 90 days. Your access runs a year, because life happens and you should not have to start over alone.'],
+  ['One Year of Access', '$4,000', 'Your weekly coaching and your access both run the full year, because life happens and you should not have to start over alone.'],
   ['The Healing Circle', '$3,000', 'Community, daily support, accountability and guidance.'],
   ['Know Your Labs', '$2,000', 'Understand your numbers and know the stronger questions to ask your doctor.'],
   ['Two For One', '$2,000', 'Bring your spouse or a family member at no extra cost.'],
@@ -249,7 +249,7 @@ const FAQ = [
   ['Is the deposit refundable?', `No. The ${DEPOSIT} deposit is non-refundable. It holds a limited spot and comes off your price.`],
   ['Do I have to fill out the application first?', 'No. You can go straight to checkout and secure your spot. The application is really more for you than for us: it puts you in the mindset of deciding whether you want this and why.'],
   ['Is this a video course?', 'No. There is no video library to work through. There are already plenty of videos from Joel online, and the point of this program is that you do not have to watch them all. You get coaching that works at your pace and gives you what you need, when you need it.'],
-  ['Does it include all four phases?', 'Yes. All four phases, the 90 days of coaching, and a full year of access to the community and the weekly Q&A.'],
+  ['Does it include all four phases?', 'Yes. All four phases, 12 months of weekly coaching, and a full year of access to the community and the weekly Q&A.'],
   ['Will this work for me? My situation is different.', 'That is the first thing we look at. Your health review comes first, and the plan is built around your body, your history and what you can actually do. If your situation needs care beyond coaching, we say so and help you find it.'],
   ['What if I am dealing with a serious diagnosis?', 'This is coaching and education alongside your medical team, never a replacement for it. We help you work on the food, movement, sleep and stress side, and we reassess with you as you go. Keep your doctor in the loop, and never stop or change prescribed medication on your own.'],
   ['When does the program start?', 'You are added to the group and the community after you enroll, and the weekly coaching and Q&A begin from there.'],
@@ -516,7 +516,7 @@ export default function AllInPage() {
   useEffect(() => {
     track('allin_view', { page: 'allin', mode: 'two-tier', design: 'v7' });
     const prev = document.title;
-    document.title = 'The Life Change Accelerator | 90-Day Blood Pressure Coaching with Joel Polley, RN';
+    document.title = 'The Life Change Accelerator | A Year of Blood Pressure Coaching with Joel Polley, RN';
     const root = document.documentElement;
     const prevScroll = root.style.scrollBehavior;
     root.style.scrollBehavior = 'smooth';
@@ -556,7 +556,7 @@ export default function AllInPage() {
       <header className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <div className="eyebrow">90-day blood pressure coaching with Joel Polley, RN</div>
+            <div className="eyebrow">12 months of blood pressure coaching with Joel Polley, RN</div>
             <h1>The Life Change Accelerator™</h1>
             <p className="lead">
               <strong>We help your doctor get you off blood pressure medications safely and permanently.</strong>
@@ -565,7 +565,7 @@ export default function AllInPage() {
               Results vary. Education only, not medical advice. Never stop or change a medicine without your doctor.
             </p>
             <p className="hero-sub">
-              For men and women ready to invest in their health. Over the next 90 days, you use
+              For men and women ready to invest in their health. Over the next 12 months, you use
               proven, evidence-based lifestyle changes to support a healthier blood pressure, and
               you learn the habits that keep it there.
             </p>
@@ -584,7 +584,7 @@ export default function AllInPage() {
 
           <figure className="hero-photo">
             <img src={scrubsImg} alt="Joel Polley, RN" width="960" height="1200" />
-            <figcaption>Joel Polley, RN · Your guide for 90 days</figcaption>
+            <figcaption>Joel Polley, RN · Your guide for 12 months</figcaption>
           </figure>
         </div>
       </header>
@@ -614,7 +614,7 @@ export default function AllInPage() {
       <section id="journey">
         <div className="wrap">
           <div className="center">
-            <h2>Your next 90 days can be simple.</h2>
+            <h2>Your next year can be simple.</h2>
             <p className="lead">
               We help you focus on the changes most likely to move your numbers in the right
               direction. Then we help you stay with them long enough to see what works for your body.
@@ -746,7 +746,7 @@ export default function AllInPage() {
             <div className="eyebrow" style={{ marginTop: 40 }}>Your investment</div>
             <p className="value-line">{`The program alone is valued at ${CORE_VALUE}. With the bonuses, ${TOTAL_VALUE}.`}</p>
             <div className="price">{PRICE}</div>
-            <p>{`The full 90-day program is ${PRICE}.`}</p>
+            <p>{`The full 12-month program is ${PRICE}.`}</p>
             <div className="today">{`Start today for ${DEPOSIT}`}</div>
             <p style={{ marginTop: 16, fontSize: '.92rem' }}>
               {`Your ${DEPOSIT} saves your spot and comes off the total. The remaining ${BALANCE} goes on the payment schedule you choose, with terms available up to 12 months. Paying in full is the cheapest route.`}
@@ -788,7 +788,7 @@ export default function AllInPage() {
           <div className="center">
             <div className="eyebrow">How you can work with us</div>
             <h2>Two ways to work with us.</h2>
-            <p className="lead">Both are the full 90 days with Joel coaching you the whole way. The Healcation adds 3 days in person.</p>
+            <p className="lead">Both include the full 12 months with Joel coaching you the whole way. The Healcation adds 3 days in person.</p>
           </div>
 
           <div className={`tiers${TIERS.length === 1 ? ' single' : ''}`}>

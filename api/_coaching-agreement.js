@@ -40,6 +40,11 @@ export const TIER_PRICES = {
   accelerator: {
     name: 'The Life Change Accelerator',
     weeks: 12,
+    // 2026-11-25 (Joel 11-24: "Weekly coaching all 12 months"): the $7,500
+    // Accelerator is a year of weekly coaching. `weeks` stays 12 for the
+    // legacy $1,997 text and for anything keyed off it; the cover line and
+    // the two coaching clauses read `span` / yearlyCoaching() for this tier.
+    span: 'twelve months',
     fee: 7500,
     deposit: 500,
     balance: 7000,
@@ -350,9 +355,19 @@ const SECTIONS = [
   ]],
 ];
 
+// $7,500 Accelerator only (2026-11-25): weekly coaching runs all twelve months.
+// Applied to a copy of the shared clause so the legacy $1,997 text is unchanged.
+function yearlyCoaching(s) {
+  const swap = (t) => t
+    .replace('each week for twelve (12) weeks via Zoom.', 'each week for twelve (12) months via Zoom.')
+    .replace('comprising a twelve (12) week coaching term followed by continued community and resource access,', 'comprising twelve (12) months of weekly coaching together with community and resource access,');
+  return [s[0], s[1].map((x) => (typeof x === 'string' ? swap(x) : x.map(swap)))];
+}
+
 function sectionsFor(tier) {
   return SECTIONS.map((s) => {
     if (s[0] === 'Compensation') return compensationFor(tier);
+    if (tier === 'accelerator' && (s[0] === 'Scope of Services' || s[0] === 'Term of Agreement')) return yearlyCoaching(s);
     if (tier === 'sprint' && s[0] in SPRINT_OVERRIDES) return SPRINT_OVERRIDES[s[0]];
     if (tier === 'activated' && s[0] in ACTIVATED_OVERRIDES) return ACTIVATED_OVERRIDES[s[0]];
     if (tier === 'healcation' && s[0] in HEALCATION_OVERRIDES) return HEALCATION_OVERRIDES[s[0]];
@@ -411,7 +426,7 @@ export function generateCoachingAgreementPDF({ name = '', email = '', paid = '',
         .text('2026', M, doc.y + 12, { characterSpacing: 2, width: W, align: 'center' });
 
       doc.fillColor(MUTED).font('Helvetica').fontSize(10.5).text(
-        `This Agreement sets out what we will do for you over the next ${WORDS[P.weeks]} weeks, ` +
+        `This Agreement sets out what we will do for you over the next ${P.span || `${WORDS[P.weeks]} weeks`}, ` +
         'what we ask of you, and how your health care stays where it belongs, with your own ' +
         'doctors. Please read it in full, especially the Important Health Notice. ' +
         'Then sign the last page and send it back.',

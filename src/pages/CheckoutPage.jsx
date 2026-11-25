@@ -804,8 +804,9 @@ const CheckoutPage = () => {
               Find the cause. Heal it. Walk free, with your doctor beside you the whole way.
             </p>
             <p className="text-center" style={{ color: 'var(--dark-gray)', fontSize: 16, lineHeight: 1.6, margin: '12px 0 0' }}>
-              Down on the floor with the grandkids. Up the stairs without the pause you hope nobody
-              notices. That is the number behind the number, and it is the only one that matters.
+              Clear-headed in the meeting. Steady at four o'clock, with something left for the people
+              who depend on you. Up the stairs without the pause you hope nobody notices. That is the
+              number behind the number, and it is the only one that matters.
             </p>
 
             <p style={{ color: 'var(--muted-gray)', fontSize: 13, lineHeight: 1.6, margin: '16px 0 0', textAlign: 'center', fontStyle: 'italic' }}>

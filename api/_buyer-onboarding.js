@@ -313,7 +313,7 @@ function programBlocks(ctx, T) {
       'WHAT YOU OWN',
       '',
       isAcc
-        ? 'The Life Change Accelerator: 90 days of weekly coaching and live Q&A with Joel, your written plan built from your assessment, monthly one-on-one check-ups, the Easy-Fit plan, and one full year of access to the materials and replays.'
+        ? 'The Life Change Accelerator: 12 months of weekly coaching and live Q&A with Joel, your written plan built from your assessment, monthly one-on-one check-ups, the Easy-Fit plan, and one full year of access to the materials and replays.'
         : 'Life Change Activated: eight weeks of weekly coaching and live Q&A with Joel, your written plan built from your assessment, and the classroom with BP Reset, Stress Reset and Sugar Reset.',
       '',
       ...(ctx.paidInFull

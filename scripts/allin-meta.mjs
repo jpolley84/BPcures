@@ -17,12 +17,12 @@ if (!existsSync(src)) {
   process.exit(1);
 }
 
-const TITLE = 'The Life Change Accelerator | 90-Day Blood Pressure Coaching with Joel Polley, RN';
+const TITLE = 'The Life Change Accelerator | A Year of Blood Pressure Coaching with Joel Polley, RN';
 const DESC =
-  'A 90-day nurse-led blood pressure coaching experience for men and women ready to invest in their health. Weekly live coaching with Joel Polley, RN, your personalized plan, and a community that will not let you do this alone.';
+  'A year of nurse-led blood pressure coaching for men and women ready to invest in their health. Weekly live coaching with Joel Polley, RN, your personalized plan, and a community that will not let you do this alone.';
 const OG_TITLE = 'The Life Change Accelerator';
 const OG_DESC =
-  '90 days of nurse-led blood pressure coaching with Joel Polley, RN. Your personalized plan, weekly live coaching, and real accountability. Education alongside your doctor, never instead.';
+  '12 months of nurse-led blood pressure coaching with Joel Polley, RN. Your personalized plan, weekly live coaching, and real accountability. Education alongside your doctor, never instead.';
 const URL = 'https://changemylifechallenge.com/allin';
 const IMG = 'https://changemylifechallenge.com/allin-og.jpg';
 
