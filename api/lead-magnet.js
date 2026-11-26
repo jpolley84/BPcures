@@ -44,7 +44,9 @@ const TRIGGER_NAMES = {
   stillness: 'The Stillness Trigger',
 };
 
-const PRESSURE_TO_TRIGGER = { stress: 'stress', sugar: 'sugar', pipes: 'sodium', all: 'stress' };
+const FIT_CALL_URL = 'https://calendly.com/braveworksrn/coaching-fit-call?utm_source=bpquiz&utm_medium=email&utm_content=quiz-result';
+
+const PRESSURE_TO_TRIGGER ={ stress: 'stress', sugar: 'sugar', pipes: 'sodium', all: 'stress' };
 
 const BLUEPRINT_FILE = path.join(process.cwd(), 'public', 'downloads', 'bp-blueprint.pdf');
 const BLUEPRINT_URL = `${SITE_URL}/downloads/bp-blueprint.pdf`;
@@ -92,7 +94,11 @@ function renderEmailOne({ firstName, triggerName, unsubUrl, attached }) {
     p('One more thing, before you go.'),
     p('You did not do this to yourself. I have spent 20 years in ICU and ER medicine watching good, careful people do everything right and still watch their numbers climb. It is never because they did not try hard enough. It is because nobody showed them where to actually look.'),
     p('That is what this is for.'),
-    p('In my next note I want to show you why almost nobody I meet is dealing with just one trigger, and why that is actually good news.'),
+    // 2026-11-25 (Joel go, Coach Brian 11-23): no Day 2 email is scheduled, so
+    // the old "In my next note" open loop promised an email that never came.
+    p('If you want help turning your result into a plan, book a free call with me. We will look at your result and your numbers and talk through your next step, alongside your doctor.'),
+    ctaButton('Book a free call with Joel', FIT_CALL_URL),
+    p(`Or come to my free class on Monday night. I teach the whole Triangle live and answer your questions. Save your seat here: <a href="${SITE_URL}/masterclass" style="color:${PALETTE.accentClay};font-weight:700;">bpquiz.com/masterclass</a>`),
     p('One trigger at a time.', { margin: '0 0 6px' }),
     p('Joel Polley, RN'),
     p('P.S. Save this email. You will want the Blueprint again later, I promise.'),
@@ -119,7 +125,10 @@ One more thing, before you go. You did not do this to yourself. I have spent 20 
 
 That is what this is for.
 
-In my next note I want to show you why almost nobody I meet is dealing with just one trigger, and why that is actually good news.
+If you want help turning your result into a plan, book a free call with me. We will look at your result and your numbers and talk through your next step, alongside your doctor.
+Book a free call with Joel: ${FIT_CALL_URL}
+
+Or come to my free class on Monday night. I teach the whole Triangle live and answer your questions. Save your seat here: ${SITE_URL}/masterclass
 
 One trigger at a time.
 Joel Polley, RN
