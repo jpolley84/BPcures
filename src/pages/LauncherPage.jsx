@@ -46,12 +46,7 @@ function HeroSection() {
     <section style={{ background: 'var(--sage-deep)', color: 'var(--cream)', padding: 'clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5rem)' }}>
       <div className="shell" style={{ maxWidth: 860 }}>
         <motion.div {...fade}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.25rem' }}>
-            <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--clay)', display: 'inline-block' }} />
-            <span style={{ fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--clay-soft)' }}>
-              Founding Cohort closes May 15. 5 spots
-            </span>
-          </div>
+          {/* 2026-11-25: hero eyebrow "Founding Cohort closes May 15. 5 spots" removed (expired date, unconfirmed count). */}
 
           <h1 style={{ fontFamily: 'Fraunces, serif', fontSize: 'var(--step-5)', fontWeight: 400, lineHeight: 1.02, letterSpacing: '-0.03em', margin: '0 0 1.5rem', fontVariationSettings: '"SOFT" 50, "opsz" 120' }}>
             $500 in {PROOF.daysToFirst500}.
@@ -338,7 +333,7 @@ function FinalCTA() {
           {/* P.S. */}
           <div style={{ textAlign: 'left', background: 'rgba(247,243,236,0.04)', borderRadius: 14, padding: '1.25rem 1.5rem', border: '1px solid rgba(247,243,236,0.08)', marginBottom: '2rem' }}>
             <p style={{ fontSize: '0.88rem', lineHeight: 1.7, color: 'rgba(247,243,236,0.6)', margin: 0 }}>
-              <strong style={{ color: 'rgba(247,243,236,0.8)' }}>P.S.</strong> 5 spots in the founding cohort. If you're reading this, one is still open. And there's one Founding Member #0 spot: full install, free, in exchange for being the case study. <Link to={QUIZ_LINK} style={{ color: 'var(--clay-soft)', textDecoration: 'underline' }}>Take the diagnostic now.</Link>
+              <strong style={{ color: 'rgba(247,243,236,0.8)' }}>P.S.</strong> And there's one Founding Member #0 spot: full install, free, in exchange for being the case study. <Link to={QUIZ_LINK} style={{ color: 'var(--clay-soft)', textDecoration: 'underline' }}>Take the diagnostic now.</Link>
             </p>
           </div>
 

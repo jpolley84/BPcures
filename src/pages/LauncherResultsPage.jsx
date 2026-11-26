@@ -261,9 +261,7 @@ export default function LauncherResultsPage() {
             <p style={{ fontSize: 'var(--step-0)', lineHeight: 1.7, color: 'rgba(251,248,241,0.8)', margin: '0 auto 1rem', maxWidth: '54ch' }}>
               Your first paying client, at least $500 in collected revenue, within 60 days of launch. If 90 days pass and you haven't landed that first client, full setup-fee refund and you keep everything installed.
             </p>
-            <p style={{ fontSize: '0.92rem', color: claySoft, margin: '1.25rem 0 0', letterSpacing: '0.04em' }}>
-              Founding cohort closes May 15, 2026 · 10 spots · One is still open
-            </p>
+            {/* 2026-11-25: "Founding cohort closes May 15, 2026 · 10 spots · One is still open" removed (expired date, unconfirmed count). */}
           </motion.div>
         </div>
       </section>
