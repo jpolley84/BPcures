@@ -163,7 +163,7 @@ const PHASES = [
 const INCLUDES = [
   ['Evidence-Based Lifestyle Plan', 'Food, movement, sleep, stress, hydration, and other proven lifestyle methods chosen around your needs.'],
   ['Your Health Review', 'We start with you, your health, and what you need.'],
-  ['Your 90-Day Plan', 'A clear plan built around what matters most for you.'],
+  ['Your Written Plan', 'A clear plan built around what matters most for you.'],
   ['Step-by-Step Help', 'You will know what to do next. No trying everything at once.'],
   ['Weekly Coaching + Live Q&A', 'Bring your questions, wins, problems, and numbers each week.'],
   ['Guest Expert Help', 'Get extra help from guest experts when you need it.'],
@@ -249,7 +249,7 @@ const FAQ = [
   ['Is the deposit refundable?', `No. The ${DEPOSIT} deposit is non-refundable. It holds a limited spot and comes off your price.`],
   ['Do I have to fill out the application first?', 'No. You can go straight to checkout and secure your spot. The application is really more for you than for us: it puts you in the mindset of deciding whether you want this and why.'],
   ['Is this a video course?', 'No. There is no video library to work through. There are already plenty of videos from Joel online, and the point of this program is that you do not have to watch them all. You get coaching that works at your pace and gives you what you need, when you need it.'],
-  ['Does it include all four phases?', 'Yes. All four phases, 12 months of weekly coaching, and a full year of access to the community and the weekly Q&A.'],
+  ['Does it include all three phases?', 'Yes. All three phases, 12 months of weekly coaching, and a full year of access to the community and the weekly Q&A.'],
   ['Will this work for me? My situation is different.', 'That is the first thing we look at. Your health review comes first, and the plan is built around your body, your history and what you can actually do. If your situation needs care beyond coaching, we say so and help you find it.'],
   ['What if I am dealing with a serious diagnosis?', 'This is coaching and education alongside your medical team, never a replacement for it. We help you work on the food, movement, sleep and stress side, and we reassess with you as you go. Keep your doctor in the loop, and never stop or change prescribed medication on your own.'],
   ['When does the program start?', 'You are added to the group and the community after you enroll, and the weekly coaching and Q&A begin from there.'],

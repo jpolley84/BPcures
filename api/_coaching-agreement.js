@@ -360,6 +360,8 @@ const SECTIONS = [
 function yearlyCoaching(s) {
   const swap = (t) => t
     .replace('each week for twelve (12) weeks via Zoom.', 'each week for twelve (12) months via Zoom.')
+    // 2026-11-25: matches AllInPage.jsx "A private check-up every month for the year, 12 in all."
+    .replace('One (1) private session with both Coaches.', 'One (1) private one-on-one check-up with Joel Polley, RN, every month for twelve (12) months, twelve (12) in all.')
     .replace('comprising a twelve (12) week coaching term followed by continued community and resource access,', 'comprising twelve (12) months of weekly coaching together with community and resource access,');
   return [s[0], s[1].map((x) => (typeof x === 'string' ? swap(x) : x.map(swap)))];
 }
