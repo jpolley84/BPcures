@@ -264,7 +264,7 @@ export function complianceFooterText(unsubUrl) {
 ${DISCLAIMER}
 
 You are getting this because you asked for my BP teaching at bpquiz.com.${unsubLine}
-Joel Polley, RN  .  Joel Polley, RN${POSTAL_ADDRESS ? '  .  ' + POSTAL_ADDRESS : ''}`;
+Joel Polley, RN${POSTAL_ADDRESS ? '  .  ' + POSTAL_ADDRESS : ''}`;
 }
 
 // ─── Page shell ───────────────────────────────────────────────────────
