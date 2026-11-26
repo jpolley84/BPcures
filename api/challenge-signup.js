@@ -418,7 +418,7 @@ function footerText({ unsubUrl, provenance }) {
 ${MED_DISCLAIMER_LINES.join('\n\n')}
 
 You are getting this because ${provenance}.${unsubUrl ? `\nUnsubscribe: ${unsubUrl}` : ''}
-Joel Polley, RN . Joel Polley, RN${POSTAL_ADDRESS ? ' . ' + POSTAL_ADDRESS : ''}`;
+Joel Polley, RN${POSTAL_ADDRESS ? ' . ' + POSTAL_ADDRESS : ''}`;
 }
 
 function unsubUrlFor(email) {
@@ -719,7 +719,7 @@ ${
 While you wait, the free BP quiz takes about two minutes and tells you which of the three pressures is loudest for you: ${SITE_URL}/quiz
 
 Joel
-Joel Polley, RN . Joel Polley, RN`;
+Joel Polley, RN`;
 
   return {
     html: emailShell(bodyHtml + footerHtml({ unsubUrl, provenance }), {

@@ -60,7 +60,7 @@ function HeroSection() {
           </h1>
 
           <p style={{ fontSize: 'var(--step-1)', lineHeight: 1.55, color: 'rgba(251,248,241,0.82)', margin: '0 0 1.75rem', maxWidth: '56ch' }}>
-            ICU nurse who left the bedside. Built BraveWorks RN by talking to my own system instead of building it. I'll install the same engine in your practice in 72 hours, in your voice, with your products.
+            ICU nurse who left the bedside. Built my own practice by talking to my system instead of building it. I'll install the same engine in your practice in 72 hours, in your voice, with your products.
           </p>
 
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '2.5rem' }}>
@@ -69,7 +69,7 @@ function HeroSection() {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '0.5rem', color: 'rgba(251,248,241,0.55)', fontSize: '0.88rem' }}>
             <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'rgba(251,248,241,0.08)', border: '1px solid rgba(251,248,241,0.15)', display: 'grid', placeItems: 'center', fontFamily: 'Fraunces, serif', fontStyle: 'italic', fontSize: '0.95rem', color: 'var(--cream)' }}>JP</div>
-            <span>Joel Polley, RN · Built this system for BraveWorks RN · Now installing it in yours</span>
+            <span>Joel Polley, RN · Built this system for my own practice · Now installing it in yours</span>
           </div>
         </motion.div>
       </div>
@@ -95,10 +95,10 @@ function EpiphanyBridge() {
               I spent two decades watching the same story repeat: patient comes in, blood pressure through the roof, doctor adjusts the meds, patient goes home, nothing changes. I knew (because I'd seen it thousands of times) that the answer wasn't another prescription. It was what they ate, how they moved, what they believed about their own body.
             </p>
             <p style={{ margin: 0 }}>
-              So I left. Built BraveWorks RN. Started making TikToks about herbs and blood pressure from my kitchen. Within months, the emails flooded in (nurses, naturopaths, health coaches) all saying the same thing: <em style={{ color: 'var(--clay)' }}>"I know what you know. I just can't get anyone to listen."</em>
+              So I left. Built my own practice. Started making TikToks about herbs and blood pressure from my kitchen. Within months, the emails flooded in (nurses, naturopaths, health coaches) all saying the same thing: <em style={{ color: 'var(--clay)' }}>"I know what you know. I just can't get anyone to listen."</em>
             </p>
             <p style={{ margin: 0 }}>
-              They didn't have a knowledge problem. They had a delivery problem. So I built them a delivery system: the same one running BraveWorks right now. The quiz funnel, the email engine, the AI content team, the Stripe checkout, all of it. The same engine I used to ship <strong style={{ color: 'var(--ink)' }}>8 paid digital products on Gumroad and a Wellness Guide on Amazon</strong> (books, reset programs, protocols) all written by talking to my system. And I realized: if I can install this once, I can install it again.
+              They didn't have a knowledge problem. They had a delivery problem. So I built them a delivery system: the same one running my practice right now. The quiz funnel, the email engine, the AI content team, the Stripe checkout, all of it. The same engine I used to ship <strong style={{ color: 'var(--ink)' }}>8 paid digital products on Gumroad and a Wellness Guide on Amazon</strong> (books, reset programs, protocols) all written by talking to my system. And I realized: if I can install this once, I can install it again.
             </p>
             <p style={{ margin: 0, fontFamily: 'Fraunces, serif', fontSize: 'var(--step-1)', color: 'var(--ink)', fontVariationSettings: '"SOFT" 70, "opsz" 72' }}>
               That's what this page is. Not a course. Not a template. A <strong style={{ color: 'var(--clay)' }}>functioning business</strong>, installed, wired, and generating content before you hang up the setup call.
@@ -210,7 +210,7 @@ function ProofSection() {
         <motion.div {...fade}>
           <span className="kicker kicker-dot" style={{ marginBottom: '1rem' }}>This isn't theory. It's running right now</span>
           <h2 className="display-s" style={{ margin: '0 0 0.5rem' }}>
-            BraveWorks RN. <em className="ital-display" style={{ color: 'var(--clay)' }}>Same system. Live numbers.</em>
+            My practice. <em className="ital-display" style={{ color: 'var(--clay)' }}>Same system. Live numbers.</em>
           </h2>
           <p style={{ fontSize: '0.88rem', color: 'var(--ink-soft)', margin: '0 0 2rem', lineHeight: 1.6 }}>
             These are real numbers from my own business, BPQuiz.com. The $500 first-client guarantee on this page? It took my system <strong>{PROOF.daysToFirst500}</strong> to do that for me. I'm offering you the same engine. Live data, pulled from Stripe on {PROOF.dataAsOfDate}.
@@ -394,7 +394,7 @@ function PageFooter() {
   return (
     <footer style={{ background: 'var(--ink)', borderTop: '1px solid rgba(247,243,236,0.08)', padding: '2rem 0' }}>
       <div className="shell" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', color: 'rgba(247,243,236,0.4)', fontSize: '0.78rem' }}>
-        <span>© {new Date().getFullYear()} BraveWorks RN · Joel Polley, RN · Practice Launcher</span>
+        <span>© {new Date().getFullYear()} Joel Polley, RN · Practice Launcher</span>
         <div style={{ display: 'flex', gap: '1.5rem' }}>
           <a href="https://bpquiz.com" style={{ color: 'inherit', textDecoration: 'none' }}>BPQuiz.com</a>
         </div>

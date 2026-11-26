@@ -1009,7 +1009,7 @@ function PageFooter() {
   return (
     <footer style={{ background: ink, borderTop: '1px solid rgba(247,243,236,0.08)', padding: '2rem 0' }}>
       <div className="shell" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', color: 'rgba(247,243,236,0.4)', fontSize: '0.78rem' }}>
-        <span>© {new Date().getFullYear()} BraveWorks RN · Joel Polley, RN · Practice Launcher</span>
+        <span>© {new Date().getFullYear()} Joel Polley, RN · Practice Launcher</span>
         <div style={{ display: 'flex', gap: '1.5rem' }}>
           <a href="https://bpquiz.com" style={{ color: 'inherit', textDecoration: 'none' }}>BPQuiz.com</a>
         </div>
