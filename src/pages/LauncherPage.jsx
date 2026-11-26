@@ -250,17 +250,7 @@ function ConvictionSection() {
             </p>
           </div>
 
-          <div style={{ marginTop: '2rem', padding: '1.25rem 1.5rem', background: 'var(--paper-warm)', borderRadius: 14, border: '1px solid var(--line)', display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-            <div style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--clay)', flexShrink: 0 }} />
-            <div style={{ flex: 1, minWidth: 240 }}>
-              <div style={{ fontFamily: 'Fraunces, serif', fontSize: '1.05rem', fontWeight: 500, color: 'var(--ink)', letterSpacing: '-0.01em' }}>
-                Founding cohort closes May 15, 2026
-              </div>
-              <p style={{ fontSize: '0.85rem', color: 'var(--ink-soft)', margin: '0.25rem 0 0', lineHeight: 1.5 }}>
-                5 spots. After this, the price rises and the first-client guarantee changes. The diagnostic shows you which tier fits.
-              </p>
-            </div>
-          </div>
+          {/* 2026-11-25: the "Founding cohort closes May 15, 2026" box was removed; the date had passed. */}
         </motion.div>
       </div>
     </section>
@@ -348,7 +338,7 @@ function FinalCTA() {
           {/* P.S. */}
           <div style={{ textAlign: 'left', background: 'rgba(247,243,236,0.04)', borderRadius: 14, padding: '1.25rem 1.5rem', border: '1px solid rgba(247,243,236,0.08)', marginBottom: '2rem' }}>
             <p style={{ fontSize: '0.88rem', lineHeight: 1.7, color: 'rgba(247,243,236,0.6)', margin: 0 }}>
-              <strong style={{ color: 'rgba(247,243,236,0.8)' }}>P.S.</strong> 5 spots in the founding cohort. If you're reading this, one is still open. And there's one Founding Member #0 spot: full install, free, in exchange for being the case study. Closes May 7. <Link to={QUIZ_LINK} style={{ color: 'var(--clay-soft)', textDecoration: 'underline' }}>Take the diagnostic now.</Link>
+              <strong style={{ color: 'rgba(247,243,236,0.8)' }}>P.S.</strong> 5 spots in the founding cohort. If you're reading this, one is still open. And there's one Founding Member #0 spot: full install, free, in exchange for being the case study. <Link to={QUIZ_LINK} style={{ color: 'var(--clay-soft)', textDecoration: 'underline' }}>Take the diagnostic now.</Link>
             </p>
           </div>
 

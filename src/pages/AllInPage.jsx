@@ -82,6 +82,8 @@ const TIERS = [
     no: [],
     cta: 'Save My Spot · $500',
     fine: 'The $500 deposit is non-refundable and comes off the price. The $7,000 balance goes on a plan you pick next, up to 12 months.',
+    // 2026-11-25 (Joel approved as written ~20:35 ET): matches the agreement's accelerator Refund Policy.
+    refunds: 'Refunds: the 90 days start at your first coaching call. Log your readings, come to at least 10 of the first 13 weekly calls live, and follow your plan. If on day 90 you do not have habits you can keep and a log your doctor can read, we refund every payment you made toward the $7,000, and any payments still due are cancelled. Your own word decides whether you have them. To claim, email care@bpquiz.com within 30 days after day 90. We pay within 14 days, to the original payment method. Except as stated here, payments are non-refundable, including the $500 deposit.',
     spots: true,
   },
   // 2026-11-10 (Joel): "only the 7500 and our 21k offer. the 21k offer includes
@@ -120,7 +122,7 @@ const TIERS = [
 // 2026-11-10 (Joel adopted the Grand Slam rebuild): the old line promised "results"
 // while the fine print promised no medical result, so a careful buyer trusted neither.
 const GUARANTEE_NAME = 'The 90-Day Log Guarantee';
-const GUARANTEE = 'Do the work for 90 days: log your readings, come to the calls, and follow your plan. If you do not have habits you can keep and a log your doctor can read, we refund your balance.';
+const GUARANTEE = 'Do the work for 90 days: log your readings, come to at least 10 of the first 13 weekly calls live, and follow your plan. If you do not have habits you can keep and a log your doctor can read, we refund your balance.';
 
 const PHASES = [
   {
@@ -835,6 +837,7 @@ export default function AllInPage() {
                   </button>
                 )}
                 <div className="tier-fine">{t.fine}</div>
+                {t.refunds && <div className="tier-fine">{t.refunds}</div>}
               </article>
             ))}
           </div>

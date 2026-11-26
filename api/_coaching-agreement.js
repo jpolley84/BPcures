@@ -355,6 +355,20 @@ const SECTIONS = [
   ]],
 ];
 
+// $7,500 Accelerator only (2026-11-25, Joel approved "as written" ~20:35 ET):
+// the contract matches the /allin 90-Day Log Guarantee. Replaces the shared
+// "non-refundable and final" clause for NEW accelerator signers only; every
+// other tier and every signed copy keeps its own text.
+const ACCELERATOR_REFUND = ['Refund Policy', [
+  ['The $500 deposit is non-refundable. It is credited toward the program fee.',
+   'The 90-Day Log Guarantee. The ninety (90) days begin on the date of Client' + A + 's first coaching call. If, during those ninety (90) days, Client logs Client' + A + 's readings, attends at least ten (10) of the first thirteen (13) weekly coaching calls live, and follows Client' + A + 's plan, and on the ninetieth (90th) day Client does not have habits Client can keep and a log Client' + A + 's doctor can read, BraveWorks RN will refund every payment Client has made toward the seven thousand dollar ($7,000) remainder of the program fee. Where Client paid in full, the refund is seven thousand dollars ($7,000). On a refund under this guarantee, any payments not yet charged are cancelled.',
+   'Once Client has kept the log and attended the calls as stated above, Client' + A + 's own statement decides whether Client has habits Client can keep and a log Client' + A + 's doctor can read.',
+   'To claim, Client emails care@bpquiz.com within thirty (30) days after the ninetieth (90th) day. BraveWorks RN pays the refund within fourteen (14) days of the claim, to the original payment method.',
+   'This guarantee is about the work and the log. It does not promise a specific medical result and does not replace individualized medical care. Individual outcomes vary. Client must never stop or change prescribed medication without the approval of Client' + A + 's prescribing clinician.',
+   'Except as provided by this guarantee: (a) payments are non-refundable; and (b) any outstanding balance remains payable in accordance with the schedule on the signature page.',
+   'Client agrees to contact BraveWorks RN to resolve any billing concern before disputing a charge with their bank or card issuer.'],
+]];
+
 // $7,500 Accelerator only (2026-11-25): weekly coaching runs all twelve months.
 // Applied to a copy of the shared clause so the legacy $1,997 text is unchanged.
 function yearlyCoaching(s) {
@@ -369,6 +383,7 @@ function yearlyCoaching(s) {
 function sectionsFor(tier) {
   return SECTIONS.map((s) => {
     if (s[0] === 'Compensation') return compensationFor(tier);
+    if (tier === 'accelerator' && s[0] === 'Refund Policy') return ACCELERATOR_REFUND;
     if (tier === 'accelerator' && (s[0] === 'Scope of Services' || s[0] === 'Term of Agreement')) return yearlyCoaching(s);
     if (tier === 'sprint' && s[0] in SPRINT_OVERRIDES) return SPRINT_OVERRIDES[s[0]];
     if (tier === 'activated' && s[0] in ACTIVATED_OVERRIDES) return ACTIVATED_OVERRIDES[s[0]];
