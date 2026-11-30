@@ -23,6 +23,9 @@ import HomeSplit from './pages/HomeSplit';
 // HomeSplit stays imported and routable at /home-split so reverting is a
 // one-line change to the '/' route below, not an archaeology exercise.
 import QuizFirstHome from './pages/QuizFirstHome';
+// 2026-11-30 (Joel): '/' is the Private Blood Pressure Assessment landing.
+// QuizFirstHome stays routable at /quiz-home; REVERT = swap it back into '/'.
+import PrivateAssessmentLanding from './pages/PrivateAssessmentLanding';
 
 // All other routes are lazy-loaded. Users who land on `/` (99% of traffic)
 // only download the landing chunk; the rest stream on-demand when their
@@ -211,7 +214,8 @@ function App() {
               already dead (arm B took zero traffic from 2026-08-03), so nothing
               in flight was interrupted. REVERT = swap QuizFirstHome for
               HomeSplit here. */}
-          <Route path="/" element={subdomainPage ? React.createElement(subdomainPage) : <QuizFirstHome />} />
+          <Route path="/" element={subdomainPage ? React.createElement(subdomainPage) : <PrivateAssessmentLanding />} />
+          <Route path="/quiz-home" element={<QuizFirstHome />} />
           {/* The $17 sales letter keeps a real address. It used to BE '/', so
               /offer bounced there; now it has to point at the page itself or
               every existing link to the letter would land on the quiz. */}

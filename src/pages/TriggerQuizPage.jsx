@@ -13,6 +13,8 @@ import { track, identify } from '../utils/analytics.js';
 import { tagQuizTaken } from '../utils/manychat.js';
 import MasterclassNextButton from '../components/MasterclassNextButton.jsx';
 import { KIT_STACK_TOTAL, KIT_PRICE } from '../data/kitStack.js';
+import VideoSlot from '../components/VideoSlot.jsx';
+import { QUIZ_VIDEO_URLS } from '../data/privateAssessment.js';
 
 // 2026-11-11 (CRO round 05): the kit card states the stack value and the cost
 // of saying no above the $17 button. Kit events carry this so PostHog can
@@ -612,6 +614,17 @@ export default function TriggerQuizPage() {
                 ? 'Be honest, not perfect. Tap the closest one.'
                 : 'Be honest, not perfect. Pick ALL that fit you, then tap Next.'}
             </p>
+            {/* 2026-11-30 (Joel): one short clip from Joel per question. Set the
+                URL in src/data/privateAssessment.js QUIZ_VIDEO_URLS; empty shows
+                a "video coming soon" placeholder. */}
+            <div style={{ margin: '0 0 1.1rem' }}>
+              <VideoSlot
+                key={current}
+                src={QUIZ_VIDEO_URLS[current] || ''}
+                label={`Joel explains question ${current + 1}`}
+                onPlay={() => track('quiz_question_video_played', { question: current + 1 })}
+              />
+            </div>
             <h2 style={{ ...serif, fontSize: 'clamp(1.25rem, 4.5vw, 1.5rem)', lineHeight: 1.35, margin: '0 0 1.3rem' }}>
               {QUESTIONS[current].title}
             </h2>
