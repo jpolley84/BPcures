@@ -73,12 +73,13 @@ const TIERS = {
     offer: 'challenge-vip',
     source: 'vip-97-tonight',
     // 2026-10-13 (Joel): reopened for the challenge waitlist, 48 hours.
-    until: Date.parse('2026-10-18T23:59:59-05:00'), // 11:59:59 PM CDT Sun Oct 18 (Joel 10-18: $97 VIP again till midnight)
+    // 2026-11-30 (Joel): Cyber Monday, $97 VIP (normally $197) till midnight.
+    until: Date.parse('2026-11-30T23:59:59-06:00'), // 11:59:59 PM CST Mon Nov 30
     origin: 'https://changemylifechallenge.com',
     lineItem: {
       amount: 9700,
       name: 'Change My Life Challenge: VIP Experience',
-      description: '5-day LIVE Blood Pressure Challenge with Joel Polley, RN. VIP seat: extended coaching and Q&A room, priority questions, bonus numbers session, VIP workbook. Regularly $197.',
+      description: '5-day LIVE Blood Pressure Challenge with Joel Polley, RN, Sunday, December 13 to Thursday, December 17, 7:00 PM Eastern. VIP seat: extended coaching and Q&A room, priority questions, bonus numbers session, VIP workbook. Regularly $197.',
     },
   },
   // 2026-10-13 (Joel): changemylifechallenge.com main page = the 5-day

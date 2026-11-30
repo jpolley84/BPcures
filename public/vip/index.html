@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#183f5a">
 <title>VIP Checkout | Change My Life Challenge</title>
-<meta name="description" content="VIP seat for the 5-Day Blood Pressure Challenge with Joel Polley, RN. $97, regularly $197. Starts Monday, October 19.">
+<meta name="description" content="VIP seat for the 5-Day Blood Pressure Challenge with Joel Polley, RN. Cyber Monday: $97, regularly $197. Starts Sunday, December 13.">
 <style>
 :root{--navy:#183f5a;--deep:#0e314b;--gold:#c3a16b;--goldpale:#fbf3e5;--sky:#eaf3f8;--line:#cfdfe9;--muted:#4e6574;--ink:#18394d;--green:#1b7a69}
 *{box-sizing:border-box}
@@ -46,22 +46,22 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
 </style>
 </head>
 <body>
-<div class="bar" id="bar">VIP $97 · REGULARLY $197 · ENDS IN <b id="cdTop">--:--:--</b></div>
+<div class="bar" id="bar">CYBER MONDAY · VIP $97 · REGULARLY $197 · ENDS IN <b id="cdTop">--:--:--</b></div>
 <div class="wrap">
   <p class="brand">CHANGE MY LIFE CHALLENGE</p>
   <div class="card">
     <p class="kicker">VIP CHECKOUT</p>
     <h1>The 5-Day Blood Pressure Challenge: VIP Experience</h1>
     <p class="sub">Five days of LIVE coaching with registered nurse Joel Polley, plus your personal 90-day action plan.</p>
-    <div class="when"><strong>Monday, October 19 – Friday, October 23</strong><br>7:00 PM Eastern (6:00 PM Central) · LIVE on Zoom · Replays through the following Monday</div>
+    <div class="when"><strong>Sunday, December 13 – Thursday, December 17</strong><br>7:00 PM Eastern (6:00 PM Central) · LIVE on Zoom · Replays through the following Monday</div>
 
     <div class="price"><span class="old">$197</span><span class="now">$97</span></div>
     <p class="once">One payment. No subscription.</p>
-    <p class="timer" id="timer">This price ends tonight, Sunday, October 18 at 11:59 PM Central · <b id="cd">--:--:--</b></p>
+    <p class="timer" id="timer">This price ends tonight, Monday, November 30 at 11:59 PM Central · <b id="cd">--:--:--</b></p>
 
     <h2>WHAT'S INCLUDED</h2>
     <ul>
-      <li>Five days of LIVE coaching and action with two registered nurses</li>
+      <li>Five days of LIVE coaching and action with Joel Polley, RN</li>
       <li>The Blood Pressure Triangle™ framework</li>
       <li>Your Blood Pressure Snapshot and daily action guides</li>
       <li>Your 90-Day Personal Life Change Map™</li>
@@ -83,8 +83,8 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
 <script>
 (function(){
   // Joel 2026-10-14: Wed midnight first; the moment it passes, roll to Thu midnight (server cutoff = Thu).
-  var ENDS = [new Date('2026-10-19T04:59:59Z')]; // 11:59:59 PM CDT Sun Oct 18 (Joel 10-18)
-  var LABELS = ['tonight, Sunday, October 18'];
+  var ENDS = [new Date('2026-12-01T05:59:59Z')]; // 11:59:59 PM CST Mon Nov 30 (Joel 11-30, Cyber Monday)
+  var LABELS = ['tonight, Monday, November 30'];
   function pick(){ for (var i=0;i<ENDS.length;i++) if (Date.now() < ENDS[i]) return i; return ENDS.length-1; }
   var idx = pick(), END = ENDS[idx];
   function label(){ var t=document.getElementById('timer'); if(t) t.firstChild.nodeValue='This price ends '+LABELS[idx]+' at 11:59 PM Central · '; }
@@ -124,7 +124,7 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
   });
   if (/[?&]paid=1/.test(location.search)) {
     var p = document.createElement('div'); p.className = 'paid';
-    p.textContent = 'You are in. Your VIP seat is paid. The challenge starts Monday, October 19 at 7:00 PM Eastern. Watch your email for your Zoom link.';
+    p.textContent = 'You are in. Your VIP seat is paid. The challenge starts Sunday, December 13 at 7:00 PM Eastern. Watch your email for your Zoom link.';
     document.body.insertBefore(p, document.body.firstChild);
     var sm = location.search.match(/[?&]session_id=([^&]+)/);
     if (sm) fetch('/api/cmlc-vip-welcome', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ session_id: decodeURIComponent(sm[1]) }) }).catch(function(){});

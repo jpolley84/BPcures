@@ -121,28 +121,6 @@
       "permanent": false
     },
     {
-      "source": "/vip",
-      "has": [
-        {
-          "type": "host",
-          "value": "changemylifechallenge.com"
-        }
-      ],
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/vip/",
-      "has": [
-        {
-          "type": "host",
-          "value": "changemylifechallenge.com"
-        }
-      ],
-      "destination": "/",
-      "permanent": false
-    },
-    {
       "source": "/challenge",
       "has": [
         {
