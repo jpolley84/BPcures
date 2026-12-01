@@ -27,6 +27,7 @@ import { Link } from 'react-router-dom';
 import { track, trackPixels } from '../utils/analytics.js';
 
 import MasterclassNextButton from '../components/MasterclassNextButton.jsx';
+import BookCallButton from '../components/BookCallButton.jsx';
 const CLAY = 'var(--clay, #B85A36)';
 const INK = 'var(--ink, #1E2B2A)';
 const CREAM = 'var(--cream, #FAF6EF)';
@@ -161,6 +162,7 @@ export default function ChallengeConfirmedPage() {
             </p>
             {/* 2026-11-08 (Joel): every thank-you page gets the one-click "join the next masterclass" button. */}
             <MasterclassNextButton page="challenge-confirmed" email={email || undefined} />
+            <BookCallButton page="challenge-confirmed" />
 
             <div style={{ background: '#EEF4F0', border: '1px solid #C8DCD0', borderRadius: 12, padding: '0.9rem 1.1rem', margin: '1.2rem 0' }}>
               <p style={{ margin: '0 0 0.35rem', fontWeight: 700 }}>Your receipt</p>

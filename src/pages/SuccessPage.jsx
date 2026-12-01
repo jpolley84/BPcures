@@ -7,6 +7,7 @@ import TeaOffer from '../components/TeaOffer';
 import { track, trackPixels } from '../utils/analytics.js';
 
 import MasterclassNextButton from '../components/MasterclassNextButton.jsx';
+import BookCallButton from '../components/BookCallButton.jsx';
 export default function SuccessPage() {
   const [searchParams] = useSearchParams();
 
@@ -59,6 +60,7 @@ export default function SuccessPage() {
         </p>
         {/* 2026-11-08 (Joel): every thank-you page gets the one-click "join the next masterclass" button. */}
         <MasterclassNextButton page="success" />
+        <BookCallButton page="success" />
 
         {/* 2026-06-09 honesty fix: this promised "Skool community access" to
             every buyer, but the $17 welcome email grants none — Skool is the
@@ -67,12 +69,6 @@ export default function SuccessPage() {
           Your protocol kit and 30-day email walkthrough are on their way to your inbox. Check your email. Everything you need is inside.
         </p>
 
-        <p style={{ color: 'var(--ink-soft)', fontSize: '0.92rem', margin: '0 auto 1.5rem', maxWidth: '48ch' }}>
-          Want Joel live every week while you run it? Joel's Skool community is free for your first 7 days —{' '}
-          <a href="https://www.skool.com/braveworksrn/about" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--clay)', fontWeight: 600 }}>
-            join the Wednesday 7 PM ET group coaching call →
-          </a>
-        </p>
 
         {/* 2026-05-20: inline downloads. Customers report not getting confirmation emails.
             Show files immediately on the page so they never have to wait. */}
@@ -81,8 +77,6 @@ export default function SuccessPage() {
         <p style={{ color: 'var(--muted)', fontSize: '0.88rem', margin: '0 auto 2rem', maxWidth: '44ch' }}>
           A copy of these links is also being emailed to you from Joel Polley, RN. If you don't see it within 5 minutes, check your spam or promotions folder.
         </p>
-
-        <TeaOffer />
 
         <Link to="/library" style={{
           display: 'inline-flex',

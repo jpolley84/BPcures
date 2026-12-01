@@ -7,12 +7,10 @@
 // as the Triangle quiz (quiz_started / quiz_email_submitted / ...) so the
 // A/B insights keep reading, each stamped funnel_version: 'annie-v2'.
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { track, identify } from '../utils/analytics.js';
 import { tagQuizTaken } from '../utils/manychat.js';
-import MasterclassNextButton from '../components/MasterclassNextButton.jsx';
-import { KIT_STACK_TOTAL, KIT_PRICE } from '../data/kitStack.js';
 import VideoSlot from '../components/VideoSlot.jsx';
 import { QUIZ_VIDEO_URLS } from '../data/privateAssessment.js';
 
@@ -169,69 +167,6 @@ const labelStyle = {
   marginBottom: '0.6rem',
 };
 
-// 2026-11-08 (Joel): "immediate sell post quiz should be the tea. if no then
-// downsell the kit. if no then the masterclass." Steady sells on Shopify
-// (hormoneteas.com), $60 for the 1-month pouch; the legacy one-click 100 g
-// stock is gone, so this is a plain link out.
-function teaUrl(trigger, placement) {
-  return `https://hormoneteas.com/products/steady?utm_source=bpquiz&utm_medium=quiz&utm_campaign=quiz-results-tea&utm_content=${encodeURIComponent(`${trigger}-${placement}`)}`;
-}
-
-// 2026-11-11 (CRO round 02): a tea click used to send her off to Shopify in
-// the same tab, which ended the funnel. Kit checkout clicks per results viewer
-// fell from 18.7% (10-28 to 11-07, kit first) to 6.8% (11-09 to 11-11, tea
-// first), PostHog. The tea now opens in a new tab and this page moves on to
-// the kit, so a buyer who comes back still sees the next step. Joel's order
-// (tea, then kit, then class) is unchanged. The state change waits a beat so
-// the link's own default action (open the new tab) always runs first.
-const teaLinkProps = { target: '_blank', rel: 'noopener' };
-
-function TeaFirstOffer({ trigger, onDecline, onTeaClick }) {
-  return (
-    <div
-      style={{
-        background: 'var(--paper-warm, #EFE8DB)',
-        border: '1.5px solid var(--clay, #B85A36)',
-        borderRadius: 14,
-        padding: '1.3rem 1.2rem',
-        marginBottom: '1rem',
-      }}
-    >
-      <div style={{ ...labelStyle, marginBottom: '0.7rem' }}>While that lands in your inbox</div>
-      <h3 style={{ ...serif, fontSize: '1.35rem', margin: '0 0 0.55rem', color: 'var(--ink, #121110)' }}>
-        Start tonight with the tea Joel drinks every day.
-      </h3>
-      <p style={{ fontSize: '0.95rem', lineHeight: 1.6, color: 'var(--ink-soft, #2B2824)', margin: '0 0 0.9rem' }}>
-        Steady is our caffeine-free blend: hibiscus, hawthorn, and ten more whole botanicals.
-        One warm cup a day is the easiest first step from your plan. 30-day guarantee.
-      </p>
-      <a
-        href={teaUrl(trigger, 'card')}
-        {...teaLinkProps}
-        onClick={() => onTeaClick('card')}
-        style={{ ...primaryBtn, textDecoration: 'none', boxSizing: 'border-box' }}
-      >
-        Get Steady tea, $60 <ArrowRight size={18} />
-      </a>
-      <p style={{ textAlign: 'center', fontSize: '0.8rem', color: 'var(--muted, #7A7061)', margin: '0.65rem 0 0' }}>
-        A 1-month pouch. It joins your doctor's plan, it never replaces it. Hibiscus and
-        hawthorn can lower blood pressure more, so tell your doctor you drink it.
-      </p>
-      <button
-        type="button"
-        onClick={onDecline}
-        style={{
-          display: 'block', width: '100%', textAlign: 'center', background: 'none', border: 'none',
-          color: 'var(--muted, #7A7061)', fontSize: '0.78rem', textDecoration: 'underline', textUnderlineOffset: 3,
-          cursor: 'pointer', fontFamily: 'inherit', margin: '0.9rem 0 0', padding: '0.4rem',
-        }}
-      >
-        No thanks, not the tea. Show me the plan instead.
-      </button>
-    </div>
-  );
-}
-
 const FIT_CALL_URL = 'https://calendly.com/braveworksrn/coaching-fit-call?utm_source=bpquiz&utm_medium=quiz&utm_content=trigger-result';
 function CallFirstBlock({ trigger }) {
   const btn = {
@@ -245,17 +180,10 @@ function CallFirstBlock({ trigger }) {
         href={FIT_CALL_URL}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={() => track('fit_call_clicked', { source: 'trigger-quiz-result', trigger })}
-        style={{ ...btn, background: 'var(--clay, #B85A36)', color: '#fff', marginBottom: '0.7rem' }}
+        onClick={() => { track('fit_call_clicked', { source: 'trigger-quiz-result', trigger }); track('quiz_results_book_call_clicked', { trigger }); }}
+        style={{ ...btn, background: 'var(--clay, #B85A36)', color: '#fff' }}
       >
-        Book a free call with Joel <ArrowRight size={18} />
-      </a>
-      <a
-        href="/masterclass"
-        onClick={() => track('masterclass_clicked', { source: 'trigger-quiz-result', trigger })}
-        style={{ ...btn, background: 'transparent', color: 'var(--ink, #121110)', border: '1.5px solid var(--ink, #121110)' }}
-      >
-        Save my seat at the free Monday masterclass
+        Book a call with Joel <ArrowRight size={18} />
       </a>
     </div>
   );
@@ -317,16 +245,7 @@ function readPrefill() {
 
 
 export default function TriggerQuizPage() {
-  const navigate = useNavigate();
-  const [phase, setPhase] = useState('quiz'); // quiz | gate | offer | declined
-  // 2026-11-08 (Joel): after the quiz, tea first; on no, the $17 kit; on no,
-  // the free masterclass (the 'declined' phase carries the one-click seat).
-  const [offerStep, setOfferStep] = useState('tea'); // tea | kit
-  // true once she tapped the tea link (it opens in a new tab): the kit step
-  // then opens with a "your tea is open in a new tab" note instead of the
-  // decline framing, and kit clicks carry after_tea so PostHog can split them.
-  const [teaOpened, setTeaOpened] = useState(false);
-  const kitTopRef = useRef(null);
+  const [phase, setPhase] = useState('quiz'); // quiz | gate | offer
   // Pending tap-to-advance timer, so unmount/rapid taps cannot fire it twice.
   const advanceRef = useRef(null);
   // 2026-08-27: with tap-to-advance, a ?p= prefill is a REAL answer to Q1 (she
@@ -523,47 +442,8 @@ export default function TriggerQuizPage() {
       // she gets her actual results by email while the page goes straight to
       // the $17 offer, before any of that content, per Joel's direction.
       setPhase('offer');
-      setOfferStep('tea');
       track('quiz_offer_viewed', { quiz: 'triggers', trigger: t.slug, funnel_version: 'annie-v2' });
     }
-  }
-
-  function declineOffer() {
-    const t = TRIGGERS[winner] || TRIGGERS.stress;
-    track('kit_offer_declined', { quiz: 'triggers', trigger: t.slug, funnel_version: 'annie-v2', kit_card: KIT_CARD_VERSION, kit_set: KIT_SET_VERSION });
-    setPhase('declined');
-  }
-
-  function buyKit(placement = 'bottom') {
-    const t = TRIGGERS[winner] || TRIGGERS.stress;
-    track('checkout_clicked', {
-      product: 'bp-corner-reset',
-      quiz: 'triggers',
-      corner: t.slug,
-      funnel_version: 'annie-v2',
-      placement, // 'top' | 'bottom' | 'sticky' — 2026-07-17 friction fix, measure which CTA converts
-      after_tea: teaOpened, // 2026-11-11 round 02: kit click after a tea click
-      kit_card: KIT_CARD_VERSION, // 2026-11-11 round 05: value anchor on the card
-      kit_set: KIT_SET_VERSION, // 2026-11-11 round 13: her own set named on the card
-    });
-    navigate(`/pay?tier=corner&corner=${t.slug}`);
-  }
-
-  // Tea opens in a new tab (teaLinkProps); this tab moves on to the kit so the
-  // loop stays open when she comes back. Deferred so the link's default action
-  // runs before the tea link unmounts.
-  function teaClicked(placement) {
-    const tr = TRIGGERS[winner] || TRIGGERS.stress;
-    track('quiz_tea_clicked', { trigger: tr.slug, placement, opens: 'new-tab', funnel_version: 'annie-v2' });
-    setTimeout(() => {
-      setTeaOpened(true);
-      setOfferStep('kit');
-      setTimeout(() => {
-        // 'instant': the page CSS sets scroll-behavior smooth, and a smooth
-        // scroll stalls in a background tab, which this tab now is.
-        if (kitTopRef.current) kitTopRef.current.scrollIntoView({ block: 'start', behavior: 'instant' });
-      }, 50);
-    }, 150);
   }
 
   const t = winner ? TRIGGERS[winner] : null;
@@ -868,261 +748,14 @@ export default function TriggerQuizPage() {
             </p>
 
             {/* 2026-11-25 (Coach Brian 11-23; Joel 11-24 "change that quiz", then
-                "Call first, tea and kit stay below"): the result invites a call
-                first, the free Monday masterclass second. The tea, then kit
-                sequence (Joel 11-08) stays underneath. */}
+                "Call first"); Joel 12-01: quiz takers see only book a call.
+                Tea, kit, and masterclass offers are gone from this view. */}
             <CallFirstBlock trigger={t.slug} />
-
-            {offerStep === 'tea' && (
-              <TeaFirstOffer
-                trigger={t.slug}
-                onTeaClick={teaClicked}
-                onDecline={() => {
-                  track('quiz_tea_declined', { trigger: t.slug, funnel_version: 'annie-v2' });
-                  setOfferStep('kit');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-              />
-            )}
-
-            {offerStep === 'kit' && (<>
-            <div ref={kitTopRef} style={{ scrollMarginTop: 12 }} />
-            {teaOpened && (
-              <div
-                style={{
-                  background: 'var(--cream, #FBF8F1)',
-                  borderLeft: '3px solid var(--clay, #B85A36)',
-                  borderRadius: 8,
-                  padding: '0.9rem 1rem',
-                  margin: '0 0 1rem',
-                }}
-              >
-                <div style={{ ...labelStyle, marginBottom: '0.35rem' }}>Your tea is open in a new tab</div>
-                <p style={{ fontSize: '0.93rem', lineHeight: 1.6, color: 'var(--ink, #121110)', margin: 0 }}>
-                  Finish your Steady order there whenever you are ready. One cup a day is
-                  one step. Here is the whole plan for {t.name.replace('The ', 'the ')}.
-                </p>
-              </div>
-            )}
-            <div
-              style={{
-                background: 'var(--paper-warm, #EFE8DB)',
-                border: '1.5px solid var(--clay, #B85A36)',
-                borderRadius: 14,
-                padding: '1.3rem 1.2rem',
-                marginBottom: '1rem',
-              }}
-            >
-              <div style={{ ...labelStyle, marginBottom: '0.7rem' }}>
-                {teaOpened ? 'The rest of your plan' : 'While that lands in your inbox'}
-              </div>
-              {/* 2026-07-22 (Joel): the kit poster shows on the landing page and
-                  then she never saw it again, so the offer arrived with nothing
-                  to look at. Same vault image, back at the moment of the ask. */}
-              <picture>
-                <source srcSet="/images/kit-vault-hero.webp" type="image/webp" />
-                <img
-                  src="/images/kit-vault-hero.jpg"
-                  alt="The Complete BP Reset Kit: all three corner protocols, herb guides, recipes, and doctor sheets for the three pressures behind your numbers."
-                  width="1672"
-                  height="941"
-                  loading="lazy"
-                  style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 10, marginBottom: '0.9rem' }}
-                />
-              </picture>
-              {/* 2026-08-29 (Joel): this used to read "The BP Reset Kit for the
-                  Sodium Trap", which named the product after whichever corner she
-                  scored highest and made $17 sound like a slice. It is not a slice
-                  any more: the $17 tier delivers the COMPLETE kit (see the
-                  entitlement note in api/_kit-manifest.js). Her trigger is the
-                  diagnosis; the kit is the whole thing.
-                  Copy leads with the outcome, not the file list -- "sell the
-                  vacation, not the flight". The deliverables moved below the
-                  promise, where they belong as proof rather than as the pitch. */}
-              <h3 style={{ ...serif, fontSize: '1.35rem', margin: '0 0 0.55rem', color: 'var(--ink, #121110)' }}>
-                The Complete BP Reset. All of it.
-              </h3>
-              {/* 2026-11-11 (CRO round 06): this paragraph used to end "you
-                  already know roughly what it is going to say, because you have
-                  been watching it come down at home. That is what this is for."
-                  Right above a $17 button, that reads as a promise that the kit
-                  lowers blood pressure (GEMS 18 and 25: guarantee delivery and
-                  support, never a medical result). Same picture, Joel's opening
-                  kept; the payoff is now the process the kit really gives her:
-                  her own home numbers, what moves them, and notes for the doctor
-                  (the "Bring This To Your Doctor" sheets in the list below). */}
-              <p style={{ fontSize: '0.95rem', lineHeight: 1.6, color: 'var(--ink-soft, #2B2824)', margin: '0 0 0.9rem' }}>
-                Picture the next appointment. The cuff goes on, and for the first
-                time in years you are not bracing. You have been checking your own
-                numbers at home, you know which of your habits move them, and you
-                walk in with notes for your doctor. That is what this is for.
-              </p>
-              <p style={{ fontSize: '0.95rem', lineHeight: 1.6, color: 'var(--ink-soft, #2B2824)', margin: '0 0 0.9rem' }}>
-                {EXTRA_TRIGGER_SET.has(t.slug) ? (
-                  <>
-                    Your loudest trigger is {t.name.replace('The ', 'the ')}, so you
-                    start with its own set, first in the list below. And you
-                    get <strong>every part of the kit</strong>, because stress, sugar
-                    and sodium feed each other, and fixing one while the other two
-                    run loose is why nothing has held so far.
-                  </>
-                ) : (
-                  <>
-                    Your loudest trigger is {t.name.replace('The ', 'the ')}, so start
-                    there. But you get <strong>every part of the kit</strong>, because
-                    stress, sugar and sodium feed each other, and fixing one while the
-                    other two run loose is why nothing has held so far.
-                  </>
-                )}
-              </p>
-              <ul style={{ listStyle: 'none', margin: '0 0 1.1rem', padding: 0 }}>
-                {[
-                  ...(EXTRA_TRIGGER_SET.has(t.slug)
-                    ? [`Your ${t.name.replace('The ', '')} set, first: its own 10-day plan, Herb Formulary, and doctor sheet`]
-                    : []),
-                  'All three corners: stress, sugar and sodium, each with its own 10-day plan',
-                  'The Herb Formulary for all of them: dose, why it helps, the cautions',
-                  'The Freedom Finale, the phase that ties the three together',
-                  'Bring This To Your Doctor sheets, so you walk in prepared',
-                ].map((item) => (
-                  <li
-                    key={item}
-                    style={{
-                      display: 'flex',
-                      gap: '0.6rem',
-                      fontSize: '0.9rem',
-                      lineHeight: 1.55,
-                      color: 'var(--ink-soft, #2B2824)',
-                      marginBottom: '0.45rem',
-                    }}
-                  >
-                    <span style={{ color: 'var(--sage, #4A5D4E)', fontWeight: 700 }}>✓</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              {/* 2026-11-11 (CRO round 05): the card asked for $17 without ever
-                  saying what the kit is worth, and /pay shows a $209 stack she
-                  had not seen yet. Kit checkout clicks per results viewer: 6.8%
-                  (PostHog 11-09 to 11-11). Myron: price is the result of value
-                  stated plainly, and name the cost of saying no (GEMS 16, 17).
-                  The numbers come from src/data/kitStack.js, and the words match
-                  the /pay stack ("Real value of the eleven documents", no
-                  strikethrough, per the 2026-07-26 rule). Measure with
-                  checkout_clicked where kit_card = KIT_CARD_VERSION. */}
-              <div
-                style={{
-                  background: '#fff',
-                  border: '1px solid var(--line, #D8CFBD)',
-                  borderRadius: 10,
-                  padding: '0.7rem 0.85rem',
-                  margin: '0 0 1rem',
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.8rem', fontSize: '0.9rem', fontWeight: 600, color: 'var(--ink, #121110)', paddingBottom: '0.4rem', borderBottom: '1px dashed var(--line, #D8CFBD)' }}>
-                  <span>Real value of the eleven documents</span>
-                  <span style={{ whiteSpace: 'nowrap' }}>${KIT_STACK_TOTAL}</span>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.8rem', fontSize: '1.02rem', fontWeight: 800, color: 'var(--clay, #B85A36)', padding: '0.45rem 0 0.55rem' }}>
-                  <span>You pay today</span>
-                  <span style={{ whiteSpace: 'nowrap' }}>${KIT_PRICE}</span>
-                </div>
-                <p style={{ fontSize: '0.86rem', lineHeight: 1.55, color: 'var(--ink-soft, #2B2824)', margin: 0 }}>
-                  Saying no costs nothing today. It also means more of what you are
-                  doing now, and that is what brought you to this quiz.
-                </p>
-              </div>
-              <button type="button" style={primaryBtn} onClick={() => buyKit('top')}>
-                Get the Complete Kit, ${KIT_PRICE} <ArrowRight size={18} />
-              </button>
-              <p style={{ textAlign: 'center', fontSize: '0.8rem', color: 'var(--muted, #7A7061)', margin: '0.65rem 0 0' }}>
-                One payment. Yours right away. No subscription, nothing else to buy.
-              </p>
-            </div>
-
-            {/* Clever, small decline. Not a real exit door: it should make
-                her pause and reconsider, not just click through. */}
-            <button
-              type="button"
-              onClick={declineOffer}
-              style={{
-                display: 'block',
-                width: '100%',
-                textAlign: 'center',
-                background: 'none',
-                border: 'none',
-                color: 'var(--muted, #7A7061)',
-                fontSize: '0.78rem',
-                textDecoration: 'underline',
-                textUnderlineOffset: 3,
-                cursor: 'pointer',
-                fontFamily: 'inherit',
-                margin: '0.9rem 0 0',
-                padding: '0.4rem',
-              }}
-            >
-              No thanks, I don&rsquo;t want the whole plan that could turn this around
-            </button>
-            </>)}
 
             <p style={{ textAlign: 'center', fontSize: '0.74rem', color: 'var(--muted, #7A7061)', margin: '1.2rem 0 0' }}>
               *Results vary from person to person. This is education, not medical or
               financial advice. Your doctor makes every medication call.
             </p>
-          </div>
-        )}
-
-        {/* ─── DECLINED ─────────────────────────────────────────── */}
-        {phase === 'declined' && t && (
-          <div style={cardStyle}>
-            <h2 style={{ ...serif, fontSize: 'clamp(1.4rem, 5vw, 1.8rem)', margin: '0 0 0.8rem' }}>
-              No problem at all. One more free thing.
-            </h2>
-            <MasterclassNextButton page="quiz-results" email={email} name={name} style={{ margin: '0 0 1.2rem' }} />
-            <p style={{ fontSize: '0.95rem', lineHeight: 1.65, color: 'var(--ink-soft, #2B2824)', margin: '0 0 1.3rem' }}>
-              {captureFailed
-                ? 'Your results and the full Blueprint are ready right here since our email system hit a snag just now.'
-                : 'Your results and the full Blueprint are on their way to your email. Check your inbox in a few minutes.'}
-            </p>
-            {captureFailed && (
-              <a
-                href="/downloads/bp-blueprint.pdf"
-                download
-                onClick={() => track('leadmagnet_downloaded', { magnet: 'bp-blueprint', funnel_version: 'annie-v2' })}
-                style={{
-                  display: 'inline-block',
-                  color: 'var(--clay, #B85A36)',
-                  fontSize: '0.88rem',
-                  fontWeight: 700,
-                  textDecoration: 'underline',
-                  textUnderlineOffset: 3,
-                  marginBottom: '1.3rem',
-                }}
-              >
-                Download your Blueprint now
-              </a>
-            )}
-            <button
-              type="button"
-              onClick={() => { setOfferStep('kit'); setPhase('offer'); }}
-              style={{
-                display: 'block',
-                width: '100%',
-                textAlign: 'center',
-                background: 'none',
-                border: 'none',
-                color: 'var(--clay, #B85A36)',
-                fontSize: '0.85rem',
-                fontWeight: 700,
-                textDecoration: 'underline',
-                textUnderlineOffset: 3,
-                cursor: 'pointer',
-                fontFamily: 'inherit',
-                padding: '0.4rem',
-              }}
-            >
-              Actually, let me see the kit again
-            </button>
           </div>
         )}
 
@@ -1141,7 +774,7 @@ export default function TriggerQuizPage() {
         </p>
       </div>
 
-      {/* Sticky buy bar for the offer phase, backing up the in-card CTA. */}
+      {/* Sticky bar for the offer phase: the one next step is a call. */}
       {phase === 'offer' && t && (
         <div
           style={{
@@ -1156,24 +789,15 @@ export default function TriggerQuizPage() {
             zIndex: 20,
           }}
         >
-          {offerStep === 'tea' ? (
-            <a
-              href={teaUrl(t.slug, 'sticky')}
-              {...teaLinkProps}
-              onClick={() => teaClicked('sticky')}
-              style={{ ...primaryBtn, maxWidth: 620, margin: '0 auto', textDecoration: 'none', boxSizing: 'border-box' }}
-            >
-              Get Steady tea, $60 <ArrowRight size={18} />
-            </a>
-          ) : (
-          <button
-            type="button"
-            style={{ ...primaryBtn, maxWidth: 620, margin: '0 auto' }}
-            onClick={() => buyKit('sticky')}
+          <a
+            href={FIT_CALL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => { track('fit_call_clicked', { source: 'trigger-quiz-result', trigger: t.slug, placement: 'sticky' }); track('quiz_results_book_call_clicked', { trigger: t.slug, placement: 'sticky' }); }}
+            style={{ ...primaryBtn, maxWidth: 620, margin: '0 auto', textDecoration: 'none', boxSizing: 'border-box' }}
           >
-            Get the Complete Kit, $17 <ArrowRight size={18} />
-          </button>
-          )}
+            Book a call with Joel <ArrowRight size={18} />
+          </a>
         </div>
       )}
     </div>

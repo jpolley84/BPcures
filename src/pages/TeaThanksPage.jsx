@@ -18,6 +18,7 @@ import { CheckCircle2, Leaf, ArrowRight, Loader2 } from 'lucide-react';
 import { track } from '../utils/analytics';
 
 import MasterclassNextButton from '../components/MasterclassNextButton.jsx';
+import BookCallButton from '../components/BookCallButton.jsx';
 const TIER_LABEL = {
   'tea-48': '1-Month Supply',
   'tea-120': '90-Day Supply',
@@ -160,6 +161,7 @@ export default function TeaThanksPage() {
         </p>
         {/* 2026-11-08 (Joel): every thank-you page gets the one-click "join the next masterclass" button. */}
         <MasterclassNextButton page="tea-thanks" />
+        <BookCallButton page="tea-thanks" />
 
         {/* One-click +1 pouch: renders only when the session really has a saved card. */}
         {canOneClick && !upsellGone && (
@@ -211,10 +213,6 @@ export default function TeaThanksPage() {
           </div>
         )}
 
-        <p style={{ color: 'var(--muted, #7A7061)', fontSize: '0.85rem', lineHeight: 1.6, maxWidth: '52ch', margin: '2rem auto 0' }}>
-          While you wait: the free 60-second BP Triangle quiz shows you where a daily cup fits in the bigger picture.{' '}
-          <Link to="/quiz" style={{ color: 'var(--sage-deep, #2E3A30)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Take the quiz</Link>
-        </p>
         <p style={{ color: 'var(--muted, #7A7061)', fontSize: '0.78rem', lineHeight: 1.6, maxWidth: '56ch', margin: '1.25rem auto 0' }}>
           Education and lifestyle support, alongside your doctor, never instead of. Questions? Reply to your confirmation email.
         </p>

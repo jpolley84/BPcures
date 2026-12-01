@@ -54,6 +54,7 @@ import { upgradeFor } from '../data/upgradeOffers';
 import { track } from '../utils/analytics';
 
 import MasterclassNextButton from '../components/MasterclassNextButton.jsx';
+import BookCallButton from '../components/BookCallButton.jsx';
 // The three valid tier keys this page understands. Anything else normalizes to a
 // safe default inside modulesForTier, so a junk ?tier= never breaks the page.
 const VALID_TIERS = new Set(['corner', 'top2', 'complete']);
@@ -435,33 +436,7 @@ export default function WelcomePage() {
       {/* 2026-11-08 (Joel): every thank-you page gets the one-click "join the next masterclass" button.
           Round 14 puts it right after her kit download, so the download comes first. */}
       <MasterclassNextButton page="kit-welcome" style={{ margin: '1.25rem auto 0', maxWidth: 720 }} />
-
-      {/* ---- Skool community trial: FIRST thing after the downloads, all tiers ---- */}
-      {showSkool && (
-        <div style={{ ...CARD, borderTop: '4px solid var(--sage, #4A5D4E)' }}>
-          <span style={{ display: 'inline-flex', gap: '0.5rem', alignItems: 'center', color: 'var(--sage-deep, #2E3A30)', fontWeight: 600 }}>
-            <Users size={18} strokeWidth={2} aria-hidden /> Your community trial
-          </span>
-          <p style={{ margin: '0.5rem 0 0.9rem', color: 'var(--ink-soft, #2B2824)' }}>
-            Your kit includes a 7-day free trial of the Weekly Reset community. Wednesday nights, live
-            with Joel, RN. Bring your questions, walk the plan with other people, and make it stick.
-          </p>
-          <a
-            href={SKOOL_TRIAL_URL}
-            style={BTN_CLAY}
-            target="_blank"
-            rel="noopener"
-            onClick={() => track('offer_cta_click', { tier: 'skool-trial', source: 'welcome_skool_card' })}
-          >
-            Start your free trial
-            <ArrowRight size={17} strokeWidth={2} />
-          </a>
-        </div>
-      )}
-
-      {/* ---- SVUTU Steady tea: true one-click upsell off the kit's saved card.
-           Hidden when /oto already took the order (?tea=taken). ---- */}
-      {teaOutcome !== 'taken' && <TeaOneClickOffer sessionId={sessionId} />}
+      <BookCallButton page="kit-welcome" style={{ margin: '0.75rem auto 0', maxWidth: 720 }} />
 
       {/* ---- The three stacked tier levels: owned = unlocked, higher = locked ---- */}
       {levels.map((lvl) => {
@@ -494,37 +469,6 @@ export default function WelcomePage() {
         </div>
       )}
 
-      {/* ---- 30-Day Sprint (replaced the retired $97 standalone call,
-              2026-07-17: the 1:1 call is now INSIDE the $297 Sprint) ---- */}
-      {isComplete && (
-        <div style={{ ...CARD, borderTop: '4px solid var(--clay, #B85A36)' }}>
-          <span style={KICKER}>Go deeper</span>
-          <h2 style={{ fontSize: '1.3rem', margin: '0.5rem 0 0.5rem', color: 'var(--ink, #121110)' }}>
-            Want Joel&rsquo;s eyes on YOUR case? The 30-Day Sprint.
-          </h2>
-          <p style={{ margin: '0 0 0.9rem', color: 'var(--ink-soft, #2B2824)', fontSize: 'var(--step--1, 0.82rem)', lineHeight: 1.6 }}>
-            Joel reads your full case, builds your next 30 days in order for your body and your
-            life, and walks it through with you on a 1:1 call, included. He takes 5 cases a month
-            so each one gets done right. Education alongside your doctor, never instead of.
-          </p>
-          <a
-            href="/case-review"
-            style={BTN_CLAY}
-            onClick={() =>
-              track('offer_cta_click', {
-                tier: 'case-review',
-                from: ownedTier,
-                source: 'welcome_sprint_offer',
-                price: '$297',
-              })
-            }
-          >
-            Get Joel&rsquo;s Eyes On My Case, $297
-            <ArrowRight size={17} strokeWidth={2} />
-          </a>
-        </div>
-      )}
-
       {/* ---- Doctor-partnership note (compliance spine) ---- */}
       <div
         style={{
@@ -544,31 +488,6 @@ export default function WelcomePage() {
           it, and you never change a prescription on your own.
         </p>
       </div>
-
-      {/* ---- Joel Polley, RN app waitlist (founder perks) ---- */}
-      <div style={{ ...CARD, borderTop: '4px solid var(--sage, #4A5D4E)', textAlign: 'center' }}>
-        <span style={KICKER}>Coming soon</span>
-        <h2 style={{ fontSize: '1.25rem', margin: '0.5rem 0 0.4rem', color: 'var(--ink, #121110)' }}>
-          The Joel Polley, RN app is coming.
-        </h2>
-        <p style={{ margin: '0 auto 0.9rem', maxWidth: '46ch', color: 'var(--ink-soft, #2B2824)', fontSize: 'var(--step--1, 0.82rem)', lineHeight: 1.6 }}>
-          Your Triangle in your pocket. Want founder perks when it launches? Join the waitlist, it takes ten seconds.
-        </p>
-        <Link
-          to="/waitlist"
-          style={{ ...BTN_CLAY, alignSelf: 'center' }}
-          onClick={() => track('waitlist_cta_click', { source: 'welcome_page' })}
-        >
-          Join the waitlist
-          <ArrowRight size={17} strokeWidth={2} />
-        </Link>
-      </div>
-
-      {/* ---- Single soft, optional mention of the case review (no hard sell) ---- */}
-      <p style={{ ...SMALL, textAlign: 'center', maxWidth: '60ch', margin: '2rem auto 0' }}>
-        Later on, if you ever want Joel to read your case himself and hand you your exact next moves, he
-        offers that too. No need to decide now, your kit is the place to start.
-      </p>
 
       <p style={{ ...SMALL, textAlign: 'center', maxWidth: '60ch', margin: '1rem auto 0' }}>
         This is education and lifestyle support, not medical advice, diagnosis, or treatment, and not a

@@ -16,6 +16,7 @@ import { Check, AlertCircle } from 'lucide-react';
 import { track } from '../utils/analytics.js';
 
 import MasterclassNextButton from '../components/MasterclassNextButton.jsx';
+import BookCallButton from '../components/BookCallButton.jsx';
 const serif = { fontFamily: "'Fraunces', Georgia, serif", fontWeight: 550 };
 const WINE = '#5a1725';
 const GOLD = '#c6a05e';
@@ -88,6 +89,7 @@ export default function TeaOtoConfirmedPage() {
         </h1>
         {/* 2026-11-08 (Joel): every thank-you page gets the one-click "join the next masterclass" button. */}
         <MasterclassNextButton page="tea-oto-confirmed" />
+        <BookCallButton page="tea-oto-confirmed" />
 
         {ok ? (
           <>

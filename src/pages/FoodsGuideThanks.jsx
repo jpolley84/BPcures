@@ -610,34 +610,6 @@ export default function FoodsGuideThanks() {
         }
       `}</style>
 
-      {/* ===== 1. Pattern interrupt. Urgent, and true: the guide really is
-          sent. Do NOT claim the kit is exclusive to this page. The same
-          $17 offer at the same CHECKOUT_URL is linked from the squeeze
-          (FoodsGuideLanding.jsx), printed twice in the guide PDF
-          (101-foods-bp.html), and sent in the evergreen drip
-          (api/_evergreen-emails.js). ===== */}
-      <div
-        role="alert"
-        style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 50,
-          background: 'var(--clay, #B85A36)',
-          color: '#FFFFFF',
-          padding: '0.62rem 0.9rem',
-          textAlign: 'center',
-          fontSize: '0.86rem',
-          lineHeight: 1.34,
-          fontWeight: 600,
-          boxShadow: '0 2px 12px rgba(18, 17, 16, 0.18)',
-        }}
-      >
-        <strong style={{ fontWeight: 800, letterSpacing: '0.01em' }}>WAIT, DO NOT LEAVE THIS PAGE.</strong>{' '}
-        {delivered
-          ? 'Your guide is sent. One more thing goes with it.'
-          : 'Your guide needs one more step, and so does the part below.'}
-      </div>
-
       <div style={shell}>
         {/* ===== 2. Confirmation, or the repair form if capture failed ===== */}
         <div
@@ -761,242 +733,31 @@ export default function FoodsGuideThanks() {
           ) : null}
         </div>
 
-        {/* ===== 3. Transition. One line. Nothing goes between this and the
-            offer: the fold contract depends on it. ===== */}
-        <p
-          style={{
-            textAlign: 'center',
-            fontSize: '1rem',
-            lineHeight: 1.45,
-            color: 'var(--ink, #121110)',
-            margin: '0.7rem 0 0.5rem',
-          }}
-        >
-          Now here is the part a food list cannot do for you.
-        </p>
-
-        {/* ===== 4. THE OFFER. This is the fold. ===== */}
-        <div ref={offerRef}>
-          <h2
-            style={{
-              ...serif,
-              fontSize: 'clamp(1.34rem, 5.2vw, 2rem)',
-              lineHeight: 1.15,
-              letterSpacing: '-0.01em',
-              margin: '0 0 0.4rem',
-            }}
-          >
-            Grab the complete step by step blueprint built to help steady blood pressure{' '}
-            <em style={{ fontStyle: 'italic', color: 'var(--clay, #B85A36)' }}>naturally</em>.
+        {/* ===== 3. Next steps. Joel 2026-12-01: every thank-you page points to
+            the masterclass and a call, nothing else. The $17 kit offer and the
+            tea block were removed from this page. ===== */}
+        <div style={{ margin: '1.6rem auto 0', maxWidth: 560, textAlign: 'center' }}>
+          <h2 style={{ ...serif, fontSize: 'clamp(1.35rem, 4.5vw, 1.7rem)', lineHeight: 1.25, margin: '0 0 0.7rem', color: 'var(--ink, #121110)' }}>
+            Your next step
           </h2>
-          <p
-            style={{
-              fontSize: '0.92rem',
-              lineHeight: 1.5,
-              color: 'var(--ink-soft, #2B2824)',
-              maxWidth: '46ch',
-              margin: '0 0 0.55rem',
-            }}
-          >
-            The guide tells you what to eat. The kit tells you what to do, in what order, starting
-            tomorrow morning.
+          <p style={{ fontSize: '1rem', lineHeight: 1.55, color: 'var(--ink-soft, #2B2824)', margin: '0 0 1.1rem' }}>
+            Join a free live class with Joel, or book a call to talk about your blood pressure plan.
           </p>
-
-          {/* NOT a compare-at price. $209 is the honest sum of the eleven solo
-              values in kitStack.js and has never been charged, so it is a
-              plain span, never a strikethrough. Same sentence the guide
-              itself prints, so the PDF and this page agree. */}
-          <p style={{ margin: '0 0 0.55rem', fontSize: '1rem', lineHeight: 1.4 }}>
-            <span style={{ color: 'var(--muted, #7A7061)' }}>
-              Eleven documents,{' '}
-              <span style={{ color: 'var(--clay, #B85A36)' }}>${KIT_STACK_TOTAL}</span> of material.
-            </span>{' '}
-            <strong style={{ fontWeight: 800 }}>You pay ${KIT_PRICE}, one time.</strong>
-          </p>
-
-          <button ref={ctaRef} type="button" className="bpq-cta" style={ctaStyle} onClick={() => buyKit('fold')}>
-            {CTA_LABEL} <ArrowRight size={18} aria-hidden />
-          </button>
-          <p style={microStyle}>
-            Instant download. {KIT_FILE_COUNT} files. 30 day Feel It or Free promise.
-          </p>
-        </div>
-
-        {/* ===== 5. The stack, itemized. This sits DIRECTLY under the CTA on
-            purpose. The kit poster used to sit here, and 200px of image
-            between the button and the list pushed the first stack row a full
-            screen below the fold on a 390px phone: the itemized eleven is
-            what justifies the price, so it reads first and the poster
-            reinforces it afterwards. Do not put anything back between the
-            CTA block and this card. Values and total come from the shared
-            module, so the register and this page can never disagree. ===== */}
-        <div
-          style={{
-            marginTop: '1rem',
-            background: 'var(--paper-warm, #EFE8DB)',
-            border: '1px solid var(--line, #D8CFBD)',
-            borderRadius: 12,
-            padding: '1rem 1.05rem',
-          }}
-        >
-          <p style={labelStyle}>Everything you get today</p>
-          <StackRows />
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'baseline',
-              gap: '0.8rem',
-              marginTop: '0.7rem',
-              fontSize: '0.92rem',
-            }}
-          >
-            <span style={{ color: 'var(--muted, #7A7061)' }}>Real value of the eleven documents</span>
-            <span style={{ color: 'var(--clay, #B85A36)', fontWeight: 600 }}>${KIT_STACK_TOTAL}</span>
-          </div>
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'baseline',
-              gap: '0.8rem',
-              marginTop: '0.25rem',
-              fontSize: '1.05rem',
-            }}
-          >
-            <span style={{ fontWeight: 700 }}>You pay today</span>
-            <span style={{ color: 'var(--clay, #B85A36)', fontWeight: 800 }}>${KIT_PRICE}</span>
-          </div>
-        </div>
-
-        {/* ===== 6. What is inside, shown not told. Below the itemized stack,
-            not above it. ===== */}
-        <div style={{ marginTop: '0.95rem' }}>
-          <p style={{ ...labelStyle, textAlign: 'center', margin: '0 0 0.4rem' }}>What is inside the kit</p>
-          <button
-            type="button"
-            className="bpq-kit-poster"
-            onClick={() => buyKit('image')}
-            aria-label={`See the complete 10-Day BP Reset Kit and add it for $${KIT_PRICE}`}
-          >
-            <picture>
-              <source srcSet="/images/kit-vault-hero.webp" type="image/webp" />
-              <img
-                src="/images/kit-vault-hero.jpg"
-                alt="The 10-Day BP Reset Kit: the protocols, herb guides, plant based recipes, doctor sheet, and trackers that come with the kit. By Joel Polley, RN."
-                width="1672"
-                height="941"
-                loading="lazy"
-                style={{ display: 'block', width: '100%', height: 'auto' }}
-              />
-            </picture>
-          </button>
-        </div>
-
-        {/* ===== 7. Risk reversal, same terms as the register ===== */}
-        <div
-          style={{
-            display: 'flex',
-            gap: '0.6rem',
-            alignItems: 'flex-start',
-            margin: '1.1rem 0 0',
-            padding: '0.8rem 1rem',
-            background: '#FAF5FF',
-            border: '1px solid #E9D5FF',
-            borderRadius: 12,
-            fontSize: '0.85rem',
-            lineHeight: 1.55,
-            color: '#3E2451',
-          }}
-        >
-          <ShieldCheck size={18} aria-hidden style={{ flexShrink: 0, marginTop: 2, color: '#6C3483' }} />
-          <p style={{ margin: 0 }}>
-            <strong>Joel&rsquo;s promise:</strong> run the full 10-day plan. If you do not feel a
-            difference, reply with the word <strong>REFUND</strong> and your money comes back. Keep
-            the books either way. No hoops, no fine print.
-          </p>
-        </div>
-
-        {/* ===== 8. Second CTA, then the honest way out ===== */}
-        <div style={{ marginTop: '1.3rem' }}>
-          <button type="button" className="bpq-cta" style={ctaStyle} onClick={() => buyKit('stack')}>
-            {CTA_LABEL} <ArrowRight size={18} aria-hidden />
-          </button>
-          <p style={microStyle}>
-            One time payment. Nothing renews. Your files open on the next screen.
-          </p>
-
-          {/* Clean decline. Same size text as the rest of the page, no shaming
-              label, no hidden link. The guide they came for is already theirs. */}
-          <p style={{ textAlign: 'center', margin: '0.9rem 0 0', fontSize: '0.9rem', lineHeight: 1.5 }}>
-            <Link
-              to="/blog"
-              onClick={() => track('foods101_oto_declined', { ...baseProps(), placement: 'below_stack' })}
-              style={{
-                color: 'var(--ink-soft, #2B2824)',
-                textDecoration: 'underline',
-                textUnderlineOffset: '3px',
-              }}
-            >
-              No thanks. My free guide is enough for now.
-            </Link>
-          </p>
-        </div>
-
-        {/* ===== 9. The tea. =====
-            2026-08-26 (Joel): this slot used to pitch the free Monday
-            "Beyond the Cuff" masterclass with a live countdown. The masterclass
-            was pulled from ALL advertising on 2026-08-26 — the class still runs
-            for people already registered, it is simply not sold anywhere. The
-            slot now carries the tea, which is the standing offer for this
-            audience. The countdown, the classDate label, and the
-            foods101_masterclass_cta_clicked event went with it. ===== */}
-        <div
-          ref={masterclassRef}
-          style={{
-            marginTop: '2rem',
-            background: 'var(--sage-deep, #2E3A30)',
-            color: 'var(--cream, #FBF8F1)',
-            borderRadius: 14,
-            padding: '1.2rem 1.1rem',
-          }}
-        >
-          <p style={{ ...labelStyle, color: 'var(--sage-soft, #C5CDBF)' }}>One more thing</p>
-          <h3 style={{ ...serif, fontSize: '1.3rem', lineHeight: 1.22, margin: '0 0 0.5rem' }}>
-            The tea I drink every night.
-          </h3>
-          <p style={{ fontSize: '0.9rem', lineHeight: 1.6, margin: '0 0 0.9rem', opacity: 0.93 }}>
-            The guide tells you what to eat. This is what I reach for at the end of the day, when the
-            pressure of it is still sitting in my chest and I want something in my hands that is not
-            a snack. Caffeine free, no animal products, and it is the one thing readers write back
-            about most.
-          </p>
-
           <a
-            href="/tea"
-            onClick={() =>
-              track('foods101_tea_cta_clicked', {
-                ...baseProps(),
-                placement: 'thanks_block',
-              })
-            }
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '0.45rem',
-              width: '100%',
-              minHeight: 50,
-              background: 'var(--cream, #FBF8F1)',
-              color: 'var(--sage-deep, #2E3A30)',
-              fontWeight: 700,
-              fontSize: '0.98rem',
-              textDecoration: 'none',
-              borderRadius: 999,
-              padding: '0.8rem 1.1rem',
-            }}
+            href="/masterclass"
+            onClick={() => track('masterclass_clicked', { source: 'foods-thanks' })}
+            style={{ display: 'block', boxSizing: 'border-box', background: 'var(--clay, #B85A36)', color: '#fff', textDecoration: 'none', fontWeight: 700, fontSize: '1rem', padding: '0.95rem 1rem', borderRadius: 10, marginBottom: '0.7rem' }}
           >
-            See the tea <ArrowRight size={17} aria-hidden />
+            Save my free masterclass seat
+          </a>
+          <a
+            href="https://calendly.com/braveworksrn/coaching-fit-call"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => track('thankyou_book_call_clicked', { page: 'foods-thanks' })}
+            style={{ display: 'block', boxSizing: 'border-box', background: 'transparent', color: 'var(--ink, #121110)', border: '1.5px solid var(--ink, #121110)', textDecoration: 'none', fontWeight: 700, fontSize: '1rem', padding: '0.95rem 1rem', borderRadius: 10 }}
+          >
+            Book a call with Joel
           </a>
         </div>
 
@@ -1033,12 +794,6 @@ export default function FoodsGuideThanks() {
         </div>
       </div>
 
-      {/* ===== 11. Sticky mobile bar, after the offer CTA scrolls away ===== */}
-      <div className={`bpq-stickybar${showBar ? ' show' : ''}`} aria-hidden={!showBar}>
-        <button type="button" onClick={() => buyKit('sticky')} tabIndex={showBar ? 0 : -1}>
-          Add the complete kit &middot; ${KIT_PRICE}
-        </button>
-      </div>
     </div>
   );
 }

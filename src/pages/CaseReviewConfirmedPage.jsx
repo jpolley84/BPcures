@@ -17,9 +17,7 @@ import { ArrowRight, CheckCircle2, Mail, Users, Stethoscope } from 'lucide-react
 import { CASE_REVIEW } from '../data/caseReviewOffer';
 
 import MasterclassNextButton from '../components/MasterclassNextButton.jsx';
-const SKOOL_TRIAL_URL =
-  (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_SKOOL_TRIAL_URL) ||
-  'https://www.skool.com/braveworksrn/about';
+import BookCallButton from '../components/BookCallButton.jsx';
 
 const KICKER = {
   textTransform: 'uppercase',
@@ -88,6 +86,7 @@ export default function CaseReviewConfirmedPage() {
         </p>
         {/* 2026-11-08 (Joel): every thank-you page gets the one-click "join the next masterclass" button. */}
         <MasterclassNextButton page="case-review-confirmed" />
+        <BookCallButton page="case-review-confirmed" />
       </div>
 
       {/* ---- What to send (the one action) ---- */}
@@ -108,28 +107,6 @@ export default function CaseReviewConfirmedPage() {
           your case. If you cannot find the email, check spam for a message from Joel Polley, RN.
         </p>
       </div>
-
-      {/* ---- Skool trial card ---- */}
-      <div style={{ ...CARD, borderTop: '4px solid var(--sage, #4A5D4E)' }}>
-        <span style={{ display: 'inline-flex', gap: '0.5rem', alignItems: 'center', color: 'var(--sage-deep, #2E3A30)', fontWeight: 600 }}>
-          <Users size={18} strokeWidth={2} aria-hidden /> While you wait
-        </span>
-        <p style={{ margin: '0.5rem 0 0.9rem', color: 'var(--ink-soft, #2B2824)', lineHeight: 1.6 }}>
-          Your purchase includes a 7-day free trial of the Weekly Reset community. Wednesday nights,
-          live with Joel, RN. It is a good room to sit in while your review is being written.
-        </p>
-        <a href={SKOOL_TRIAL_URL} style={BTN_CLAY} target="_blank" rel="noopener">
-          Start your free trial
-          <ArrowRight size={17} strokeWidth={2} />
-        </a>
-      </div>
-
-      {/* ---- Soft bridge onward (no price, no pressure) ---- */}
-      <p style={{ fontSize: '0.9rem', lineHeight: 1.65, color: 'var(--ink-soft, #2B2824)', maxWidth: '58ch', margin: '1.5rem auto 0', textAlign: 'center' }}>
-        And after your review lands: if you read it and find yourself wanting Joel closer for the next
-        30 days, just reply to that same email and ask about the group. No pressure either way. The
-        review stands on its own.
-      </p>
 
       {/* ---- Compliance spine ---- */}
       <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start', margin: '1.75rem 0 0' }}>
