@@ -1,11 +1,11 @@
-// VideoSlot: plays `src` when it is set; otherwise shows a clearly labeled
-// "video coming soon" placeholder of the same size, so the layout does not
-// jump when the real clip is added. 2026-11-30 (Joel): placeholders for the
-// welcome video and one clip per quiz question.
+// VideoSlot: plays `src` when it is set. With no `src` it renders nothing
+// (2026-11-30, Joel: "Remove video placeholders for now"). Put a URL in
+// src/data/privateAssessment.js and the slot returns.
 import { useState } from 'react';
 
 export default function VideoSlot({ src = '', label = 'Video from Joel', poster = '', aspect = '16 / 9', onPlay }) {
   const [playing, setPlaying] = useState(false);
+  if (!src) return null;
   const box = {
     width: '100%', aspectRatio: aspect, borderRadius: 8, overflow: 'hidden',
     background: '#eaf1f5', border: '1px solid #dce5eb', position: 'relative',

@@ -2,12 +2,12 @@
 // 2026-11-30 (Joel): "i need bpquiz updated with this", source design
 // ~/Downloads/BPQuiz-Landing-Page-V2.html. Words are his design's, verbatim.
 
-// Video placeholders. Put a video URL here and the slot plays it; leave it ''
-// and the slot shows a "video coming soon" placeholder.
+// Videos. Put a video URL here and the slot plays it; leave it '' and nothing
+// renders (placeholders removed 2026-11-30).
 export const WELCOME_VIDEO_URL = '';
 
 // One clip per quiz question, in question order (src/data/triggerQuestions.js
-// has 7). '' = placeholder.
+// has 7). '' = nothing renders.
 export const QUIZ_VIDEO_URLS = ['', '', '', '', '', '', ''];
 
 export const HERO = {

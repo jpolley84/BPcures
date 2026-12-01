@@ -615,16 +615,18 @@ export default function TriggerQuizPage() {
                 : 'Be honest, not perfect. Pick ALL that fit you, then tap Next.'}
             </p>
             {/* 2026-11-30 (Joel): one short clip from Joel per question. Set the
-                URL in src/data/privateAssessment.js QUIZ_VIDEO_URLS; empty shows
-                a "video coming soon" placeholder. */}
-            <div style={{ margin: '0 0 1.1rem' }}>
-              <VideoSlot
-                key={current}
-                src={QUIZ_VIDEO_URLS[current] || ''}
-                label={`Joel explains question ${current + 1}`}
-                onPlay={() => track('quiz_question_video_played', { question: current + 1 })}
-              />
-            </div>
+                URL in src/data/privateAssessment.js QUIZ_VIDEO_URLS. While the
+                URL is empty nothing renders (placeholders removed, Joel 11-30). */}
+            {QUIZ_VIDEO_URLS[current] && (
+              <div style={{ margin: '0 0 1.1rem' }}>
+                <VideoSlot
+                  key={current}
+                  src={QUIZ_VIDEO_URLS[current]}
+                  label={`Joel explains question ${current + 1}`}
+                  onPlay={() => track('quiz_question_video_played', { question: current + 1 })}
+                />
+              </div>
+            )}
             <h2 style={{ ...serif, fontSize: 'clamp(1.25rem, 4.5vw, 1.5rem)', lineHeight: 1.35, margin: '0 0 1.3rem' }}>
               {QUESTIONS[current].title}
             </h2>
