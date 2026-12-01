@@ -20,6 +20,13 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 const PM_CONFIG_CARD_NO_LINK = process.env.STRIPE_PM_CONFIG_CARD_ONLY || 'pmc_1U4LDUHseZnO3rRZx9nEqowD';
 const SHOPIFY_PRODUCT_JS = 'https://hormoneteas.com/products/steady.js';
 
+// 2026-12-01 (Joel): "The challenge buyers can be offered the tea OTO 20% off."
+// A promo is a buyer discount, not an affiliate: no commission, no ledger row.
+// The price is still decided here, never by the page. /tea/challenge/ sends it.
+const PROMOS = {
+  cmlc20: { pct: 20, page: '/tea/challenge/' },
+};
+
 function clean(v, max) {
   return typeof v === 'string' ? v.replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, max) : '';
 }
@@ -43,8 +50,11 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   const body = req.body || {};
   const slug = clean(body.affiliate, 60);
-  const aff = AFFILIATES[slug];
+  const promoKey = clean(body.promo, 20);
+  const promo = PROMOS[promoKey];
+  const aff = AFFILIATES[slug] || promo;
   const tier = AFFILIATE_TEA_TIERS[body.tier];
+  const cents = promo ? Math.round(tier ? tier.cents * (100 - promo.pct) / 100 : 0) : tier?.cents;
   if (!aff || !tier) return res.status(400).json({ error: 'bad_request', message: 'Please refresh the page and try again.' });
 
   // 2026-11-11: shipping priced from the buyer's country (and ZIP in the US)
@@ -78,9 +88,8 @@ export default async function handler(req, res) {
 
   const metadata = {
     funnel: 'svutu-tea',
-    offer: `tea-150-${body.tier}`,
-    affiliate: slug,
-    affiliate_pct: String(aff.pct),
+    offer: `tea-150-${body.tier}${promo ? `-${promoKey}` : ''}`,
+    ...(promo ? { promo: promoKey, promo_pct: String(promo.pct) } : { affiliate: slug, affiliate_pct: String(aff.pct) }),
     ship_country: ship.country,
     ship_cents: String(ship.cents),
     ...(ship.country === 'US' ? { ship_zip3: String(body.zip).trim().slice(0, 3) } : {}),
@@ -94,7 +103,7 @@ export default async function handler(req, res) {
       payment_method_configuration: PM_CONFIG_CARD_NO_LINK,
       mode: 'payment',
       line_items: [{
-        price_data: { currency: 'usd', unit_amount: tier.cents, product_data: { name: tier.name } },
+        price_data: { currency: 'usd', unit_amount: cents, product_data: { name: promo ? `${tier.name}, challenge buyer 20% off` : tier.name } },
         quantity: 1,
       }],
       metadata,
