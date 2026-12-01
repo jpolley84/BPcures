@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#183f5a">
 <title>VIP Checkout | Change My Life Challenge</title>
-<meta name="description" content="VIP seat for the 5-Day Blood Pressure Challenge with Joel Polley, RN. Cyber Monday: $97, regularly $197. Starts Sunday, December 13.">
+<meta name="description" content="VIP seat for the 5-Day Blood Pressure Clinic with Joel Polley, RN. Cyber Monday: $97, regularly $197. Starts Sunday, December 13.">
 <style>
 :root{--navy:#183f5a;--deep:#0e314b;--gold:#c3a16b;--goldpale:#fbf3e5;--sky:#eaf3f8;--line:#cfdfe9;--muted:#4e6574;--ink:#18394d;--green:#1b7a69}
 *{box-sizing:border-box}
@@ -51,7 +51,7 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
   <p class="brand">CHANGE MY LIFE CHALLENGE</p>
   <div class="card">
     <p class="kicker">VIP CHECKOUT</p>
-    <h1>The 5-Day Blood Pressure Challenge: VIP Experience</h1>
+    <h1>The 5-Day Blood Pressure Clinic: VIP Experience</h1>
     <p class="sub">Five days of LIVE coaching with registered nurse Joel Polley, plus your personal 90-day action plan.</p>
     <div class="when"><strong>Sunday, December 13 – Thursday, December 17</strong><br>7:00 PM Eastern (6:00 PM Central) · LIVE on Zoom · Replays through the following Monday</div>
 
@@ -65,8 +65,8 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
       <li>The Blood Pressure Triangle™ framework</li>
       <li>Your Blood Pressure Snapshot and daily action guides</li>
       <li>Your 90-Day Personal Life Change Map™</li>
-      <li>Live group Q&amp;A, the challenge community, and replays through the following Monday</li>
-      <li class="vip">An additional hour of VIP coaching every day of the challenge</li>
+      <li>Live group Q&amp;A, the clinic community, and replays through the following Monday</li>
+      <li class="vip">An additional hour of VIP coaching every day of the clinic</li>
       <li class="vip">Instant access to bonus content</li>
     </ul>
 
@@ -124,7 +124,7 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
   });
   if (/[?&]paid=1/.test(location.search)) {
     var p = document.createElement('div'); p.className = 'paid';
-    p.textContent = 'You are in. Your VIP seat is paid. The challenge starts Sunday, December 13 at 7:00 PM Eastern. Watch your email for your Zoom link.';
+    p.textContent = 'You are in. Your VIP seat is paid. The clinic starts Sunday, December 13 at 7:00 PM Eastern. Watch your email for your Zoom link.';
     document.body.insertBefore(p, document.body.firstChild);
     var sm = location.search.match(/[?&]session_id=([^&]+)/);
     if (sm) fetch('/api/cmlc-vip-welcome', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ session_id: decodeURIComponent(sm[1]) }) }).catch(function(){});
