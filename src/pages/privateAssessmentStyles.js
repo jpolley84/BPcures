@@ -99,16 +99,40 @@ export const CSS = String.raw`
 .pa .journey{background:var(--ice);padding:clamp(52px,9vh,96px) 0 clamp(56px,9vh,100px)}
 .pa .section-head{max-width:560px}
 .pa .section-head h2{font-size:clamp(30px,3.2vw,44px);margin:0 0 8px}
-.pa .steps{margin-top:clamp(20px,4vh,40px)}
+.pa .steps{margin-top:clamp(20px,4vh,40px);position:relative;--rx:18px}
 .pa .step{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,330px);gap:8px 36px;align-items:baseline;padding:clamp(20px,3.4vh,34px) 0;position:relative}
 .pa .step::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:var(--gold);transform-origin:0 50%}
-.pa .step:nth-child(2){margin-left:7%}
-.pa .step:nth-child(3){margin-left:14%}
+.pa .step:nth-of-type(2){margin-left:7%}
+.pa .step:nth-of-type(3){margin-left:14%}
 .pa .step .eyebrow{color:var(--gold-ink)}
 .pa .step h3{font-size:clamp(46px,6.4vw,92px);letter-spacing:-.045em;line-height:1}
 .pa .step p{font-size:15px;max-width:330px}
 .pa.js .step[data-r]::before{transform:scaleX(0);transition:transform 1.1s var(--ease) calc(var(--d,0)*70ms)}
 .pa.js .step[data-r].in::before{transform:scaleX(1)}
+
+/* journey route: one gold line that links the three steps. At rest it is fully
+   drawn. Where scroll-driven animation exists (and motion is allowed) it draws
+   as the section scrolls past, with no scroll listeners. */
+.pa .route{position:absolute;left:calc(var(--rx) * -1 - 1px);top:0;width:2px;height:100%;overflow:visible;pointer-events:none}
+.pa .route path{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:1 1}
+.pa .route .track{opacity:.28}
+.pa .step::after{display:none;content:'';position:absolute;top:-5px;left:calc(var(--ind,0px) * -1 - var(--rx) - 5px);width:11px;height:11px;border-radius:50%;background:var(--ice);border:2px solid var(--gold);box-shadow:0 0 0 4px var(--ice)}
+@supports (width:1cqw){
+  .pa .steps{container-type:inline-size}
+  .pa .step::after{display:block}
+  .pa .step:nth-of-type(2){margin-left:7cqw;--ind:7cqw}
+  .pa .step:nth-of-type(3){margin-left:14cqw;--ind:14cqw}
+}
+@supports (animation-timeline:view()){
+  @media not (prefers-reduced-motion:reduce){
+    @keyframes paRoute{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+    @keyframes paNode{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+    .pa .steps{view-timeline:--route block}
+    .pa .route .draw{animation:paRoute linear both;animation-timeline:--route;animation-range:entry 25% cover 62%}
+    .pa .step{view-timeline:--stp block}
+    .pa .step::after{animation:paNode linear both;animation-timeline:--stp;animation-range:entry 30% entry 90%}
+  }
+}
 
 /* report: the peak. The ground goes navy and the dial finds its number */
 .pa .results{background:var(--navy);color:#fff;position:relative;padding:clamp(56px,9vh,96px) 0}
@@ -196,7 +220,7 @@ export const CSS = String.raw`
   .pa .media{grid-template-columns:repeat(2,1fr);gap:23px 12px}.pa .trust{padding:21px 0 25px}
   .pa .position{padding:48px 0}.pa .position .wrap{gap:20px}
   .pa .journey{padding:44px 0}
-  .pa .step{grid-template-columns:1fr;gap:4px;padding:18px 0;margin-left:0!important}
+  .pa .steps{--rx:12px}.pa .step{grid-template-columns:1fr;gap:4px;padding:18px 0;margin-left:0!important;--ind:0px!important}
   .pa .step p{grid-column:1;font-size:15px;max-width:none}
   .pa .step h3{font-size:clamp(44px,13vw,60px)}
   .pa .results{padding:44px 0}.pa .results .wrap{grid-template-columns:1fr;gap:30px}
