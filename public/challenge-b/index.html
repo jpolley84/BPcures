@@ -639,6 +639,36 @@ body.he{--navy:#0e314b;--deep:#0a2438;--gold:#c3a16b;--gold-d:#8e6a35;--ivory:#f
  .he .cta,.he .cta::after,.he .cmp-btn{transition:none}
 }
 @media(prefers-reduced-motion:reduce) and (max-width:1000px){.he .days::after{transform:scaleY(1)}.js .method-card.rv:last-child,.js .comparison-card.rv:last-child,.js .cmp-card.vip.rv{transform:none!important}}
+
+/* ---------- wow: outlined giant section numerals (decorative, no markup, no copy) ---------- */
+.he #section-2,.he #section-3,.he #section-4,.he #section-5,.he #section-6,.he #section-8,.he #section-9,.he #section-10,.he #section-11,.he #section-12,.he #section-13,.he #section-14,.he #section-15,.he #section-17{isolation:isolate;overflow-x:clip;view-timeline:--wow-sec block}
+.he #section-2{--wow-n:"02"}.he #section-3{--wow-n:"03"}.he #section-4{--wow-n:"04"}.he #section-5{--wow-n:"05"}.he #section-6{--wow-n:"06"}.he #section-8{--wow-n:"08"}.he #section-9{--wow-n:"09"}.he #section-10{--wow-n:"10"}.he #section-11{--wow-n:"11"}.he #section-12{--wow-n:"12"}.he #section-13{--wow-n:"13"}.he #section-14{--wow-n:"14"}.he #section-15{--wow-n:"15"}.he #section-17{--wow-n:"17"}
+.he #section-2,.he #section-4,.he #section-5,.he #section-8,.he #section-9,.he #section-10,.he #section-12,.he #section-14{--wow-w:1160px}.he #section-3,.he #section-13{--wow-w:820px}.he #section-6{--wow-w:900px}.he #section-11{--wow-w:920px}.he #section-15{--wow-w:780px}.he #section-17{--wow-w:900px}
+.he #section-2::before,.he #section-3::before,.he #section-4::before,.he #section-5::before,.he #section-6::before,.he #section-8::before,.he #section-9::before,.he #section-10::before,.he #section-11::before,.he #section-12::before,.he #section-13::before,.he #section-14::before,.he #section-15::before,.he #section-17::after{
+ content:var(--wow-n);
+ position:absolute;z-index:-1;top:clamp(18px,3vw,44px);left:max(-.22em,calc(max(0px,(100% - var(--wow-w,1160px))/2) + 28px - .85em));
+ font:400 clamp(170px,19.5vw,320px)/.8 var(--serif);letter-spacing:-.05em;
+ color:transparent;-webkit-text-stroke:1.75px rgba(195,161,107,.7);
+ pointer-events:none;user-select:none;white-space:nowrap}
+.he #section-17::after{-webkit-text-stroke-color:rgba(232,207,157,.6)}
+.he #section-3::before,.he #section-6::before,.he #section-9::before,.he #section-13::before{-webkit-text-stroke-color:rgba(168,134,78,.62)}
+@media(max-width:1000px){
+ .he #section-2::before,.he #section-3::before,.he #section-4::before,.he #section-5::before,.he #section-6::before,.he #section-8::before,.he #section-9::before,.he #section-10::before,.he #section-11::before,.he #section-12::before,.he #section-13::before,.he #section-14::before,.he #section-15::before,.he #section-17::after{
+  left:auto;right:-.04em;top:10px;font-size:clamp(110px,32vw,230px);-webkit-text-stroke-width:1.25px;-webkit-text-stroke-color:rgba(168,134,78,.4)}
+ .he #section-17::after{-webkit-text-stroke-color:rgba(232,207,157,.38)}
+}
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  .he #section-2::before,.he #section-3::before,.he #section-4::before,.he #section-5::before,.he #section-6::before,.he #section-8::before,.he #section-9::before,.he #section-10::before,.he #section-11::before,.he #section-12::before,.he #section-13::before,.he #section-14::before,.he #section-15::before,.he #section-17::after{
+   animation:wow-num-drift linear both;animation-timeline:--wow-sec;animation-range:cover 0% cover 100%;will-change:transform}
+ }
+}
+@keyframes wow-num-drift{
+ 0%{transform:translate3d(-.05em,.34em,0);opacity:0}
+ 16%{opacity:1}
+ 48%{color:rgba(195,161,107,.07)}
+ 100%{transform:translate3d(.02em,-.34em,0);color:transparent;opacity:.3}
+}
 </style><style id="wow-hero">
 /* WOW hero 2026-12-01: paper grain + warm vignette + line-masked headline. Decorative only; no text changes. */
 .he .hero{background:linear-gradient(180deg,#fdfbf6 0%,#f8f4ec 100%)!important}
