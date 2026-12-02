@@ -200,6 +200,10 @@ export default function PrivateAssessmentLanding() {
           <div className="wrap">
             <div className="section-head" data-r><h2>{JOURNEY.h2}</h2><p>{JOURNEY.sub}</p></div>
             <div className="steps">
+              <svg className="route" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path className="track" d="M1 0V100" pathLength="1" />
+                <path className="draw" d="M1 0V100" pathLength="1" />
+              </svg>
               {JOURNEY.steps.map(([n, h, p], i) => (
                 <article className="step" key={n} data-r style={d(i * 2)}><div className="eyebrow">{n}</div><h3>{h}</h3><p>{p}</p></article>
               ))}
