@@ -4,7 +4,6 @@ import './index.css'
 import App from './App.jsx'
 import { initAnalytics } from './utils/analytics.js'
 import { initManychatLanding } from './utils/manychat.js'
-import './components/wow/SignatureECG.jsx'
 
 initAnalytics()
 // ManyChat rebuild 2026-08-14: if this page was opened from a DM link carrying
