@@ -15,7 +15,6 @@ import VideoSlot from '../components/VideoSlot.jsx';
 import { QUIZ_VIDEO_URLS } from '../data/privateAssessment.js';
 import { runQuizTransition } from '../components/wow/quizTransition.js';
 import ResultStage from '../components/wow/ResultStage.jsx';
-import QuizECG from '../components/wow/QuizECG.jsx';
 import '../components/wow/quizTransition.css';
 import '../components/wow/quizInstrument.css';
 
@@ -186,6 +185,7 @@ function CallFirstBlock({ trigger }) {
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => { track('fit_call_clicked', { source: 'trigger-quiz-result', trigger }); track('quiz_results_book_call_clicked', { trigger }); }}
+        className="bq-cta"
         style={{ ...btn, background: 'var(--clay, #B85A36)', color: '#fff' }}
       >
         Book a call with Joel <ArrowRight size={18} />
@@ -466,7 +466,7 @@ export default function TriggerQuizPage() {
   const t = winner ? TRIGGERS[winner] : null;
 
   return (
-    <div style={wrap}>
+    <div style={wrap} className="bq">
       <div style={shell}>
         <MiniHeader />
 
@@ -474,6 +474,7 @@ export default function TriggerQuizPage() {
         {phase === 'quiz' && (
           <div style={cardStyle} className="wow-quiz-card">
             <div
+              className="bq-eyebrow"
               style={{
                 fontSize: '0.72rem',
                 fontWeight: 700,
@@ -485,7 +486,6 @@ export default function TriggerQuizPage() {
             >
               Question {current + 1} of {QUESTIONS.length}
             </div>
-            <QuizECG step={current} total={QUESTIONS.length} />
             <div style={{ display: 'flex', gap: 6, marginBottom: '0.7rem' }} aria-hidden="true">
               {QUESTIONS.map((_, i) => (
                 <div
@@ -555,6 +555,7 @@ export default function TriggerQuizPage() {
             {!isTapQuestion(QUESTIONS[current]) && (
               <button
                 type="button"
+                className="bq-cta"
                 onClick={next}
                 disabled={!selected.length}
                 style={{
@@ -580,15 +581,18 @@ export default function TriggerQuizPage() {
                 width: 48,
                 height: 48,
                 borderRadius: '50%',
-                background: 'var(--sage-soft, #C5CDBF)',
+                background: 'var(--sage-deep, #2E3A30)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '1.3rem',
                 marginBottom: '0.9rem',
               }}
             >
-              🔍
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" focusable="false" aria-hidden="true">
+                <path d="M4 20a10 10 0 0 1 20 0" stroke="#c4a66d" strokeWidth="2" strokeLinecap="round" />
+                <path d="M14 20l5-7" stroke="#faf6ee" strokeWidth="2" strokeLinecap="round" />
+                <circle cx="14" cy="20" r="2" fill="#c4a66d" />
+              </svg>
             </div>
             <h2 style={{ ...serif, fontSize: '1.55rem', margin: '0 0 0.6rem' }}>
               Your results are ready.
@@ -630,6 +634,7 @@ export default function TriggerQuizPage() {
             <form onSubmit={submitGate}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 8 }}>
                 <input
+                  className="bq-input"
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -647,6 +652,7 @@ export default function TriggerQuizPage() {
                   }}
                 />
                 <input
+                  className="bq-input"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -663,12 +669,12 @@ export default function TriggerQuizPage() {
                     background: '#fff',
                   }}
                 />
-                <button type="submit" style={{ ...primaryBtn, opacity: loading ? 0.7 : 1 }} disabled={loading}>
+                <button type="submit" className="bq-cta" style={{ ...primaryBtn, opacity: loading ? 0.7 : 1 }} disabled={loading}>
                   {loading ? 'Unlocking…' : 'Reveal My Results'} <ArrowRight size={18} />
                 </button>
               </div>
               {error && (
-                <p style={{ color: 'var(--clay, #B85A36)', fontSize: '0.85rem', margin: '0.4rem 0 0' }}>{error}</p>
+                <p className="bq-err" style={{ color: 'var(--clay, #B85A36)', fontSize: '0.85rem', margin: '0.4rem 0 0' }}>{error}</p>
               )}
               <p style={{ fontSize: '0.8rem', color: 'var(--muted, #7A7061)', margin: '0.6rem 0 0' }}>
                 No spam. Helpful notes from Joel. You can stop them anytime with one click.
@@ -788,6 +794,7 @@ export default function TriggerQuizPage() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => { track('fit_call_clicked', { source: 'trigger-quiz-result', trigger: t.slug, placement: 'sticky' }); track('quiz_results_book_call_clicked', { trigger: t.slug, placement: 'sticky' }); }}
+            className="bq-cta"
             style={{ ...primaryBtn, maxWidth: 620, margin: '0 auto', textDecoration: 'none', boxSizing: 'border-box' }}
           >
             Book a call with Joel <ArrowRight size={18} />

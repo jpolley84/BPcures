@@ -24,27 +24,27 @@
   ::view-transition-old(quiz-card) { opacity: 0; }
 }
 
-/* Email gate: a blurred, static preview of the result panel (five arcs on the
-   dark instrument) so the gate feels earned. Decorative, no text. */
+/* Email gate: a static navy and gold preview of the result gauge (five arcs,
+   one lit in gold) so the gate feels earned. Decorative, no text. */
 .wow-quiz-card:has([data-gate-icon])::before {
   content: '';
   display: block;
   height: 96px;
   margin: 0 0 1.1rem;
-  border-radius: 12px;
+  border-radius: 6px;
   background:
-    radial-gradient(circle at 50% 100%, var(--sage-deep, #2E3A30) 0 54px, transparent 55px),
-    radial-gradient(circle at 50% 100%, transparent 0 80px, var(--sage-deep, #2E3A30) 81px),
+    radial-gradient(circle at 50% 100%, #0b1d35 0 54px, transparent 55px),
+    radial-gradient(circle at 50% 100%, transparent 0 80px, #0b1d35 81px),
     conic-gradient(from 270deg at 50% 100%,
-      rgba(251, 248, 241, 0.34) 0 33deg, transparent 33deg 36deg,
-      rgba(251, 248, 241, 0.34) 36deg 69deg, transparent 69deg 72deg,
-      var(--clay-soft, #E8B799) 72deg 105deg, transparent 105deg 108deg,
-      rgba(251, 248, 241, 0.34) 108deg 141deg, transparent 141deg 144deg,
-      rgba(251, 248, 241, 0.34) 144deg 177deg, transparent 177deg 180deg,
+      rgba(250, 246, 238, 0.22) 0 33deg, transparent 33deg 36deg,
+      rgba(250, 246, 238, 0.22) 36deg 69deg, transparent 69deg 72deg,
+      #c4a66d 72deg 105deg, transparent 105deg 108deg,
+      rgba(250, 246, 238, 0.22) 108deg 141deg, transparent 141deg 144deg,
+      rgba(250, 246, 238, 0.22) 144deg 177deg, transparent 177deg 180deg,
       transparent 180deg),
-    var(--sage-deep, #2E3A30);
-  filter: blur(3px) saturate(1.1);
-  clip-path: inset(0 round 12px);
+    linear-gradient(180deg, #12294a, #0b1d35);
+  filter: blur(1.5px);
+  clip-path: inset(0 round 6px);
   pointer-events: none;
 }
 
