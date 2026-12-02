@@ -12,6 +12,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { track } from '../utils/analytics.js';
 import { HERO, FEATURED, POSITION, JOURNEY, RESULTS, ABOUT, CLOSING, FOOTER } from '../data/privateAssessment';
 import { CSS } from './privateAssessmentStyles.js';
+import HeroGaugeRing from '../components/wow/HeroGaugeRing.jsx';
 
 // Ticks for the hero dial: 61 marks over a 240 degree sweep, every tenth long.
 const TICKS = Array.from({ length: 61 }, (_, i) => {
@@ -155,6 +156,7 @@ export default function PrivateAssessmentLanding() {
                   <line key={t.i} className={t.hot ? 'hot' : t.major ? 'maj' : undefined} x1={t.x1.toFixed(1)} y1={t.y1.toFixed(1)} x2={t.x2.toFixed(1)} y2={t.y2.toFixed(1)} strokeLinecap="round" />
                 ))}
               </svg>
+              <HeroGaugeRing />
               <div className="parch-back" aria-hidden="true" />
               <div className="parch-photo">
                 <img

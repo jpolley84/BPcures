@@ -57,6 +57,24 @@ export const CSS = String.raw`
 .pa.js .pstage>.parch-back{animation-delay:.05s}.pa.js .pstage>.parch-photo{animation-delay:.18s}.pa.js .pstage>.parch-line{animation-delay:.34s}.pa.js .pstage>.vidmeta{animation-delay:.5s}
 @keyframes paFade{from{opacity:0}to{opacity:1}}
 
+/* hero intro: gauge sweep. A registered angle drives a conic mask, so the portrait is painted in like a needle crossing a dial. */
+@property --sweep{syntax:'<angle>';inherits:true;initial-value:360deg}
+.pa .gring{left:50%;top:47%;width:132%;aspect-ratio:1;margin:-66% 0 0 -66%;height:auto;overflow:visible;z-index:0;pointer-events:none;transform:translate3d(calc(var(--mx,0)*-10px),calc(var(--my,0)*-8px),0) rotate(calc(var(--hp,0)*16deg))}
+.pa .gring-ring{stroke:var(--gold);stroke-width:1;opacity:.55}
+.pa .gring-needle{opacity:0;transform-origin:300px 300px}
+.pa .gring-needle line{stroke:var(--gold);stroke-width:2}
+.pa .gring-needle circle{fill:var(--gold)}
+.pa.js .pstage.sweep{animation:paSweep 1.35s cubic-bezier(.22,.78,.24,1) .12s both}
+.pa.js .pstage.sweep>.parch-photo{animation:none}
+.pa.js .pstage.sweep>.gring{animation:none}
+.pa.js .pstage.sweep>.pdial{animation:paFade 1s ease-out backwards,paDialSettle 1.7s cubic-bezier(.22,.78,.24,1) .12s backwards}
+.pa.js .pstage.sweep:not(.swept)>.pdial,.pa.js .pstage.sweep:not(.swept)>.gring{-webkit-mask-image:conic-gradient(from 0deg at 50% 50%,#000 var(--sweep),#0000 calc(var(--sweep) + 16deg));mask-image:conic-gradient(from 0deg at 50% 50%,#000 var(--sweep),#0000 calc(var(--sweep) + 16deg))}
+.pa.js .pstage.sweep:not(.swept) .parch-photo img,.pa.js .pstage.sweep:not(.swept) .parch-photo::after{-webkit-mask-image:conic-gradient(from 0deg at 56.8% 50.5%,#000 var(--sweep),#0000 calc(var(--sweep) + 16deg));mask-image:conic-gradient(from 0deg at 56.8% 50.5%,#000 var(--sweep),#0000 calc(var(--sweep) + 16deg))}
+.pa.js .pstage.sweep .gring-needle{transform:rotate(var(--sweep));animation:paNeedle 1.35s linear .12s both}
+@keyframes paSweep{from{--sweep:-16deg}to{--sweep:360deg}}
+@keyframes paNeedle{0%{opacity:0}8%{opacity:1}82%{opacity:1}100%{opacity:0}}
+@keyframes paDialSettle{from{rotate:-14deg}to{rotate:0deg}}
+
 /* featured in */
 .pa .trust{background:var(--navy);color:#fff;text-align:center;padding:25px 0 29px;position:relative}
 .pa .trust .eyebrow{color:#d6c299;font-size:10px;letter-spacing:2.5px}
