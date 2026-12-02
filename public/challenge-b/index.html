@@ -319,9 +319,329 @@ body{background:#fff;color:#18394d}
 .hero .container{margin-top:-34px}
 .hero-copy{padding-bottom:56px}
 }
-.joel-pic{margin:34px auto;max-width:400px}.joel-pic img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 14px 34px rgba(15,35,60,.18)}.joel-pic figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}</style></head><body><div id="close-bar" style="position:sticky;top:0;z-index:60;background:#183f5a;color:#fff;text-align:center;padding:11px 16px;font:800 14px/1.4 Inter,Arial,sans-serif;letter-spacing:.02em">Doors are open · Starts Sunday, December 13 at 7:00 PM Eastern · <a href="#secure-order" style="color:#fff;text-decoration:underline">Save my seat</a></div><header class="sitebar"><a class="wordmark" href="#section-1">CHANGE MY LIFE CHALLENGE</a><a class="barlink" href="#secure-order">The 5-Day Blood Pressure Challenge</a></header><main><section class="hero section section-1" data-section-name="THE PROMISE" id="section-1"><figure class="hero-photo"><picture><source srcset="/joel-2026-10.webp" type="image/webp"/><img alt="Joel Polley, RN, smiling in navy scrubs with a stethoscope" decoding="async" fetchpriority="high" height="1200" src="/joel-2026-10.jpg" width="960"/></picture></figure><div class="container"><div class="hero-copy">
+.joel-pic{margin:34px auto;max-width:400px}.joel-pic img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 14px 34px rgba(15,35,60,.18)}.joel-pic figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
+/* ============ HIGH-END REDESIGN 2026-12-01 (test copy). Copy untouched. ============ */
+body.he{--navy:#0e314b;--deep:#0a2438;--gold:#c3a16b;--gold-d:#8e6a35;--ivory:#faf7f1;--mist:#eef4f8;--ink2:#1c3547;--mut:#51677a;--hair:#dbe5ec;
+ --serif:Georgia,"Times New Roman",serif;--sans:Inter,"Helvetica Neue",Arial,sans-serif;
+ background:#fff;color:var(--ink2);font-family:var(--sans);font-size:18px;line-height:1.72;overflow-x:hidden}
+.he h1,.he h2,.he h3{font-family:var(--serif);font-weight:400;letter-spacing:-.022em;text-wrap:balance}
+.he p,.he li{text-wrap:pretty}
+.he ::selection{background:var(--gold);color:var(--deep)}
+
+/* top bar and header */
+.he #close-bar{background:var(--deep)!important;font:600 12.5px/1.4 var(--sans)!important;letter-spacing:.07em!important;padding:9px 14px!important;color:#e9dcc3!important}
+.he #close-bar a{color:var(--gold)!important;text-underline-offset:3px}
+.he .sitebar{background:#fff;border-bottom:1px solid var(--hair);padding:20px clamp(18px,4vw,56px)}
+.he .wordmark{font:600 11.5px var(--sans);letter-spacing:.24em;color:var(--navy)}
+.he .barlink{background:transparent;color:var(--navy);border:1px solid var(--navy);border-radius:999px;font:700 12px var(--sans);letter-spacing:.06em;padding:11px 20px;transition:background .25s,color .25s}
+.he .barlink:hover{background:var(--navy);color:#fff}
+
+/* buttons */
+.he .cta{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--navy);border:1px solid var(--navy);color:#fff;border-radius:3px;padding:21px 36px;font:700 14px/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;box-shadow:0 18px 34px -16px rgba(10,36,56,.55);transition:transform .25s,background .25s,box-shadow .25s}
+.he .cta::after{content:"\2192";font-size:18px;letter-spacing:0;transition:transform .25s}
+.he .cta:hover,.he .cta:focus-visible{background:var(--deep);transform:translateY(-2px);box-shadow:0 22px 38px -16px rgba(10,36,56,.6)}
+.he .cta:hover::after{transform:translateX(4px)}
+.he .hero .cta,.he #section-8 .cta,.he .final .cta{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.he .hero .cta:hover,.he #section-8 .cta:hover,.he .final .cta:hover{background:#d4b57f;border-color:#d4b57f}
+.he .cta-wrap{margin:38px 0 6px!important}
+
+/* ---------- hero ---------- */
+.he .hero{--w:min(430px,36vw);background:linear-gradient(180deg,#fcfdfe 0%,#f0f5f9 100%)!important;text-align:left;padding:clamp(36px,4vw,56px) 0 clamp(60px,6vw,88px);min-height:0}
+.he .hero .container{max-width:1200px;padding:0 clamp(22px,4vw,56px)}
+.he .hero-copy{max-width:600px;padding-bottom:0}
+.he .hero .hero-copy .kicker{font:700 12px/1.6 var(--sans);letter-spacing:.2em;color:var(--gold-d);margin:0 0 18px}
+.he .hero .hero-copy .kicker strong{font-weight:700}
+.he .hero .hero-copy h1{font-size:clamp(2.3rem,3.9vw,3.6rem);line-height:1.06;color:var(--deep);margin:0 0 24px}
+.he .hero h1 .tone{color:#2d6a8a;display:block;margin-top:.12em}
+.he .hero .hero-copy .promise{font:italic 400 clamp(1.3rem,1.9vw,1.6rem)/1.4 var(--serif);color:var(--navy);border-left:2px solid var(--gold);padding:2px 0 2px 22px;margin:0 0 10px}
+.he .hero .hero-copy .promise-fine{font-size:12.5px;line-height:1.55;color:var(--mut);margin:0 0 22px 24px}
+.he .hero .hero-copy .lead{font-size:1.05rem;line-height:1.65;color:var(--ink2);margin:0 0 10px}
+.he .hero .zoom-hero-note{background:none;border:0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);border-radius:0;padding:14px 0;margin:20px 0 0!important;width:100%;font-size:.98rem!important;color:var(--navy)!important}
+.he .hero .hero-copy .cta-wrap{margin:24px 0 14px!important}
+.he .hero .hero-copy .hero-meta{font-size:13px;color:var(--mut);letter-spacing:.02em;line-height:1.6;margin:0}
+.he .hero-photo{position:absolute;z-index:1;top:clamp(36px,4vw,56px);right:max(clamp(22px,4vw,56px),calc((100% - 1200px)/2 + clamp(22px,4vw,56px)));width:var(--w);aspect-ratio:4/5;margin:0;pointer-events:none;height:auto}
+.he .hero-photo::before{content:"";position:absolute;inset:0;transform:translate3d(calc(var(--hp,0)*-14px + 28px),calc(28px - var(--hp,0)*26px),0);background:linear-gradient(160deg,#133f5d,var(--deep));border-radius:calc(var(--w)/2) calc(var(--w)/2) 6px 6px;box-shadow:0 40px 60px -30px rgba(10,36,56,.5)}
+.he .hero-photo::after{content:"";position:absolute;inset:-14px;border:1px solid var(--gold);border-radius:calc(var(--w)/2 + 14px) calc(var(--w)/2 + 14px) 10px 10px;opacity:.75}
+.he .hero-photo picture{position:absolute;inset:0;display:block;overflow:hidden;border-radius:calc(var(--w)/2) calc(var(--w)/2) 4px 4px;background:#cfd7de}
+.he .hero-photo img{position:absolute;left:0;top:0;width:100%;height:112%;object-fit:cover;object-position:50% 0;-webkit-mask-image:none;mask-image:none;transform:translate3d(0,calc(var(--hp,0)*30px),0)}
+.he .gauge{position:absolute;left:-14%;top:-14%;width:128%;height:auto;z-index:2;overflow:visible}
+.he .gauge .t{stroke:var(--gold);stroke-width:.35;opacity:.5}
+.he .gauge .t.m{stroke-width:.6;opacity:.95}
+.he .gauge .needle{stroke:var(--navy);stroke-width:.9;stroke-linecap:round;transform-origin:64px 64px;transform:rotate(var(--needle,-24deg))}
+
+/* ---------- generic chapters ---------- */
+.he .section{padding:clamp(76px,9vw,148px) 0}
+.he .section .container{max-width:1160px;padding:0 clamp(22px,4vw,56px)}
+.he .section .container>p,.he .section .container>ul{max-width:none}
+.he .section-number.num{display:none!important}
+.he .section-number:not(.num){display:block;font:700 12px/1.5 var(--sans)!important;letter-spacing:.2em!important;color:var(--gold-d)!important;margin:0 0 22px!important;text-transform:uppercase}
+.he .section h1{font-size:clamp(2.1rem,4vw,3.7rem);line-height:1.08;color:var(--deep);margin:0 0 34px}
+.he .section h2{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.2;color:var(--navy);margin:48px 0 20px}
+.he .section .container>p{margin:0 0 22px;font-size:1.06rem;color:var(--ink2)}
+.he .section .container>p:has(>strong:only-child){font:400 clamp(1.3rem,2vw,1.6rem)/1.4 var(--serif)!important;color:var(--deep)!important;border-left:2px solid var(--gold)!important;padding:2px 0 2px 24px!important;margin:38px 0 !important}
+.he .section .container>p:has(>strong:only-child)>strong{font-weight:400}
+.he .section .container>p.cta-wrap{border:0!important;padding:0!important;font:inherit!important;margin:42px 0 6px!important}
+.he hr{display:none}
+
+/* split chapters: sticky headline left, story right */
+.he .split .container{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,7vw,110px);row-gap:0}
+.he .split .container>h1{grid-column:1;grid-row:1/span 40;position:sticky;top:96px;align-self:start;margin:0}
+.he .split .container>*:not(h1):not(.section-number){grid-column:2;max-width:640px!important}
+.he .split .container>p:first-of-type{font-size:1.32rem;line-height:1.6;color:var(--navy)}
+.he .split .container>p.cta-wrap:first-of-type{font-size:inherit}
+
+#section-2{background:#fff!important}
+#section-3{background:linear-gradient(180deg,#fcf6f3,#f8ede9)!important}
+#section-3 .container{max-width:820px}
+#section-3 h1{font-size:clamp(2.3rem,4.8vw,4.2rem);text-align:left}
+#section-3 .container>p:not(:has(>strong:only-child)):first-of-type{font-size:1.3rem;color:var(--navy)}
+#section-4{background:#fff!important}
+#section-5{background:var(--mist)!important}
+#section-5 .container>h1{text-align:left;max-width:760px;margin-bottom:10px}
+#section-5 .subheading{text-align:left;color:var(--mut);font:italic 400 1.35rem/1.4 var(--serif);margin:0 0 52px;max-width:none}
+.he .methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:0;align-items:stretch}
+.he .method-card{background:#fff;border:1px solid var(--hair);border-radius:4px;padding:34px 30px 30px;box-shadow:0 24px 50px -34px rgba(10,36,56,.25)}
+.he .method-card:last-child{background:linear-gradient(165deg,#12405f,var(--deep));border-color:var(--deep);transform:translateY(-18px);box-shadow:0 40px 70px -30px rgba(10,36,56,.6)}
+.he .method-label{font:700 12.5px/1.5 var(--sans)!important;letter-spacing:.14em;color:var(--gold-d);text-transform:uppercase;margin:0 0 20px!important}
+.he .method-card p{font-size:15.5px;line-height:1.7;margin:0 0 14px}
+.he .method-card:last-child .method-label{color:#e7c98f}
+.he .method-card h1{font-size:2.1rem!important;color:#f4d79e!important;margin:0 0 20px}
+.he .method-card .problem-label{display:block;font:700 12px/1.4 var(--sans)!important;letter-spacing:.16em;color:#9b2c3f!important;background:none!important;border:0!important;border-top:1px solid var(--hair)!important;border-radius:0;padding:16px 0 0!important;margin:22px 0 10px!important}
+.he .method-card:last-child p{color:#dbe7ef}
+.he .method-card:last-child strong{color:#fff}
+#section-6{background:#fff!important;text-align:center;padding:clamp(110px,13vw,200px) 0}
+#section-6 .container{max-width:900px}
+#section-6 h1{font-size:clamp(2.6rem,5.6vw,5rem);line-height:1.03;margin-bottom:18px;color:var(--deep)}
+#section-6 h2{font:italic 400 clamp(1.5rem,2.8vw,2.3rem)/1.25 var(--serif);color:#2d6a8a;margin:0 0 56px}
+#section-6 .container>p{margin-left:auto;margin-right:auto;max-width:640px}
+#section-6 .container>p:has(>strong:only-child){border-left:0!important;padding:0!important;text-align:center}
+#section-7{background:var(--ivory)!important;border-top:0!important;padding:clamp(60px,7vw,100px) 0!important}
+.he #section-7 .container{max-width:1060px}
+.he #section-7 h1{font-size:clamp(1.8rem,3vw,2.5rem)!important;margin-bottom:30px!important}
+.he #section-7 .quote-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:0 0 26px;max-width:none}
+.he .quote-card{background:#fff;border:1px solid #ece4d4;border-top:1px solid #ece4d4;border-radius:3px;padding:34px 32px 28px;box-shadow:0 26px 50px -36px rgba(10,36,56,.3)}
+.he #section-7 .quote-card{border-top:1px solid #ece4d4;box-shadow:0 26px 50px -36px rgba(10,36,56,.3)}
+.he .quote-card blockquote{font:italic 400 1.28rem/1.5 var(--serif);color:var(--deep);margin:0 0 20px}
+.he .stars{color:var(--gold);font-size:15px;letter-spacing:.18em;margin-bottom:14px}
+.he .attribution{font:600 12.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.he #section-7 .container>p:last-child{font-size:12.5px;color:var(--mut);margin:0}
+
+/* event facts */
+.he .event-facts{background:var(--deep)!important;border-top:1px solid var(--gold);padding:34px 0}
+.he .event-facts .container{max-width:1160px;padding:0 clamp(22px,4vw,56px)}
+.he .fact{padding:6px 28px;border-left:1px solid rgba(195,161,107,.35)}
+.he .fact:first-child{padding-left:0}
+.he .fact span{color:var(--gold)!important;font:700 11.5px var(--sans)!important;letter-spacing:.2em!important}
+.he .fact strong{font:400 1.05rem/1.4 var(--serif);color:#fff}
+.he .fact small{color:#b8cddb;font-size:12.5px}
+
+#section-8{background:linear-gradient(160deg,#0f3a57,var(--deep) 70%)!important}
+#section-8 h1,#section-8 p,#section-8 li{color:#fff}
+#section-8 h1{color:#fff}
+#section-8 .container>p{color:#d6e4ee}
+#section-8 .container>p:first-of-type{color:#fff}
+#section-8 .container>p:has(>strong:only-child){color:#f4d79e!important;border-left-color:var(--gold)!important}
+#section-8 .container>p:has(>strong:only-child)>strong{color:#f4d79e}
+#section-8 ul{padding:0;list-style:none;margin:10px 0 28px}
+#section-8 li{padding:16px 0 16px 38px;margin:0;border-top:1px solid rgba(195,161,107,.3);position:relative;color:#e8f0f6;font-size:1.06rem}
+#section-8 li:last-child{border-bottom:1px solid rgba(195,161,107,.3)}
+#section-8 li::before{content:"";position:absolute;left:2px;top:27px;width:14px;height:1px;background:var(--gold)}
+#section-8 .section-number{color:var(--gold)!important}
+
+#section-9{background:#fff!important}
+#section-9 .container>h1{max-width:780px}
+.he .takeaways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:20px 0 52px;border-top:1px solid var(--navy)}
+.he .takeaway-card{background:none;border:0;border-right:1px solid var(--hair);border-radius:0;padding:34px 32px 10px 0;margin-right:32px}
+.he .takeaway-card:last-child{border-right:0;margin-right:0}
+.he .takeaway-label{font:400 1.45rem/1.3 var(--serif)!important;color:var(--deep)!important;margin:0 0 18px}
+.he .takeaway-label strong{font-weight:400}
+.he .takeaway-card p:not(.takeaway-label){font-size:1rem;color:var(--mut);line-height:1.7}
+#section-9 .container>p:last-child{font:italic 400 1.7rem/1.35 var(--serif)!important;color:var(--navy)!important;text-align:left;border-left:2px solid var(--gold)!important;padding:2px 0 2px 24px!important;margin:0!important}
+
+/* signature: the five-day pressure scale */
+#section-10{background:var(--mist)!important}
+#section-10 .container>h1{max-width:900px;font-size:clamp(1.9rem,3.4vw,3rem);margin-bottom:64px}
+.he .days{--p:0;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0 0 60px;padding-top:56px}
+.he .days::before,.he .days::after{content:"";position:absolute;left:0;right:0;top:11px;height:1px;background:rgba(14,49,75,.25)}
+.he .days::after{height:3px;top:10px;background:var(--gold);transform-origin:0 50%;transform:scaleX(var(--p));transition:transform .15s linear}
+.he .day-card{position:relative;background:none;border:0;border-radius:0;padding:0 28px 0 0;opacity:.35;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+.he .day-card::before{content:"";position:absolute;left:0;top:-52px;width:13px;height:13px;border-radius:50%;background:var(--mist);border:2px solid rgba(14,49,75,.4);transition:background .4s,border-color .4s,transform .4s}
+.he .day-card.lit{opacity:1;transform:none}
+.he .day-card.lit::before{background:var(--gold);border-color:var(--navy);transform:scale(1.25)}
+.he .day-label{font:700 12.5px/1.5 var(--sans)!important;letter-spacing:.12em;color:var(--gold-d)!important;margin:0 0 12px!important;text-transform:uppercase}
+.he .day-card p:not(.day-label){font:400 1.05rem/1.55 var(--serif);color:var(--deep);margin:0}
+#section-10 .container>p:last-child{max-width:820px;margin:0!important;font:400 clamp(1.25rem,2vw,1.65rem)/1.45 var(--serif)!important;color:var(--navy);text-align:left;border-left:2px solid var(--gold);padding:2px 0 2px 24px}
+#section-10 .container>p:last-child strong{font-weight:400}
+
+#section-11{background:#fff!important}
+#section-11 .container{max-width:920px}
+.he #section-11 .quote-grid--later{grid-template-columns:minmax(0,560px);margin:22px 0 60px}
+.he #section-11 .quote-card{border-top:1px solid #ece4d4}
+.he .joel-pic{position:relative;max-width:340px;margin:60px auto 10px;padding:0}
+.he .joel-pic::before{content:"";position:absolute;inset:0;transform:translate(18px,18px);background:linear-gradient(160deg,#133f5d,var(--deep));border-radius:170px 170px 6px 6px}
+.he .joel-pic img{position:relative;border-radius:170px 170px 4px 4px;box-shadow:none;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;width:100%;height:auto}
+.he .joel-pic figcaption{margin-top:32px;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+
+#section-12{background:var(--ivory)!important}
+#section-12 .container>h1{text-align:center;max-width:760px;margin-left:auto;margin-right:auto}
+.he .comparison{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:30px 0 56px}
+.he .comparison-card{background:#f1eee7;border:1px solid #e6dfd0;border-radius:4px;padding:38px 34px}
+.he .comparison-card:last-child{background:#fff;border:1px solid var(--gold);box-shadow:0 34px 60px -34px rgba(10,36,56,.4);transform:translateY(-10px)}
+.he .compare-label{font:700 12.5px var(--sans)!important;letter-spacing:.18em;color:var(--gold-d)!important;margin:0 0 14px!important}
+.he .comparison-card:first-child .compare-label{color:var(--mut)!important}
+.he .comparison-card ul{list-style:none;padding:0;margin:0}
+.he .comparison-card li{font-size:1.02rem;line-height:1.55;padding:15px 0;margin:0;border-top:1px solid rgba(14,49,75,.12)}
+.he .comparison-card:first-child li{color:#6a7d8c}
+#section-12 .container>p{max-width:700px;margin-left:auto;margin-right:auto;text-align:center}
+#section-12 .container>p:has(>strong:only-child){border-left:0!important;padding:0!important;text-align:center}
+
+#section-13{background:linear-gradient(170deg,#0f3a57,#081d2d)!important;text-align:center;padding:clamp(110px,13vw,200px) 0}
+#section-13 .container{max-width:820px}
+#section-13 h1{color:#fff;font-size:clamp(2.8rem,6.2vw,5.6rem);line-height:1.02;margin-bottom:56px}
+#section-13 .container>p{color:#cfdfea;font-size:1.12rem;max-width:620px;margin-left:auto;margin-right:auto}
+#section-13 .container>p:nth-of-type(2),#section-13 .container>p:nth-of-type(3),#section-13 .container>p:nth-of-type(4){font:italic 400 1.5rem/1.4 var(--serif);color:#f1e2c3;margin-bottom:10px}
+#section-13 .container>p:has(>strong:only-child){border-left:0!important;padding:0!important;color:#f4d79e!important;text-align:center}
+#section-13 .container>p:has(>strong:only-child)>strong{color:#f4d79e}
+
+#section-14{background:#fff!important}
+#section-14 .container>h1{max-width:860px}
+.he .features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin:10px 0 64px}
+.he .feature-card{background:none;border:0;border-top:1px solid var(--hair);border-radius:0;padding:28px 0 26px}
+.he .feature-label{font:400 1.3rem/1.35 var(--serif)!important;color:var(--deep)!important;margin:0 0 8px}
+.he .feature-label strong{font-weight:400}
+.he .feature-card p:not(.feature-label){font-size:1rem;color:var(--mut);margin:0}
+.he .coaching-value{background:var(--deep);color:#fff;border:0;border-radius:4px;padding:clamp(28px,4vw,52px);margin:0;box-shadow:0 40px 70px -40px rgba(10,36,56,.7)}
+.he .coaching-value .overline{color:var(--gold)!important;font:700 12px var(--sans)!important;letter-spacing:.2em!important}
+.he .coaching-value h2{font-size:clamp(1.5rem,2.6vw,2.1rem);color:#fff;margin:14px 0 28px}
+.he .value-line{border-bottom:1px solid rgba(195,161,107,.28);padding:18px 0}
+.he .value-line strong{font:400 1.05rem var(--sans);color:#fff}
+.he .value-line span{color:#a9c0d0}
+.he .value-line b{font:400 1.25rem var(--serif);color:var(--gold)}
+.he .value-total small{color:#a9c0d0}
+.he .value-total strong{color:#fff;font-weight:400}
+.he .value-total>div:last-child strong{color:var(--gold)}
+.he .value-footnote{color:#8ea8ba}
+
+#section-15{background:var(--ivory)!important;padding:clamp(100px,12vw,180px) 0}
+#section-15 .container{max-width:780px}
+#section-15 h1:last-of-type{font-size:clamp(5rem,12vw,9.5rem)!important;line-height:.95;color:var(--navy);margin:6px 0 20px}
+#section-15 .container>p{margin-left:auto;margin-right:auto}
+#section-15 .container>p:has(>strong:only-child){border-left:0!important;padding:0!important;text-align:center;font-size:1.3rem!important;margin:30px 0!important}
+#section-15 .cta-wrap{text-align:center}
+
+.he .faq-section{background:#fff;padding:clamp(70px,8vw,120px) 0}
+.he .faq-section .container{max-width:860px;padding:0 clamp(22px,4vw,56px)}
+.he .faq-heading{text-align:left;margin-bottom:34px}
+.he .faq-section .overline{display:block;color:var(--gold-d)!important;font:700 12px var(--sans)!important;letter-spacing:.2em!important}
+.he .faq-heading h2{font:400 clamp(1.9rem,3.4vw,2.8rem)/1.15 var(--serif);color:var(--deep);margin:14px 0 10px}
+.he .faq-list details{border-bottom:1px solid var(--hair);padding:0}
+.he .faq-list summary{list-style:none;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:24px 4px;font:400 1.22rem/1.4 var(--serif);color:var(--deep);cursor:pointer}
+.he .faq-list summary::-webkit-details-marker{display:none}
+.he .faq-list summary::after{content:"+";font:300 1.8rem/1 var(--sans);color:var(--gold-d);transition:transform .3s}
+.he .faq-list details[open] summary::after{transform:rotate(45deg)}
+.he .faq-list p{padding:0 4px 26px;margin:0;font-size:1rem;color:var(--mut);max-width:700px}
+
+/* ---------- order block (the peak) ---------- */
+.he .final{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#14456a 0%,var(--deep) 55%,#071a28 100%)!important;color:#fff;text-align:center;padding:clamp(100px,12vw,190px) 0 clamp(90px,10vw,160px)}
+.he .final::before{content:"";position:absolute;left:50%;top:clamp(380px,46vw,640px);width:min(1500px,170vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:repeating-conic-gradient(from -4deg,rgba(195,161,107,.9) 0 .28deg,transparent .28deg 3deg);-webkit-mask-image:radial-gradient(circle,transparent 62%,#000 62.4%,#000 66%,transparent 66.4%);mask-image:radial-gradient(circle,transparent 62%,#000 62.4%,#000 66%,transparent 66.4%);opacity:.2;pointer-events:none}
+.he .final .container{position:relative;z-index:1;max-width:1020px}
+.he .final h1{color:#fff!important;font-size:clamp(2.6rem,5.4vw,4.8rem);line-height:1.04}
+.he .final .container>p{color:#cfdfea;margin-left:auto;margin-right:auto;max-width:620px;font-size:1.1rem}
+.he .final .container>p:has(>strong:only-child){border-left:0!important;color:#f4d79e!important;text-align:center;padding:0!important}
+.he .final .container>p:has(>strong:only-child)>strong{color:#f4d79e}
+.he .final h1:last-of-type{color:#f4d79e!important;font-size:clamp(1.8rem,3.4vw,2.8rem);font-style:italic;margin:56px 0 0}
+.he .final .container>p.cta-wrap{margin:34px 0 0!important}
+.he .compare-wrap{margin:clamp(70px,9vw,120px) auto 0;max-width:1000px;scroll-margin-top:60px}
+.he .compare-kicker{color:var(--gold)!important;font:700 12px var(--sans)!important;letter-spacing:.22em;margin:0 0 14px!important}
+.he .compare-title{font:400 clamp(1.9rem,3.6vw,3rem)/1.15 var(--serif)!important;color:#fff!important;margin:0 0 54px!important}
+.he .compare{gap:28px}
+.he .cmp-card{background:#fff;border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:38px 32px 30px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6);text-align:left}
+.he .cmp-card.vip{border:1px solid var(--gold);background:linear-gradient(180deg,#fffdf8,#fbf5e8);transform:translateY(-14px);box-shadow:0 50px 90px -40px rgba(0,0,0,.7),0 0 0 6px rgba(195,161,107,.18)}
+.he .cmp-badge{background:var(--gold);color:var(--deep);font:800 11px var(--sans)!important;letter-spacing:.16em}
+.he .cmp-name{font:400 1.7rem/1.2 var(--serif);color:var(--deep)}
+.he .cmp-price{font:400 3.2rem/1.1 var(--serif);color:var(--deep)}
+.he .cmp-sub{font-size:15px!important;color:var(--mut)!important}
+.he .cmp-list li{font-size:15px;border-top:1px solid #e8eef2}
+.he .cmp-btn{border-radius:3px;font:700 14px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:20px 14px;transition:transform .25s,background .25s}
+.he .cmp-btn:hover:not(:disabled){transform:translateY(-2px)}
+.he .cmp-btn.vip{background:var(--gold);color:var(--deep)}
+.he .vip-guarantee{border-radius:4px}
+.he .cmp-foot,.he .cmp-msg{color:#b8cddb!important}
+.he .footer{background:#061a28;color:#a9c0d0;padding:38px 22px 44px;font:600 11.5px var(--sans);letter-spacing:.24em}
+.he .footer .fine{letter-spacing:0;font-weight:400;max-width:620px;margin:14px auto 0;line-height:1.6}
+
+/* ---------- motion ---------- */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .method-card.rv.in:last-child{transform:translateY(-18px)}
+.js .comparison-card.rv.in:last-child{transform:translateY(-10px)}
+.js .cmp-card.vip.rv.in{transform:translateY(-14px)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1000px){
+ .he .split .container{display:block}
+ .he .split .container>h1{position:static}
+ .he .methods{grid-template-columns:1fr;max-width:640px}
+ .he .method-card:last-child{transform:none}
+ .js .method-card.rv.in:last-child{transform:none}
+ .he .takeaways{grid-template-columns:1fr}
+ .he .takeaway-card{border-right:0;border-bottom:1px solid var(--hair);margin-right:0;padding:28px 0}
+ .he .days{grid-template-columns:1fr;padding:0 0 0 40px;gap:36px}
+ .he .days::before,.he .days::after{left:6px;right:auto;top:6px;bottom:6px;width:1px;height:auto}
+ .he .days::after{width:3px;left:5px;transform-origin:50% 0;transform:scaleY(var(--p))}
+ .he .day-card{padding:0}
+ .he .day-card::before{left:-40px;top:6px}
+ .he .features{grid-template-columns:1fr}
+ .he .event-facts .container{grid-template-columns:1fr 1fr;gap:22px 0}
+ .he .fact:nth-child(3){border-left:0;padding-left:0}
+}
+@media(max-width:820px){
+ .he .hero{--w:min(300px,74vw);padding:30px 0 64px}
+ .he .hero-photo{position:relative;top:auto;right:auto;margin:34px auto 68px;z-index:1}
+ .he .hero .container{display:flex;flex-direction:column}
+ .he .hero-photo::before{transform:translate(16px,16px)}
+ .he .hero .hero-copy .lead{font-size:1.05rem}
+ .he .comparison{grid-template-columns:1fr}
+ .he .comparison-card:last-child,.js .comparison-card.rv.in:last-child{transform:none}
+ .he #section-7 .quote-grid{grid-template-columns:1fr}
+ .he .compare{grid-template-columns:1fr;gap:34px}
+ .he .cmp-card.vip,.js .cmp-card.vip.rv.in{transform:none;order:-1}
+}
+@media(max-width:560px){
+ body.he{font-size:17px}
+ .he .section{padding:64px 0}
+ .he .sitebar{padding:14px 18px}
+ .he .barlink{border-radius:6px;padding:9px 12px;font-size:11px;line-height:1.25;white-space:normal;text-align:center;max-width:56%}
+ .he .wordmark{font-size:10px;letter-spacing:.14em}
+ .he .hero h1 .tone{margin-top:.1em}
+ .he .cta{width:100%;padding:19px 14px;font-size:13px;gap:10px}
+ .he .event-facts .container{grid-template-columns:1fr}
+ .he .fact{border-left:0;padding:14px 0;border-top:1px solid rgba(195,161,107,.3)}
+ .he .fact:first-child{border-top:0;padding-top:0}
+ #section-6,#section-13,.he .final{padding-top:84px;padding-bottom:84px}
+ #section-15 h1:last-of-type{font-size:5.4rem!important}
+ .he .cmp-price{font-size:2.8rem}
+ .he .cmp-card{padding:34px 22px 26px}
+ .he .faq-list summary{font-size:1.1rem}
+ .he .joel-pic{max-width:290px}
+ .he .joel-pic::before,.he .joel-pic img{border-radius:145px 145px 4px 4px}
+}
+@media(prefers-reduced-motion:reduce){
+ .js .rv{opacity:1!important;transform:none!important;transition:none!important}
+ .js .method-card.rv:last-child{transform:translateY(-18px)!important}
+ .js .comparison-card.rv:last-child{transform:translateY(-10px)!important}
+ .js .cmp-card.vip.rv{transform:translateY(-14px)!important}
+ .he .day-card{opacity:1;transform:none;transition:none}
+ .he .day-card::before{background:var(--gold);border-color:var(--navy)}
+ .he .days::after{transform:scaleX(1);transition:none}
+ .he .hero-photo::before,.he .hero-photo img{transform:translate(28px,28px)}
+ .he .hero-photo img{transform:none}
+ .he .cta,.he .cta::after,.he .cmp-btn{transition:none}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:1000px){.he .days::after{transform:scaleY(1)}.js .method-card.rv:last-child,.js .comparison-card.rv:last-child,.js .cmp-card.vip.rv{transform:none!important}}
+</style><script>document.documentElement.classList.add('js')</script></head><body class="he"><div id="close-bar" style="position:sticky;top:0;z-index:60;background:#183f5a;color:#fff;text-align:center;padding:11px 16px;font:800 14px/1.4 Inter,Arial,sans-serif;letter-spacing:.02em">Doors are open · Starts Sunday, December 13 at 7:00 PM Eastern · <a href="#secure-order" style="color:#fff;text-decoration:underline">Save my seat</a></div><header class="sitebar"><a class="wordmark" href="#section-1">CHANGE MY LIFE CHALLENGE</a><a class="barlink" href="#secure-order">The 5-Day Blood Pressure Challenge</a></header><main><section class="hero section section-1" data-section-name="THE PROMISE" id="section-1"><figure class="hero-photo"><picture><source media="(max-width:820px)" srcset="/challenge-b/pa-joel-hero-sm.webp" type="image/webp"/><source srcset="/challenge-b/pa-joel-hero.webp" type="image/webp"/><img alt="Joel Polley, RN, smiling in navy scrubs with a stethoscope" decoding="async" fetchpriority="high" height="900" src="/joel-2026-10.jpg" width="720"/></picture><svg class="gauge" viewBox="0 0 128 128" aria-hidden="true" focusable="false"><line class="t m" x1="114.65" y1="82.43" x2="118.03" y2="83.67"/><line class="t" x1="117.85" y1="77.43" x2="119.79" y2="77.91"/><line class="t" x1="118.96" y1="71.72" x2="120.94" y2="72.00"/><line class="t" x1="119.47" y1="65.94" x2="121.46" y2="66.01"/><line class="t" x1="119.36" y1="60.13" x2="121.36" y2="59.99"/><line class="t m" x1="117.08" y1="54.64" x2="120.63" y2="54.02"/><line class="t" x1="117.35" y1="48.70" x2="119.27" y2="48.15"/><line class="t" x1="115.46" y1="43.21" x2="117.31" y2="42.46"/><line class="t" x1="113.00" y1="37.94" x2="114.77" y2="37.01"/><line class="t" x1="110.01" y1="32.96" x2="111.67" y2="31.85"/><line class="t m" x1="105.29" y1="29.35" x2="108.05" y2="27.04"/><line class="t" x1="102.55" y1="24.08" x2="103.94" y2="22.64"/><line class="t" x1="98.17" y1="20.27" x2="99.40" y2="18.69"/><line class="t" x1="93.41" y1="16.93" x2="94.47" y2="15.24"/><line class="t" x1="88.33" y1="14.12" x2="89.21" y2="12.32"/><line class="t m" x1="82.43" y1="13.35" x2="83.67" y2="9.97"/><line class="t" x1="77.43" y1="10.15" x2="77.91" y2="8.21"/><line class="t" x1="71.72" y1="9.04" x2="72.00" y2="7.06"/><line class="t" x1="65.94" y1="8.53" x2="66.01" y2="6.54"/><line class="t" x1="60.13" y1="8.64" x2="59.99" y2="6.64"/><line class="t m" x1="54.64" y1="10.92" x2="54.02" y2="7.37"/><line class="t" x1="48.70" y1="10.65" x2="48.15" y2="8.73"/><line class="t" x1="43.21" y1="12.54" x2="42.46" y2="10.69"/><line class="t" x1="37.94" y1="15.00" x2="37.01" y2="13.23"/><line class="t" x1="32.96" y1="17.99" x2="31.85" y2="16.33"/><line class="t m" x1="29.35" y1="22.71" x2="27.04" y2="19.95"/><line class="t" x1="24.08" y1="25.45" x2="22.64" y2="24.06"/><line class="t" x1="20.27" y1="29.83" x2="18.69" y2="28.60"/><line class="t" x1="16.93" y1="34.59" x2="15.24" y2="33.53"/><line class="t" x1="14.12" y1="39.67" x2="12.32" y2="38.79"/><line class="t m" x1="13.35" y1="45.57" x2="9.97" y2="44.33"/><line class="t" x1="10.15" y1="50.57" x2="8.21" y2="50.09"/><line class="t" x1="9.04" y1="56.28" x2="7.06" y2="56.00"/><line class="t" x1="8.53" y1="62.06" x2="6.54" y2="61.99"/><line class="t" x1="8.64" y1="67.87" x2="6.64" y2="68.01"/><line class="t m" x1="10.92" y1="73.36" x2="7.37" y2="73.98"/><line class="t" x1="10.65" y1="79.30" x2="8.73" y2="79.85"/><line class="needle" x1="64" y1="11.50" x2="64" y2="3.50"/></svg></figure><div class="container"><div class="hero-copy">
 <p class="kicker"><strong>FOR MEN AND WOMEN READY TO INVEST IN THEIR HEALTH.</strong></p>
-<h1>Give Us 5 Days. Start Taking Back Control of Your Blood Pressure.</h1>
+<h1>Give Us 5 Days. <span class="tone">Start Taking Back Control of Your Blood Pressure.</span></h1>
 <p class="promise">We help your doctor get you off blood pressure medications safely and permanently.</p>
 <p class="promise-fine">Results vary. Education only, not medical advice. Never stop or change a medicine without your doctor.</p>
 <p class="lead">Find out what may be keeping your numbers high. Start making changes that matter. Leave with your own <strong>simple, step-by-step 90-day action plan</strong>, so you can face your future with purpose instead of fear.</p>
@@ -330,7 +650,7 @@ body{background:#fff;color:#18394d}
 <p class="hero-meta"><em>Sunday, December 13 to Thursday, December 17, 7:00 PM Eastern · Taught by a registered nurse · Your personal 90-day action plan</em></p>
 </div></div></section><section class="section section-7" data-section-name="EARLY PROOF" id="section-7"><div class="container"><span aria-hidden="true" class="section-number">FROM PEOPLE WHO HAVE BEEN IN THE ROOM</span><h1>People Are Already Making Changes.</h1>
 <!-- [THREE ORIGINAL FIVE-GOLD-STAR TESTIMONIAL CARDS — QUOTES PRESERVED VERBATIM] --><div class="quote-grid"><article class="quote-card"><div aria-label="Five stars" class="stars">★★★★★</div><blockquote>"My blood pressure is back to normal: 124/80. Reduced salt, started little exercises."</blockquote><div class="attribution">Community member</div></article><article class="quote-card"><div aria-label="Five stars" class="stars">★★★★★</div><blockquote>"From my 20s to now being 67yo, being on 3 blood pressure meds, you have been the only person that has ever made any impact in my BP journey."</blockquote><div class="attribution">Drago, 67</div></article></div><p><em>Individual experiences vary. These testimonials reflect the speakers' own experiences, not promised five-day outcomes.</em></p>
-</div></section><aside aria-label="Five-day challenge details" class="event-facts"><div class="container"><div class="fact"><span>WHAT</span><strong>5 Days of LIVE Blood Pressure Coaching</strong></div><div class="fact"><span>WHEN</span><strong>Sunday, December 13 to Thursday, December 17</strong><small>7:00 PM Eastern each night. Doors close when the challenge starts Sunday night</small></div><div class="fact"><span>WHERE</span><strong>On Zoom, with Joel Polley, RN</strong></div><div class="fact"><span>IF YOU MISS A DAY</span><strong>Replays available through the following Monday</strong></div></div></aside><section class="section section-2" data-section-name="IDENTITY: THIS IS FOR THE WOMAN WHO..." id="section-2"><div class="container"><span aria-hidden="true" class="section-number">02</span><h1>You've Worked Too Hard to Build Your Life to Let Your Health Keep You From Enjoying It.</h1>
+</div></section><aside aria-label="Five-day challenge details" class="event-facts"><div class="container"><div class="fact"><span>WHAT</span><strong>5 Days of LIVE Blood Pressure Coaching</strong></div><div class="fact"><span>WHEN</span><strong>Sunday, December 13 to Thursday, December 17</strong><small>7:00 PM Eastern each night. Doors close when the challenge starts Sunday night</small></div><div class="fact"><span>WHERE</span><strong>On Zoom, with Joel Polley, RN</strong></div><div class="fact"><span>IF YOU MISS A DAY</span><strong>Replays available through the following Monday</strong></div></div></aside><section class="section split section-2" data-section-name="IDENTITY: THIS IS FOR THE WOMAN WHO..." id="section-2"><div class="container"><span aria-hidden="true" class="section-number num">02</span><h1>You've Worked Too Hard to Build Your Life to Let Your Health Keep You From Enjoying It.</h1>
 <p>Maybe you own a business, lead a team, or work a job that still needs you.</p>
 <p>Maybe you have spent decades raising a family and caring for everyone around you.</p>
 <p>Or maybe the business, the team, and your family all run through you, and you cannot afford a slow week.</p>
@@ -341,7 +661,7 @@ body{background:#fff;color:#18394d}
 <p><strong>If any of these describe you, please keep reading.</strong></p>
 <p>Because what we're about to share could change the way you approach your blood pressure and overall health so you can protect the future you've worked so hard for.</p>
 <hr/>
-</div></section><section class="section section-3 section-alt" data-section-name="THE COST OF DOING NOTHING" id="section-3"><div class="container"><span aria-hidden="true" class="section-number">03</span><h1>You've Seen This Story Before. But It Doesn't Have to Become Yours.</h1>
+</div></section><section class="section section-3 section-alt" data-section-name="THE COST OF DOING NOTHING" id="section-3"><div class="container"><span aria-hidden="true" class="section-number num">03</span><h1>You've Seen This Story Before. But It Doesn't Have to Become Yours.</h1>
 <p>You have seen what high blood pressure and poor health have done to people you love.</p>
 <p>Maybe it was your mother. Your father. Your sister. A close friend.</p>
 <p>You have seen the numbers from the CDC. 48% of adults in America have high blood pressure.</p>
@@ -355,7 +675,7 @@ body{background:#fff;color:#18394d}
 <p><strong>DO THE RIGHT THINGS IN THE RIGHT ORDER.</strong></p>
 <p>You're here on this page because you believe that YOU are worth fighting for.</p>
 <hr/>
-</div></section><section class="section section-4" data-section-name="WHY NOTHING HAS WORKED" id="section-4"><div class="container"><span aria-hidden="true" class="section-number">04</span><h1>Maybe You've Tried Everything.</h1>
+</div></section><section class="section split section-4" data-section-name="WHY NOTHING HAS WORKED" id="section-4"><div class="container"><span aria-hidden="true" class="section-number num">04</span><h1>Maybe You've Tried Everything.</h1>
 <p>The medications. The supplements. The herbs and teas. The diets.</p>
 <p>The exercise routines you started and stopped.</p>
 <p>You've listened to the experts, saved the videos, and tried to do what they told you.</p>
@@ -366,7 +686,7 @@ body{background:#fff;color:#18394d}
 <p>You are in the right place.</p>
 <p><strong>It's time to fix it a different way.</strong></p>
 <hr/>
-</div></section><section class="section section-5" data-section-name="THE THREE WAYS PEOPLE ADDRESS BLOOD PRESSURE" id="section-5"><div class="container"><span aria-hidden="true" class="section-number">05</span><h1>The Three Ways to Address Blood Pressure</h1>
+</div></section><section class="section section-5" data-section-name="THE THREE WAYS PEOPLE ADDRESS BLOOD PRESSURE" id="section-5"><div class="container"><span aria-hidden="true" class="section-number num">05</span><h1>The Three Ways to Address Blood Pressure</h1>
 <p class="subheading">(And the One That ACTUALLY Works...)</p>
 <div class="methods"><article class="method-card"><p class="method-label"><strong>METHOD ONE: MEDICATIONS &amp; PILLS</strong></p>
 <p>You go to the doctor. You leave with a prescription.</p>
@@ -399,7 +719,7 @@ body{background:#fff;color:#18394d}
 <p><strong>They haven't been given a plan built around where THEY need to begin.</strong></p>
 <p>That's exactly what we're going to help you create.</p>
 <hr/>
-</article></div></div></section><section class="section section-6 section-alt" data-section-name="OUR ONE CORE BELIEF" id="section-6"><div class="container"><span aria-hidden="true" class="section-number">06</span><h1>You Don't Need 76 More Things to Change.</h1>
+</article></div></div></section><section class="section section-6 section-alt" data-section-name="OUR ONE CORE BELIEF" id="section-6"><div class="container"><span aria-hidden="true" class="section-number num">06</span><h1>You Don't Need 76 More Things to Change.</h1>
 <h2>You Need to Know What to Change First.</h2>
 <p>You don't have ten different bodies with ten different problems.</p>
 <p>You have one body, and the numbers, symptoms, and patterns are giving you important clues.</p>
@@ -411,7 +731,7 @@ body{background:#fff;color:#18394d}
 <p>BUT having simple steps that help you be consistent is where you start to win.</p>
 <p>And that's where your next 90 days come in.</p>
 <hr/>
-</div></section><section class="section section-8" data-section-name="THE FIVE-DAY INVITATION" id="section-8"><div class="container"><span aria-hidden="true" class="section-number">08</span><h1>Give Us Just Five Days.</h1>
+</div></section><section class="section split section-8" data-section-name="THE FIVE-DAY INVITATION" id="section-8"><div class="container"><span aria-hidden="true" class="section-number num">08</span><h1>Give Us Just Five Days.</h1>
 <p>We want to show you how to stop chasing random fixes and start taking meaningful steps toward healthier blood pressure.</p>
 <p>And we don't want you to leave with another notebook full of information you'll never use.</p>
 <p><strong>We want you to leave with a plan. Your plan.</strong></p>
@@ -428,7 +748,7 @@ body{background:#fff;color:#18394d}
 <p>Join Joel for the week that changes everything.</p>
 <p class="cta-wrap"><a class="cta" href="#secure-order">YES! SAVE MY SEAT FOR $97</a></p>
 <hr/>
-</div></section><section class="section section-9 section-alt" data-section-name="THE THREE BIG THINGS YOU'LL TAKE AWAY" id="section-9"><div class="container"><span aria-hidden="true" class="section-number">09</span><h1>What You'll Walk Away With After Five Days</h1>
+</div></section><section class="section section-9 section-alt" data-section-name="THE THREE BIG THINGS YOU'LL TAKE AWAY" id="section-9"><div class="container"><span aria-hidden="true" class="section-number num">09</span><h1>What You'll Walk Away With After Five Days</h1>
 <div class="takeaways"><article class="takeaway-card"><p class="takeaway-label"><strong>1. A clearer picture of what's happening with your blood pressure.</strong></p>
 <p>Begin connecting the dots between your numbers, your daily habits, and the factors that deserve attention.</p>
 </article><article class="takeaway-card"><p class="takeaway-label"><strong>2. Your first meaningful changes already underway.</strong></p>
@@ -437,7 +757,7 @@ body{background:#fff;color:#18394d}
 <p>A practical guide for what to work on over the next 30, 60, and 90 days including the habits you're building, what you're tracking, and how you'll know when it's time to revisit your plan.</p>
 </article></div><p><strong>This is your 90-Day Personal Life Change Map™.</strong></p>
 <hr/>
-</div></section><section class="section section-10" data-section-name="THE FIVE DAYS" id="section-10"><div class="container"><span aria-hidden="true" class="section-number">10</span><h1>HERE'S WHAT WE WILL COVER IN THE FIVE DAYS OF LIVE COACHING</h1>
+</div></section><section class="section section-10" data-section-name="THE FIVE DAYS" id="section-10"><div class="container"><span aria-hidden="true" class="section-number num">10</span><h1>HERE'S WHAT WE WILL COVER IN THE FIVE DAYS OF LIVE COACHING</h1>
 <div class="days"><article class="day-card"><p class="day-label"><strong>DAY 1: LOWER YOUR NUMBERS NATURALLY</strong></p>
 <p>What if the most important thing about your blood pressure isn't just the reading on the cuff?</p>
 </article><article class="day-card"><p class="day-label"><strong>DAY 2: YOUR BODY IS TALKING</strong></p>
@@ -450,7 +770,7 @@ body{background:#fff;color:#18394d}
 <p>Bring everything together into your own step-by-step 90-day action plan.</p>
 </article></div><p><strong>By the end of our five days together, you won't just know more random Google stuff. You'll have begun making changes and you'll have a sustainable action plan for what to do next.</strong></p>
 <hr/>
-</div></section><section class="section section-11" data-section-name="MORE PROOF + AUTHORITY" id="section-11"><div class="container"><span aria-hidden="true" class="section-number">11</span><h1>Don't Just Take Our Word for It.</h1>
+</div></section><section class="section section-11" data-section-name="MORE PROOF + AUTHORITY" id="section-11"><div class="container"><span aria-hidden="true" class="section-number num">11</span><h1>Don't Just Take Our Word for It.</h1>
 <p>Listen to what people said during our previous challenges.</p>
 <div aria-label="Another original challenge testimonial" class="quote-grid quote-grid--later"><article class="quote-card"><div aria-label="Five stars" class="stars">★★★★★</div><blockquote>"Changed my life for good."</blockquote><div class="attribution">Live challenge participant</div></article></div>
 <h2>A Nurse On A Mission To Help You Understand Your Numbers</h2>
@@ -458,7 +778,7 @@ body{background:#fff;color:#18394d}
 <p>He helps people understand the numbers that can shape their future, and work with their doctor on a safe plan.</p>
 <p>Because your health is worth prioritizing.</p><figure class="joel-pic"><img alt="Joel Polley, RN, smiling as he teaches at a whiteboard with a blood pressure triangle on it" decoding="async" height="1000" loading="lazy" src="/img/joel/joel-teaching-whiteboard-smiling.webp" width="800"/><figcaption>Joel Polley, RN, teaching the blood pressure pattern</figcaption></figure>
 <hr/>
-</div></section><section class="section section-12" data-section-name="PICTURE THE DIFFERENCE" id="section-12"><div class="container"><span aria-hidden="true" class="section-number">12</span><h1>Imagine What Your Health Could Look Like</h1>
+</div></section><section class="section section-12" data-section-name="PICTURE THE DIFFERENCE" id="section-12"><div class="container"><span aria-hidden="true" class="section-number num">12</span><h1>Imagine What Your Health Could Look Like</h1>
 <div class="comparison"><article class="comparison-card"><p class="compare-label"><strong>BEFORE THE CHALLENGE</strong></p>
 <ul>
 <li>You're still searching for answers.</li>
@@ -482,7 +802,7 @@ body{background:#fff;color:#18394d}
 <p>That is what we are about to do together for 5 days.</p>
 <p>The only question is whether you will give yourself permission to join us.</p>
 <hr/>
-<figure class="joel-pic"><img alt="Joel Polley, RN, walking on a stone path outdoors" decoding="async" height="1000" loading="lazy" src="/img/joel/joel-outdoor-path.webp" width="800"/><figcaption>Joel Polley, RN</figcaption></figure></div></section><section class="section section-13 section-alt" data-section-name="WHY NOW?" id="section-13"><div class="container"><span aria-hidden="true" class="section-number">13</span><h1>Waiting Isn't Neutral.</h1>
+<figure class="joel-pic"><img alt="Joel Polley, RN, walking on a stone path outdoors" decoding="async" height="1000" loading="lazy" src="/img/joel/joel-outdoor-path.webp" width="800"/><figcaption>Joel Polley, RN</figcaption></figure></div></section><section class="section section-13 section-alt" data-section-name="WHY NOW?" id="section-13"><div class="container"><span aria-hidden="true" class="section-number num">13</span><h1>Waiting Isn't Neutral.</h1>
 <p>You already know what it's like to say:</p>
 <p>"I'll start Monday."</p>
 <p>"I'll work on it after this busy season."</p>
@@ -496,7 +816,7 @@ body{background:#fff;color:#18394d}
 <p><strong>You need a starting point.</strong></p>
 <p>And the Change My Life Challenge is where we hand it to you.</p>
 <hr/>
-</div></section><section class="section section-14" data-section-name="WHAT YOU'RE GETTING" id="section-14"><div class="container"><span aria-hidden="true" class="section-number">14</span><h1>Here's Everything Included in Your 5-Day Blood Pressure Challenge</h1>
+</div></section><section class="section section-14" data-section-name="WHAT YOU'RE GETTING" id="section-14"><div class="container"><span aria-hidden="true" class="section-number num">14</span><h1>Here's Everything Included in Your 5-Day Blood Pressure Challenge</h1>
 <div class="features"><article class="feature-card"><p class="feature-label"><strong>Five Days of LIVE Coaching and Action With Joel Polley, RN</strong></p>
 <p>Learn how to understand your numbers, ask better questions, and begin making changes that matter.</p>
 </article><article class="feature-card"><p class="feature-label"><strong>The Blood Pressure Triangle™ Framework</strong></p>
@@ -518,7 +838,7 @@ body{background:#fff;color:#18394d}
 <p class="value-footnote">Coaching-time comparison based on five assumed one-hour LIVE group sessions at our standard $250/hour coaching rate, not a claim that group sessions are private coaching.</p>
 </div>
 <hr/>
-</div></section><section class="section section-15" data-section-name="THE INVESTMENT" id="section-15"><div class="container"><span aria-hidden="true" class="section-number">15</span><h1>What's Your Investment?</h1>
+</div></section><section class="section section-15" data-section-name="THE INVESTMENT" id="section-15"><div class="container"><span aria-hidden="true" class="section-number num">15</span><h1>What's Your Investment?</h1>
 <p>Think about what you've already spent trying to figure out your health.</p>
 <p>The products. The programs. The things you bought but never finished.</p>
 <p>Now imagine having five days of coaching helping you put the pieces together.</p>
@@ -537,7 +857,7 @@ body{background:#fff;color:#18394d}
 <details><summary>What if I don't have time to attend every day?</summary><p>You'll join us LIVE on Zoom for five days. Replays are available through the following Monday to catch up. The VIP refund guarantee has separate live-attendance requirements; see its terms.</p></details>
 <details><summary>Can I follow my 90-day plan on my own?</summary><p>Yes. The plan you build is yours to use. If you want more coaching, community and accountability afterward, we'll explain the optional 90-day guided experience during the challenge.</p></details>
 <details><summary>Why choose VIP instead of General Admission?</summary><p>General includes the full five-day challenge. VIP includes everything in General, plus one additional coaching hour each day with Joel, instant bonus content, and the full-price VIP-only guarantee.</p></details>
-</div></div></section><section class="final section section-17" data-section-name="FINAL DECISION" id="section-17"><div class="container"><span aria-hidden="true" class="section-number">17</span><h1>You Know Something Has to Change.</h1>
+</div></div></section><section class="final section section-17" data-section-name="FINAL DECISION" id="section-17"><div class="container"><span aria-hidden="true" class="section-number num">17</span><h1>You Know Something Has to Change.</h1>
 <p>You don't need to solve every health problem in five days.</p>
 <p>And you don't need 76 more things to do.</p>
 <p>You need to begin.</p>
@@ -607,4 +927,29 @@ body{background:#fff;color:#18394d}
  }
 })();</script><script>(function(){var m=document.getElementById('wl-msg');if(!m)return;var q=location.search;
 if(/[?&]waitlist=1/.test(q)){m.style.color='#1d4a33';m.textContent="You're on the waitlist. We'll email you first when the next round opens.";}
-else if(/[?&]waitlist=error/.test(q)){m.style.color='#a3262a';m.textContent='Please enter your first name and a valid email.';}})();</script></body></html>
+else if(/[?&]waitlist=error/.test(q)){m.style.color='#a3262a';m.textContent='Please enter your first name and a valid email.';}})();</script><script>(function(){
+ var d=document,root=d.documentElement,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var hero=d.querySelector('.hero'),days=d.querySelector('.days'),cards=days?[].slice.call(days.children):[];
+ function clamp(x){return x<0?0:x>1?1:x}
+ if(rm){if(days){days.style.setProperty('--p',1);cards.forEach(function(c){c.classList.add('lit')});}
+  if(hero)hero.style.setProperty('--needle','-40deg');return;}
+ /* reveal on enter */
+ if('IntersectionObserver' in window){
+  var sel='.section .container>*:not(h1):not(.section-number),.section .container>h1,.event-facts .fact,.method-card,.takeaway-card,.feature-card,.comparison-card,.cmp-card,.quote-card,.faq-heading,.faq-list details,.joel-pic';
+  var els=[].slice.call(d.querySelectorAll(sel)).filter(function(e){return !e.closest('.hero')&&!e.matches('.days')&&!e.closest('.days')&&!e.matches('.compare-wrap')&&!(e.closest('.split')&&e.matches('h1'))});
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.05});
+  els.forEach(function(e,i){var sib=e.parentNode?[].indexOf.call(e.parentNode.children,e):0;e.classList.add('rv');if(e.matches('.method-card,.takeaway-card,.feature-card,.comparison-card,.cmp-card,.fact,.quote-card'))e.style.setProperty('--d',(sib%3)*.12+'s');io.observe(e)});
+ }
+ /* scroll-linked: hero depth + needle, pressure scale */
+ var ticking=false;
+ function frame(){ticking=false;var vh=window.innerHeight;
+  if(hero){var r=hero.getBoundingClientRect();var hp=clamp(-r.top/Math.max(1,r.height));hero.style.setProperty('--hp',hp.toFixed(3));hero.style.setProperty('--needle',(-58+hp*70).toFixed(1)+'deg')}
+  if(days){var b=days.getBoundingClientRect();var p=clamp((vh*.82-b.top)/(b.height*.85+vh*.1));days.style.setProperty('--p',p.toFixed(3));
+   cards.forEach(function(c,i){c.classList.toggle('lit',p>=i/5+.03)})}
+ }
+ function onS(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+ addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);
+ /* settle needle on load */
+ if(hero){hero.style.setProperty('--needle','-100deg');requestAnimationFrame(function(){requestAnimationFrame(function(){var n=hero.querySelector('.needle');if(n){n.style.transition='transform 1.6s cubic-bezier(.2,.8,.2,1)'}frame();setTimeout(function(){if(n)n.style.transition=''},1700)})})}
+ else frame();
+})();</script></body></html>
