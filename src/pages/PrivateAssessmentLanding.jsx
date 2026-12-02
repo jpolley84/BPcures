@@ -12,6 +12,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { track } from '../utils/analytics.js';
 import { HERO, FEATURED, POSITION, JOURNEY, RESULTS, ABOUT, CLOSING, FOOTER } from '../data/privateAssessment';
 import { CSS } from './privateAssessmentStyles.js';
+import HeroGaugeRing from '../components/wow/HeroGaugeRing.jsx';
 
 // Ticks for the hero dial: 61 marks over a 240 degree sweep, every tenth long.
 const TICKS = Array.from({ length: 61 }, (_, i) => {
@@ -155,6 +156,7 @@ export default function PrivateAssessmentLanding() {
                   <line key={t.i} className={t.hot ? 'hot' : t.major ? 'maj' : undefined} x1={t.x1.toFixed(1)} y1={t.y1.toFixed(1)} x2={t.x2.toFixed(1)} y2={t.y2.toFixed(1)} strokeLinecap="round" />
                 ))}
               </svg>
+              <HeroGaugeRing />
               <div className="parch-back" aria-hidden="true" />
               <div className="parch-photo">
                 <img
@@ -200,6 +202,10 @@ export default function PrivateAssessmentLanding() {
           <div className="wrap">
             <div className="section-head" data-r><h2>{JOURNEY.h2}</h2><p>{JOURNEY.sub}</p></div>
             <div className="steps">
+              <svg className="route" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path className="track" d="M1 0V100" pathLength="1" />
+                <path className="draw" d="M1 0V100" pathLength="1" />
+              </svg>
               {JOURNEY.steps.map(([n, h, p], i) => (
                 <article className="step" key={n} data-r style={d(i * 2)}><div className="eyebrow">{n}</div><h3>{h}</h3><p>{p}</p></article>
               ))}

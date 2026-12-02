@@ -1,0 +1,15 @@
+.wow-gauge { display: block; width: min(240px, 70%); height: auto; margin: 0.2rem auto 1.1rem; overflow: visible; }
+.wow-gauge-arc { fill: none; stroke: var(--sage-soft, #C5CDBF); stroke-width: 11; stroke-linecap: round; }
+.wow-gauge-arc.is-win { stroke: var(--clay, #B85A36); }
+.wow-gauge-needle { transform-origin: 100px 100px; transform: rotate(var(--needle-end, 0deg)); }
+.wow-gauge-needle line { stroke: var(--sage-deep, #2E3A30); stroke-width: 3; stroke-linecap: round; }
+.wow-gauge-needle circle { fill: var(--sage-deep, #2E3A30); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wow-gauge-needle { animation: wow-needle 1.5s cubic-bezier(0.34, 1.2, 0.5, 1) 0.45s both; }
+  .wow-gauge-arc:not(.is-win) { animation: wow-arc-lit 0.5s ease-out var(--d) both; }
+  .wow-gauge-arc.is-win { animation: wow-arc-win 0.5s ease-out var(--d) both; }
+}
+@keyframes wow-needle { from { transform: rotate(-90deg); } }
+@keyframes wow-arc-lit { 0% { stroke: var(--sage-soft, #C5CDBF); } 40% { stroke: var(--sage, #4A5D4E); } 100% { stroke: var(--sage-soft, #C5CDBF); } }
+@keyframes wow-arc-win { 0% { stroke: var(--sage-soft, #C5CDBF); } 100% { stroke: var(--clay, #B85A36); } }

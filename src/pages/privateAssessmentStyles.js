@@ -57,6 +57,24 @@ export const CSS = String.raw`
 .pa.js .pstage>.parch-back{animation-delay:.05s}.pa.js .pstage>.parch-photo{animation-delay:.18s}.pa.js .pstage>.parch-line{animation-delay:.34s}.pa.js .pstage>.vidmeta{animation-delay:.5s}
 @keyframes paFade{from{opacity:0}to{opacity:1}}
 
+/* hero intro: gauge sweep. A registered angle drives a conic mask, so the portrait is painted in like a needle crossing a dial. */
+@property --sweep{syntax:'<angle>';inherits:true;initial-value:360deg}
+.pa .gring{left:50%;top:47%;width:132%;aspect-ratio:1;margin:-66% 0 0 -66%;height:auto;overflow:visible;z-index:0;pointer-events:none;transform:translate3d(calc(var(--mx,0)*-10px),calc(var(--my,0)*-8px),0) rotate(calc(var(--hp,0)*16deg))}
+.pa .gring-ring{stroke:var(--gold);stroke-width:1;opacity:.55}
+.pa .gring-needle{opacity:0;transform-origin:300px 300px}
+.pa .gring-needle line{stroke:var(--gold);stroke-width:2}
+.pa .gring-needle circle{fill:var(--gold)}
+.pa.js .pstage.sweep{animation:paSweep 1.35s cubic-bezier(.22,.78,.24,1) .12s both}
+.pa.js .pstage.sweep>.parch-photo{animation:none}
+.pa.js .pstage.sweep>.gring{animation:none}
+.pa.js .pstage.sweep>.pdial{animation:paFade 1s ease-out backwards,paDialSettle 1.7s cubic-bezier(.22,.78,.24,1) .12s backwards}
+.pa.js .pstage.sweep:not(.swept)>.pdial,.pa.js .pstage.sweep:not(.swept)>.gring{-webkit-mask-image:conic-gradient(from 0deg at 50% 50%,#000 var(--sweep),#0000 calc(var(--sweep) + 16deg));mask-image:conic-gradient(from 0deg at 50% 50%,#000 var(--sweep),#0000 calc(var(--sweep) + 16deg))}
+.pa.js .pstage.sweep:not(.swept) .parch-photo img,.pa.js .pstage.sweep:not(.swept) .parch-photo::after{-webkit-mask-image:conic-gradient(from 0deg at 56.8% 50.5%,#000 var(--sweep),#0000 calc(var(--sweep) + 16deg));mask-image:conic-gradient(from 0deg at 56.8% 50.5%,#000 var(--sweep),#0000 calc(var(--sweep) + 16deg))}
+.pa.js .pstage.sweep .gring-needle{transform:rotate(var(--sweep));animation:paNeedle 1.35s linear .12s both}
+@keyframes paSweep{from{--sweep:-16deg}to{--sweep:360deg}}
+@keyframes paNeedle{0%{opacity:0}8%{opacity:1}82%{opacity:1}100%{opacity:0}}
+@keyframes paDialSettle{from{rotate:-14deg}to{rotate:0deg}}
+
 /* featured in */
 .pa .trust{background:var(--navy);color:#fff;text-align:center;padding:25px 0 29px;position:relative}
 .pa .trust .eyebrow{color:#d6c299;font-size:10px;letter-spacing:2.5px}
@@ -81,16 +99,40 @@ export const CSS = String.raw`
 .pa .journey{background:var(--ice);padding:clamp(52px,9vh,96px) 0 clamp(56px,9vh,100px)}
 .pa .section-head{max-width:560px}
 .pa .section-head h2{font-size:clamp(30px,3.2vw,44px);margin:0 0 8px}
-.pa .steps{margin-top:clamp(20px,4vh,40px)}
+.pa .steps{margin-top:clamp(20px,4vh,40px);position:relative;--rx:18px}
 .pa .step{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,330px);gap:8px 36px;align-items:baseline;padding:clamp(20px,3.4vh,34px) 0;position:relative}
 .pa .step::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:var(--gold);transform-origin:0 50%}
-.pa .step:nth-child(2){margin-left:7%}
-.pa .step:nth-child(3){margin-left:14%}
+.pa .step:nth-of-type(2){margin-left:7%}
+.pa .step:nth-of-type(3){margin-left:14%}
 .pa .step .eyebrow{color:var(--gold-ink)}
 .pa .step h3{font-size:clamp(46px,6.4vw,92px);letter-spacing:-.045em;line-height:1}
 .pa .step p{font-size:15px;max-width:330px}
 .pa.js .step[data-r]::before{transform:scaleX(0);transition:transform 1.1s var(--ease) calc(var(--d,0)*70ms)}
 .pa.js .step[data-r].in::before{transform:scaleX(1)}
+
+/* journey route: one gold line that links the three steps. At rest it is fully
+   drawn. Where scroll-driven animation exists (and motion is allowed) it draws
+   as the section scrolls past, with no scroll listeners. */
+.pa .route{position:absolute;left:calc(var(--rx) * -1 - 1px);top:0;width:2px;height:100%;overflow:visible;pointer-events:none}
+.pa .route path{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:1 1}
+.pa .route .track{opacity:.28}
+.pa .step::after{display:none;content:'';position:absolute;top:-5px;left:calc(var(--ind,0px) * -1 - var(--rx) - 5px);width:11px;height:11px;border-radius:50%;background:var(--ice);border:2px solid var(--gold);box-shadow:0 0 0 4px var(--ice)}
+@supports (width:1cqw){
+  .pa .steps{container-type:inline-size}
+  .pa .step::after{display:block}
+  .pa .step:nth-of-type(2){margin-left:7cqw;--ind:7cqw}
+  .pa .step:nth-of-type(3){margin-left:14cqw;--ind:14cqw}
+}
+@supports (animation-timeline:view()){
+  @media not (prefers-reduced-motion:reduce){
+    @keyframes paRoute{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+    @keyframes paNode{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+    .pa .steps{view-timeline:--route block}
+    .pa .route .draw{animation:paRoute linear both;animation-timeline:--route;animation-range:entry 25% cover 62%}
+    .pa .step{view-timeline:--stp block}
+    .pa .step::after{animation:paNode linear both;animation-timeline:--stp;animation-range:entry 30% entry 90%}
+  }
+}
 
 /* report: the peak. The ground goes navy and the dial finds its number */
 .pa .results{background:var(--navy);color:#fff;position:relative;padding:clamp(56px,9vh,96px) 0}
@@ -178,7 +220,7 @@ export const CSS = String.raw`
   .pa .media{grid-template-columns:repeat(2,1fr);gap:23px 12px}.pa .trust{padding:21px 0 25px}
   .pa .position{padding:48px 0}.pa .position .wrap{gap:20px}
   .pa .journey{padding:44px 0}
-  .pa .step{grid-template-columns:1fr;gap:4px;padding:18px 0;margin-left:0!important}
+  .pa .steps{--rx:12px}.pa .step{grid-template-columns:1fr;gap:4px;padding:18px 0;margin-left:0!important;--ind:0px!important}
   .pa .step p{grid-column:1;font-size:15px;max-width:none}
   .pa .step h3{font-size:clamp(44px,13vw,60px)}
   .pa .results{padding:44px 0}.pa .results .wrap{grid-template-columns:1fr;gap:30px}

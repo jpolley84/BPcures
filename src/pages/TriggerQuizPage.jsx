@@ -13,6 +13,9 @@ import { track, identify } from '../utils/analytics.js';
 import { tagQuizTaken } from '../utils/manychat.js';
 import VideoSlot from '../components/VideoSlot.jsx';
 import { QUIZ_VIDEO_URLS } from '../data/privateAssessment.js';
+import { runQuizTransition } from '../components/wow/quizTransition.js';
+import ResultGauge from '../components/wow/ResultGauge.jsx';
+import '../components/wow/quizTransition.css';
 
 // 2026-11-11 (CRO round 05): the kit card states the stack value and the cost
 // of saying no above the $17 button. Kit events carry this so PostHog can
@@ -330,18 +333,28 @@ export default function TriggerQuizPage() {
     if (!picks || !picks.length) return;
     const q = QUESTIONS[current];
     const nextAnswers = [...answers, picks];
-    setAnswers(nextAnswers);
     track('quiz_question_answered', {
       quiz: 'triggers',
       step: current + 1,
       answer: picks.join(','),
       funnel_version: 'annie-v2',
     });
-    if (q.kind === 'belief') setBeliefs(picks);
-    if (q.kind === 'spend') setSpend(picks);
-    setSelected([]);
+    // Presentation only: every state change that swaps the screen runs inside
+    // one view transition (instant swap where unsupported).
+    const pickKey = picks[0];
+    const apply = (fn) => runQuizTransition(() => {
+      setAnswers(nextAnswers);
+      if (q.kind === 'belief') setBeliefs(picks);
+      if (q.kind === 'spend') setSpend(picks);
+      setSelected([]);
+      fn();
+    }, {
+      pickKey,
+      target: () => document.querySelector('[data-seg="' + (current + 1) + '"]')
+        || document.querySelector('[data-gate-icon]'),
+    });
     if (current + 1 < QUESTIONS.length) {
-      setCurrent(current + 1);
+      apply(() => setCurrent(current + 1));
       return;
     }
     // Score ONLY the trigger questions. Selection order breaks ties in favor
@@ -365,9 +378,11 @@ export default function TriggerQuizPage() {
         top = k;
       }
     });
-    setWinner(top);
     track('quiz_completed', { quiz: 'triggers', trigger: top, funnel_version: 'annie-v2' });
-    setPhase('gate');
+    apply(() => {
+      setWinner(top);
+      setPhase('gate');
+    });
   }
 
   async function submitGate(e) {
@@ -441,7 +456,7 @@ export default function TriggerQuizPage() {
       // the named trigger + full Blueprint the moment this POST lands, so
       // she gets her actual results by email while the page goes straight to
       // the $17 offer, before any of that content, per Joel's direction.
-      setPhase('offer');
+      runQuizTransition(() => setPhase('offer'));
       track('quiz_offer_viewed', { quiz: 'triggers', trigger: t.slug, funnel_version: 'annie-v2' });
     }
   }
@@ -455,7 +470,7 @@ export default function TriggerQuizPage() {
 
         {/* ─── QUIZ ─────────────────────────────────────────────── */}
         {phase === 'quiz' && (
-          <div style={cardStyle}>
+          <div style={cardStyle} className="wow-quiz-card">
             <div
               style={{
                 fontSize: '0.72rem',
@@ -472,6 +487,7 @@ export default function TriggerQuizPage() {
               {QUESTIONS.map((_, i) => (
                 <div
                   key={i}
+                  data-seg={i}
                   style={{
                     flex: 1,
                     height: 6,
@@ -516,6 +532,7 @@ export default function TriggerQuizPage() {
                 return (
                   <button
                     key={opt.key}
+                    data-opt={opt.key}
                     type="button"
                     role={isTapQuestion(QUESTIONS[current]) ? 'radio' : 'checkbox'}
                     aria-checked={on}
@@ -586,8 +603,9 @@ export default function TriggerQuizPage() {
 
         {/* ─── EMAIL GATE (between quiz and results) ────────────── */}
         {phase === 'gate' && (
-          <div style={cardStyle}>
+          <div style={cardStyle} className="wow-quiz-card">
             <div
+              data-gate-icon
               aria-hidden="true"
               style={{
                 width: 48,
@@ -700,7 +718,7 @@ export default function TriggerQuizPage() {
             moment the gate form posts, so she still gets them, just not
             on-page and not before the offer. */}
         {phase === 'offer' && t && (
-          <div style={cardStyle}>
+          <div style={cardStyle} className="wow-quiz-card">
             <div
               style={{
                 display: 'inline-block',
@@ -717,6 +735,7 @@ export default function TriggerQuizPage() {
             >
               Your Result
             </div>
+            <ResultGauge trigger={t.slug} />
             {/* 2026-07-21 (A/B fix): B was showing "check your email" and then
                 asking for $17 with nothing delivered on-page. Offer-viewers
                 converted to checkout at 25% vs A's 56%. She now gets her named
