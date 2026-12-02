@@ -10,8 +10,9 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { track } from '../utils/analytics.js';
-import { HERO, FEATURED, POSITION, JOURNEY, RESULTS, ABOUT, CLOSING, FOOTER } from '../data/privateAssessment';
+import { HERO, FEATURED, POSITION, STATS, STICKY_CTA, JOURNEY, RESULTS, ABOUT, CLOSING, FOOTER } from '../data/privateAssessment';
 import { CSS } from './privateAssessmentStyles.js';
+import StatBand from '../components/StatBand.jsx';
 
 // Ticks for the hero dial: 61 marks over a 240 degree sweep, every tenth long.
 const TICKS = Array.from({ length: 61 }, (_, i) => {
@@ -116,6 +117,22 @@ export default function PrivateAssessmentLanding() {
     };
   }, []);
 
+  // Sticky bottom CTA (2026-12-01): slides up once the hero button leaves
+  // view and hides when it is back. Class toggles only, so nothing re-renders.
+  useEffect(() => {
+    const el = root.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const heroCta = el.querySelector('.hero .cta');
+    const bar = el.querySelector('.stickybar');
+    if (!heroCta || !bar) return undefined;
+    const io = new IntersectionObserver(([en]) => {
+      bar.classList.toggle('hide', en.isIntersecting);
+      bar.setAttribute('aria-hidden', en.isIntersecting ? 'true' : 'false');
+    }, { threshold: 0 });
+    io.observe(heroCta);
+    return () => io.disconnect();
+  }, []);
+
   function begin(where) {
     track('private_assessment_cta_clicked', { where });
     navigate('/quiz');
@@ -195,6 +212,8 @@ export default function PrivateAssessmentLanding() {
             </div>
           </div>
         </section>
+
+        <StatBand eyebrow={STATS.eyebrow} heading={STATS.heading} stats={STATS.cards} />
 
         <section className="journey">
           <div className="wrap">
@@ -310,6 +329,12 @@ export default function PrivateAssessmentLanding() {
           </div>
         </section>
       </main>
+
+      <div className="stickybar hide" aria-hidden="true">
+        <button type="button" className="cta" onClick={() => begin('sticky')}>
+          {STICKY_CTA} <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
 
       <footer className="foot">
         <div className="wrap">

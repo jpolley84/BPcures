@@ -39,6 +39,21 @@ export const POSITION = {
   ],
 };
 
+// Stat band after the POSITION section (2026-12-01, Joel). Use only these
+// figures and keep the source line on each card.
+const NCHS_511 = 'CDC, NCHS Data Brief 511 (Aug 2021 to Aug 2023)';
+export const STATS = {
+  eyebrow: 'Why this matters',
+  heading: 'High blood pressure is common, often unknown and often uncontrolled.',
+  cards: [
+    { to: 47.7, dec: 1, unit: '%', spoken: '47.7 percent', label: 'of U.S. adults have high blood pressure', meter: 47.7, source: NCHS_511 },
+    { text: '1 in 5', spoken: '1 in 5', label: 'adults with high blood pressure have it under control (20.7%)', people: [1, 5], source: NCHS_511 },
+    { to: 59.2, dec: 1, unit: '%', spoken: '59.2 percent', label: 'of adults with high blood pressure know they have it', meter: 59.2, source: NCHS_511 },
+  ],
+};
+
+export const STICKY_CTA = 'Begin Your Free Assessment';
+
 export const JOURNEY = {
   h2: 'Your guided journey',
   sub: "I'll personally walk you through three simple steps.",

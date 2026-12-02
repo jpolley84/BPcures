@@ -192,5 +192,33 @@ export const CSS = String.raw`
 }
 @media(min-width:681px) and (max-width:820px){.pa .media{grid-template-columns:repeat(2,1fr);gap:20px}.pa .results .wrap{gap:24px}.pa .report-stack .sheet h4{font-size:17px}}
 @media(max-width:380px){.pa .wrap{width:calc(100% - 32px)}.pa .media .thrive{font-size:22px}.pa .media .beyond{font-size:18px}.pa .media .peale{font-size:20px}}
+
+/* stat band (2026-12-01): navy cards, gold count-up numbers, bar meters */
+.pa .stats{background:var(--navy);color:#eaf1f7;padding:clamp(52px,9vh,96px) 0}
+.pa .stats .eyebrow{color:#d6c299}
+.pa .stats h2{font-size:clamp(27px,3.1vw,42px);color:#fff;margin:10px 0 0;max-width:760px}
+.pa .statgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(26px,4vh,40px)}
+.pa .stat{background:var(--navy-2);border:1px solid #c4a66d47;border-radius:5px;padding:24px 22px 18px;display:flex;flex-direction:column;gap:7px;transition:transform .6s var(--ease),opacity .6s var(--ease)}
+.pa .stat.pre{transform:translate3d(0,14px,0);opacity:.35}
+.pa .stat .num{font-family:var(--serif);font-size:clamp(42px,4.6vw,60px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.pa .stat .num small{font-size:.5em;letter-spacing:0}
+.pa .stat .lbl{font-size:15px;line-height:1.45;color:#eaf1f7}
+.pa .stat .src{font-size:11px;line-height:1.45;color:#9fb3c7;margin-top:auto;padding-top:10px}
+.pa .meter{height:6px;background:#ffffff1f;border-radius:3px;overflow:hidden;margin-top:6px}
+.pa .meter i{display:block;height:100%;width:var(--w);background:var(--gold);transform-origin:0 50%;transition:transform 1.4s var(--ease)}
+.pa .stat.pre .meter i{transform:scaleX(0)}
+.pa .people{display:flex;gap:6px;margin-top:6px}
+.pa .people span{width:16px;height:22px;border-radius:8px 8px 3px 3px;background:#ffffff2e;transition:background-color .45s var(--ease) .5s}
+.pa .people span.on{background:var(--gold)}
+.pa .stat.pre .people span.on{background:#ffffff2e}
+@media(max-width:760px){.pa .stats{padding:44px 0}.pa .statgrid{grid-template-columns:1fr;gap:14px}.pa .stat{padding:20px 18px 16px}}
+
+/* sticky bottom CTA (2026-12-01): fixed, so it never shifts the layout.
+   Hidden state is visibility:hidden, so it takes focus only when shown. */
+.pa .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:#fbfcfdf2;border-top:1px solid var(--line);box-shadow:0 -12px 28px -20px #0b1d3580;transition:transform .35s var(--ease),opacity .35s var(--ease),visibility 0s}
+.pa .stickybar.hide{transform:translate3d(0,110%,0);opacity:0;visibility:hidden;pointer-events:none;transition:transform .35s var(--ease),opacity .35s var(--ease),visibility 0s .35s}
+.pa .stickybar .cta{width:100%;max-width:440px;margin:0}
+.pa .foot{padding-bottom:calc(29px + 76px + env(safe-area-inset-bottom,0px))}
+@media(max-width:680px){.pa .foot{padding-bottom:calc(20px + 76px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){.pa *{transition:none!important;animation:none!important}}
 `;
