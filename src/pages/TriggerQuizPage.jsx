@@ -14,8 +14,10 @@ import { tagQuizTaken } from '../utils/manychat.js';
 import VideoSlot from '../components/VideoSlot.jsx';
 import { QUIZ_VIDEO_URLS } from '../data/privateAssessment.js';
 import { runQuizTransition } from '../components/wow/quizTransition.js';
-import ResultGauge from '../components/wow/ResultGauge.jsx';
+import ResultStage from '../components/wow/ResultStage.jsx';
+import QuizECG from '../components/wow/QuizECG.jsx';
 import '../components/wow/quizTransition.css';
+import '../components/wow/quizInstrument.css';
 
 // 2026-11-11 (CRO round 05): the kit card states the stack value and the cost
 // of saying no above the $17 button. Kit events carry this so PostHog can
@@ -483,11 +485,13 @@ export default function TriggerQuizPage() {
             >
               Question {current + 1} of {QUESTIONS.length}
             </div>
+            <QuizECG step={current} total={QUESTIONS.length} />
             <div style={{ display: 'flex', gap: 6, marginBottom: '0.7rem' }} aria-hidden="true">
               {QUESTIONS.map((_, i) => (
                 <div
                   key={i}
                   data-seg={i}
+                  className="wow-seg"
                   style={{
                     flex: 1,
                     height: 6,
@@ -533,48 +537,13 @@ export default function TriggerQuizPage() {
                   <button
                     key={opt.key}
                     data-opt={opt.key}
+                    className="wow-opt"
                     type="button"
                     role={isTapQuestion(QUESTIONS[current]) ? 'radio' : 'checkbox'}
                     aria-checked={on}
                     onClick={() => toggle(opt.key)}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.85rem',
-                      textAlign: 'left',
-                      background: on ? 'var(--paper-warm, #EFE8DB)' : '#fff',
-                      border: on
-                        ? '1.5px solid var(--clay, #B85A36)'
-                        : '1.5px solid var(--line, #D8CFBD)',
-                      borderRadius: 12,
-                      padding: '0.85rem 1rem',
-                      fontSize: '0.95rem',
-                      lineHeight: 1.45,
-                      color: 'var(--ink, #121110)',
-                      cursor: 'pointer',
-                      fontFamily: 'inherit',
-                      width: '100%',
-                    }}
                   >
-                    <span
-                      aria-hidden="true"
-                      style={{
-                        flexShrink: 0,
-                        width: 28,
-                        height: 28,
-                        borderRadius: '50%',
-                        border: on
-                          ? '1.5px solid var(--clay, #B85A36)'
-                          : '1.5px solid var(--line, #D8CFBD)',
-                        background: on ? 'var(--clay, #B85A36)' : 'transparent',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontSize: '0.75rem',
-                        fontWeight: 700,
-                        color: on ? '#fff' : 'var(--sage-deep, #2E3A30)',
-                      }}
-                    >
+                    <span aria-hidden="true" className="wow-opt-badge">
                       {on ? '✓' : LETTERS[i]}
                     </span>
                     <span>{opt.text}</span>
@@ -718,7 +687,8 @@ export default function TriggerQuizPage() {
             moment the gate form posts, so she still gets them, just not
             on-page and not before the offer. */}
         {phase === 'offer' && t && (
-          <div style={cardStyle} className="wow-quiz-card">
+          <div style={cardStyle} className="wow-quiz-card wow-reveal">
+            <ResultStage trigger={t.slug}>
             <div
               style={{
                 display: 'inline-block',
@@ -726,24 +696,26 @@ export default function TriggerQuizPage() {
                 fontWeight: 700,
                 letterSpacing: '0.08em',
                 textTransform: 'uppercase',
-                color: '#fff',
-                background: 'var(--sage-deep, #2E3A30)',
+                color: 'var(--cream, #FBF8F1)',
+                background: 'transparent',
+                border: '1px solid rgba(251, 248, 241, 0.45)',
                 padding: '0.3rem 0.7rem',
                 borderRadius: 999,
-                marginBottom: '0.9rem',
+                marginBottom: 0,
               }}
             >
               Your Result
             </div>
-            <ResultGauge trigger={t.slug} />
+            </ResultStage>
             {/* 2026-07-21 (A/B fix): B was showing "check your email" and then
                 asking for $17 with nothing delivered on-page. Offer-viewers
                 converted to checkout at 25% vs A's 56%. She now gets her named
                 trigger, the why, and one concrete move she can make today
                 BEFORE the ask, so the offer lands on earned value. */}
-            <h2 style={{ ...serif, fontSize: 'clamp(1.6rem, 5.5vw, 2.1rem)', margin: '0 0 0.7rem' }}>
+            <h2 className="wow-r-head" style={{ ...serif, fontSize: 'clamp(1.6rem, 5.5vw, 2.1rem)', margin: '0 0 0.7rem' }}>
               Your number one trigger is {t.name}.
             </h2>
+            <div className="wow-r-rest">
             <p style={{ fontSize: '0.95rem', lineHeight: 1.65, color: 'var(--ink-soft, #2B2824)', margin: '0 0 1rem' }}>
               {t.copy}
             </p>
@@ -777,6 +749,7 @@ export default function TriggerQuizPage() {
               *Results vary from person to person. This is education, not medical or
               financial advice. Your doctor makes every medication call.
             </p>
+            </div>
           </div>
         )}
 

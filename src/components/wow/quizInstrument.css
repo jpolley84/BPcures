@@ -1,0 +1,74 @@
+/* Quiz progress trace + tactile answer cards. Presentation only. */
+.wow-ecg { position: relative; height: 40px; margin: 0 0 0.35rem; }
+.wow-ecg svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.wow-ecg path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
+.wow-ecg-track { stroke: var(--sage-soft, #C5CDBF); }
+.wow-ecg-trace {
+  stroke: var(--clay, #B85A36);
+  stroke-width: 2.2;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - var(--p, 0));
+}
+.wow-ecg-cursor {
+  position: absolute; top: 2px; bottom: 2px; left: calc(var(--p, 0) * 100%);
+  width: 2px; margin-left: -1px; border-radius: 2px;
+  background: var(--clay, #B85A36);
+  box-shadow: 0 0 10px 2px rgba(184, 90, 54, 0.35);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wow-ecg-trace { transition: stroke-dashoffset 0.9s cubic-bezier(0.45, 0, 0.2, 1); }
+  .wow-ecg-cursor { transition: left 0.9s cubic-bezier(0.45, 0, 0.2, 1); animation: wow-cursor 1.6s ease-in-out infinite; }
+}
+@keyframes wow-cursor { 50% { opacity: 0.55; } }
+
+/* answer cards */
+.wow-opt {
+  position: relative;
+  display: flex; align-items: center; gap: 0.85rem;
+  width: 100%; text-align: left;
+  padding: 0.85rem 1rem 0.85rem 1.1rem;
+  background: #fff;
+  border: 1.5px solid var(--line, #D8CFBD);
+  border-radius: 12px;
+  box-shadow: 0 3px 0 var(--line, #D8CFBD), 0 8px 18px -10px rgba(18, 17, 16, 0.25);
+  font: inherit; font-size: 0.95rem; line-height: 1.45;
+  color: var(--ink, #121110);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+.wow-opt::before {
+  content: ''; position: absolute; left: -1.5px; top: 10px; bottom: 10px; width: 4px;
+  border-radius: 0 4px 4px 0; background: var(--clay, #B85A36);
+  transform: scaleY(0); transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .wow-opt:hover { transform: translateY(-2px); border-color: var(--sage, #4A5D4E); box-shadow: 0 5px 0 var(--sage-soft, #C5CDBF), 0 14px 22px -12px rgba(18, 17, 16, 0.3); }
+}
+.wow-opt:active { transform: translateY(2px) scale(0.99); box-shadow: 0 1px 0 var(--line, #D8CFBD), 0 3px 8px -6px rgba(18, 17, 16, 0.3); transition-duration: 0.05s; }
+.wow-opt:focus-visible { outline: 3px solid var(--sage-deep, #2E3A30); outline-offset: 3px; }
+.wow-opt[aria-checked='true'] {
+  background: var(--paper-warm, #EFE8DB);
+  border-color: var(--clay, #B85A36);
+  box-shadow: 0 3px 0 var(--clay-soft, #E8B799), 0 10px 20px -12px rgba(184, 90, 54, 0.5);
+}
+.wow-opt[aria-checked='true']::before { transform: scaleY(1); }
+.wow-opt-badge {
+  flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--line, #D8CFBD); background: transparent;
+  color: var(--sage-deep, #2E3A30); font-size: 0.75rem; font-weight: 700;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.wow-opt[aria-checked='true'] .wow-opt-badge { background: var(--clay, #B85A36); border-color: var(--clay, #B85A36); color: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .wow-opt[aria-checked='true'] .wow-opt-badge { animation: wow-badge-pop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .wow-opt[aria-checked='true']::after {
+    content: ''; position: absolute; inset: -1.5px; border-radius: 12px;
+    border: 2px solid var(--clay, #B85A36); pointer-events: none;
+    animation: wow-opt-ring 0.5s ease-out both;
+  }
+}
+@keyframes wow-badge-pop { 0% { transform: scale(0.6); } 100% { transform: scale(1); } }
+@keyframes wow-opt-ring { from { opacity: 0.7; transform: scale(1); } to { opacity: 0; transform: scale(1.04, 1.18); } }
+.wow-seg { height: 4px !important; }
