@@ -17,6 +17,7 @@
 // page load: one per click, so no dead sessions pile up.
 import Stripe from 'stripe';
 import { recentPurchase } from './_dupe-guard.js';
+import { vipSeats, VIP_TIERS } from './_vip-seats.js';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: '2024-06-20' });
 const PM_CONFIG_CARD_NO_LINK = process.env.STRIPE_PM_CONFIG_CARD_ONLY || 'pmc_1U4LDUHseZnO3rRZx9nEqowD';
@@ -143,6 +144,13 @@ export default async function handler(req, res) {
   if (!cfg) return res.status(400).json({ error: 'Unknown tier' });
   if (cfg.until && Date.now() > cfg.until) return res.status(410).json({ error: 'ended', message: 'This offer has ended.' });
   if (!cfg.price) return res.status(503).json({ error: 'notReady', message: 'Checkout for this offer is not open yet.' });
+  // Joel 12-02: VIP capped at 30 seats for the Dec 13 round. If the count fails, sell anyway.
+  if (VIP_TIERS.has(tier)) {
+    try {
+      const seats = await vipSeats({ fresh: true });
+      if (seats.left <= 0) return res.status(410).json({ error: 'soldOut', message: 'VIP is sold out.' });
+    } catch { /* count unavailable: proceed */ }
+  }
 
   const siteUrl = siteUrlFrom(req);
   const sid = String(body.sid || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);

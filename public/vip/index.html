@@ -57,6 +57,7 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
 
     <div class="price"><span class="now">$197</span></div>
     <p class="once">One payment. No subscription.</p>
+    <div class="vip-seats" id="vipSeats" hidden aria-live="polite"><div class="vip-seats-top"><span>Only 30 VIP seats</span><span><b id="vipLeft">--</b> left</span></div><div class="vip-seats-track" aria-hidden="true"><div class="vip-seats-fill" id="vipFill"></div></div></div>
     <p class="timer" id="timer">Doors close Sunday, December 13 at 7:00 PM Eastern · <b id="cd">--:--:--</b></p>
 
     <h2>WHAT'S INCLUDED</h2>
@@ -116,7 +117,7 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
     .then(function(x){
       if (x.r.ok && x.d.url) { window.location.assign(x.d.url); return; }
       btn.disabled = false; btn.textContent = label;
-      if (x.r.status === 410) { closed(); msg.textContent = 'Doors are closed for this challenge.'; }
+      if (x.r.status === 410) { if (x.d.error === 'soldOut') { btn.disabled = true; btn.textContent = 'VIP IS SOLD OUT'; msg.textContent = 'VIP is sold out. General Admission is still open.'; } else { closed(); msg.textContent = 'Doors are closed for this challenge.'; } }
       else if (x.r.status === 409) msg.textContent = 'It looks like you already completed this purchase. Check your email.';
       else msg.textContent = 'We could not open checkout. Please try again in a moment.';
     })
@@ -129,6 +130,26 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
     var sm = location.search.match(/[?&]session_id=([^&]+)/);
     if (sm) fetch('/api/cmlc-vip-welcome', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ session_id: decodeURIComponent(sm[1]) }) }).catch(function(){});
   }
+})();
+</script>
+<style id="vip-seats-css">
+.vip-seats{margin:4px 0 14px;font-size:14px;font-weight:700}
+.vip-seats-top{display:flex;justify-content:space-between;gap:10px;margin:0 0 7px;letter-spacing:.02em}
+.vip-seats-top b{color:#aa203c;font-size:16px;font-variant-numeric:tabular-nums}
+.vip-seats-track{height:10px;border-radius:99px;background:rgba(14,49,75,.12);overflow:hidden}
+.vip-seats-fill{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#c3a16b,#aa203c);transform-origin:left;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.vip-seats-fill{transition:none}}
+</style>
+<script id="vip-seats-js">
+(function(){
+  function apply(d){
+    var box=document.getElementById('vipSeats'); if(!box||!d||typeof d.left!=='number') return;
+    box.hidden=false; document.getElementById('vipLeft').textContent=d.left;
+    var fill=document.getElementById('vipFill'); fill.style.width='100%';
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ fill.style.width=Math.max(3,Math.round(d.left/d.cap*100))+'%'; }); });
+    if(d.left<=0){ var b=document.getElementById('go'); if(b){ b.disabled=true; b.textContent='VIP IS SOLD OUT'; } }
+  }
+  fetch('/api/cmlc-vip-seats').then(function(r){return r.ok?r.json():null}).then(apply).catch(function(){});
 })();
 </script>
 </body>

@@ -887,6 +887,7 @@ body.he{--navy:#0e314b;--deep:#0a2438;--gold:#c3a16b;--gold-d:#8e6a35;--ivory:#f
     <p class="cmp-price">$197 <span>one payment</span></p>
     <p class="cmp-sub">Everything in General, plus a coaching hour with Joel every day.</p>
     <ul class="cmp-list"><li class="y">Five days of LIVE coaching with Joel Polley, RN</li><li class="y">The Blood Pressure Triangle&trade; framework</li><li class="y">Your Blood Pressure Snapshot + daily action guides</li><li class="y">Your 90-Day Personal Life Change Map&trade;</li><li class="y">Live group Q&amp;A + the challenge community</li><li class="y">Replays through the following Monday</li><li class="y">An extra hour of VIP coaching every day</li><li class="y">Instant access to bonus content</li><li class="y">More-Than-Your-Money's-Worth Guarantee</li></ul>
+    <div class="vip-seats" id="vipSeats" hidden aria-live="polite"><div class="vip-seats-top"><span>Only 30 VIP seats</span><span><b id="vipLeft">--</b> left</span></div><div class="vip-seats-track" aria-hidden="true"><div class="vip-seats-fill" id="vipFill"></div></div></div>
     <button type="button" class="cmp-btn vip" data-buy="vip">Make Me VIP · $197</button>
     <div class="vip-guarantee"><div class="guarantee-top"><span aria-hidden="true">✦</span><strong>FULL-PRICE VIP EXCLUSIVE</strong></div><h3>Our More-Than-Your-Money's-Worth Guarantee</h3><p>Show up, do the work, and build your 90-day plan. If you feel the VIP experience wasn't worth more than your $197 investment, request a refund under the terms below. <strong>We will give you your full $197 back, and you keep the plan you created.</strong></p>
 <details><summary>Read the VIP guarantee terms</summary><div class="terms"><p><strong>VIP guarantee terms:</strong> Applies only to VIP tickets purchased at the full $197 price; not discounted, complimentary, or General Admission tickets. Attend all five live Zoom sessions, participate with your camera on during the sessions, complete all five daily action guides and your 90-day action plan, then email your completed materials and refund request within 48 hours of the final live session. Approved claims receive a full $197 refund; you keep the educational materials and completed plan. The guarantee concerns the experience, not a specific blood-pressure reading or medication outcome.</p><p>Send your refund request and completed materials to <a href="mailto:joel@bpquiz.com">joel@bpquiz.com</a>. Approved refunds are issued to your original payment method within 10 business days.</p></div></details></div>
@@ -905,7 +906,7 @@ body.he{--navy:#0e314b;--deep:#0a2438;--gold:#c3a16b;--gold-d:#8e6a35;--ivory:#f
    fetch('/api/create-hosted-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tier:t==='vip'?'cmlc-oct-vip':'cmlc-oct-ga',source:'cmlc-oct19-page',distinctId:ph})})
    .then(function(r){return r.json().then(function(d){return{r:r,d:d};});})
    .then(function(x){if(x.r.ok&&x.d.url){window.location.assign(x.d.url);return;}b.disabled=false;b.textContent=label;
-    msg.textContent=x.r.status===410?'Registration for this challenge has closed.':'We could not open checkout. Please try again in a moment.';})
+    msg.textContent=x.r.status===410?(x.d&&x.d.error==='soldOut'?'VIP is sold out. General Admission is still open.':'Registration for this challenge has closed.'):'We could not open checkout. Please try again in a moment.';})
    .catch(function(){b.disabled=false;b.textContent=label;msg.textContent='We could not open checkout. Please try again in a moment.';});
   });
  });
@@ -952,4 +953,24 @@ else if(/[?&]waitlist=error/.test(q)){m.style.color='#a3262a';m.textContent='Ple
  /* settle needle on load */
  if(hero){hero.style.setProperty('--needle','-100deg');requestAnimationFrame(function(){requestAnimationFrame(function(){var n=hero.querySelector('.needle');if(n){n.style.transition='transform 1.6s cubic-bezier(.2,.8,.2,1)'}frame();setTimeout(function(){if(n)n.style.transition=''},1700)})})}
  else frame();
-})();</script></body></html>
+})();</script><style id="vip-seats-css">
+.vip-seats{margin:4px 0 14px;font-size:14px;font-weight:700}
+.vip-seats-top{display:flex;justify-content:space-between;gap:10px;margin:0 0 7px;letter-spacing:.02em}
+.vip-seats-top b{color:#aa203c;font-size:16px;font-variant-numeric:tabular-nums}
+.vip-seats-track{height:10px;border-radius:99px;background:rgba(14,49,75,.12);overflow:hidden}
+.vip-seats-fill{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#c3a16b,#aa203c);transform-origin:left;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.vip-seats-fill{transition:none}}
+</style>
+<script id="vip-seats-js">
+(function(){
+  function apply(d){
+    var box=document.getElementById('vipSeats'); if(!box||!d||typeof d.left!=='number') return;
+    box.hidden=false; document.getElementById('vipLeft').textContent=d.left;
+    var fill=document.getElementById('vipFill'); fill.style.width='100%';
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ fill.style.width=Math.max(3,Math.round(d.left/d.cap*100))+'%'; }); });
+    if(d.left<=0){ document.querySelectorAll('[data-buy="vip"]').forEach(function(b){ b.disabled=true; b.textContent='VIP IS SOLD OUT'; }); }
+  }
+  fetch('/api/cmlc-vip-seats').then(function(r){return r.ok?r.json():null}).then(apply).catch(function(){});
+})();
+</script>
+</body></html>
