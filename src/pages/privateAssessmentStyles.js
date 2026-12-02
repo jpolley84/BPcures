@@ -41,10 +41,6 @@ export const CSS = String.raw`
 
 .pa .pstage{position:relative;aspect-ratio:4/5;width:min(100%,calc((100vh - 190px)*.8));min-width:300px;margin-left:auto;max-width:520px}
 .pa .pstage>*{position:absolute;will-change:transform}
-.pa .pdial{left:50%;top:47%;width:132%;aspect-ratio:1;margin:-66% 0 0 -66%;height:auto;overflow:visible;transform:translate3d(calc(var(--mx,0)*-10px),calc(var(--my,0)*-8px),0) rotate(calc(var(--hp,0)*16deg));z-index:0;pointer-events:none}
-.pa .pdial line{stroke:var(--gold);stroke-width:1.2;opacity:.5}
-.pa .pdial line.maj{stroke-width:2;opacity:.75}
-.pa .pdial line.hot{stroke:var(--navy);stroke-width:3;opacity:.9}
 .pa .parch-back{left:12%;top:7%;width:88%;height:93%;background:var(--navy);border-radius:999px 999px 10px 10px;transform:translate3d(calc(var(--mx,0)*-6px),calc(var(--hp,0)*-14px + var(--my,0)*-4px),0);z-index:1;box-shadow:0 30px 50px -28px #0b1d3590}
 .pa .parch-photo{left:0;top:0;width:88%;height:93%;border-radius:999px 999px 10px 10px;overflow:hidden;background:#d9e2e8;z-index:2;box-shadow:0 26px 44px -22px #0b1d3566;transform:translate3d(calc(var(--mx,0)*4px),calc(var(--hp,0)*-30px),0)}
 .pa .parch-photo img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block;transform:translate3d(calc(var(--mx,0)*10px),calc(var(--hp,0)*34px + var(--my,0)*6px),0) scale(1.1)}
@@ -53,27 +49,64 @@ export const CSS = String.raw`
 .pa .vidmeta{left:-9%;bottom:3%;z-index:4;background:#fff;padding:14px 18px 14px;border-radius:3px;box-shadow:0 18px 34px -16px #0b1d3585,0 1px 0 #fff inset;font-size:14px;line-height:1.35;max-width:62%;transform:translate3d(calc(var(--mx,0)*18px),calc(var(--hp,0)*-72px + var(--my,0)*10px),0)}
 .pa .vidmeta strong{display:block;font-family:var(--serif);font-weight:400;font-size:18px;letter-spacing:-.02em}
 .pa .vidmeta small{display:block;color:var(--slate);font-size:12px;margin-top:3px}
-.pa.js .pstage>*{animation:paFade 1s ease-out backwards}
-.pa.js .pstage>.parch-back{animation-delay:.05s}.pa.js .pstage>.parch-photo{animation-delay:.18s}.pa.js .pstage>.parch-line{animation-delay:.34s}.pa.js .pstage>.vidmeta{animation-delay:.5s}
-@keyframes paFade{from{opacity:0}to{opacity:1}}
 
-/* hero intro: gauge sweep. A registered angle drives a conic mask, so the portrait is painted in like a needle crossing a dial. */
-@property --sweep{syntax:'<angle>';inherits:true;initial-value:360deg}
-.pa .gring{left:50%;top:47%;width:132%;aspect-ratio:1;margin:-66% 0 0 -66%;height:auto;overflow:visible;z-index:0;pointer-events:none;transform:translate3d(calc(var(--mx,0)*-10px),calc(var(--my,0)*-8px),0) rotate(calc(var(--hp,0)*16deg))}
-.pa .gring-ring{stroke:var(--gold);stroke-width:1;opacity:.55}
-.pa .gring-needle{opacity:0;transform-origin:300px 300px}
-.pa .gring-needle line{stroke:var(--gold);stroke-width:2}
-.pa .gring-needle circle{fill:var(--gold)}
-.pa.js .pstage.sweep{animation:paSweep 1.35s cubic-bezier(.22,.78,.24,1) .12s both}
-.pa.js .pstage.sweep>.parch-photo{animation:none}
-.pa.js .pstage.sweep>.gring{animation:none}
-.pa.js .pstage.sweep>.pdial{animation:paFade 1s ease-out backwards,paDialSettle 1.7s cubic-bezier(.22,.78,.24,1) .12s backwards}
-.pa.js .pstage.sweep:not(.swept)>.pdial,.pa.js .pstage.sweep:not(.swept)>.gring{-webkit-mask-image:conic-gradient(from 0deg at 50% 50%,#000 var(--sweep),#0000 calc(var(--sweep) + 16deg));mask-image:conic-gradient(from 0deg at 50% 50%,#000 var(--sweep),#0000 calc(var(--sweep) + 16deg))}
-.pa.js .pstage.sweep:not(.swept) .parch-photo img,.pa.js .pstage.sweep:not(.swept) .parch-photo::after{-webkit-mask-image:conic-gradient(from 0deg at 56.8% 50.5%,#000 var(--sweep),#0000 calc(var(--sweep) + 16deg));mask-image:conic-gradient(from 0deg at 56.8% 50.5%,#000 var(--sweep),#0000 calc(var(--sweep) + 16deg))}
-.pa.js .pstage.sweep .gring-needle{transform:rotate(var(--sweep));animation:paNeedle 1.35s linear .12s both}
-@keyframes paSweep{from{--sweep:-16deg}to{--sweep:360deg}}
-@keyframes paNeedle{0%{opacity:0}8%{opacity:1}82%{opacity:1}100%{opacity:0}}
-@keyframes paDialSettle{from{rotate:-14deg}to{rotate:0deg}}
+
+/* hero dial: a big blood-pressure dial frames the portrait. Rest state = calm and finished. */
+.pa .hbp{position:absolute;left:50%;top:47%;width:132%;aspect-ratio:1;margin:-66% 0 0 -66%;height:auto;overflow:visible;z-index:3;pointer-events:none;transform:translate3d(calc(var(--mx,0)*-12px),calc(var(--my,0)*-9px + var(--hp,0)*18px),0)}
+.pa .hbp-bezel{stroke:var(--gold);stroke-width:1;opacity:.5}
+.pa .hbp-ticks line{stroke:var(--gold);stroke-width:1.3;opacity:.55}
+.pa .hbp-ticks line.maj{stroke-width:2.2;opacity:.85}
+.pa .hbp-track{stroke:var(--navy);stroke-width:10;opacity:.09}
+.pa .hbp-arc{stroke:var(--blue);stroke-width:10;stroke-dasharray:240 240;stroke-dashoffset:144}
+.pa .hbp-needle{transform-origin:300px 300px;transform:rotate(-24deg)}
+.pa .hbp-needle line{stroke:var(--gold);stroke-width:1.5;opacity:.9}
+.pa .hbp-halo{fill:var(--gold);opacity:.28}
+.pa .hbp-bead{fill:var(--gold);stroke:var(--paper);stroke-width:2.5}
+.pa .parch-photo::before{content:'';position:absolute;inset:0;background:#c4572f;mix-blend-mode:multiply;opacity:0;z-index:1;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  /* needle angle t: surge to the red end, tremble, fall past calm, settle at -24deg. The arc offset is 120 - t on the same clock. */
+  .pa .hbp-needle{animation:hbpNeedle 3.1s linear .15s both}
+  .pa .hbp-arc{animation:hbpArc 3.1s linear .15s both,hbpCool 3.1s linear .15s both}
+  .pa .hbp-halo{animation:hbpHalo 3.1s linear .15s both}
+  .pa .hbp-ticks line{animation:hbpTick .5s var(--ease) calc(.15s + var(--i)*13ms) backwards}
+  .pa .hbp-ticks line.hz{animation:hbpTick .5s var(--ease) calc(.15s + var(--i)*13ms) backwards,hbpHot 3.1s linear .15s both}
+  .pa .hbp-bezel{animation:hbpBezel 1.2s var(--ease) .05s backwards}
+  .pa .parch-back{animation:hbpRise 1.1s var(--ease) .05s backwards}
+  .pa .parch-line{animation:hbpLine 1.2s var(--ease) .45s backwards}
+  .pa .parch-photo img{animation:hbpSettle 2.6s var(--ease) 0s backwards}
+  .pa .parch-photo::before{animation:hbpFlush 3.1s linear .15s both}
+  .pa .vidmeta{animation:hbpCard 1s var(--ease) 1.5s backwards}
+}
+@keyframes hbpNeedle{
+  0%{transform:rotate(-120deg);animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+  29%{transform:rotate(116deg)}
+  33%{transform:rotate(111deg)}36%{transform:rotate(117deg)}39%{transform:rotate(112deg)}42%{transform:rotate(116deg);animation-timing-function:cubic-bezier(.55,0,.35,1)}
+  70%{transform:rotate(-42deg);animation-timing-function:ease-in-out}
+  80%{transform:rotate(-10deg);animation-timing-function:ease-in-out}
+  89%{transform:rotate(-32deg);animation-timing-function:ease-in-out}
+  95%{transform:rotate(-20deg);animation-timing-function:ease-in-out}
+  100%{transform:rotate(-24deg)}
+}
+@keyframes hbpArc{
+  0%{stroke-dashoffset:240;animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+  29%{stroke-dashoffset:4}
+  33%{stroke-dashoffset:9}36%{stroke-dashoffset:3}39%{stroke-dashoffset:8}42%{stroke-dashoffset:4;animation-timing-function:cubic-bezier(.55,0,.35,1)}
+  70%{stroke-dashoffset:162;animation-timing-function:ease-in-out}
+  80%{stroke-dashoffset:130;animation-timing-function:ease-in-out}
+  89%{stroke-dashoffset:152;animation-timing-function:ease-in-out}
+  95%{stroke-dashoffset:140;animation-timing-function:ease-in-out}
+  100%{stroke-dashoffset:144}
+}
+@keyframes hbpCool{0%,20%{stroke:#c4572f}44%{stroke:#c4572f}78%{stroke:var(--blue)}100%{stroke:var(--blue)}}
+@keyframes hbpHalo{0%,40%{opacity:.5;r:20px}75%{opacity:.28;r:15px}100%{opacity:.28;r:15px}}
+@keyframes hbpTick{from{opacity:0}}
+@keyframes hbpHot{0%,25%{stroke:var(--gold)}32%,44%{stroke:#c4572f}72%,100%{stroke:var(--gold)}}
+@keyframes hbpBezel{from{opacity:0}}
+@keyframes hbpRise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes hbpLine{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes hbpSettle{from{scale:1.08}to{scale:1}}
+@keyframes hbpFlush{0%,12%{opacity:0}30%,42%{opacity:.42}78%,100%{opacity:0}}
+@keyframes hbpCard{from{translate:-18px 0;opacity:0}to{translate:0 0;opacity:1}}
 
 /* featured in */
 .pa .trust{background:var(--navy);color:#fff;text-align:center;padding:25px 0 29px;position:relative}
@@ -214,7 +247,7 @@ export const CSS = String.raw`
   .pa .hero .cta,.pa .results .cta,.pa .closing .cta{width:100%;font-size:clamp(12.5px,3.45vw,15px);padding:16px 12px;gap:8px;text-align:center}
   .pa .micro{text-align:center;font-size:11px}
   .pa .pstage{width:min(78%,330px);min-width:0;margin:6px auto 0}
-  .pa .pdial{width:150%;margin:-75% 0 0 -75%}
+  .pa .hbp{width:122%;margin:-61% 0 0 -61%}
   .pa .vidmeta{left:-14%;bottom:2%;max-width:72%;padding:11px 14px}
   .pa .vidmeta strong{font-size:16px}
   .pa .media{grid-template-columns:repeat(2,1fr);gap:23px 12px}.pa .trust{padding:21px 0 25px}
