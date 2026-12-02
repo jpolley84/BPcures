@@ -12,17 +12,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { track } from '../utils/analytics.js';
 import { HERO, FEATURED, POSITION, JOURNEY, RESULTS, ABOUT, CLOSING, FOOTER } from '../data/privateAssessment';
 import { CSS } from './privateAssessmentStyles.js';
-import HeroGaugeRing from '../components/wow/HeroGaugeRing.jsx';
-
-// Ticks for the hero dial: 61 marks over a 240 degree sweep, every tenth long.
-const TICKS = Array.from({ length: 61 }, (_, i) => {
-  const a = ((-120 + i * 4) * Math.PI) / 180;
-  const major = i % 10 === 0;
-  const hot = i === 34;
-  const r1 = 292;
-  const r2 = hot ? 236 : major ? 252 : 270;
-  return { i, major, hot, x1: 300 + r1 * Math.sin(a), y1: 300 - r1 * Math.cos(a), x2: 300 + r2 * Math.sin(a), y2: 300 - r2 * Math.cos(a) };
-});
+import HeroBPDial from '../components/wow/HeroBPDial.jsx';
 
 const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 // A needle that overshoots a little and settles (ease out back).
@@ -151,12 +141,7 @@ export default function PrivateAssessmentLanding() {
               <p className="micro">{HERO.micro}</p>
             </div>
             <div className="pstage">
-              <svg className="pdial" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-                {TICKS.map((t) => (
-                  <line key={t.i} className={t.hot ? 'hot' : t.major ? 'maj' : undefined} x1={t.x1.toFixed(1)} y1={t.y1.toFixed(1)} x2={t.x2.toFixed(1)} y2={t.y2.toFixed(1)} strokeLinecap="round" />
-                ))}
-              </svg>
-              <HeroGaugeRing />
+              <HeroBPDial />
               <div className="parch-back" aria-hidden="true" />
               <div className="parch-photo">
                 <img
