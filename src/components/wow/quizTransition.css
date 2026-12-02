@@ -1,34 +1,55 @@
-/* Quiz screen swap: the card slides, the chosen answer morphs into the
-   progress segment (or the gate icon). Only runs where View Transitions exist
-   and motion is allowed. */
+/* Quiz screen swap, strictly sequential: the old card fades and drifts out
+   (120 ms), and only then does the new card fade in. No overlap, no morph.
+   Only runs where View Transitions exist and motion is allowed; reduced
+   motion and older browsers get a plain instant swap. */
 .wow-quiz-card { view-transition-name: quiz-card; }
 
 ::view-transition-group(root) { animation: none; }
 ::view-transition-old(root) { animation: none; opacity: 0; }
 ::view-transition-new(root) { animation: none; }
 
-::view-transition-group(quiz-card) {
-  animation-duration: 0.42s;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-::view-transition-old(quiz-card) { animation: wow-quiz-out 0.22s cubic-bezier(0.4, 0, 1, 1) both; }
-::view-transition-new(quiz-card) { animation: wow-quiz-in 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+/* The card box jumps to its new size at once; only opacity and a short drift
+   are animated, so nothing stretches. */
+::view-transition-group(quiz-card) { animation: none; }
+::view-transition-old(quiz-card) { animation: wow-quiz-out 0.12s cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-new(quiz-card) { animation: wow-quiz-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
 
-::view-transition-group(quiz-pick) {
-  animation-duration: 0.5s;
-  animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
-  overflow: clip;
-  border-radius: 12px;
-  z-index: 2;
-}
-::view-transition-old(quiz-pick),
-::view-transition-new(quiz-pick) { height: 100%; object-fit: cover; }
-
-@keyframes wow-quiz-out { to { opacity: 0; transform: translateX(-28px); } }
-@keyframes wow-quiz-in { from { opacity: 0; transform: translateX(34px); } }
+@keyframes wow-quiz-out { to { opacity: 0; transform: translateX(-16px); } }
+@keyframes wow-quiz-in { from { opacity: 0; transform: translateX(16px); } }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),
-  ::view-transition-new(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
+  ::view-transition-new(*) { animation: none !important; }
+  ::view-transition-old(quiz-card) { opacity: 0; }
+}
+
+/* Email gate: a blurred, static preview of the result panel (five arcs on the
+   dark instrument) so the gate feels earned. Decorative, no text. */
+.wow-quiz-card:has([data-gate-icon])::before {
+  content: '';
+  display: block;
+  height: 96px;
+  margin: 0 0 1.1rem;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 50% 100%, var(--sage-deep, #2E3A30) 0 54px, transparent 55px),
+    radial-gradient(circle at 50% 100%, transparent 0 80px, var(--sage-deep, #2E3A30) 81px),
+    conic-gradient(from 270deg at 50% 100%,
+      rgba(251, 248, 241, 0.34) 0 33deg, transparent 33deg 36deg,
+      rgba(251, 248, 241, 0.34) 36deg 69deg, transparent 69deg 72deg,
+      var(--clay-soft, #E8B799) 72deg 105deg, transparent 105deg 108deg,
+      rgba(251, 248, 241, 0.34) 108deg 141deg, transparent 141deg 144deg,
+      rgba(251, 248, 241, 0.34) 144deg 177deg, transparent 177deg 180deg,
+      transparent 180deg),
+    var(--sage-deep, #2E3A30);
+  filter: blur(3px) saturate(1.1);
+  clip-path: inset(0 round 12px);
+  pointer-events: none;
+}
+
+/* Small screens: keep form controls at a 44 px tap target. */
+@media (max-width: 390px) {
+  .wow-quiz-card button,
+  .wow-quiz-card input:not([type='checkbox']):not([type='radio']) { min-height: 44px; }
 }
