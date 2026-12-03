@@ -1,5 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 import { Route, Routes, BrowserRouter as Router, Navigate } from 'react-router-dom';
+import ChallengeOfferCard from './components/ChallengeOfferCard.jsx';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import ScrollToTop from './components/ScrollToTop';
@@ -227,7 +228,7 @@ function App() {
               the thank-you page carries the $17 offer. */}
           <Route path="/ask" element={<AskPage />} />
           <Route path="/101foods" element={<FoodsGuideLanding />} />
-          <Route path="/101foods-thanks" element={<FoodsGuideThanks />} />
+          <Route path="/101foods-thanks" element={<><FoodsGuideThanks /><ChallengeOfferCard where="/101foods-thanks" /></>} />
 
           {/* Quiz moved to /quiz — for SEO landing, email CTAs, and warm
               traffic that wants the diagnostic before buying. */}
@@ -302,7 +303,7 @@ function App() {
               registers the seat. Do not delete either without removing the
               OTO block from api/_tea-welcome-email.js first. */}
           <Route path="/tea-oto" element={<TeaOtoPage />} />
-          <Route path="/tea-oto-confirmed" element={<TeaOtoConfirmedPage />} />
+          <Route path="/tea-oto-confirmed" element={<><TeaOtoConfirmedPage /><ChallengeOfferCard where="/tea-oto-confirmed" /></>} />
 
           {/* Practice Launcher — three-stage funnel (standalone, no SiteLayout) */}
           <Route path="/launcher" element={<LauncherPage />} />
@@ -339,7 +340,7 @@ function App() {
               renders its own minimal locked header. SabbathGate still covers
               this route (it mounts above the router, not inside SiteLayout). */}
           <Route path="/pay" element={<PayPage />} />
-          <Route path="/tea-thanks" element={<SiteLayout><TeaThanksPage /></SiteLayout>} />
+          <Route path="/tea-thanks" element={<SiteLayout><TeaThanksPage /><ChallengeOfferCard where="/tea-thanks" /></SiteLayout>} />
 
           {/* Post-purchase Triangle landing. The inline checkout's return_url is
               /welcome?tier=<tier>. Shows the buyer's unlocked kit + locked higher
@@ -354,14 +355,14 @@ function App() {
               personalized welcome packet and the 90-day program build. */}
           <Route path="/accelerator-assessment" element={<AcceleratorAssessmentPage />} />
           <Route path="/priscilla-assessment" element={<PriscillaIntakePage />} />
-          <Route path="/welcome" element={<SiteLayout><WelcomePage /></SiteLayout>} />
+          <Route path="/welcome" element={<SiteLayout><WelcomePage /><ChallengeOfferCard where="/welcome" /></SiteLayout>} />
 
           {/* Post-purchase landing for the $97 1:1 call (Calendly booking). The
               call payment link's after_completion redirects here. */}
-          <Route path="/call-booked" element={<SiteLayout><CallBookedPage /></SiteLayout>} />
+          <Route path="/call-booked" element={<SiteLayout><CallBookedPage /><ChallengeOfferCard where="/call-booked" /></SiteLayout>} />
 
           {/* Post-purchase — standalone (no nav/footer) */}
-          <Route path="/success" element={<SuccessPage />} />
+          <Route path="/success" element={<><SuccessPage /><ChallengeOfferCard where="/success" /></>} />
           {/* 2026-10-21 (Joel): the $47 / $30 BP Reset Kit is KILLED. This legacy
               bpcures-port upsell page sold it one-click off the $12.99 book flow.
               Decliners already landed on /library, so that is where it goes. */}
@@ -385,7 +386,7 @@ function App() {
               used to 404 (no route), dumping fresh $297 buyers back on the
               homepage sales letter. Both wrapped in SiteLayout. */}
           <Route path="/case-review" element={<SiteLayout><CaseReviewPage /></SiteLayout>} />
-          <Route path="/case-review-confirmed" element={<SiteLayout><CaseReviewConfirmedPage /></SiteLayout>} />
+          <Route path="/case-review-confirmed" element={<SiteLayout><CaseReviewConfirmedPage /><ChallengeOfferCard where="/case-review-confirmed" /></SiteLayout>} />
 
           {/* $1,997 All In 90-Day Program ("The Life Change Accelerator").
               2026-08-10: /allin is now an APPLICATION and takes no money.
@@ -404,7 +405,7 @@ function App() {
           {/* SVUTU Satin embedded checkout + post-purchase double-order OTO.
               hormoneteas.com links here. No SiteLayout (Satin-branded, focused). */}
           <Route path="/satin" element={<SatinCheckoutPage />} />
-          <Route path="/satin-thanks" element={<SatinThanksPage />} />
+          <Route path="/satin-thanks" element={<><SatinThanksPage /><ChallengeOfferCard where="/satin-thanks" /></>} />
 
           {/* /score — tokenized saved-result page for email links:
               /score?e=<email>&t=<token> → GET /api/score-get. Gentle fallback
