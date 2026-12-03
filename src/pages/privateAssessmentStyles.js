@@ -56,8 +56,8 @@ export const CSS = String.raw`
 .pa .hbp-bezel{stroke:var(--gold);stroke-width:1;opacity:.5}
 .pa .hbp-ticks line{stroke:var(--gold);stroke-width:1.3;opacity:.55}
 .pa .hbp-ticks line.maj{stroke-width:2.2;opacity:.85}
-.pa .hbp-track{stroke:var(--navy);stroke-width:10;opacity:.09}
-.pa .hbp-arc{stroke:var(--blue);stroke-width:10;stroke-dasharray:240 240;stroke-dashoffset:144}
+.pa .hbp-track{stroke:var(--navy);stroke-width:1;opacity:.22}
+.pa .hbp-arc{stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-dasharray:240 240;stroke-dashoffset:144}
 .pa .hbp-needle{transform-origin:300px 300px;transform:rotate(-24deg)}
 .pa .hbp-needle line{stroke:var(--gold);stroke-width:1.5;opacity:.9}
 .pa .hbp-halo{fill:var(--gold);opacity:.28}
@@ -97,7 +97,7 @@ export const CSS = String.raw`
   95%{stroke-dashoffset:140;animation-timing-function:ease-in-out}
   100%{stroke-dashoffset:144}
 }
-@keyframes hbpCool{0%,20%{stroke:#c4572f}44%{stroke:#c4572f}78%{stroke:var(--blue)}100%{stroke:var(--blue)}}
+@keyframes hbpCool{0%,20%{stroke:#c4572f}44%{stroke:#c4572f}78%{stroke:var(--gold)}100%{stroke:var(--gold)}}
 @keyframes hbpHalo{0%,40%{opacity:.5;r:20px}75%{opacity:.28;r:15px}100%{opacity:.28;r:15px}}
 @keyframes hbpTick{from{opacity:0}}
 @keyframes hbpHot{0%,25%{stroke:var(--gold)}32%,44%{stroke:#c4572f}72%,100%{stroke:var(--gold)}}

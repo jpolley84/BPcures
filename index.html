@@ -147,7 +147,11 @@
          starts fetching Fraunces (above-fold display serif) during HTML
          parse instead of waiting for CSS to download + parse + discover
          the @import. Saves ~100-300ms on cold-cache LCP. -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <!-- Round 5: on "/" the page uses system fonts, so the web-font stylesheet must not block first paint. It loads without blocking there (display=swap).
+         Every other path keeps the blocking behavior it had. -->
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <script>if(location.pathname!=="/"){var f=document.querySelector('link[href*="fonts.googleapis.com/css2"]');if(f)f.media="all"}</script>
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
   </head>
   <body>
     <div id="root"></div>
