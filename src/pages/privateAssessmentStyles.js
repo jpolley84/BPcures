@@ -311,4 +311,30 @@ export const CSS = String.raw`
 .pa .foot{padding-bottom:calc(29px + 76px + env(safe-area-inset-bottom,0px))}
 @media(max-width:680px){.pa .foot{padding-bottom:calc(20px + 76px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){.pa *{transition:none!important;animation:none!important}}
+
+/* 2026-12-03: Annie V7.1 copy additions */
+.pa .hero .blindspots{font-family:var(--serif);font-size:clamp(25px,2.7vw,36px);font-weight:600;line-height:1.22;letter-spacing:-.035em;color:#87682e;margin:0 0 10px}
+.pa .hero .blindspots + .intro{margin-top:0}
+.pa .hero .micro-secondary{font-weight:400;font-size:11px;margin-top:3px;color:var(--slate)}
+.pa .media{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:26px 22px}
+.pa .media small{display:block}
+.pa .media .trail{font:800 15px/1.1 Arial,sans-serif;letter-spacing:-.4px}
+.pa .media .trail small{font:700 11px/1.1 Arial,sans-serif;letter-spacing:3px;margin-top:5px}
+.pa .media .goout{font:800 23px/1 Arial,sans-serif;letter-spacing:-1.5px;white-space:nowrap}
+.pa .media .goout span{font-weight:400}
+.pa .media .healthy,.pa .media .wellness{font:20px/1.05 Georgia,serif}
+.pa .media .healthy span,.pa .media .wellness span{font-style:italic}
+.pa .media .healthy span,.pa .media .beyond span{display:block}
+.pa .media .healing{font:700 20px/1 Arial,sans-serif;letter-spacing:2px}
+.pa .media .healing small{font:400 12px/1 Arial,sans-serif;letter-spacing:4px;margin-top:6px}
+.pa .insight-blur{filter:blur(3.3px);user-select:none;pointer-events:none;opacity:.74;overflow:hidden}
+.pa .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.pa .credentials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:19px 0 0;padding:16px 0 0;border-top:1px solid var(--line);text-align:center;gap:8px}
+.pa .credentials strong{display:block;font:400 28px/1.1 var(--serif);letter-spacing:-.8px;color:var(--blue);margin-bottom:7px}
+.pa .credentials span{display:block;color:var(--slate);font-size:11px;line-height:1.35}
+.pa .credentials>div+div{border-left:1px solid var(--line)}
+.pa .closing .closing-urgency{font-size:16px;max-width:530px;margin:-5px 0 20px}
+.pa .privacy-reassurance{font-size:12px;line-height:1.6;margin:0 auto 12px;max-width:680px}
+.pa .privacy-reassurance a{color:var(--blue);text-decoration:underline}
+@media(max-width:680px){.pa .hero .blindspots{font-size:clamp(24px,6.6vw,29px)}.pa .media{grid-template-columns:repeat(2,1fr)}.pa .credentials strong{font-size:23px}.pa .credentials span{font-size:9px}.pa .closing .closing-urgency{margin:0 auto 18px;font-size:15px}}
 `;

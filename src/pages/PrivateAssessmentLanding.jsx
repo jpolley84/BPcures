@@ -7,10 +7,10 @@
 // Grammar: chaptered editorial. Signature move: the gauge marker rides the arc
 // and settles on 64 as the report chapter scrolls. See scrollcraft/builds/bpquiz-home/BRIEF.md.
 // REVERT = point '/' back at QuizFirstHome in App.jsx (it stays at /quiz-home).
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { track } from '../utils/analytics.js';
-import { HERO, FEATURED, POSITION, STATS, STICKY_CTA, JOURNEY, RESULTS, ABOUT, CLOSING, FOOTER } from '../data/privateAssessment';
+import { HERO, FEATURED_HEADING, FEATURED, POSITION, STATS, STICKY_CTA, JOURNEY, RESULTS, ABOUT, CLOSING, PRIVACY, FOOTER } from '../data/privateAssessment';
 import { CSS } from './privateAssessmentStyles.js';
 import HeroBPDial from '../components/wow/HeroBPDial.jsx';
 import StatBand from '../components/StatBand.jsx';
@@ -19,21 +19,6 @@ const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 // A needle that overshoots a little and settles (ease out back).
 const settle = (t) => { const c1 = 1.1; const c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-
-// Round 4 (speed): the dial is decoration. Mount it after the first paint so the
-// portrait (the LCP element) and headline paint without it. Reduced motion shows
-// the static dial at once, since nothing animates there.
-function DeferredDial() {
-  const [on, setOn] = useState(() => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  useEffect(() => {
-    if (on) return undefined;
-    const go = () => setOn(true);
-    if ('requestIdleCallback' in window) { const id = window.requestIdleCallback(go, { timeout: 600 }); return () => window.cancelIdleCallback(id); }
-    const t = setTimeout(go, 80);
-    return () => clearTimeout(t);
-  }, [on]);
-  return on ? <DeferredDial /> : null;
-}
 
 export default function PrivateAssessmentLanding() {
   const navigate = useNavigate();
@@ -168,9 +153,11 @@ export default function PrivateAssessmentLanding() {
               <div className="eyebrow">{HERO.eyebrow}</div>
               <p className="audience">{HERO.audience}</p>
               <h1>{HERO.h1} <span>{HERO.h1Accent}</span></h1>
+              <p className="blindspots">{HERO.blindspots}</p>
               <p className="intro">{HERO.intro}</p>
               <Cta where="hero" />
               <p className="micro">{HERO.micro}</p>
+              <p className="micro micro-secondary">{HERO.micro2}</p>
             </div>
             <div className="pstage">
               <HeroBPDial />
@@ -200,13 +187,13 @@ export default function PrivateAssessmentLanding() {
           </div>
         </section>
 
-        <section className="trust" aria-label="Featured in">
+        <section className="trust" aria-label="Featured in articles and podcasts">
           <div className="wrap">
-            <div className="eyebrow" data-r>Featured in</div>
+            <div className="eyebrow" data-r>{FEATURED_HEADING}</div>
             <div className="media">
               {FEATURED.map((f, i) => (
-                <a key={f.cls} className={f.cls} href={f.href} target="_blank" rel="noopener noreferrer" data-r style={d(i + 1)}>
-                  {f.name}{f.sub && <small>{f.sub}</small>}
+                <a key={f.cls} className={f.cls} href={f.href} target="_blank" rel="noopener noreferrer" aria-label={f.label || f.name} data-r style={d(i + 1)}>
+                  {f.name}{f.span && <span>{f.span}</span>}{f.after}{f.sub && <small>{f.sub}</small>}
                 </a>
               ))}
             </div>
@@ -271,13 +258,13 @@ export default function PrivateAssessmentLanding() {
                 </article>
                 <article className="sheet back">
                   <div className="sheetbrand">YOUR PERSONAL REPORT</div>
-                  <h4>Insights &amp; next steps</h4>
+                  <h4>{RESULTS.sheetTitle}</h4>
                   <div className="sample">Illustrative sample</div>
-                  <div className="reportitem"><div className="stripe" /><div><b>Where you stand</b><p>A closer look at your assessment responses.</p></div></div>
-                  <div className="reportitem r2"><div className="stripe" /><div><b>What deserves attention</b><p>Explore the areas you may want to prioritize.</p></div></div>
-                  <div className="reportitem r3"><div className="stripe" /><div><b>Your recommended next steps</b><p>Find the next step suited to your goals.</p></div></div>
+                  {RESULTS.sheetItems.map(([t, line], i) => (
+                    <div key={t} className={`reportitem${i ? ` r${i + 1}` : ''}`}><div className="stripe" /><div><b>{t}</b><p className="insight-blur" aria-hidden="true">{line}</p><span className="sr">{RESULTS.sheetSr}</span></div></div>
+                  ))}
                   <div className="rule" />
-                  <div className="minihead" style={{ color: '#326d89' }}>Your path forward &rarr;</div>
+                  <div className="minihead" style={{ color: '#326d89' }}>{RESULTS.sheetFoot}</div>
                 </article>
                 <p className="sample-note">{RESULTS.sampleNote}</p>
               </div>
@@ -294,6 +281,9 @@ export default function PrivateAssessmentLanding() {
               </div>
               <strong>{ABOUT.photoName}</strong>
               <small>{ABOUT.photoRole}</small>
+              <div className="credentials" aria-label="Joel's experience and reach">
+                {ABOUT.credentials.map(([n, a, b]) => <div key={n}><strong>{n}</strong><span>{a}<br />{b}</span></div>)}
+              </div>
             </div>
             <div>
               <h2 data-r>{ABOUT.h2}</h2>
@@ -307,7 +297,7 @@ export default function PrivateAssessmentLanding() {
 
         <section className="closing">
           <div className="wrap">
-            <div><h2>{CLOSING.h2}</h2><Cta where="closing" /></div>
+            <div><h2>{CLOSING.h2}</h2><p className="closing-urgency">{CLOSING.urgency}</p><Cta where="closing" /></div>
             <svg className="cuff" viewBox="0 0 400 230" role="img" aria-label="Illustrative digital blood pressure monitor showing 118 over 76">
               <ellipse cx="209" cy="210" rx="167" ry="11" fill="#d5e1e8" />
               <g transform="translate(12 70) rotate(-9 83 60)">
@@ -351,6 +341,7 @@ export default function PrivateAssessmentLanding() {
 
       <footer className="foot">
         <div className="wrap">
+          <p className="privacy-reassurance"><strong>{PRIVACY.lead}</strong>{PRIVACY.before}<Link to="/privacy">{PRIVACY.link}</Link>{PRIVACY.after}</p>
           <p>{FOOTER}</p>
           <div className="legal">
             <Link to="/privacy">Privacy Policy</Link>
