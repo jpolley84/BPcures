@@ -7,7 +7,7 @@
 // Grammar: chaptered editorial. Signature move: the gauge marker rides the arc
 // and settles on 64 as the report chapter scrolls. See scrollcraft/builds/bpquiz-home/BRIEF.md.
 // REVERT = point '/' back at QuizFirstHome in App.jsx (it stays at /quiz-home).
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { track } from '../utils/analytics.js';
 import { HERO, FEATURED, POSITION, JOURNEY, RESULTS, ABOUT, CLOSING, FOOTER } from '../data/privateAssessment';
@@ -18,6 +18,21 @@ const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 // A needle that overshoots a little and settles (ease out back).
 const settle = (t) => { const c1 = 1.1; const c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+
+// Round 4 (speed): the dial is decoration. Mount it after the first paint so the
+// portrait (the LCP element) and headline paint without it. Reduced motion shows
+// the static dial at once, since nothing animates there.
+function DeferredDial() {
+  const [on, setOn] = useState(() => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    if (on) return undefined;
+    const go = () => setOn(true);
+    if ('requestIdleCallback' in window) { const id = window.requestIdleCallback(go, { timeout: 600 }); return () => window.cancelIdleCallback(id); }
+    const t = setTimeout(go, 80);
+    return () => clearTimeout(t);
+  }, [on]);
+  return on ? <DeferredDial /> : null;
+}
 
 export default function PrivateAssessmentLanding() {
   const navigate = useNavigate();
@@ -144,16 +159,23 @@ export default function PrivateAssessmentLanding() {
               <HeroBPDial />
               <div className="parch-back" aria-hidden="true" />
               <div className="parch-photo">
-                <img
-                  src="/pa-joel-hero.webp"
-                  srcSet="/pa-joel-hero-sm.webp 480w, /pa-joel-hero.webp 720w"
-                  sizes="(max-width: 680px) 80vw, 460px"
-                  alt="Joel Polley in nursing scrubs"
-                  width="720"
-                  height="900"
-                  fetchPriority="high"
-                  decoding="async"
-                />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcSet="/pa-joel-hero-480.avif 480w, /pa-joel-hero-720.avif 720w"
+                    sizes="(max-width: 680px) 80vw, 460px"
+                  />
+                  <img
+                    src="/pa-joel-hero.webp"
+                    srcSet="/pa-joel-hero-sm.webp 480w, /pa-joel-hero.webp 720w"
+                    sizes="(max-width: 680px) 80vw, 460px"
+                    alt="Joel Polley in nursing scrubs"
+                    width="720"
+                    height="900"
+                    fetchPriority="high"
+                    decoding="sync"
+                  />
+                </picture>
               </div>
               <div className="parch-line" aria-hidden="true" />
               <div className="vidmeta"><strong>{HERO.name}</strong><small>{HERO.credential}</small></div>
