@@ -123,7 +123,14 @@ export const CSS = String.raw`
 
 /* position: one large line, three plain paragraphs, a lot of paper */
 .pa .position{padding:clamp(64px,11vh,120px) 0 clamp(60px,10vh,108px);background:var(--paper)}
-.pa .position .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,7vw,110px);align-items:start}
+.pa .position .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center}
+.pa .position h2{margin-bottom:22px}
+.pa .monitor-card{margin:0;width:100%;max-width:480px;justify-self:center;text-align:center}
+.pa .monitor-photo{display:block;width:100%;height:auto;aspect-ratio:1.15;object-fit:cover;object-position:center 53%;border-radius:5px;box-shadow:var(--card-shadow)}
+.pa .monitor-note{font-size:13px;line-height:1.5;margin-top:10px;color:#445564}
+.pa .journey-action{text-align:center;margin-top:clamp(22px,4vh,34px)}
+@media(max-width:900px){.pa .monitor-card{max-width:none}.pa .monitor-photo{aspect-ratio:1.25}}
+@media(max-width:680px){.pa .journey-action .cta{width:100%;font-size:clamp(12.5px,3.45vw,15px);padding:16px 12px;gap:8px;text-align:center}.pa .monitor-note{font-size:12px}}
 .pa .position h2{font-size:clamp(32px,3.7vw,54px)}
 .pa .position .body p{margin:0 0 16px;font-size:17px;max-width:540px}
 .pa .position .body p:first-child{font-family:var(--serif);font-size:clamp(21px,2vw,27px);line-height:1.4;letter-spacing:-.015em;color:var(--navy);padding-bottom:22px;margin-bottom:26px;border-bottom:1px solid var(--gold)}

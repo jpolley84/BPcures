@@ -200,33 +200,6 @@ export default function PrivateAssessmentLanding() {
           </div>
         </section>
 
-        <section className="position">
-          <div className="wrap">
-            <h2 data-r>{POSITION.h2}</h2>
-            <div className="body">
-              {POSITION.paras.map((p, i) => <p key={p} data-r style={d(i + 1)}>{p}</p>)}
-            </div>
-          </div>
-        </section>
-
-        {/* Joel 12-04: the 33-stat feed replaces the 3-card StatBand (STATS kept in data for rollback). */}
-        <StatFeed />
-
-        <section className="journey">
-          <div className="wrap">
-            <div className="section-head" data-r><h2>{JOURNEY.h2}</h2><p>{JOURNEY.sub}</p></div>
-            <div className="steps">
-              <svg className="route" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                <path className="track" d="M1 0V100" pathLength="1" />
-                <path className="draw" d="M1 0V100" pathLength="1" />
-              </svg>
-              {JOURNEY.steps.map(([n, h, p], i) => (
-                <article className="step" key={n} data-r style={d(i * 2)}><div className="eyebrow">{n}</div><h3>{h}</h3><p>{p}</p></article>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section className="results">
           <div className="stage">
             <div className="wrap">
@@ -270,6 +243,50 @@ export default function PrivateAssessmentLanding() {
                 <p className="sample-note">{RESULTS.sampleNote}</p>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section className="position">
+          <div className="wrap">
+            <div className="position-copy">
+              <h2 data-r>{POSITION.h2}</h2>
+              <div className="body">
+                {POSITION.paras.map((p, i) => <p key={p} data-r style={d(i + 1)}>{p}</p>)}
+              </div>
+            </div>
+            <figure className="monitor-card" data-r style={d(2)}>
+              <img
+                className="monitor-photo"
+                src="/pa-monitor.webp"
+                srcSet="/pa-monitor-sm.webp 560w, /pa-monitor.webp 900w"
+                sizes="(max-width: 900px) 90vw, 480px"
+                alt={POSITION.photoAlt}
+                width="900"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="monitor-note">{POSITION.photoNote}</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        {/* Joel 12-04: the 33-stat feed replaces the 3-card StatBand (STATS kept in data for rollback). */}
+        <StatFeed />
+
+        <section className="journey">
+          <div className="wrap">
+            <div className="section-head" data-r><h2>{JOURNEY.h2}</h2><p>{JOURNEY.sub}</p></div>
+            <div className="steps">
+              <svg className="route" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path className="track" d="M1 0V100" pathLength="1" />
+                <path className="draw" d="M1 0V100" pathLength="1" />
+              </svg>
+              {JOURNEY.steps.map(([n, h, p], i) => (
+                <article className="step" key={n} data-r style={d(i * 2)}><div className="eyebrow">{n}</div><h3>{h}</h3><p>{p}</p></article>
+              ))}
+            </div>
+            <div className="journey-action" data-r><Cta where="journey" /></div>
           </div>
         </section>
 

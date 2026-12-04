@@ -49,6 +49,9 @@ export const POSITION = {
     "It's designed for people who are ready to do something about their high blood pressure, not pile more health information onto an already busy schedule.",
     "We'll take a closer look at where you are today, what may be standing between you and more stable blood pressure, and help you identify a clear path forward.",
   ],
+  // Annie's V7.1 monitor photo and caption (2026-12-04).
+  photoAlt: 'Illustrative image of a digital upper-arm blood pressure monitor and cuff displaying 118 over 76 mmHg',
+  photoNote: 'A clear report. Focused next steps. No information overload.',
 };
 
 // Stat band after the POSITION section (2026-12-01, Joel). Use only these
