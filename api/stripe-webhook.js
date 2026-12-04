@@ -45,6 +45,9 @@ import { capturePurchase } from './_posthog.js';
 import { tagPurchasedByEmail } from './_manychat-tag.js';
 // 2026-10-19: $7 7-7-7 Challenge (bpquiz.com/777), its own handler + send gate.
 import { isSevenChallengeSession, processSevenChallenge } from './_seven-challenge.js';
+// 2026-12-04: the Dec 13 to 17 challenge (funnel cmlc-vip-oct). Seat + Claudette's
+// welcome through the /vip page's own per-payment sent flag. See processCmlcChallenge.
+import { isCmlcChallengeSession, seatAndWelcome } from './cmlc-vip-welcome.js';
 // Cross-webhook coordination with the braveworks-bp handler on this shared
 // Stripe account: triangle owns any session whose price id is in its
 // TIER_PRICE_IDS (this webhook defers entirely), claimSession is the shared
@@ -520,6 +523,87 @@ async function emitStripeEvent({ kind, sessionId, amountCents, email, name, tier
   }
 }
 
+// ─── Dec 13 to 17 challenge (funnel cmlc-vip-oct) ─────────────────────
+// Seats the buyer and sends Claudette's welcome through the SAME per-payment
+// sent flag the /vip page uses: whichever runs first sends, the other skips.
+// A failed send frees the flag, alerts Joel once, and throws, so the handler
+// answers 500 and Stripe retries (the poison-event guard stops it after 5).
+async function processCmlcChallenge(session) {
+  const amountCents = session.amount_subtotal ?? session.amount_total;
+  const name = session.customer_details?.name || '';
+  const r = await seatAndWelcome(session, { via: 'webhook' });
+
+  if (r.reason === 'not-a-paid-vip-session') {
+    // A delayed payment method still pending: nothing to send yet.
+    console.warn('stripe-webhook: cmlc session not paid, no welcome', session.id, session.payment_status);
+    return { action: 'skipped', reason: 'cmlc:not_paid', payment_status: session.payment_status };
+  }
+  if (r.reason === 'no-email') {
+    await alertJoel({
+      subject: `Challenge checkout had no customer email (${formatAmount(amountCents)})`,
+      text: `A Dec 13 to 17 challenge checkout completed with no customer email, so Claudette's welcome could not go out.
+
+Session ID: ${session.id}
+Amount:     ${formatAmount(amountCents)}
+
+Find the buyer's email in the Stripe dashboard and send them the Zoom details.`,
+    });
+    return { action: 'skipped', reason: 'cmlc:no_email' };
+  }
+  if (r.reason === 'send-failed') {
+    let firstFailure = true;
+    try {
+      firstFailure = Boolean(await kv.set(`cmlc-vip-welcome:alerted:${session.id}`, new Date().toISOString(), { nx: true, ex: 60 * 60 * 24 * 7 }));
+    } catch { /* KV down: alert anyway */ }
+    if (firstFailure) {
+      await alertJoel({
+        subject: `Challenge welcome send FAILED for ${r.email} (${formatAmount(amountCents)})`,
+        text: `A challenge buyer paid ${formatAmount(amountCents)} (${r.seat === 'ga' ? 'General Admission' : 'VIP'} seat), but Claudette's welcome did not send.
+
+Customer:   ${name || '(no name)'} <${r.email}>
+Session ID: ${session.id}
+Error:      ${r.error}
+
+Stripe retries this automatically. If the buyer still has no welcome in a few hours, send it with:
+
+curl -X POST https://bpquiz.com/api/cmlc-vip-welcome -H "Content-Type: application/json" -d '{"session_id":"${session.id}"}'`,
+      });
+    }
+    throw new Error(`cmlc welcome send failed for ${session.id}: ${r.error}`);
+  }
+
+  // Sale bookkeeping for live sales, whether this call or the page sent it.
+  if (session.livemode !== false) {
+    const welcomed = r.emailed || r.reason === 'already-sent';
+    await emitStripeEvent({
+      kind: welcomed ? 'delivered' : 'failed',
+      sessionId: session.id,
+      amountCents,
+      email: r.email,
+      name,
+      tier: `challenge-${r.seat}`,
+      status: r.emailed ? 'cmlc_welcome_sent' : `cmlc_welcome_${String(r.reason || 'unknown').replace(/-/g, '_')}`,
+    });
+    try {
+      await capturePurchase({
+        email: r.email,
+        amountCents,
+        tier: `challenge-${r.seat}`,
+        product: r.seat === 'ga' ? 'Change My Life Challenge: General Admission' : 'Change My Life Challenge: VIP Experience',
+        source: 'checkout',
+        sessionId: session.id,
+        markSession: true,
+        deviceDistinctId: session.metadata?.ph_distinct_id || null,
+        abHomeVariant: session.metadata?.ab_home_variant || null,
+        utm: utmFromSession(session),
+      });
+    } catch (err) {
+      console.warn('stripe-webhook: cmlc capturePurchase failed (non-fatal)', err.message);
+    }
+  }
+  return { action: 'cmlc-challenge', seat: r.seat, emailed: r.emailed, reason: r.reason || null };
+}
+
 // ─── Per-event workflow ───────────────────────────────────────────────
 async function processCheckoutCompleted(event) {
   const stripe = getStripe();
@@ -598,6 +682,19 @@ async function processCheckoutCompleted(event) {
   // alert, or any kit / drip email. Its confirmation is gated by SEVEN_CONFIRM_LIVE.
   if (isSevenChallengeSession(session)) {
     return await processSevenChallenge(session, { getResend, from: FROM_CUSTOMER, replyTo: REPLY_TO_CUSTOMER, firstNameOf });
+  }
+
+  // 2026-12-04 (Joel): the Dec 13 to 17 challenge, every seat (funnel
+  // 'cmlc-vip-oct': GA $97, VIP $97 family price, VIP $197). Before this, only
+  // the /vip page sent Claudette's welcome, so a buyer who closed the page too
+  // soon got nothing; the $197 VIP fell to the unmapped-amount alert ("They got
+  // NO welcome email", which was false); and the $97 seats matched
+  // AMOUNT_TO_TIER[9700] and ALSO got the old BP Triangle Challenge kit email
+  // (4 buyers on Nov 30). processCmlcChallenge owns the funnel end to end and
+  // returns before ManyChat, AMOUNT_TO_TIER, the unmapped-amount alert, and
+  // every kit or drip email. Never add 19700 to AMOUNT_TO_TIER for this sale.
+  if (isCmlcChallengeSession(session)) {
+    return await processCmlcChallenge(session);
   }
 
   const customerEmail = session.customer_details?.email;

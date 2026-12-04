@@ -2,13 +2,18 @@
 // seats sold on changemylifechallenge.com/vip (tier cmlc-vip-97-tonight).
 //
 // Joel, 2026-10-12: "create a new welcome email please. it starts oct 19".
-// Fired by the /vip page when Stripe returns the buyer (?paid=1&session_id=).
-// The server re-reads the session from Stripe, so only a PAID session with the
-// cmlc-vip-oct funnel marker ever gets mail, once per session (KV nx guard).
+// Two callers, one sender (seatAndWelcome below):
+//   1. The /vip page, when Stripe returns the buyer (?paid=1&session_id=). The
+//      server re-reads the session from Stripe, so only a PAID session with the
+//      cmlc-vip-oct funnel marker ever gets mail.
+//   2. api/stripe-webhook.js on checkout.session.completed (Joel 2026-12-04), so
+//      a buyer who closes the page too soon is still seated and welcomed.
+// Whichever runs first claims the per-payment sent flag
+// (cmlc-vip-welcome:sent:<session id>, KV NX) and sends; the other skips.
+// Resend's idempotency key (same session id) also stops a second copy for 24 hours.
 //
-// SENDING IS OFF until Joel reads the exact text and says go (hard line: any
-// email to a human). Flip SEND_ENABLED to true, deploy, then backfill anyone
-// who paid before it was on with scripts (dry run first).
+// SEND_ENABLED / GA_SEND_ENABLED record Joel's go on the exact text (hard line:
+// any email to a human). Do not change the text without his go.
 import Stripe from 'stripe';
 import { kv } from '@vercel/kv';
 import { Resend } from './_resend.js';
@@ -83,6 +88,73 @@ function welcomeHtml(firstName, seat = 'vip') {
   return `<!doctype html><html><body style="margin:0;background:#f4f8fb"><div style="max-width:600px;margin:0 auto;padding:28px 22px;font-family:Arial,Helvetica,sans-serif;font-size:16px;color:#202b36;background:#fff">${paras}</div></body></html>`;
 }
 
+// One funnel marker covers every Dec 13 to 17 challenge checkout: GA $97
+// (plan challenge-ga), VIP $97 family price (challenge-vip-97), and VIP $197
+// (challenge-vip). See api/create-hosted-checkout.js.
+export const CMLC_FUNNEL = 'cmlc-vip-oct';
+export const isCmlcChallengeSession = (session) => session?.metadata?.funnel === CMLC_FUNNEL;
+export const welcomeSentKey = (sessionId) => `cmlc-vip-welcome:sent:${sessionId}`;
+
+// Seat the buyer and send Claudette's welcome, once per payment. `session` is a
+// Checkout Session the caller already trusts (re-read from Stripe by the page
+// handler, signature-checked by the webhook). Never throws.
+// Returns { ok, seated, emailed, seat, email, reason?, error? }.
+export async function seatAndWelcome(session, { via = 'page' } = {}) {
+  const sessionId = String(session?.id || '');
+  if (!isCmlcChallengeSession(session) || session.payment_status !== 'paid') {
+    return { ok: false, seated: false, emailed: false, reason: 'not-a-paid-vip-session' };
+  }
+  const seat = session.metadata?.plan === 'challenge-ga' ? 'ga' : 'vip';
+  const email = String(session.customer_details?.email || '').trim().toLowerCase();
+  const firstName = String(session.customer_details?.name || '').trim().split(/\s+/)[0] || '';
+  if (!email) return { ok: false, seated: false, emailed: false, seat, email, reason: 'no-email' };
+
+  // A Stripe test-mode session never seats anyone on the real roster.
+  let seated = false;
+  if (session.livemode !== false) {
+    try {
+      await kv.sadd(rosterFor(seat), email);
+      await kv.set(`${rosterFor(seat)}:${email}`, { email, firstName, seat, sessionId, amount: session.amount_total, paidAt: new Date(session.created * 1000).toISOString() });
+      seated = true;
+    } catch (err) { console.error('cmlc-vip-welcome: roster write failed', err.message); }
+  }
+
+  if (!SEND_ENABLED || (seat === 'ga' && !GA_SEND_ENABLED)) return { ok: true, seated, emailed: false, seat, email, reason: 'sending-off' };
+
+  // The sent flag: exactly one caller (page or webhook) wins the NX claim.
+  let claim;
+  try {
+    claim = (await kv.set(welcomeSentKey(sessionId), new Date().toISOString(), { nx: true })) ? 'won' : 'taken';
+  } catch (err) {
+    // KV is down: send anyway. The Resend idempotency key below still stops a
+    // second copy from the other caller for 24 hours.
+    console.warn('cmlc-vip-welcome: sent-flag claim failed, relying on the Resend idempotency key', err.message);
+    claim = 'kv-down';
+  }
+  if (claim === 'taken') return { ok: true, seated, emailed: false, seat, email, reason: 'already-sent' };
+
+  let error = null;
+  try {
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    // The Resend SDK returns { error } on an API failure instead of throwing.
+    const out = await resend.emails.send({
+      from: FROM, to: email, reply_to: REPLY_TO, subject: SUBJECT,
+      text: welcomeText(firstName, seat), html: welcomeHtml(firstName, seat),
+      tags: [{ name: 'campaign', value: 'cmlc-vip-welcome-oct19' }],
+    }, { idempotencyKey: `cmlc-vip-welcome/${sessionId}` });
+    if (out?.error) error = out.error.message || out.error.name || 'resend error';
+  } catch (err) { error = err?.message || String(err); }
+
+  if (!error) {
+    console.log(`cmlc-vip-welcome: welcome sent via ${via}`, sessionId, seat);
+    return { ok: true, seated, emailed: true, seat, email };
+  }
+  console.error(`cmlc-vip-welcome: send failed via ${via}`, sessionId, error);
+  // Free the flag so the other caller, or a Stripe retry, can send it.
+  if (claim === 'won') { try { await kv.del(welcomeSentKey(sessionId)); } catch { /* noop */ } }
+  return { ok: true, seated, emailed: false, seat, email, reason: 'send-failed', error };
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   const sessionId = String(req.body?.session_id || '');
@@ -91,34 +163,7 @@ export default async function handler(req, res) {
   let session;
   try { session = await stripe.checkout.sessions.retrieve(sessionId); }
   catch { return res.status(404).json({ error: 'notFound' }); }
-  if (session.metadata?.funnel !== 'cmlc-vip-oct' || session.payment_status !== 'paid') {
-    return res.status(200).json({ ok: false, reason: 'not-a-paid-vip-session' });
-  }
-  const seat = session.metadata?.plan === 'challenge-ga' ? 'ga' : 'vip';
-  const email = (session.customer_details?.email || '').toLowerCase();
-  const firstName = (session.customer_details?.name || '').trim().split(/\s+/)[0] || '';
-
-  try {
-    await kv.sadd(rosterFor(seat), email);
-    await kv.set(`${rosterFor(seat)}:${email}`, { email, firstName, seat, sessionId, amount: session.amount_total, paidAt: new Date(session.created * 1000).toISOString() });
-  } catch (err) { console.error('cmlc-vip-welcome: roster write failed', err.message); }
-
-  if (!SEND_ENABLED || (seat === 'ga' && !GA_SEND_ENABLED)) return res.status(200).json({ ok: true, seated: true, emailed: false, reason: 'sending-off' });
-
-  let claimed = false;
-  try { claimed = Boolean(await kv.set(`cmlc-vip-welcome:sent:${sessionId}`, new Date().toISOString(), { nx: true })); } catch { claimed = false; }
-  if (!claimed) return res.status(200).json({ ok: true, seated: true, emailed: false, reason: 'already-sent' });
-  try {
-    const resend = new Resend(process.env.RESEND_API_KEY);
-    await resend.emails.send({
-      from: FROM, to: email, reply_to: REPLY_TO, subject: SUBJECT,
-      text: welcomeText(firstName, seat), html: welcomeHtml(firstName, seat),
-      tags: [{ name: 'campaign', value: 'cmlc-vip-welcome-oct19' }],
-    });
-    return res.status(200).json({ ok: true, seated: true, emailed: true });
-  } catch (err) {
-    console.error('cmlc-vip-welcome: send failed', err.message);
-    try { await kv.del(`cmlc-vip-welcome:sent:${sessionId}`); } catch { /* noop */ }
-    return res.status(200).json({ ok: true, seated: true, emailed: false, reason: 'send-failed' });
-  }
+  const r = await seatAndWelcome(session, { via: 'page' });
+  // Public endpoint: never echo the buyer's email or the provider's error.
+  return res.status(200).json({ ok: r.ok, seated: r.seated, emailed: r.emailed, ...(r.reason ? { reason: r.reason } : {}) });
 }
