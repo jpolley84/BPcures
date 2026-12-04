@@ -528,10 +528,11 @@ async function emitStripeEvent({ kind, sessionId, amountCents, email, name, tier
 // sent flag the /vip page uses: whichever runs first sends, the other skips.
 // A failed send frees the flag, alerts Joel once, and throws, so the handler
 // answers 500 and Stripe retries (the poison-event guard stops it after 5).
+const CMLC_INFLIGHT_WAIT_MS = Number(process.env.CMLC_WELCOME_INFLIGHT_WAIT_MS || 5000);
 async function processCmlcChallenge(session) {
   const amountCents = session.amount_subtotal ?? session.amount_total;
   const name = session.customer_details?.name || '';
-  const r = await seatAndWelcome(session, { via: 'webhook' });
+  const r = await seatAndWelcome(session, { via: 'webhook', waitMs: CMLC_INFLIGHT_WAIT_MS });
 
   if (r.reason === 'not-a-paid-vip-session') {
     // A delayed payment method still pending: nothing to send yet.
@@ -570,6 +571,12 @@ curl -X POST https://bpquiz.com/api/cmlc-vip-welcome -H "Content-Type: applicati
       });
     }
     throw new Error(`cmlc welcome send failed for ${session.id}: ${r.error}`);
+  }
+  if (r.reason === 'in-flight') {
+    // The /vip page still holds the send lease after the wait. Answer 500 so
+    // Stripe retries: by then the page has sent it (already-sent), or its
+    // lease was freed or expired (this webhook sends it).
+    throw new Error(`cmlc welcome still in flight on the page for ${session.id}; Stripe will retry`);
   }
 
   // Sale bookkeeping for live sales, whether this call or the page sent it.

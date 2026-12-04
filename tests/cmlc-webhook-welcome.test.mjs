@@ -16,6 +16,7 @@
 //   5. A failed send frees the flag, alerts Joel once, answers 500 so Stripe
 //      retries, and the retry delivers exactly one welcome.
 //   6. KV down: Resend's idempotency key still keeps it to one email.
+//   6b. The send lease: a page send that fails or crashes mid-way never strands the buyer.
 //   7. A test-mode session never touches the real roster or PostHog.
 //   8. A normal $27 kit sale still gets its kit email.
 import test, { mock, beforeEach } from 'node:test';
@@ -32,6 +33,7 @@ process.env.KV_REST_API_TOKEN = 'not-real';
 delete process.env.JOEL_NOTIFY_EMAIL;
 delete process.env.MANYCHAT_API_KEY;
 delete process.env.CHALLENGE_ZOOM_URL;
+process.env.CMLC_WELCOME_INFLIGHT_WAIT_MS = '1500'; // the webhook waits 1.5 s for an in-flight page send (5 s in production)
 
 // ── fake KV ──────────────────────────────────────────────────────────
 const store = new Map();
@@ -287,6 +289,54 @@ test('control: an unmapped amount with no funnel marker DOES raise the alert (th
   const r = await deliver(completedEvent(s));
   assert.equal(r.body.reason, 'amount_not_mapped');
   assert.equal(unmappedAlerts().length, 1);
+});
+
+test('page holds the send lease, then its send fails: the waiting webhook sends it (one welcome)', async () => {
+  const s = cmlcSession({ id: 'cs_test_lease_fail', email: 'leasefail@example.com' });
+  store.set('cmlc-vip-welcome:sent:cs_test_lease_fail', `sending:${new Date().toISOString()}`);
+  setTimeout(() => store.delete('cmlc-vip-welcome:sent:cs_test_lease_fail'), 500); // the page's send failed and freed the lease
+  const r = await deliver(completedEvent(s));
+  assert.equal(r.statusCode, 200);
+  assert.equal(r.body.emailed, true);
+  assert.equal(welcomes('leasefail@example.com').length, 1);
+});
+
+test('page holds the send lease, then its send succeeds: the waiting webhook reports already-sent', async () => {
+  const s = cmlcSession({ id: 'cs_test_lease_ok', email: 'leaseok@example.com' });
+  store.set('cmlc-vip-welcome:sent:cs_test_lease_ok', `sending:${new Date().toISOString()}`);
+  setTimeout(() => store.set('cmlc-vip-welcome:sent:cs_test_lease_ok', new Date().toISOString()), 500); // the page sent it
+  const r = await deliver(completedEvent(s));
+  assert.equal(r.statusCode, 200);
+  assert.equal(r.body.reason, 'already-sent');
+  assert.equal(welcomes('leaseok@example.com').length, 0, 'the webhook sent nothing (the page did)');
+});
+
+test('page crashed holding the lease: the webhook answers 500, and once the lease expires the Stripe retry sends exactly one', async () => {
+  const s = cmlcSession({ id: 'cs_test_lease_crash', email: 'leasecrash@example.com' });
+  store.set('cmlc-vip-welcome:sent:cs_test_lease_crash', `sending:${new Date().toISOString()}`);
+  const ev = completedEvent(s);
+  const a1 = await deliver(ev);
+  assert.equal(a1.statusCode, 500);
+  assert.equal(failAlerts().length, 0, 'in flight is not a send failure: no alert');
+  store.delete('cmlc-vip-welcome:sent:cs_test_lease_crash'); // the 5-minute lease expired
+  const a2 = await deliver(ev);
+  assert.equal(a2.statusCode, 200);
+  assert.equal(a2.body.emailed, true);
+  assert.equal(welcomes('leasecrash@example.com').length, 1);
+});
+
+test('a bare ISO sent mark from before this change counts as sent', async () => {
+  const s = cmlcSession({ id: 'cs_test_legacy', email: 'legacy@example.com' });
+  store.set('cmlc-vip-welcome:sent:cs_test_legacy', '2026-12-01T00:48:56.823Z');
+  const r = await deliver(completedEvent(s));
+  assert.equal(r.body.reason, 'already-sent');
+  assert.equal(welcomes('legacy@example.com').length, 0);
+});
+
+test('after a send, the flag is the permanent sent mark, not the lease', async () => {
+  const s = cmlcSession({ id: 'cs_test_mark', email: 'mark@example.com' });
+  await deliver(completedEvent(s));
+  assert.match(String(store.get('cmlc-vip-welcome:sent:cs_test_mark')), /^\d{4}-\d\d-\d\dT/);
 });
 
 test('19700 stays out of AMOUNT_TO_TIER (the kit email is the wrong one for VIP)', () => {

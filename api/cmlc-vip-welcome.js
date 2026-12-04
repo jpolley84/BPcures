@@ -95,11 +95,30 @@ export const CMLC_FUNNEL = 'cmlc-vip-oct';
 export const isCmlcChallengeSession = (session) => session?.metadata?.funnel === CMLC_FUNNEL;
 export const welcomeSentKey = (sessionId) => `cmlc-vip-welcome:sent:${sessionId}`;
 
+const SENDING = 'sending:';
+// Claim the per-payment send. Returns 'won' (this caller holds the lease),
+// 'sending' (another caller is mid-send), 'sent', or 'kv-down' (send anyway;
+// Resend's idempotency key still dedupes).
+async function claimSend(key) {
+  try {
+    for (let i = 0; i < 3; i++) {
+      if (await kv.set(key, `${SENDING}${new Date().toISOString()}`, { nx: true, ex: 300 })) return 'won';
+      const v = await kv.get(key);
+      if (v != null) return String(v).startsWith(SENDING) ? 'sending' : 'sent';
+      // The lease vanished between the two calls (a failed send freed it): try again.
+    }
+    return 'sending';
+  } catch (err) {
+    console.warn('cmlc-vip-welcome: sent-flag claim failed, relying on the Resend idempotency key', err.message);
+    return 'kv-down';
+  }
+}
+
 // Seat the buyer and send Claudette's welcome, once per payment. `session` is a
 // Checkout Session the caller already trusts (re-read from Stripe by the page
 // handler, signature-checked by the webhook). Never throws.
 // Returns { ok, seated, emailed, seat, email, reason?, error? }.
-export async function seatAndWelcome(session, { via = 'page' } = {}) {
+export async function seatAndWelcome(session, { via = 'page', waitMs = 0 } = {}) {
   const sessionId = String(session?.id || '');
   if (!isCmlcChallengeSession(session) || session.payment_status !== 'paid') {
     return { ok: false, seated: false, emailed: false, reason: 'not-a-paid-vip-session' };
@@ -121,17 +140,23 @@ export async function seatAndWelcome(session, { via = 'page' } = {}) {
 
   if (!SEND_ENABLED || (seat === 'ga' && !GA_SEND_ENABLED)) return { ok: true, seated, emailed: false, seat, email, reason: 'sending-off' };
 
-  // The sent flag: exactly one caller (page or webhook) wins the NX claim.
-  let claim;
-  try {
-    claim = (await kv.set(welcomeSentKey(sessionId), new Date().toISOString(), { nx: true })) ? 'won' : 'taken';
-  } catch (err) {
-    // KV is down: send anyway. The Resend idempotency key below still stops a
-    // second copy from the other caller for 24 hours.
-    console.warn('cmlc-vip-welcome: sent-flag claim failed, relying on the Resend idempotency key', err.message);
-    claim = 'kv-down';
+  // The sent flag, in two steps, so a failed or crashed send never strands a
+  // buyer: the claimer holds a 5-minute "sending" lease and turns it into the
+  // permanent sent mark only after Resend accepts the email. A failed send
+  // deletes the lease; a crashed one expires. Either way the other caller, or
+  // a Stripe retry, can still send. Marks written before 2026-12-04 are a bare
+  // ISO time with no TTL, and count as sent.
+  const key = welcomeSentKey(sessionId);
+  let claim = await claimSend(key);
+  // The page and the webhook often land seconds apart. The webhook passes
+  // waitMs so it waits for the other caller to finish instead of guessing.
+  const until = Date.now() + Math.max(0, Number(waitMs) || 0);
+  while (claim === 'sending' && Date.now() < until) {
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    claim = await claimSend(key);
   }
-  if (claim === 'taken') return { ok: true, seated, emailed: false, seat, email, reason: 'already-sent' };
+  if (claim === 'sent') return { ok: true, seated, emailed: false, seat, email, reason: 'already-sent' };
+  if (claim === 'sending') return { ok: true, seated, emailed: false, seat, email, reason: 'in-flight' };
 
   let error = null;
   try {
@@ -146,12 +171,17 @@ export async function seatAndWelcome(session, { via = 'page' } = {}) {
   } catch (err) { error = err?.message || String(err); }
 
   if (!error) {
+    if (claim === 'won') {
+      // The permanent sent mark (a plain SET clears the lease's 5-minute TTL).
+      try { await kv.set(key, new Date().toISOString()); }
+      catch (err) { console.warn('cmlc-vip-welcome: sent mark write failed; the Resend idempotency key still blocks a resend for 24 hours', err.message); }
+    }
     console.log(`cmlc-vip-welcome: welcome sent via ${via}`, sessionId, seat);
     return { ok: true, seated, emailed: true, seat, email };
   }
   console.error(`cmlc-vip-welcome: send failed via ${via}`, sessionId, error);
   // Free the flag so the other caller, or a Stripe retry, can send it.
-  if (claim === 'won') { try { await kv.del(welcomeSentKey(sessionId)); } catch { /* noop */ } }
+  if (claim === 'won') { try { await kv.del(key); } catch { /* noop */ } }
   return { ok: true, seated, emailed: false, seat, email, reason: 'send-failed', error };
 }
 
