@@ -94,7 +94,7 @@ const TIERS = {
     success: '/?paid=1&ticket=general&session_id={CHECKOUT_SESSION_ID}', cancel: '/#secure-order',
     funnel: 'cmlc-vip-oct', offer: 'challenge', source: 'cmlc-oct19-page',
     origin: 'https://changemylifechallenge.com',
-    until: Date.parse('2026-12-13T19:00:00-05:00'), // Joel 12-01: doors reopen, GA $97 / VIP $197, close when night one starts (7 PM ET Sun Dec 13)
+    until: Date.parse('2026-12-12T23:59:59-06:00'), // Joel 12-01: doors reopen, GA $97 / VIP $197. Joel 12-04: doors close 11:59 PM CT Sat Dec 12 (was 7 PM ET Sun Dec 13)
     lineItem: { amount: 9700, name: 'Change My Life Challenge: General Admission', description: '5-day LIVE Blood Pressure Challenge with Joel Polley, RN. Sunday, December 13 to Thursday, December 17, 7:00 PM Eastern.' },
   },
   'cmlc-oct-vip': {
@@ -102,7 +102,7 @@ const TIERS = {
     success: '/?paid=1&ticket=vip&session_id={CHECKOUT_SESSION_ID}', cancel: '/#secure-order',
     funnel: 'cmlc-vip-oct', offer: 'challenge-vip', source: 'cmlc-oct19-page',
     origin: 'https://changemylifechallenge.com',
-    until: Date.parse('2026-12-13T19:00:00-05:00'), // Joel 12-01: doors reopen, GA $97 / VIP $197, close when night one starts (7 PM ET Sun Dec 13)
+    until: Date.parse('2026-12-12T23:59:59-06:00'), // Joel 12-01: doors reopen, GA $97 / VIP $197. Joel 12-04: doors close 11:59 PM CT Sat Dec 12 (was 7 PM ET Sun Dec 13)
     lineItem: { amount: 19700, name: 'Change My Life Challenge: VIP Experience', description: '5-day LIVE Blood Pressure Challenge with Joel Polley, RN. Sunday, December 13 to Thursday, December 17, 7:00 PM Eastern. VIP: an extra hour of coaching every day and instant access to bonus content.' },
   },
   // 2026-10-19 (Joel): bpquiz.com/777, the $7 7-7-7 Challenge, Oct 21 to 27.

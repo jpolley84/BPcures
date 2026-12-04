@@ -58,7 +58,7 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
     <div class="price" id="priceBox"><span class="now">$197</span></div>
     <p class="once">One payment. No subscription.</p>
     <div class="vip-seats" id="vipSeats" hidden aria-live="polite"><div class="vip-seats-top"><span>Only 30 VIP seats</span><span><b id="vipLeft">--</b> left</span></div><div class="vip-seats-track" aria-hidden="true"><div class="vip-seats-fill" id="vipFill"></div></div></div>
-    <p class="timer" id="timer">Doors close Sunday, December 13 at 7:00 PM Eastern · <b id="cd">--:--:--</b></p>
+    <p class="timer" id="timer">Doors close Saturday, December 12 at 11:59 PM Central · <b id="cd">--:--:--</b></p>
 
     <h2>WHAT'S INCLUDED</h2>
     <ul>
@@ -84,8 +84,8 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
 <script>
 (function(){
   // Joel 2026-10-14: Wed midnight first; the moment it passes, roll to Thu midnight (server cutoff = Thu).
-  var ENDS = [new Date('2026-12-14T00:00:00Z')]; // 7:00 PM ET Sun Dec 13 = night one (Joel 12-01: VIP back to $197)
-  var LABELS = ['Sunday, December 13'];
+  var ENDS = [new Date('2026-12-13T05:59:59Z')]; // 11:59 PM CT Sat Dec 12 (Joel 12-04; was 7 PM ET Sun Dec 13)
+  var LABELS = ['Saturday, December 12'];
   // Joel 2026-12-04: family price for the challenge waitlist and the cleanse list. VIP $97 (regularly $197)
   // until 11:59:59 PM Central Mon Dec 7 (moved from Sunday, Joel 12-04), then this page rolls back to $197 by
   // itself. Server cutoff matches (TIERS['cmlc-vip-97-tonight'].until in api/create-hosted-checkout.js).
@@ -100,7 +100,7 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
   }
   function pick(){ for (var i=0;i<ENDS.length;i++) if (Date.now() < ENDS[i]) return i; return ENDS.length-1; }
   var idx = pick(), END = special ? SPECIAL_END : ENDS[idx];
-  function label(){ var t=document.getElementById('timer'); if(t) t.firstChild.nodeValue = special ? 'Family price ends Monday, December 7 at 11:59 PM Central · ' : 'Doors close '+LABELS[idx]+' at 7:00 PM Eastern · '; }
+  function label(){ var t=document.getElementById('timer'); if(t) t.firstChild.nodeValue = special ? 'Family price ends Monday, December 7 at 11:59 PM Central · ' : 'Doors close '+LABELS[idx]+' at 11:59 PM Central · '; }
   label();
   var btn = document.getElementById('go'), msg = document.getElementById('msg');
   function closed(){
