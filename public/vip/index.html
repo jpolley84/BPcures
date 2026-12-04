@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#183f5a">
 <title>VIP Checkout | Change My Life Challenge</title>
-<meta name="description" content="VIP seat for the 5-Day Blood Pressure Clinic with Joel Polley, RN. VIP seat: $197. Starts Sunday, December 13.">
+<meta name="description" content="VIP seat for the 5-Day Blood Pressure Clinic with Joel Polley, RN. Starts Sunday, December 13.">
 <style>
 :root{--navy:#183f5a;--deep:#0e314b;--gold:#c3a16b;--goldpale:#fbf3e5;--sky:#eaf3f8;--line:#cfdfe9;--muted:#4e6574;--ink:#18394d;--green:#1b7a69}
 *{box-sizing:border-box}
@@ -46,7 +46,7 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
 </style>
 </head>
 <body>
-<div class="bar" id="bar">VIP $197 · DOORS CLOSE IN <b id="cdTop">--:--:--</b></div>
+<div class="bar" id="bar"><span id="barLabel">VIP $197 · DOORS CLOSE IN </span><b id="cdTop">--:--:--</b></div>
 <div class="wrap">
   <p class="brand">CHANGE MY LIFE CHALLENGE</p>
   <div class="card">
@@ -55,7 +55,7 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
     <p class="sub">Five days of LIVE coaching with registered nurse Joel Polley, plus your personal 90-day action plan.</p>
     <div class="when"><strong>Sunday, December 13 – Thursday, December 17</strong><br>7:00 PM Eastern (6:00 PM Central) · LIVE on Zoom · Replays through the following Monday</div>
 
-    <div class="price"><span class="now">$197</span></div>
+    <div class="price" id="priceBox"><span class="now">$197</span></div>
     <p class="once">One payment. No subscription.</p>
     <div class="vip-seats" id="vipSeats" hidden aria-live="polite"><div class="vip-seats-top"><span>Only 30 VIP seats</span><span><b id="vipLeft">--</b> left</span></div><div class="vip-seats-track" aria-hidden="true"><div class="vip-seats-fill" id="vipFill"></div></div></div>
     <p class="timer" id="timer">Doors close Sunday, December 13 at 7:00 PM Eastern · <b id="cd">--:--:--</b></p>
@@ -86,9 +86,21 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
   // Joel 2026-10-14: Wed midnight first; the moment it passes, roll to Thu midnight (server cutoff = Thu).
   var ENDS = [new Date('2026-12-14T00:00:00Z')]; // 7:00 PM ET Sun Dec 13 = night one (Joel 12-01: VIP back to $197)
   var LABELS = ['Sunday, December 13'];
+  // Joel 2026-12-04: family price for the challenge waitlist and the cleanse list. VIP $97 (regularly $197)
+  // until 11:59:59 PM Central Sun Dec 6, then this page rolls back to $197 by itself. Server cutoff matches
+  // (TIERS['cmlc-vip-97-tonight'].until in api/create-hosted-checkout.js).
+  var SPECIAL_END = new Date('2026-12-07T05:59:59Z');
+  var special = Date.now() < SPECIAL_END.getTime();
+  var TIER = special ? 'cmlc-vip-97-tonight' : 'cmlc-oct-vip';
+  var SOURCE = special ? 'vip-family-97' : 'vip-checkout-page-197';
+  if (special) {
+    document.getElementById('barLabel').textContent = 'FAMILY PRICE: VIP $97 · ENDS IN ';
+    document.getElementById('priceBox').innerHTML = '<span class="old">$197</span><span class="now">$97</span>';
+    document.getElementById('go').textContent = 'YES! MAKE ME VIP · $97';
+  }
   function pick(){ for (var i=0;i<ENDS.length;i++) if (Date.now() < ENDS[i]) return i; return ENDS.length-1; }
-  var idx = pick(), END = ENDS[idx];
-  function label(){ var t=document.getElementById('timer'); if(t) t.firstChild.nodeValue='Doors close '+LABELS[idx]+' at 7:00 PM Eastern · '; }
+  var idx = pick(), END = special ? SPECIAL_END : ENDS[idx];
+  function label(){ var t=document.getElementById('timer'); if(t) t.firstChild.nodeValue = special ? 'Family price ends Sunday, December 6 at 11:59 PM Central · ' : 'Doors close '+LABELS[idx]+' at 7:00 PM Eastern · '; }
   label();
   var btn = document.getElementById('go'), msg = document.getElementById('msg');
   function closed(){
@@ -97,6 +109,7 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
   }
   function tick(){
     var ms = END - Date.now();
+    if (ms <= 0 && special) { location.reload(); return; }
     if (ms <= 0) { var n = pick(); if (n !== idx && Date.now() < ENDS[n]) { idx = n; END = ENDS[n]; label(); setTimeout(tick, 200); return; } closed(); return; }
     var h = Math.floor(ms/3600000), m = Math.floor(ms%3600000/60000), s = Math.floor(ms%60000/1000);
     var d = Math.floor(h/24); h = h%24; var t = (d>0?d+'d ':'')+(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
@@ -106,13 +119,13 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
   tick();
   document.getElementById('f').addEventListener('submit', function(e){
     e.preventDefault();
-    if (Date.now() > END) { closed(); return; }
+    if (Date.now() > END) { if (special) { location.reload(); return; } closed(); return; }
     var email = document.getElementById('email').value.trim();
     if (!email || email.indexOf('@') < 1) { msg.textContent = 'Please enter your best email.'; return; }
     btn.disabled = true; var label = btn.textContent; btn.textContent = 'OPENING SECURE CHECKOUT…'; msg.textContent = '';
     var ph = (window.posthog && window.posthog.get_distinct_id) ? window.posthog.get_distinct_id() : undefined;
     fetch('/api/create-hosted-checkout', { method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ tier:'cmlc-oct-vip', email: email, source:'vip-checkout-page-197', distinctId: ph }) })
+      body: JSON.stringify({ tier: TIER, email: email, source: SOURCE, distinctId: ph }) })
     .then(function(r){ return r.json().then(function(d){ return {r:r, d:d}; }); })
     .then(function(x){
       if (x.r.ok && x.d.url) { window.location.assign(x.d.url); return; }
