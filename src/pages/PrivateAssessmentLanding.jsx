@@ -13,7 +13,7 @@ import { track } from '../utils/analytics.js';
 import { HERO, FEATURED_HEADING, FEATURED, POSITION, STATS, STICKY_CTA, JOURNEY, RESULTS, ABOUT, CLOSING, PRIVACY, FOOTER } from '../data/privateAssessment';
 import { CSS } from './privateAssessmentStyles.js';
 import HeroBPDial from '../components/wow/HeroBPDial.jsx';
-import StatBand from '../components/StatBand.jsx';
+import StatFeed from '../components/StatFeed.jsx';
 
 const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 // A needle that overshoots a little and settles (ease out back).
@@ -209,7 +209,8 @@ export default function PrivateAssessmentLanding() {
           </div>
         </section>
 
-        <StatBand eyebrow={STATS.eyebrow} heading={STATS.heading} stats={STATS.cards} />
+        {/* Joel 12-04: the 33-stat feed replaces the 3-card StatBand (STATS kept in data for rollback). */}
+        <StatFeed />
 
         <section className="journey">
           <div className="wrap">
