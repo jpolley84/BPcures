@@ -144,11 +144,33 @@
   </div>
 </section>
 
+<!-- 2026-12-05 (Joel): the seat page offers the $17 BP Reset Kit. Same kit, same
+     price, same checkout as the quiz card used (/pay?tier=corner). After payment
+     Stripe returns to /oto (kit thank-you + tea offer). /pay closes for the
+     Sabbath on its own (src/components/SabbathGate.jsx). Stack numbers match
+     src/data/kitStack.js: 11 documents, $209 value. -->
+<section class="tea" id="kit">
+  <div class="wrap">
+    <div class="tea-grid">
+      <img src="/images/kit-vault-hero.webp" alt="The BP Reset Kit documents" width="400" height="400" loading="lazy" decoding="async" />
+      <div>
+        <span class="tea-eyebrow">One more step before class</span>
+        <h2>Get the BP Reset Kit for $17</h2>
+        <p>Come to class with the whole plan in your hands. The kit is the plan I teach, written down so you can start tonight: all three 10-day plans, the herb guide, a sheet to bring to your doctor, the cookbook, and your BP tracker. Eleven documents in all.</p>
+        <p style="font-size:16px;margin:0 0 4px"><strong>Real value of the eleven documents:</strong> $209</p>
+        <p style="font-size:16px"><strong>You pay today:</strong> $17</p>
+        <a class="btn" href="/pay?tier=corner&amp;utm_source=masterclass&amp;utm_medium=registered&amp;utm_campaign=kit17" onclick="try{window.posthog&&posthog.capture('checkout_clicked',{tier:'corner',source:'masterclass-registered'})}catch(e){}">Get the kit, $17 &rarr;</a>
+        <p class="fine">One payment. Sent to your email right away. No subscription.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="quiz">
   <div class="wrap">
     <h2>Want to talk before class?</h2>
     <p>Book a short call with Joel. Bring your questions about your blood pressure plan.</p>
-    <a class="btn" href="https://calendly.com/braveworksrn/coaching-fit-call" target="_blank" rel="noopener noreferrer">Book a call with Joel &rarr;</a>
+    <a class="btn ghost" href="https://calendly.com/braveworksrn/coaching-fit-call" target="_blank" rel="noopener noreferrer">Book a call with Joel &rarr;</a>
   </div>
 </section>
 

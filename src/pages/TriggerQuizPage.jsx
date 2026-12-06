@@ -12,6 +12,7 @@ import { ArrowRight } from 'lucide-react';
 import { track, identify } from '../utils/analytics.js';
 import { tagQuizTaken } from '../utils/manychat.js';
 import VideoSlot from '../components/VideoSlot.jsx';
+import MasterclassNextButton from '../components/MasterclassNextButton.jsx';
 import { QUIZ_VIDEO_URLS } from '../data/privateAssessment.js';
 import { runQuizTransition } from '../components/wow/quizTransition.js';
 import ResultStage from '../components/wow/ResultStage.jsx';
@@ -746,10 +747,23 @@ export default function TriggerQuizPage() {
               landing in your inbox right now.
             </p>
 
-            {/* 2026-11-25 (Coach Brian 11-23; Joel 11-24 "change that quiz", then
-                "Call first"); Joel 12-01: quiz takers see only book a call.
-                Tea, kit, and masterclass offers are gone from this view. */}
-            <CallFirstBlock trigger={t.slug} />
+            {/* 2026-12-05 (Joel): the quiz thank-you leads with the free
+                masterclass seat. One click (the gate already has her email)
+                seats her in the next class and sends her to
+                /masterclass/registered, which offers the $17 kit. The call
+                stays as a quiet second link. Replaces the 12-01 call-only view. */}
+            <MasterclassNextButton page="trigger-quiz-result" dated id="mc-seat" style={{ margin: '0 auto 1rem' }} />
+            <p style={{ textAlign: 'center', fontSize: '0.9rem', margin: '0 0 1.4rem' }}>
+              <a
+                href={FIT_CALL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => { track('fit_call_clicked', { source: 'trigger-quiz-result', trigger: t.slug, placement: 'secondary' }); track('quiz_results_book_call_clicked', { trigger: t.slug, placement: 'secondary' }); }}
+                style={{ color: 'var(--ink-soft, #2B2824)' }}
+              >
+                Rather talk first? Book a call with Joel
+              </a>
+            </p>
 
             <p style={{ textAlign: 'center', fontSize: '0.74rem', color: 'var(--muted, #7A7061)', margin: '1.2rem 0 0' }}>
               *Results vary from person to person. This is education, not medical or
@@ -774,7 +788,8 @@ export default function TriggerQuizPage() {
         </p>
       </div>
 
-      {/* Sticky bar for the offer phase: the one next step is a call. */}
+      {/* Sticky bar for the offer phase: the one next step is the masterclass
+          seat (2026-12-05). It scrolls to the seat box; the box does the save. */}
       {phase === 'offer' && t && (
         <div
           style={{
@@ -790,14 +805,16 @@ export default function TriggerQuizPage() {
           }}
         >
           <a
-            href={FIT_CALL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => { track('fit_call_clicked', { source: 'trigger-quiz-result', trigger: t.slug, placement: 'sticky' }); track('quiz_results_book_call_clicked', { trigger: t.slug, placement: 'sticky' }); }}
+            href="#mc-seat"
+            onClick={(ev) => {
+              ev.preventDefault();
+              track('masterclass_sticky_clicked', { source: 'trigger-quiz-result', trigger: t.slug });
+              document.getElementById('mc-seat')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }}
             className="bq-cta"
             style={{ ...primaryBtn, maxWidth: 620, margin: '0 auto', textDecoration: 'none', boxSizing: 'border-box' }}
           >
-            Book a call with Joel <ArrowRight size={18} />
+            Save my free masterclass seat <ArrowRight size={18} />
           </a>
         </div>
       )}

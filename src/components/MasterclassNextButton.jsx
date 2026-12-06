@@ -15,7 +15,7 @@
 // is over. `page` says which thank-you page she was on, for PostHog.
 import { useState } from 'react';
 import { track } from '../utils/analytics';
-import { NEXT_MASTERCLASS } from '../lib/nextMasterclass';
+import { NEXT_MASTERCLASS, nextClassIsSet } from '../lib/nextMasterclass';
 
 function known() {
   let email = '';
@@ -29,14 +29,18 @@ function known() {
   return { email: email.trim(), name: name.trim() };
 }
 
-export default function MasterclassNextButton({ page, email: emailProp, name: nameProp, style }) {
+// `dated` (2026-12-05, Joel): the quiz result names the next class and seats
+// her in it with one click, then sends her to /masterclass/registered (the
+// "you're in" page, which offers the $17 kit). Once the class is over it falls
+// back to the waitlist like every other thank-you page.
+export default function MasterclassNextButton({ page, email: emailProp, name: nameProp, style, dated = false, id }) {
   const saved = known();
   const startEmail = (emailProp || saved.email || '').trim();
   const [email, setEmail] = useState(startEmail);
   const [state, setState] = useState('idle'); // idle | busy | seat | waitlist | error
   const [error, setError] = useState('');
   // 2026-11-13 (Joel): thank-you pages show no date; every click joins the waitlist.
-  const set = false;
+  const set = dated && nextClassIsSet();
   const oneClick = Boolean(startEmail);
 
   async function join(e) {
@@ -52,12 +56,16 @@ export default function MasterclassNextButton({ page, email: emailProp, name: na
       const res = await fetch('/api/masterclass-register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: addr, name: nameProp || saved.name || '', source: 'next-masterclass-waitlist', site: page || 'thank-you' }),
+        body: JSON.stringify({ email: addr, name: nameProp || saved.name || '', source: set ? 'next-masterclass-oneclick' : 'next-masterclass-waitlist', site: page || 'thank-you' }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
       try { localStorage.setItem('bwbp_lead_email', addr); } catch { /* private mode */ }
-      track('masterclass_oneclick_join', { page: page || 'thank-you', one_click: oneClick, waitlisted: !!data.waitlisted, already: !!data.already });
+      track('masterclass_oneclick_join', { page: page || 'thank-you', one_click: oneClick, waitlisted: !!data.waitlisted, already: !!data.already, dated: set });
+      if (set && !data.waitlisted) {
+        window.location.assign('/masterclass/registered/');
+        return;
+      }
       setState(data.waitlisted ? 'waitlist' : 'seat');
     } catch (err) {
       setError(err.message || 'Something went wrong. Please try again.');
@@ -91,7 +99,7 @@ export default function MasterclassNextButton({ page, email: emailProp, name: na
   }
 
   return (
-    <form style={box} onSubmit={join}>
+    <form style={box} onSubmit={join} id={id}>
       <div style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '.12em', color: '#d7b579', textTransform: 'uppercase', marginBottom: 4 }}>
         Free live masterclass with Joel Polley, RN
       </div>
@@ -113,7 +121,7 @@ export default function MasterclassNextButton({ page, email: emailProp, name: na
         />
       )}
       <button type="submit" style={btn} disabled={state === 'busy'}>
-        {state === 'busy' ? 'Saving...' : set ? 'Join the masterclass, one click' : 'Join the next masterclass'} &rarr;
+        {state === 'busy' ? 'Saving...' : set ? 'Save my seat, one click' : 'Join the next masterclass'} &rarr;
       </button>
       {oneClick && (
         <div style={{ fontSize: '0.78rem', color: '#b9c7d4', marginTop: 8 }}>

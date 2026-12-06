@@ -1,6 +1,6 @@
 // api/_masterclass-schedule.js — the ONE dated masterclass the site sells now.
 //
-// 2026-11-24 (Joel): the next class is Monday, November 30, 2026 at 7:00 PM
+// 2026-12-05 (Joel): the next class is Monday, December 7, 2026 at 7:00 PM
 // Eastern (6:00 PM Central), Joel and Annie together, 90 minutes, on ZOOM_MAIN.
 // It is the standing joint Monday class.
 //
@@ -22,12 +22,12 @@
 // names, or if startsAt is not 7:00 PM Eastern on that day.
 
 export const MASTERCLASS = {
-  eventKey: '2026-11-30', // Eastern calendar date. KV: masterclass:event:<eventKey>:*
+  eventKey: '2026-12-07', // Eastern calendar date. KV: masterclass:event:<eventKey>:*
   title: 'The 4 Biggest Mistakes Behind Rising Blood Pressure',
-  dayLong: 'Monday, November 30',
-  dayShort: 'Monday, Nov 30',
-  startsAt: Date.parse('2026-12-01T00:00:00Z'), // Mon Nov 30, 7:00 PM Eastern (EST)
-  endsAt: Date.parse('2026-12-01T01:30:00Z'), // Mon Nov 30, 8:30 PM Eastern, class over
+  dayLong: 'Monday, December 7',
+  dayShort: 'Monday, Dec 7',
+  startsAt: Date.parse('2026-12-08T00:00:00Z'), // Mon Dec 7, 7:00 PM Eastern (EST)
+  endsAt: Date.parse('2026-12-08T01:30:00Z'), // Mon Dec 7, 8:30 PM Eastern, class over
 };
 
 export function classIsOpen(now = Date.now()) {
