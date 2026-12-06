@@ -112,6 +112,17 @@ export const TIERS = {
     plusOneOnFull: false,
     schedule: [],
   },
+  // Legacy: the $1,997 Life Change Accelerator sold Aug-Oct 2026, before the
+  // Nov 11 onboarding. No checkout enrolls it; records are seeded by
+  // scripts/seed-legacy-sign-records.mjs so those clients can sign online.
+  accelerator1997: {
+    name: 'The Life Change Accelerator',
+    short: 'Life Change Accelerator',
+    price: '$1,997',
+    agreementTier: 'accelerator-1997',
+    plusOneOnFull: false,
+    schedule: [],
+  },
   activated2000: {
     name: 'Life Change Activated',
     short: 'Life Change Activated',
@@ -524,7 +535,7 @@ export function buildSignedConfirmation(ctx, { signedName, signedAt, plusOne }) 
     '',
     `Signed by: ${signedName}`,
     `Date: ${when} (Central)`,
-    `Program: ${T.name}, ${T.price}`,
+    ctx.plusOneOf ? `Program: ${T.name}, included as ${ctx.plusOneOf}'s plus one` : `Program: ${T.name}, ${ctx.paidText || T.price}`,
     '',
     'Your copy of the agreement is attached. Keep it with your records.',
     '',
@@ -676,10 +687,10 @@ export async function markSigned({ email, tier, signedName, plusOne = null, ip =
   await stampAllIn(e, { agreementSignedAt: nowIso, agreementSignedName: rec.signedName, ...(rec.plusOne ? { plusOne: rec.plusOne } : {}) });
 
   // Signed copy to the buyer, with the PDF.
-  const ctx = { first: rec.first || '', email: e, tier, paidInFull: !!rec.paidInFull };
+  const ctx = { first: rec.first || '', email: e, tier, paidInFull: !!rec.paidInFull, plusOneOf: rec.plusOneOf || '', paidText: rec.paidText || '' };
   let pdf = null;
   try {
-    pdf = await buildAgreementPdf({ name: [rec.first, rec.last].filter(Boolean).join(' '), email: e, tier, paidInFull: rec.paidInFull, amountCents: rec.amountCents });
+    pdf = await buildAgreementPdf({ name: [rec.first, rec.last].filter(Boolean).join(' '), email: e, tier, paidInFull: rec.paidInFull, amountCents: rec.amountCents, paidText: rec.paidText, balanceText: rec.balanceText });
   } catch (err) {
     console.error('onboarding: signed-copy PDF failed', e, err.message);
   }

@@ -16,7 +16,7 @@
 // record (name, time, IP, user agent) and the plus-one intake.
 
 import { isAuthorizedCron } from './_cron-auth.js';
-import { verifyToken, getRecord, markSigned, TIERS } from './_buyer-onboarding.js';
+import { verifyToken, getRecord, markSigned, buildAgreementPdf, TIERS } from './_buyer-onboarding.js';
 import { TIER_PRICES } from './_coaching-agreement.js';
 
 const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -40,7 +40,11 @@ function page({ title, body }) {
 </style></head><body><main>${body}</main></body></html>`;
 }
 
-function fillLine(rec, T) {
+export function fillLine(rec, T) {
+  // Seeded legacy records (scripts/seed-legacy-sign-records.mjs) carry the
+  // exact lines printed on that person's PDF.
+  if (rec.plusOneOf) return `Your seat is included as ${rec.plusOneOf}'s plus one. You pay nothing.`;
+  if (rec.paidText) return `${rec.paidText.replace(/\s*\(paid in full\)$/, '')}, paid in full. No balance.`;
   if (rec.paidInFull) return `${T.price}, paid in full. No balance.`;
   const P = TIER_PRICES[T.agreementTier];
   if (Number.isFinite(rec.amountCents) && rec.amountCents > 0 && P) {
@@ -60,7 +64,17 @@ export default async function handler(req, res) {
     const T = TIERS[v.tier];
     const rec = (await getRecord(v.email)) || { email: v.email, tier: v.tier };
     const first = rec.first || '';
-    const plusOne = T.plusOneAlways || (T.plusOneOnFull && rec.paidInFull);
+    if (req.query?.pdf === '1') {
+      // The person's own agreement, the same PDF the email carries, to read before signing.
+      const buf = await buildAgreementPdf({ name: [rec.first, rec.last].filter(Boolean).join(' '), email: v.email, tier: v.tier, paidInFull: rec.paidInFull, amountCents: rec.amountCents, paidText: rec.paidText, balanceText: rec.balanceText });
+      if (!buf) return res.status(404).send('No agreement for this program.');
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('Content-Disposition', 'inline; filename="Coaching-Agreement.pdf"');
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(200).send(buf);
+    }
+    // No plus-one card for a plus one, or for a buyer whose plus one is already known.
+    const plusOne = !rec.plusOneOf && !rec.plusOneNamed && (T.plusOneAlways || (T.plusOneOnFull && rec.paidInFull));
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'no-store');
     if (rec.agreementSignedAt) {
@@ -75,6 +89,8 @@ export default async function handler(req, res) {
 <div class="card">
   <div class="k">What you are signing</div>
   <p><strong>${esc(T.name)}</strong> with BraveWorks RN (Joel Polley, RN).<br>${esc(fillLine(rec, T))}</p>
+  ${rec.plusOneNamed ? `<p>Your plus one, <strong>${esc(rec.plusOneNamed)}</strong>, gets their own copy to sign.</p>` : ''}
+  <p><a href="/api/agreement-sign?t=${esc(encodeURIComponent(req.query.t))}&amp;pdf=1" target="_blank" rel="noopener" style="color:#112d4d;font-weight:700">Read the full agreement (PDF)</a></p>
   <p class="muted">The agreement covers the program, payment, the refund terms, and the Important Health Notice: this is education and lifestyle support alongside your doctor, never instead of them. Your doctor makes every decision about your medication.</p>
 </div>
 <form method="POST" action="/api/agreement-sign" id="f">
