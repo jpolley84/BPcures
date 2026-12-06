@@ -704,9 +704,9 @@ export async function markSigned({ email, tier, signedName, plusOne = null, ip =
   try {
     await sendClaudette({
       to: JOEL,
-      subject: `[SIGNED] ${rec.first || ''} ${rec.last || ''} signed the ${T ? T.name : tier} agreement${rec.plusOne && rec.plusOne.name ? ` + named plus one ${rec.plusOne.name}` : ''}`.replace(/\s+/g, ' '),
+      subject: `[SIGNED] ${rec.first || ''} ${rec.last || ''} signed the ${T ? T.short : tier} agreement${rec.plusOne && rec.plusOne.name ? ` + named plus one ${rec.plusOne.name}` : ''}`.replace(/\s+/g, ' '),
       text: [
-        `${rec.first || ''} ${rec.last || ''} <${e}> signed the ${T ? T.name : tier} agreement.`,
+        `${rec.first || ''} ${rec.last || ''} <${e}> signed the ${T ? T.short : tier} agreement.`,
         `Signed as: ${rec.signedName}`,
         `When: ${nowIso}`,
         `IP: ${rec.signedIp || '?'}`,

@@ -80,7 +80,7 @@ export default async function handler(req, res) {
     if (rec.agreementSignedAt) {
       return res.status(200).send(page({
         title: 'Already signed',
-        body: `<h1>Already signed, ${esc(first) || 'thank you'}.</h1><div class="card ok"><p>Your ${esc(T.name)} agreement was signed on ${esc(new Date(rec.agreementSignedAt).toLocaleString('en-US', { timeZone: 'America/Chicago', dateStyle: 'long', timeStyle: 'short' }))} Central as <strong>${esc(rec.signedName || '')}</strong>. Your signed copy is in your email.</p>${rec.plusOne && rec.plusOne.name ? `<p>Your plus one on file: <strong>${esc(rec.plusOne.name)}</strong>.</p>` : ''}<p class="muted">Anything to change? Reply to Claudette\'s email.</p></div>`,
+        body: `<h1>Already signed, ${esc(first) || 'thank you'}.</h1><div class="card ok"><p>Your ${esc(T.short)} agreement was signed on ${esc(new Date(rec.agreementSignedAt).toLocaleString('en-US', { timeZone: 'America/Chicago', dateStyle: 'long', timeStyle: 'short' }))} Central as <strong>${esc(rec.signedName || '')}</strong>. Your signed copy is in your email.</p>${rec.plusOne && rec.plusOne.name ? `<p>Your plus one on file: <strong>${esc(rec.plusOne.name)}</strong>.</p>` : ''}<p class="muted">Anything to change? Reply to Claudette\'s email.</p></div>`,
       }));
     }
     const body = `
@@ -141,7 +141,7 @@ export default async function handler(req, res) {
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       return res.status(200).send(page({
         title: 'Signed',
-        body: `<h1>Signed. Thank you, ${esc(out.rec.first || signedName.split(' ')[0])}.</h1><div class="card ok"><p>Your ${esc(T.name)} agreement is on file as of today, and your signed copy is on its way to your inbox.</p>${out.rec.plusOne && out.rec.plusOne.name ? `<p>Your plus one, <strong>${esc(out.rec.plusOne.name)}</strong>, is noted. Claudette sends them their own welcome.</p>` : ''}<p class="muted">You can close this page.</p></div>`,
+        body: `<h1>Signed. Thank you, ${esc(out.rec.first || signedName.split(' ')[0])}.</h1><div class="card ok"><p>Your ${esc(T.short)} agreement is on file as of today, and your signed copy is on its way to your inbox.</p>${out.rec.plusOne && out.rec.plusOne.name ? `<p>Your plus one, <strong>${esc(out.rec.plusOne.name)}</strong>, is noted. Claudette sends them their own welcome.</p>` : ''}<p class="muted">You can close this page.</p></div>`,
       }));
     } catch (err) {
       console.error('agreement-sign failed', err.message);
