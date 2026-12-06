@@ -84,7 +84,7 @@ export default async function handler(req, res) {
       }));
     }
     const body = `
-<h1>Sign your ${esc(T.name)} agreement</h1>
+<h1>Sign your ${esc(T.short)} agreement</h1>
 <p class="muted">${esc(first ? `${first}, ` : '')}this takes about one minute. The full agreement is the PDF attached to Claudette's email; this page records your signature.</p>
 <div class="card">
   <div class="k">What you are signing</div>
