@@ -42,6 +42,8 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
 .msg{min-height:1px;color:#aa203c;font-size:14px;margin:10px 0 0;text-align:center}
 .secure{text-align:center;font-size:13px;color:var(--muted);margin:12px 0 0}
 .fine{font-size:12px;color:var(--muted);text-align:center;margin:22px 0 0;line-height:1.5}
+.member{background:var(--goldpale);border:1px solid #e9cf9c;border-radius:8px;padding:14px 16px;font-size:16px;margin:0 0 20px}
+.member .sig{display:block;margin-top:6px;font-family:Georgia,serif;font-style:italic;color:#956e38}
 .paid{background:var(--green);color:#fff;text-align:center;padding:16px;font-weight:800}
 </style>
 </head>
@@ -50,8 +52,11 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
 <div class="wrap">
   <p class="brand">CHANGE MY LIFE CHALLENGE</p>
   <div class="card">
-    <p class="kicker">VIP CHECKOUT</p>
+    <p class="kicker" id="kicker">VIP CHECKOUT</p>
     <h1>The 5-Day Blood Pressure Clinic: VIP Experience</h1>
+    <!-- 2026-12-06 (Joel): the $97 is a group-member special, posted in Skool and in the
+         30-Day Habit Challenge Facebook group. Generic "my group", since several groups land here. -->
+    <p class="member" id="memberNote" hidden>This page is just for members of my group. Because you are part of it, you can get VIP for <strong>$97</strong> instead of $197. Thank you for being here. I would love to have you in the VIP room.<br><span class="sig">Joel Polley, RN</span></p>
     <p class="sub">Five days of LIVE coaching with registered nurse Joel Polley, plus your personal 90-day action plan.</p>
     <div class="when"><strong>Sunday, December 13 – Thursday, December 17</strong><br>7:00 PM Eastern (6:00 PM Central) · LIVE on Zoom · Replays through the following Monday</div>
 
@@ -94,13 +99,15 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
   var TIER = special ? 'cmlc-vip-97-tonight' : 'cmlc-oct-vip';
   var SOURCE = special ? 'vip-family-97' : 'vip-checkout-page-197';
   if (special) {
-    document.getElementById('barLabel').textContent = 'FAMILY PRICE: VIP $97 · ENDS IN ';
+    document.getElementById('barLabel').textContent = 'GROUP MEMBER SPECIAL: VIP $97 · ENDS IN ';
+    document.getElementById('kicker').textContent = 'GROUP MEMBER SPECIAL';
+    document.getElementById('memberNote').hidden = false;
     document.getElementById('priceBox').innerHTML = '<span class="old">$197</span><span class="now">$97</span>';
     document.getElementById('go').textContent = 'YES! MAKE ME VIP · $97';
   }
   function pick(){ for (var i=0;i<ENDS.length;i++) if (Date.now() < ENDS[i]) return i; return ENDS.length-1; }
   var idx = pick(), END = special ? SPECIAL_END : ENDS[idx];
-  function label(){ var t=document.getElementById('timer'); if(t) t.firstChild.nodeValue = special ? 'Family price ends Monday, December 7 at 11:59 PM Central · ' : 'Doors close '+LABELS[idx]+' at 11:59 PM Central · '; }
+  function label(){ var t=document.getElementById('timer'); if(t) t.firstChild.nodeValue = special ? 'Member price ends Monday, December 7 at 11:59 PM Central · ' : 'Doors close '+LABELS[idx]+' at 11:59 PM Central · '; }
   label();
   var btn = document.getElementById('go'), msg = document.getElementById('msg');
   function closed(){
