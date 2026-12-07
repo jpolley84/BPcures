@@ -62,7 +62,7 @@ I will send your VIP coaching hour times and your bonus access before Sunday.` :
 - All five live nights with Joel
 - Daily action guides and your 90-Day Personal Life Change Map
 - Live group Q&A each night and the challenge community
-- Replays available through the following Monday if you miss a night`}
+- Five nights of live coaching, so plan to join each night live`}
 
 ONE THING TO DO BEFORE SUNDAY
 Hit reply and tell me the one thing you most want to change about your health. I pass every answer to Joel, and he says it shapes what he teaches.
