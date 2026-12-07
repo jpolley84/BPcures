@@ -188,10 +188,8 @@
     .hero .hero-photo{display:none}
     .hero-grid{gap:44px;padding-top:6px}
     .hero .form-panel{align-self:center;max-width:470px;width:100%;justify-self:end;z-index:2}
-    .form-photo{margin:-24px -24px 16px;height:170px;overflow:hidden;background:var(--photo-bg)}
-    .form-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 9%}
-    .hero .form-panel:before{z-index:1}
-    .pattern-copy{max-width:880px}
+    .pattern-photo{margin:0}
+    .pattern-photo img{display:block;width:100%;height:auto;max-height:600px;object-fit:cover;object-position:50% 8%;border-bottom:3px solid var(--gold-light);background:#e8ecef}
     @media(max-width:1030px){.wrap{width:min(var(--max),calc(100% - 52px))}.hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}.hero-photo{width:50%}h1{font-size:clamp(36px,4.3vw,48px)}.split{gap:38px}.host-grid{gap:42px}.three{gap:28px}}
     @media(max-width:760px){
       .wrap{width:calc(100% - 36px)}.announcement{font-size:11.5px;padding:10px 16px}.nav{padding:16px 0 0}.nav-meta{display:none}
@@ -201,10 +199,9 @@
       .hero-grid{grid-template-columns:1fr;min-height:0;padding-bottom:48px;margin-top:-34px}
       h1{font-size:clamp(36px,9.4vw,50px);margin:14px 0 18px}
       .promise{font-size:23px}.hero-support{font-size:18px}.hero-hint{font-size:17px}
-      /* Mobile: photo on top, then kicker, headline, form, then the rest of the hero copy. */
-      .hero .hero-photo{display:block;height:230px}
-      .form-photo{display:none}
-      .hero-grid{display:flex;flex-direction:column;gap:0}
+      /* Mobile: kicker, headline, form, then the rest of the hero copy. */
+      .hero-grid{display:flex;flex-direction:column;gap:0;margin-top:0}
+      .pattern-photo{max-width:420px;margin-inline:auto}.pattern-photo img{max-height:420px}
       .hero-copy{display:contents}
       .hero-copy .kicker{order:1}.hero-copy h1{order:2}
       .hero .form-panel{order:3;max-width:none;justify-self:auto;margin:4px 0 28px}
@@ -235,12 +232,6 @@
 </div>
 <main>
 <section aria-labelledby="main-heading" class="hero" id="top">
-<figure class="hero-photo">
-<picture>
-<source srcset="/joel-2026-10.webp" type="image/webp"/>
-<img alt="Joel Polley, RN, smiling in navy scrubs with a stethoscope" decoding="async" fetchpriority="high" height="1200" src="/joel-2026-10.jpg" width="960"/>
-</picture>
-</figure>
 <div class="wrap hero-grid">
 <div class="hero-copy">
 <div class="kicker">Free live masterclass for men and women with high blood pressure</div>
@@ -252,7 +243,6 @@
 </div>
 <!-- 2026-12-07 (Joel): signup form moved up into the hero, above the fold. Was in #pattern below. -->
 <aside aria-label="Masterclass registration" class="form-panel" id="register">
-<figure class="form-photo"><picture><source srcset="/joel-2026-10.webp" type="image/webp"/><img alt="Joel Polley, RN" decoding="async" height="1200" src="/joel-2026-10.jpg" width="960"/></picture></figure>
 <!-- Shown until the class ends: the dated seat form Joel approved 2026-11-08. -->
 <div class="mc-class">
 <h2 class="form-date">Monday, December 7</h2><!-- DATE -->
@@ -294,7 +284,14 @@
 </section>
 
 <section class="section sky" id="pattern">
-<div class="wrap narrow">
+<div class="wrap split">
+<!-- 2026-12-07 (Joel): his photo moved down here from the hero. -->
+<figure class="pattern-photo">
+<picture>
+<source srcset="/joel-2026-10.webp" type="image/webp"/>
+<img alt="Joel Polley, RN, smiling in navy scrubs with a stethoscope" decoding="async" height="1200" loading="lazy" src="/joel-2026-10.jpg" width="960"/>
+</picture>
+</figure>
 <div class="pattern-copy">
 <p class="eyebrow">You did what they told you. So why are your numbers still rising?</p>
 <h2>Stop chasing the number. Start looking at the pattern.</h2>
