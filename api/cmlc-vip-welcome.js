@@ -54,11 +54,11 @@ Meeting ID: 828 5171 5003 · Passcode: 027302
 ${vip ? `WHAT YOU GET AS VIP
 - All five live nights with Joel
 - Daily action guides and your 90-Day Personal Life Change Map
-- Live group Q&A, the challenge community, and replays through the following Monday
+- Live group Q&A, the challenge community, and the recording of each night
 - An additional hour of VIP coaching every day of the challenge
-- Instant access to bonus content
+- Two VIP bonuses: the Fast Clarity Workshop and the Finally Stick With It Kit
 
-I will send your VIP coaching hour times and your bonus access before Sunday.` : `WHAT YOU GET
+I will send your VIP coaching hour times and your two bonuses before Day 1.` : `WHAT YOU GET
 - All five live nights with Joel
 - Daily action guides and your 90-Day Personal Life Change Map
 - Live group Q&A each night and the challenge community
