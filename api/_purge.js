@@ -27,6 +27,42 @@
  *  waitlist:<list>:first:<email>. A new list there goes here the same day. */
 export const MP_WAITLISTS = ['coach', 'money-in-message', 'cmlc', 'cuff', 'cuff-lead'];
 
+/** 2026-12-07 (Joel: an opt-out is deleted everywhere): the 5-Day Challenge
+ *  waitlist that api/challenge-signup.js writes (NEXT_COHORT.waitlistKey).
+ *  Set challenge:waitlist:<key>, record challenge:waitlist:<key>:<email>.
+ *  The lead-up emails read it, and before this an opt-out stayed on it.
+ *  A new waitlistKey there goes here the same day (tests/purge-waitlists.test.mjs checks). */
+export const CHALLENGE_WAITLISTS = ['sept-2026'];
+
+/** Saved segments (sets of addresses) the challenge lead-up and birthday emails read. */
+export const CMLC_SEGMENTS = ['waitlist', 'friday', 'masterclass', 'paused'];
+
+/** Dated masterclass sign-ups (api/_masterclass-enroll.js): set
+ *  masterclass:event:<YYYY-MM-DD>:members and record
+ *  masterclass:event:<YYYY-MM-DD>:reg:<email>. The class emails read the set.
+ *  The ids are dates, so a purge clears every date from 60 days back to 120
+ *  days ahead in one pipelined request instead of scanning the whole store. */
+export function masterclassEventIds(now = new Date(), back = 60, ahead = 120) {
+  const day = 24 * 60 * 60 * 1000;
+  const out = [];
+  for (let i = -back; i <= ahead; i += 1) out.push(new Date(now.getTime() + i * day).toISOString().slice(0, 10));
+  return out;
+}
+export const eventSets = (ids = masterclassEventIds()) => ids.map((d) => `masterclass:event:${d}:members`);
+export const eventKeys = (e, ids = masterclassEventIds()) => ids.map((d) => `masterclass:event:${d}:reg:${e}`);
+
+/** SREM one address from many sets. One request when the client pipelines
+ *  (@vercel/kv does); one call per set otherwise (the test fakes). */
+export async function sremAll(kv, sets, e) {
+  if (typeof kv.pipeline === 'function') {
+    const p = kv.pipeline();
+    for (const s of sets) p.srem(s, e);
+    await p.exec();
+    return;
+  }
+  await Promise.all(sets.map((s) => kv.srem(s, e)));
+}
+
 /** Sets whose members are bare email addresses. */
 export const MARKETING_SETS = [
   'cleanse:leads',
@@ -41,6 +77,8 @@ export const MARKETING_SETS = [
   // minoritypossible-site/api/waitlist.js were never in here, so an opt-out left
   // the person on them.
   ...MP_WAITLISTS.map((l) => `waitlist:${l}`),
+  ...CHALLENGE_WAITLISTS.map((k) => `challenge:waitlist:${k}`),
+  ...CMLC_SEGMENTS.map((s) => `cmlc921:seg:${s}`),
 ];
 
 /** Per-person keys that exist only to market to someone. */
@@ -55,6 +93,7 @@ export const marketingKeys = (e) => [
   `tea:reviewask:${e}`,
   `mp:episodes:sub:${e}`,
   ...MP_WAITLISTS.flatMap((l) => [`waitlist:${l}:${e}`, `waitlist:${l}:first:${e}`]),
+  ...CHALLENGE_WAITLISTS.map((k) => `challenge:waitlist:${k}:${e}`),
 ];
 
 /** The subscriber records, plus the cut-off twins an old token bug created
@@ -143,6 +182,9 @@ export async function purgeEmail(kv, email, { reason = 'unsubscribe', customer }
     // Pure-marketing stores go for everyone.
     await Promise.all(MARKETING_SETS.map((s) => kv.srem(s, e)));
     deleted += await kv.del(...marketingKeys(e));
+    // Dated masterclass lists: one pipelined SREM, one DEL.
+    await sremAll(kv, eventSets(), e);
+    deleted += await kv.del(...eventKeys(e));
 
     if (isCust) {
       // Keep the customer record, marked. Create one if none exists so the
