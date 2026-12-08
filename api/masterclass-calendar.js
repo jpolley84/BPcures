@@ -17,6 +17,8 @@
 //   - The event ran 60 minutes. The page and the seat email both say 90
 //     (7:00 to 8:30 PM Eastern), so the calendar entry now does too.
 
+import { MASTERCLASS } from './_masterclass-schedule.js';
+
 const ZOOM_JOIN_URL = 'https://us06web.zoom.us/j/82851715003?pwd=lIUouxtODo0AbyAf9MV7fFYtr1XKwL.1';
 const ZOOM_MEETING_ID = '828 5171 5003';
 const ZOOM_PASSCODE = '027302';
@@ -107,6 +109,19 @@ const BIRTHDAY = {
   start: () => ({ y: 2026, m: 9, d: 18 }),
 };
 
+// 2026-12-08 (Joel): ?event=dated serves the ONE dated class in
+// api/_masterclass-schedule.js (tonight's Tuesday encore), one time, no RRULE.
+// The dated seat email links here so its calendar entry matches its date.
+const DATED = {
+  uid: `masterclass-${MASTERCLASS.eventKey}@bpquiz.com`,
+  title: TITLE,
+  hour: START_HOUR_CT,
+  rrule: null,
+  description: DESCRIPTION_LINES,
+  filename: 'bpquiz-masterclass.ics',
+  start: () => { const [y, m, d] = MASTERCLASS.eventKey.split('-').map(Number); return { y, m, d }; },
+};
+
 function buildIcs(start, ev = WEEKLY) {
   const endMin = ev.hour * 60 + DURATION_MIN;
   const dtstart = stampLocal(start, ev.hour, 0);
@@ -174,7 +189,8 @@ function googleUrl(start, ev = WEEKLY) {
 }
 
 export default async function handler(req, res) {
-  const ev = String(req.query?.event || '') === 'birthday' ? BIRTHDAY : WEEKLY;
+  const which = String(req.query?.event || '');
+  const ev = which === 'birthday' ? BIRTHDAY : which === 'dated' ? DATED : WEEKLY;
   const start = ev.start();
   res.setHeader('Cache-Control', 'no-store');
   if (String(req.query?.google || '') === '1') {

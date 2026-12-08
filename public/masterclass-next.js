@@ -6,9 +6,9 @@
    between a seat in the next dated class and the waitlist.
    Keep NEXT in step with src/lib/nextMasterclass.js and api/_masterclass-schedule.js. */
 (function () {
-  // 2026-12-05 (Joel): Monday, December 7, Joel. Keep in step with
+  // 2026-12-05 (Joel): Tuesday, December 8, Joel. Keep in step with
   // src/lib/nextMasterclass.js and api/_masterclass-schedule.js; tests/masterclass-date.test.mjs checks.
-  var NEXT = { title: 'The 4 Biggest Mistakes Behind Rising Blood Pressure', when: 'Monday, December 7, 7 PM Eastern (6 PM Central)', endsAt: Date.parse('2026-12-08T01:30:00Z') };
+  var NEXT = { title: 'The 4 Biggest Mistakes Behind Rising Blood Pressure', when: 'Tuesday, December 8, 7 PM Eastern (6 PM Central)', endsAt: Date.parse('2026-12-09T01:30:00Z') };
   // 2026-11-13 (Joel): only a box marked data-dated (bpquiz.com/cleanse) names the
   // class and seats her in it. Every other thank-you box has no date and joins the waitlist.
   var classOpen = Date.now() < NEXT.endsAt;

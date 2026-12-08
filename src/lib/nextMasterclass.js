@@ -5,12 +5,12 @@
 //
 // After `endsAt`, the one-click button stops naming a date and saves her to
 // the waitlist instead ("we will email you the next date").
-// 2026-12-05 (Joel): Monday, December 7, Joel.
+// 2026-12-05 (Joel): Tuesday, December 8, Joel.
 export const NEXT_MASTERCLASS = {
-  eventKey: '2026-12-07',
+  eventKey: '2026-12-08',
   title: 'The 4 Biggest Mistakes Behind Rising Blood Pressure',
-  when: 'Monday, December 7, 7 PM Eastern (6 PM Central)',
-  endsAt: Date.parse('2026-12-08T01:30:00Z'), // Mon Dec 7, 8:30 PM Eastern, class over
+  when: 'Tuesday, December 8, 7 PM Eastern (6 PM Central)',
+  endsAt: Date.parse('2026-12-09T01:30:00Z'), // Tue Dec 8, 8:30 PM Eastern, class over
 };
 
 export function nextClassIsSet(now = Date.now()) {

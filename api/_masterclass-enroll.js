@@ -147,7 +147,7 @@ function hiddenMistakesEmail({ firstName, provenance, cls = MASTERCLASS }) {
   <p style="margin:0 0 0.6rem;"><strong>Your join link (save this email):</strong></p>
   <p style="margin:0 0 0.6rem;"><a href="${ZOOM_JOIN_URL}" style="display:inline-block;background:#102b47;color:#ffffff;text-decoration:none;font-weight:700;padding:0.7rem 1.4rem;border-radius:2px;">Join the Masterclass on Zoom &rarr;</a></p>
   <p style="margin:0;color:#334e65;font-size:0.9rem;">Meeting ID: <strong>${ZOOM_MEETING_ID}</strong> &middot; Passcode: <strong>${ZOOM_PASSCODE}</strong><br/>
-  <a href="${CALENDAR_ICS_URL}" style="color:#a4772d;">Add it to your calendar</a> (or <a href="${CALENDAR_GOOGLE_URL}" style="color:#a4772d;">Google Calendar</a>) so Monday night finds you ready.</p>
+  <a href="${CALENDAR_ICS_URL}?event=dated" style="color:#a4772d;">Add it to your calendar</a> (or <a href="${CALENDAR_GOOGLE_URL}&event=dated" style="color:#a4772d;">Google Calendar</a>) so ${escapeHtml(cls.dayLong.split(',')[0])} night finds you ready.</p>
 </div>
 <p><strong>What Joel will cover:</strong> the four mistakes keeping your blood pressure climbing, even when you do what you were told, and how to:</p>
 <ul style="padding-left:1.2rem;margin:0 0 1rem;">
@@ -157,9 +157,9 @@ function hiddenMistakesEmail({ firstName, provenance, cls = MASTERCLASS }) {
   <li>stop the cycles that keep you starting over</li>
 </ul>
 <p>Joel helps your doctor get you off blood pressure medications safely and permanently. Please keep taking what your doctor prescribed. Only your doctor changes your medicine.</p>
-<p><strong>Do one thing before Monday:</strong> take the free 2-minute BP quiz. It shows which trigger is loudest for you. <a href="https://bpquiz.com/quiz" style="color:#a4772d;">Take it here</a>.</p>
+<p><strong>Do one thing before ${escapeHtml(cls.dayLong.split(',')[0])}:</strong> take the free 2-minute BP quiz. It shows which trigger is loudest for you. <a href="https://bpquiz.com/quiz" style="color:#a4772d;">Take it here</a>.</p>
 <p>Questions? Just reply to this email. I will help, or pass your question to Joel.</p>
-<p style="margin-top:1.4rem;padding:0.9rem 1rem;background:#FFFFFF;border:1px solid #d9e5ed;"><strong>P.S.</strong> If you want a head start before Monday, Steady is the tea Joel drinks every day: hibiscus, hawthorn, and ten more whole botanicals, caffeine free, 60 cups a pouch, 30-day guarantee. <a href="https://hormoneteas.com/products/steady?utm_source=bpquiz&amp;utm_medium=email&amp;utm_campaign=masterclass-hidden-mistakes" style="color:#a4772d;font-weight:700;">Get Steady here</a>. It joins your doctor's plan, it never replaces it.</p>
+<p style="margin-top:1.4rem;padding:0.9rem 1rem;background:#FFFFFF;border:1px solid #d9e5ed;"><strong>P.S.</strong> If you want a head start before ${escapeHtml(cls.dayLong.split(',')[0])}, Steady is the tea Joel drinks every day: hibiscus, hawthorn, and ten more whole botanicals, caffeine free, 60 cups a pouch, 30-day guarantee. <a href="https://hormoneteas.com/products/steady?utm_source=bpquiz&amp;utm_medium=email&amp;utm_campaign=masterclass-hidden-mistakes" style="color:#a4772d;font-weight:700;">Get Steady here</a>. It joins your doctor's plan, it never replaces it.</p>
 ${CLAUDETTE_SIG}
 <hr style="margin:1.6rem 0 0.8rem;border:none;border-top:1px solid #d9e5ed;">
 <p style="color:#9A9A9A;font-size:0.78rem;margin:0;">You're getting this because ${why}. Results vary. Educational content only, not medical advice. Never start, stop, or adjust medication without your doctor. Don't want class emails? Reply "remove" and I will take you off.</p>

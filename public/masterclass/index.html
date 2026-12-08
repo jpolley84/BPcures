@@ -37,7 +37,7 @@
 <script>
   /* DATE. The moment this class ends. Before it the page shows the seat form,
      after it the waitlist. Keep in step with api/_masterclass-schedule.js. */
-  var MC_CLASS_END = Date.parse('2026-12-08T01:30:00Z'); // Mon Dec 7, 8:30 PM Eastern
+  var MC_CLASS_END = Date.parse('2026-12-09T01:30:00Z'); // Tue Dec 8, 8:30 PM Eastern
   function mcNow(){
     /* Test copies only (vercel.app, localhost): ?mc_now=2026-11-24T09:00:00Z shows
        the page as it will look at that moment. bpquiz.com ignores it. */
@@ -80,6 +80,11 @@
     .wrap{width:min(var(--max),calc(100% - 76px));margin-inline:auto}
     .announcement{background:var(--navy);color:white;text-align:center;padding:11px 20px;font-size:12px;font-weight:690;line-height:1.45;letter-spacing:.015em}
     .announcement strong{color:#f0d5a5;font-weight:700}
+    .encore-banner{background:linear-gradient(90deg,#8a6224,#c39548 50%,#8a6224);color:#fff;text-align:center;padding:13px 20px;font-size:15px;font-weight:600;line-height:1.45}
+    .encore-banner strong{font-weight:850}
+    .encore-tag{display:inline-block;background:#102b47;color:#f3d99c;font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:99px;margin-right:8px;vertical-align:1px}
+    .form-encore{margin:0 0 4px;color:#a4772d;font-size:12px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+    @media (max-width:640px){.encore-banner{font-size:13.5px;padding:11px 14px}.encore-tag{display:table;margin:0 auto 6px}}
     .topbar{background:var(--photo-bg)}
     .nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0 4px;gap:20px;position:relative;z-index:3}
     .wordmark{font-size:13px;letter-spacing:.18em;font-weight:850;text-decoration:none;white-space:nowrap}
@@ -222,11 +227,13 @@
   </style>
 </head>
 <body>
+<!-- 2026-12-08 (Joel): encore of the Monday Dec 7 class, tonight. Hidden by itself once the class ends (mc-class). Remove when the next class is set. -->
+<div class="encore-banner mc-class"><span class="encore-tag">&#9733; Special encore</span> By popular demand, I am teaching last night's class again <strong>tonight, Tuesday, December 8, at 7 PM Eastern / 6 PM Central</strong>. Missed it? This is your second chance.</div><!-- DATE -->
 <div class="announcement">A FREE <strong>90-MINUTE LIVE MASTERCLASS</strong> WITH JOEL POLLEY, RN, FOR MEN AND WOMEN READY TO INVEST IN THEIR HEALTH</div>
 <div class="topbar">
 <header class="wrap nav">
 <a class="wordmark" href="#top">JOEL POLLEY, <em>RN</em></a>
-<span class="nav-meta mc-class">LIVE • MONDAY, DECEMBER 7</span><!-- DATE -->
+<span class="nav-meta mc-class">LIVE • TUESDAY, DECEMBER 8</span><!-- DATE -->
 <span class="nav-meta mc-wait">LIVE • NEXT DATE COMING SOON</span>
 </header>
 </div>
@@ -245,7 +252,8 @@
 <aside aria-label="Masterclass registration" class="form-panel" id="register">
 <!-- Shown until the class ends: the dated seat form Joel approved 2026-11-08. -->
 <div class="mc-class">
-<h2 class="form-date">Monday, December 7</h2><!-- DATE -->
+<p class="form-encore">&#9733; Encore tonight &middot; by popular demand</p>
+<h2 class="form-date">Tuesday, December 8</h2><!-- DATE -->
 <p class="form-time">7:00–8:30 PM EST / 6:00–7:30 PM CST</p>
 <p class="form-time-secondary">5:00–6:30 PM MST / 4:00–5:30 PM PST</p>
 <div class="no-replay">LIVE • NO REPLAY</div>
@@ -414,7 +422,7 @@
 <section class="section sky" id="details">
 <div class="wrap three">
 <div><h3>What</h3><p>A free live masterclass on the 4 biggest mistakes that keep blood pressure high, and what to do about them.</p></div>
-<div><h3>When</h3><p><strong><span class="mc-class">Monday, December 7 · 7:00 PM Eastern</span><span class="mc-wait">Next date coming soon</span></strong><br/><span class="mc-class">Register now and come live.</span><span class="mc-wait">Join the list and we will email you the date.</span></p></div><!-- DATE -->
+<div><h3>When</h3><p><strong><span class="mc-class">Tuesday, December 8 · 7:00 PM Eastern</span><span class="mc-wait">Next date coming soon</span></strong><br/><span class="mc-class">Register now and come live.</span><span class="mc-wait">Join the list and we will email you the date.</span></p></div><!-- DATE -->
 <div><h3>Why</h3><p>So you can stop treating each number as a separate problem, connect the dots, and see the whole picture.</p></div>
 </div>
 </section>
@@ -434,8 +442,8 @@
      Relative URLs, so a preview deploy posts to its own API and never to production. */
   (function(){
     var API = { seat: '/api/masterclass-register', waitlist: '/api/masterclass-waitlist' };
-    var CLASS_DAY = 'Monday, December 7'; /* DATE */
-    var MC_FORM = { seat: 'seat-2026-12-07', waitlist: 'waitlist-2026-11-11' }; /* DATE (seat) */
+    var CLASS_DAY = 'Tuesday, December 8'; /* DATE */
+    var MC_FORM = { seat: 'seat-2026-12-08', waitlist: 'waitlist-2026-11-11' }; /* DATE (seat) */
     function getUtm(){
       try{
         var u = new URLSearchParams(location.search), utm = {};
@@ -510,7 +518,7 @@
   !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
   posthog.init('phc_tyPhu6kt2jmfzhBPBjttdp3crfxNY4JdsZBoKa7SRgzS',{api_host:'https://us.i.posthog.com'});
   /* 2026-11-16: which form this visitor saw, so seats and waitlist joins can be told apart. DATE (seat) */
-  posthog.register({variant:'v10-editorial', mc_form: document.documentElement.getAttribute('data-mc') === 'waitlist' ? 'waitlist-2026-11-11' : 'seat-2026-12-07'});
+  posthog.register({variant:'v10-editorial', mc_form: document.documentElement.getAttribute('data-mc') === 'waitlist' ? 'waitlist-2026-11-11' : 'seat-2026-12-08'});
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/pixels.js"></script>

@@ -124,8 +124,13 @@ test('the seat email names this class and no other day', () => {
   const dates = [...html.matchAll(new RegExp(`(${MONTHS.join('|')}) (\\d{1,2})`, 'g'))].map((m) => m[0]);
   assert.deepEqual([...new Set(dates)], [monthDay], 'only the class day appears in the email');
   // Our own calendar link, never a Zoom-generated .ics (it broke on 2026-09-14).
-  assert.ok(html.includes('https://bpquiz.com/api/masterclass-calendar"'));
-  assert.ok(html.includes('https://bpquiz.com/api/masterclass-calendar?google=1"'));
+  // 2026-12-08: it links the dated event, so the calendar entry matches the email's day.
+  assert.ok(html.includes('https://bpquiz.com/api/masterclass-calendar?event=dated"'));
+  assert.ok(html.includes('https://bpquiz.com/api/masterclass-calendar?google=1&event=dated"'));
+  const weekday = MASTERCLASS.dayLong.split(',')[0];
+  for (const d of ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']) {
+    if (d !== weekday) assert.ok(!html.includes(d), `the email names ${d}, not ${weekday}`);
+  }
   assert.ok(!/zoom\.us\/[^"]*ics/i.test(html), 'no Zoom-generated calendar file');
   assert.ok(html.includes('https://us06web.zoom.us/j/82851715003'), 'the main Zoom room');
 
@@ -147,7 +152,22 @@ function callCalendar(query = {}) {
   return { res, headers };
 }
 
+// 2026-12-08: the dated seat email links ?event=dated, which gives the dated
+// class itself (any weekday, e.g. the Tuesday Dec 8 encore), once, no RRULE.
+test('the dated calendar link gives the dated class at 6:00 PM Central, no repeat', () => {
+  const key = MASTERCLASS.eventKey.replace(/-/g, '');
+  const ics = callCalendar({ event: 'dated' }).res.body;
+  const ev = ics.slice(ics.indexOf('BEGIN:VEVENT'));
+  assert.ok(ev.includes(`DTSTART;TZID=America/Chicago:${key}T180000`), ev.match(/DTSTART[^\r\n]*/)?.[0]);
+  assert.ok(ev.includes(`DTEND;TZID=America/Chicago:${key}T193000`));
+  assert.ok(!ev.includes('RRULE'));
+  const g = callCalendar({ event: 'dated', google: '1' });
+  assert.equal(new URL(g.headers.location).searchParams.get('dates'), `${key}T180000/${key}T193000`);
+});
+
 test('the calendar link: next Monday 6:00 PM Central, 90 minutes, details at /masterclass', (t) => {
+  // The standing weekly link only matches the dated class when it is a Monday.
+  if (new Date(MASTERCLASS.startsAt).getUTCDay() !== 2) { t.skip('dated class is not a Monday (encore)'); return; }
   const vevent = (ics) => ics.slice(ics.indexOf('BEGIN:VEVENT'));
   const at = (iso) => { mock.timers.reset(); mock.timers.enable({ apis: ['Date'], now: Date.parse(iso) }); };
   t.after(() => mock.timers.reset());
