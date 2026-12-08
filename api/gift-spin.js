@@ -16,8 +16,11 @@
 import { kv } from '@vercel/kv';
 import { looksLikeValidEmail } from './_email-validation.js';
 
-const WEIGHTS = { cookbook: 40, boomers: 30, tea: 20, call: 10 };
-const CALLS_PER_NIGHT = 5;
+// 2026-12-08 (Joel): "a grand prize on there that includes everything on the
+// wheel." grand = cookbook + book + 20% tea + FREE 1:1 consult. Rare and capped.
+const WEIGHTS = { cookbook: 38, boomers: 30, tea: 20, call: 10, grand: 2 };
+// Per-night caps (Central). grand holds a call too, so it counts against calls.
+const CAPS = { call: 5, grand: 1 };
 
 function clean(v, max) {
   return typeof v === 'string' ? v.replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, max) : '';
@@ -48,15 +51,26 @@ export default async function handler(req, res) {
     const prior = await kv.get(key);
     if (prior && prior.prize) return res.status(200).json({ ok: true, prize: prior.prize, already: true });
 
-    let prize = pick(WEIGHTS);
-    if (prize === 'call') {
-      const capKey = `gift:calls:${nightKey()}`;
+    // Draw; if the prize is over tonight's cap, drop it from the pool and draw again.
+    const pool = { ...WEIGHTS };
+    const night = nightKey();
+    let prize;
+    for (;;) {
+      prize = pick(pool);
+      if (!CAPS[prize]) break;
+      const capKey = `gift:${prize === 'call' ? 'calls' : prize}:${night}`;
       const n = await kv.incr(capKey);
       if (n === 1) await kv.expire(capKey, 60 * 60 * 48);
-      if (n > CALLS_PER_NIGHT) {
-        const { call, ...rest } = WEIGHTS;
-        prize = pick(rest);
+      let ok = n <= CAPS[prize];
+      if (ok && prize === 'grand') {
+        // The grand prize includes a call, so it also needs a call slot.
+        const c = await kv.incr(`gift:calls:${night}`);
+        if (c === 1) await kv.expire(`gift:calls:${night}`, 60 * 60 * 48);
+        ok = c <= CAPS.call;
       }
+      if (ok) break;
+      delete pool[prize];
+      if (prize === 'call') delete pool.grand;
     }
 
     // NX: if two spins race for one email, the first write wins and both get it.
