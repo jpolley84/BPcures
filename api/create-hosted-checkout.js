@@ -77,7 +77,7 @@ const TIERS = {
     // 2026-11-30 (Joel): Cyber Monday, $97 VIP (normally $197) till midnight.
     // 2026-12-04 (Joel): family price for the challenge waitlist and the cleanse list, VIP $97 till Sunday midnight.
     // 2026-12-04 (Joel, later): moved to Monday midnight.
-    until: Date.parse('2026-12-07T23:59:59-06:00'), // 11:59:59 PM CST Mon Dec 7
+    until: Date.parse('2026-12-08T23:59:59-06:00'), // 11:59:59 PM CST Tue Dec 8 (reopened, Joel 12-08)
     origin: 'https://changemylifechallenge.com',
     lineItem: {
       amount: 9700,

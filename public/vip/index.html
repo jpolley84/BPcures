@@ -92,9 +92,9 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
   var ENDS = [new Date('2026-12-13T05:59:59Z')]; // 11:59 PM CT Sat Dec 12 (Joel 12-04; was 7 PM ET Sun Dec 13)
   var LABELS = ['Saturday, December 12'];
   // Joel 2026-12-04: family price for the challenge waitlist and the cleanse list. VIP $97 (regularly $197)
-  // until 11:59:59 PM Central Mon Dec 7 (moved from Sunday, Joel 12-04), then this page rolls back to $197 by
+  // until 11:59:59 PM Central Mon Dec 7 (moved from Sunday, Joel 12-04), reopened till 11:59:59 PM Central Tue Dec 8 (Joel 12-08), then this page rolls back to $197 by
   // itself. Server cutoff matches (TIERS['cmlc-vip-97-tonight'].until in api/create-hosted-checkout.js).
-  var SPECIAL_END = new Date('2026-12-08T05:59:59Z');
+  var SPECIAL_END = new Date('2026-12-09T05:59:59Z');
   var special = Date.now() < SPECIAL_END.getTime();
   var TIER = special ? 'cmlc-vip-97-tonight' : 'cmlc-oct-vip';
   var SOURCE = special ? 'vip-family-97' : 'vip-checkout-page-197';
@@ -107,7 +107,7 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
   }
   function pick(){ for (var i=0;i<ENDS.length;i++) if (Date.now() < ENDS[i]) return i; return ENDS.length-1; }
   var idx = pick(), END = special ? SPECIAL_END : ENDS[idx];
-  function label(){ var t=document.getElementById('timer'); if(t) t.firstChild.nodeValue = special ? 'Member price ends Monday, December 7 at 11:59 PM Central · ' : 'Doors close '+LABELS[idx]+' at 11:59 PM Central · '; }
+  function label(){ var t=document.getElementById('timer'); if(t) t.firstChild.nodeValue = special ? 'Member price ends tonight, Tuesday, December 8 at 11:59 PM Central · ' : 'Doors close '+LABELS[idx]+' at 11:59 PM Central · '; }
   label();
   var btn = document.getElementById('go'), msg = document.getElementById('msg');
   function closed(){
