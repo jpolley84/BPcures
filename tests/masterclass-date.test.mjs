@@ -118,7 +118,7 @@ test('the two browser copies agree with the schedule', () => {
 
 test('the seat email names this class and no other day', () => {
   const { subject, html } = seatSavedEmail({ eventKey: MASTERCLASS.eventKey, firstName: 'Ruth', provenance: 'you saved a free seat for the 4 Hidden Health Mistakes masterclass' });
-  assert.equal(subject, `Your seat is saved: The 4 Biggest Mistakes Behind Rising Blood Pressure (${MASTERCLASS.dayShort}, 7 PM ET)`);
+  assert.equal(subject, `Your seat is saved: ${MASTERCLASS.title} (${MASTERCLASS.dayShort}, 7 PM ET)`);
   assert.ok(html.includes(`live this <strong>${MASTERCLASS.dayLong}, at 7:00 PM Eastern</strong>`));
   assert.ok(html.includes('Your seat is saved, Ruth.'));
   const dates = [...html.matchAll(new RegExp(`(${MONTHS.join('|')}) (\\d{1,2})`, 'g'))].map((m) => m[0]);

@@ -23,7 +23,7 @@
 
 export const MASTERCLASS = {
   eventKey: '2026-12-08', // Eastern calendar date. KV: masterclass:event:<eventKey>:*
-  title: 'The 4 Biggest Mistakes Behind Rising Blood Pressure',
+  title: 'The 5 Fatal Mistakes Keeping You Chained to Blood Pressure Medications (Even If You’re Compliant)',
   dayLong: 'Tuesday, December 8',
   dayShort: 'Tuesday, Dec 8',
   startsAt: Date.parse('2026-12-09T00:00:00Z'), // Tue Dec 8, 7:00 PM Eastern (EST)

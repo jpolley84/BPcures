@@ -29,7 +29,7 @@ const DURATION_MIN = 90;
 const TZ = 'America/Chicago';
 
 const DESCRIPTION_LINES = [
-  'Free live masterclass with Joel Polley, RN: the 4 biggest mistakes behind rising blood pressure.',
+  'Free live masterclass with Joel Polley, RN: the 5 fatal mistakes keeping you chained to blood pressure medications, even if you’re compliant.',
   'Mondays at 6:00 PM Central / 7:00 PM Eastern, live on Zoom.',
   '',
   `Join here: ${ZOOM_JOIN_URL}`,

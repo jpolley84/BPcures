@@ -8,7 +8,7 @@
 // 2026-12-05 (Joel): Tuesday, December 8, Joel.
 export const NEXT_MASTERCLASS = {
   eventKey: '2026-12-08',
-  title: 'The 4 Biggest Mistakes Behind Rising Blood Pressure',
+  title: 'The 5 Fatal Mistakes Keeping You Chained to Blood Pressure Medications (Even If You’re Compliant)',
   when: 'Tuesday, December 8, 7 PM Eastern (6 PM Central)',
   endsAt: Date.parse('2026-12-09T01:30:00Z'), // Tue Dec 8, 8:30 PM Eastern, class over
 };
