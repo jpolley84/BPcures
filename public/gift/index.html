@@ -85,7 +85,7 @@
 (function(){
   var PRIZES = {
     cookbook:{label:'Cookbook', title:'You won my cookbook', text:'Cook for Life: plant-based meals that help your blood pressure. Download it now and save it to your phone.', href:'/downloads/bonuses/cook-for-life-cookbook.pdf', cta:'Download the cookbook', dl:true},
-    boomers:{label:'Boomers Book', title:'You won my book', text:'Overmedicated Boomers. Download it now and save it to your phone.', href:'/downloads/overmedicated-boomers.pdf', cta:'Download the book', dl:true},
+    boomers:{label:'Boomers Book', wheel:'Boomers', title:'You won my book', text:'Overmedicated Boomers. Download it now and save it to your phone.', href:'/downloads/overmedicated-boomers.pdf', cta:'Download the book', dl:true},
     tea:{label:'20% Off Tea', title:'You won 20% off my tea', text:'Your 20% off SVUTU Steady is already applied on this page. No code needed.', href:'/tea/challenge/?from=gift', cta:'Get my tea at 20% off'},
     call:{label:'1:1 Call', title:'You won a 1:1 call with me', text:'Pick a time that works for you, and we will talk about your blood pressure.', href:'https://calendly.com/braveworksrn/coaching-fit-call?utm_source=bpquiz&utm_medium=gift-wheel', cta:'Book my call'}
   };
@@ -100,12 +100,12 @@
     path.setAttribute('d','M0 0 L'+p0[0]+' '+p0[1]+' A'+R+' '+R+' 0 0 1 '+p1[0]+' '+p1[1]+' Z');
     path.setAttribute('fill',FILLS[i]); path.setAttribute('stroke','#fff'); path.setAttribute('stroke-width','1.2');
     svg.appendChild(path);
-    var mid=a0+step/2, t=document.createElementNS(NS,'text'), tp=pt(mid,62);
+    var mid=a0+step/2, t=document.createElementNS(NS,'text'), tp=pt(mid,58);
     t.setAttribute('x',tp[0]); t.setAttribute('y',tp[1]); t.setAttribute('fill',INK[i]);
     t.setAttribute('font-size','9.5'); t.setAttribute('font-weight','800'); t.setAttribute('font-family','Avenir Next, Segoe UI, Arial, sans-serif');
     t.setAttribute('text-anchor','middle'); t.setAttribute('dominant-baseline','middle');
     t.setAttribute('transform','rotate('+(mid-90)+' '+tp[0]+' '+tp[1]+')');
-    t.textContent=PRIZES[ORDER[i]].label; svg.appendChild(t);
+    t.textContent=PRIZES[ORDER[i]].wheel||PRIZES[ORDER[i]].label; svg.appendChild(t);
   }
   var ring=document.createElementNS(NS,'circle'); ring.setAttribute('r',R); ring.setAttribute('fill','none'); ring.setAttribute('stroke','#d7b579'); ring.setAttribute('stroke-width','3'); svg.appendChild(ring);
 
