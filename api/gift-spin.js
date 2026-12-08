@@ -17,10 +17,46 @@ import { kv } from '@vercel/kv';
 import { looksLikeValidEmail } from './_email-validation.js';
 
 // 2026-12-08 (Joel): "a grand prize on there that includes everything on the
-// wheel." grand = cookbook + book + 20% tea + FREE 1:1 consult. Rare and capped.
-const WEIGHTS = { cookbook: 38, boomers: 30, tea: 20, call: 10, grand: 2 };
-// Per-night caps (Central). grand holds a call too, so it counts against calls.
-const CAPS = { call: 5, grand: 1 };
+// wheel" ... "I want everyone to win the grand prize but make it a nail biter."
+// grand = cookbook + book + 20% tea + FREE 1:1 consult. Every spin wins it; the
+// page does the near-miss landing. No caps (Joel 12-08: take the caps line off).
+const PRIZE = 'grand';
+
+// The gift email (Claudette) stays OFF until Joel approves its exact text and
+// GIFT_EMAIL_ON=1 is set in Vercel. Sent once, on the first spin only.
+import { renderClaudette, sendClaudette } from './_claudette.js';
+const CALL_URL = 'https://calendly.com/braveworksrn/coaching-fit-call?utm_source=bpquiz&utm_medium=gift-email';
+export function giftEmail(first) {
+  const { text, html } = renderClaudette({
+    first,
+    paragraphs: [
+      "You stayed to the end of Joel's class and won the grand prize. Here is everything in one place so you don't lose it.",
+      '',
+      'YOUR FREE 1:1 CONSULT WITH JOEL',
+      '',
+      'A $500 value. Pick a time that works for you:',
+      CALL_URL,
+      '',
+      'YOUR COOKBOOK',
+      '',
+      'Cook for Life, plant-based meals that help your blood pressure:',
+      'https://bpquiz.com/downloads/bonuses/cook-for-life-cookbook.pdf',
+      '',
+      'YOUR BOOK, OVERMEDICATED BOOMERS',
+      '',
+      'https://bpquiz.com/downloads/overmedicated-boomers.pdf',
+      '',
+      'YOUR TEA DISCOUNT',
+      '',
+      'Your 20% off SVUTU Steady is already applied on this page. No code needed:',
+      'https://bpquiz.com/tea/challenge/?from=gift',
+      '',
+      'Know someone who needs this? Send them to Joel\'s next free class so they can spin too:',
+      'https://bpquiz.com/masterclass/?ref=gift',
+    ],
+  });
+  return { subject: 'Your grand prize from Joel\'s class', text, html };
+}
 
 function clean(v, max) {
   return typeof v === 'string' ? v.replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, max) : '';
@@ -51,27 +87,7 @@ export default async function handler(req, res) {
     const prior = await kv.get(key);
     if (prior && prior.prize) return res.status(200).json({ ok: true, prize: prior.prize, already: true });
 
-    // Draw; if the prize is over tonight's cap, drop it from the pool and draw again.
-    const pool = { ...WEIGHTS };
-    const night = nightKey();
-    let prize;
-    for (;;) {
-      prize = pick(pool);
-      if (!CAPS[prize]) break;
-      const capKey = `gift:${prize === 'call' ? 'calls' : prize}:${night}`;
-      const n = await kv.incr(capKey);
-      if (n === 1) await kv.expire(capKey, 60 * 60 * 48);
-      let ok = n <= CAPS[prize];
-      if (ok && prize === 'grand') {
-        // The grand prize includes a call, so it also needs a call slot.
-        const c = await kv.incr(`gift:calls:${night}`);
-        if (c === 1) await kv.expire(`gift:calls:${night}`, 60 * 60 * 48);
-        ok = c <= CAPS.call;
-      }
-      if (ok) break;
-      delete pool[prize];
-      if (prize === 'call') delete pool.grand;
-    }
+    const prize = PRIZE;
 
     // NX: if two spins race for one email, the first write wins and both get it.
     const record = { email, name, prize, spunAt: new Date().toISOString(), source: clean(body.source, 40) || 'gift-wheel' };
@@ -81,6 +97,14 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, prize: won?.prize || prize, already: true });
     }
     await kv.sadd('gift:spinners', email);
+    if (process.env.GIFT_EMAIL_ON === '1') {
+      try {
+        const mail = giftEmail(name);
+        await sendClaudette({ to: email, subject: mail.subject, text: mail.text, html: mail.html, campaign: 'gift-wheel-grand' });
+      } catch (err) {
+        console.warn('gift-spin: gift email failed (non-fatal)', err.message);
+      }
+    }
     return res.status(200).json({ ok: true, prize, already: false });
   } catch (err) {
     console.error('gift-spin: storage failed', err.message);
