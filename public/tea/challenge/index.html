@@ -411,7 +411,7 @@
   changemylifechallenge.com. noindex.
 ═══════════════════════════════════════════════════════════════════ -->
 
-<div class="announce"><b>Challenge buyers: 20% off</b> &nbsp;·&nbsp; We ship worldwide &nbsp;·&nbsp; 60-day money-back guarantee</div>
+<div class="announce"><b id="announce-who">Challenge buyers: 20% off</b> &nbsp;·&nbsp; We ship worldwide &nbsp;·&nbsp; 60-day money-back guarantee</div>
 
 <header>
   <div class="wrap navbar">
@@ -1414,5 +1414,7 @@
 <script src="/pixels.js"></script>
 
 <script defer src="/_vercel/insights/script.js"></script>
+<script>/* 2026-12-07: the /gift wheel sends winners here with ?from=gift. */
+(function(){try{if(new URLSearchParams(location.search).get('from')==='gift'){var b=document.getElementById('announce-who');if(b)b.textContent='Your masterclass gift: 20% off';}}catch(e){}})();</script>
 </body>
 </html>
