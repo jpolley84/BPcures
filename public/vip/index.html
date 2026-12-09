@@ -42,6 +42,12 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
 .msg{min-height:1px;color:#aa203c;font-size:14px;margin:10px 0 0;text-align:center}
 .secure{text-align:center;font-size:13px;color:var(--muted);margin:12px 0 0}
 .fine{font-size:12px;color:var(--muted);text-align:center;margin:22px 0 0;line-height:1.5}
+.guar{background:var(--goldpale);border:2px solid #c9a14a;border-radius:10px;padding:16px 18px;margin:18px 0 20px}
+.guar h3{font-size:14px;font-weight:850;letter-spacing:.12em;color:var(--navy);margin:0 0 8px;text-transform:uppercase}
+.guar p{font-size:16px;line-height:1.5;margin:0 0 8px}
+.guar .sig{font-weight:700;margin:0 0 8px}
+.guar .terms{font-size:13px;color:var(--muted);margin:0}
+.guar-line{text-align:center;font-size:14px;font-weight:700;color:var(--navy);margin:10px 0 0}
 .member{background:var(--goldpale);border:1px solid #e9cf9c;border-radius:8px;padding:14px 16px;font-size:16px;margin:0 0 20px}
 .member .sig{display:block;margin-top:6px;font-family:Georgia,serif;font-style:italic;color:#956e38}
 .paid{background:var(--green);color:#fff;text-align:center;padding:16px;font-weight:800}
@@ -76,11 +82,20 @@ input{width:100%;height:50px;border:1px solid var(--line);border-radius:6px;padd
       <li class="vip">Two VIP bonuses: the Fast Clarity Workshop and the Finally Stick With It Kit</li>
     </ul>
 
+    <!-- 2026-12-09 (Joel): 10X Value Guarantee on the VIP ticket. Attend all 5 live nights; email by Fri Dec 18. -->
+    <div class="guar" id="guarantee">
+      <h3>The 10X Value Guarantee</h3>
+      <p>Come to all 5 nights live. If by Friday, December 18, you do not feel you got at least 10 times what you paid in value, email <a href="mailto:care@bpquiz.com">care@bpquiz.com</a> by 11:59 PM Central that day. I will refund your VIP ticket in full. No hoops. No hard feelings.</p>
+      <p class="sig">Joel Polley, RN</p>
+      <p class="terms">For VIP tickets. You must attend all 5 live nights, December 13 to 17. One refund per ticket.</p>
+    </div>
+
     <form id="f" novalidate>
       <label for="email">Best email</label>
       <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
       <button class="btn" id="go" type="submit">YES! MAKE ME VIP · $197</button>
       <p class="msg" id="msg" role="status"></p>
+      <p class="guar-line">Backed by my 10X Value Guarantee: 10 times the value or your money back.</p>
       <p class="secure">🔒 You'll finish on Stripe's secure checkout page.</p>
     </form>
   </div>
