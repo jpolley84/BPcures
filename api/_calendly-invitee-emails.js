@@ -28,6 +28,13 @@
 // half-hour reminder and in-room note. They got none of them from 11-09 to
 // 11-12 because this list only named the Discovery Call.
 export const ALLOWED_EVENTS = ['Discovery Call', 'Coaching Fit Call'];
+// 2026-12-09 (Joel): the timed notes (reminder, 15-minute link, "I'm in the
+// room") also go to coaching clients. They say only when and where, so they
+// are right for a client; the confirmation and reschedule copy is not.
+export const TIMED_EVENTS = [
+  'Discovery Call', 'Coaching Fit Call',
+  '30 Minute Check-In with Joel', 'Accelerator 1:1 with Joel and Annie',
+];
 // The reschedule note promises "a couple of things you can start on by
 // yourself", which contradicts the Fit Call page ("we cannot give you health
 // advice on this call"), so it stays Discovery Call only.
@@ -61,6 +68,26 @@ export function joinUrlOf(ev) {
     return '';
   }
   return u;
+}
+
+// 2026-12-09 (Joel): a Check-In is a phone call Joel places. Calendly stores
+// the number the client typed as location.location on an 'outbound_call'.
+export function phoneOf(ev) {
+  if (String(ev?.location?.type || '') !== 'outbound_call') return '';
+  const p = String(ev?.location?.location || '').replace(/\s+/g, ' ').trim();
+  return /^[+\d][\d\s().-]{6,24}$/.test(p) ? p : '';
+}
+
+// Which timed note a call is due, from the minutes until it starts. The cron
+// runs every 15 minutes, so each window catches exactly one run:
+//   reminder  15 < mins <= 45   the run about 30 to 45 minutes out
+//   inroom     1 < mins <= 15   the run about 15 minutes out
+//   start    -12 <= mins <= 1   the run at start time
+export function timedKindOf(mins) {
+  if (mins > 15 && mins <= 45) return 'reminder';
+  if (mins > 1 && mins <= 15) return 'inroom';
+  if (mins >= -12 && mins <= 1) return 'start';
+  return null;
 }
 
 // Two question schemas exist on the Discovery Call: the current three-question
@@ -263,12 +290,55 @@ export function buildReminder(invitee, startIso, joinUrl = '') {
   });
 }
 
+// 2026-12-09 (Joel): kind 'inroom' now goes out about 15 minutes BEFORE the
+// call (same dedupe key as before), and the "in the room" note is buildStart.
 export function buildInRoom(invitee, startIso, joinUrl = '') {
   return callNote(invitee, startIso, joinUrl, {
-    subject: 'Joel is in the room. Here is your link.',
-    opening: 'Joel is in the room now. Join whenever you are ready.',
-    closing: 'See you in a minute.',
+    subject: 'Your call with Joel starts in 15 minutes. Here is your link.',
+    opening: 'Your call with Joel starts in about 15 minutes. Here is your link '
+      + 'again so it is right in front of you.',
+    closing: 'See you shortly.',
   });
+}
+
+// A Check-In is a call Joel places, so there is no link to send. One note,
+// about half an hour out, from Claudette. No 15-minute or start note follows.
+export function buildPhoneReminder(invitee, startIso, phone = '') {
+  const first = firstNameOf(invitee) || 'there';
+  const when = fmtWhen(startIso, invitee.timezone);
+
+  const L = [`Hi ${first},`, '', INTRO, '',
+    'Joel asked me to remind you that he will call you in about half an hour.', ''];
+  if (when) L.push(`YOUR CALL: ${when}`, '');
+  if (phone) L.push(`HE WILL CALL: ${phone}`, '');
+  L.push('Keep your phone close.', '',
+    'If that number is wrong, or something came up and today will not work, '
+    + 'reply to this email and I will sort it out with Joel.', '',
+    ...CLAUDETTE_SIGNATURE);
+
+  const text = L.join('\n');
+  return { subject: 'Joel will call you in about half an hour.', text, html: wrap(text) };
+}
+
+// Kind 'start': sent at start time, from Joel himself, not Claudette.
+export const JOEL_FROM = 'Joel Polley, RN <joel@bpquiz.com>';
+export const JOEL_REPLY_TO = 'braveworksrn@gmail.com';
+
+export function buildStart(invitee, startIso, joinUrl = '') {
+  const first = firstNameOf(invitee) || 'there';
+  const L = [`Hi ${first},`, '',
+    "I'm in the room now. Come on in whenever you are ready.", ''];
+  if (joinUrl) L.push(`JOIN HERE: ${joinUrl}`, '');
+  L.push('See you in a minute.', '', 'Joel Polley, RN');
+
+  const text = L.join('\n');
+  return {
+    subject: "I'm in the room. Here is your link.",
+    text,
+    html: wrap(text, joinUrl ? [joinUrl] : []),
+    from: JOEL_FROM,
+    replyTo: JOEL_REPLY_TO,
+  };
 }
 
 // ----------------------------------------------------------------- reschedule

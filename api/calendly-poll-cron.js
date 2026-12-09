@@ -35,9 +35,9 @@ import { kv } from '@vercel/kv';
 import { Resend } from './_resend.js';
 import { isAuthorizedCron } from './_cron-auth.js';
 import {
-  ALLOWED_EVENTS, RESCHEDULE_EVENTS, FROM as INVITEE_FROM, REPLY_TO as INVITEE_REPLY_TO,
-  buildConfirmation, buildReschedule, buildReminder, buildInRoom,
-  needsHumanReply, firstNameOf, isClientEmail, joinUrlOf,
+  ALLOWED_EVENTS, TIMED_EVENTS, RESCHEDULE_EVENTS, FROM as INVITEE_FROM, REPLY_TO as INVITEE_REPLY_TO,
+  buildConfirmation, buildReschedule, buildReminder, buildInRoom, buildPhoneReminder, buildStart,
+  needsHumanReply, firstNameOf, isClientEmail, joinUrlOf, phoneOf, timedKindOf,
 } from './_calendly-invitee-emails.js';
 
 // Was 7175859505@vtext.com until Verizon killed the gateway (2026-11-04).
@@ -69,10 +69,14 @@ async function cal(path, token) {
 // Writes to the person who booked. Returns a short status string for the
 // response body so a run is auditable without reading logs. Never throws: a
 // failure here must not stop Joel's SMS or the cursor advance.
-async function emailInvitee({ resend, kind, uuid, eventName, invitee, startIso, joinUrl = '', smsJoel }) {
+async function emailInvitee({ resend, kind, uuid, eventName, invitee, startIso, joinUrl = '', phone = '', smsJoel }) {
   const email = String(invitee?.email || '').trim();
   if (!email || !email.includes('@')) return 'no-email';
-  if (!ALLOWED_EVENTS.includes(String(eventName || '').trim())) return 'event-not-allowed';
+  // 2026-12-09 (Joel): the timed notes also cover client calls (TIMED_EVENTS).
+  // Confirmation and reschedule stay prospect-only (ALLOWED_EVENTS).
+  const TIMED = kind === 'reminder' || kind === 'inroom' || kind === 'start';
+  const allowed = TIMED ? TIMED_EVENTS : ALLOWED_EVENTS;
+  if (!allowed.includes(String(eventName || '').trim())) return 'event-not-allowed';
   if (kind === 'reschedule' && !RESCHEDULE_EVENTS.includes(String(eventName || '').trim())) return 'reschedule-not-for-event';
 
   const dedupeKey = `calendly-invitee:${kind}:${uuid}`;
@@ -82,7 +86,6 @@ async function emailInvitee({ resend, kind, uuid, eventName, invitee, startIso, 
   // ("we're excited to explore what's possible"), which is wrong for someone
   // already paying us. A reminder or an in-room note says only when the call
   // is and where to click, so it is right for everyone and is not gated.
-  const TIMED = kind === 'reminder' || kind === 'inroom';
   if (!TIMED && await isClientEmail(email)) return 'client-skip';
 
   // A written cancellation reason is a decision, not a scheduling conflict.
@@ -104,14 +107,17 @@ async function emailInvitee({ resend, kind, uuid, eventName, invitee, startIso, 
   const msg = kind === 'confirmation'
     ? buildConfirmation(invitee, startIso, joinUrl)
     : kind === 'reminder'
-      ? buildReminder(invitee, startIso, joinUrl)
+      // A call Joel places (phone, no Zoom link) gets the phone reminder.
+      ? ((!joinUrl && phone) ? buildPhoneReminder(invitee, startIso, phone) : buildReminder(invitee, startIso, joinUrl))
       : kind === 'inroom'
         ? buildInRoom(invitee, startIso, joinUrl)
-        : buildReschedule(invitee);
+        : kind === 'start'
+          ? buildStart(invitee, startIso, joinUrl)
+          : buildReschedule(invitee);
 
   try {
     await resend.emails.send({
-      from: INVITEE_FROM, to: email, reply_to: INVITEE_REPLY_TO,
+      from: msg.from || INVITEE_FROM, to: email, reply_to: msg.replyTo || INVITEE_REPLY_TO,
       subject: msg.subject, text: msg.text, html: msg.html,
     });
     await kv.set(dedupeKey, { sentAt: new Date().toISOString(), subject: msg.subject }, { ex: 90 * 86400 });
@@ -228,8 +234,11 @@ export default async function handler(req, res) {
     // window is at least 30 minutes wide and a poll always lands inside it;
     // the per-event dedupe keys make every later poll a no-op.
     //
-    //   reminder  15 to 45 minutes before the start
-    //   inroom    from 20 minutes before to 15 minutes after the start
+    //   reminder  15 < mins <= 45   link (or "Joel will call you") ahead
+    //   inroom     1 < mins <= 15   "starts in 15 minutes", link again
+    //   start    -12 <= mins <= 1   "I'm in the room", from Joel
+    // (2026-12-09, Joel. Windows live in timedKindOf. A phone call Joel
+    // places has no Zoom link, so it gets the reminder only.)
     //
     // The upcoming `events` list is min_start_time = now, which excludes a
     // call already in progress, so the in-room pass needs its own fetch with
@@ -249,10 +258,10 @@ export default async function handler(req, res) {
 
       for (const ev of tevents) {
         const mins = (new Date(ev.start_time).getTime() - Date.now()) / 60000;
-        const kind = (mins > 15 && mins <= 45) ? 'reminder'
-          : (mins >= -20 && mins <= 15) ? 'inroom'
-            : null;
+        const kind = timedKindOf(mins);
         if (!kind) continue;
+        const joinUrl = joinUrlOf(ev);
+        if ((kind === 'inroom' || kind === 'start') && !joinUrl) continue;
 
         const uuid = ev.uri.split('/').pop();
         if (await kv.get(`calendly-invitee:${kind}:${uuid}`)) continue;
@@ -268,7 +277,7 @@ export default async function handler(req, res) {
 
         timed.push(`${kind}:${row.name || row.email}:${await emailInvitee({
           resend, kind, uuid, eventName: ev.name,
-          invitee: row, startIso: ev.start_time, joinUrl: joinUrlOf(ev), smsJoel,
+          invitee: row, startIso: ev.start_time, joinUrl, phone: phoneOf(ev), smsJoel,
         })}`);
       }
     } catch (e) {
