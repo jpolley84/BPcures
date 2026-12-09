@@ -21,6 +21,7 @@ import { vipSeats, VIP_TIERS } from './_vip-seats.js';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: '2024-06-20' });
 const PM_CONFIG_CARD_NO_LINK = process.env.STRIPE_PM_CONFIG_CARD_ONLY || 'pmc_1U4LDUHseZnO3rRZx9nEqowD';
+const EMBEDDED_TIERS = new Set(['cmlc-oct-ga', 'cmlc-oct-vip']);
 
 // 2026-09-27 (Joel): the Sprint starts with a $200 NON-REFUNDABLE deposit.
 // The $1,797 balance settles on /sprint-balance: in full (a 1:1 session is
@@ -166,6 +167,12 @@ export default async function handler(req, res) {
     } catch { /* guard unavailable: proceed */ }
   }
 
+  // 2026-12-09 (Joel): the challenge page's 3-step sign-up form takes the card
+  // on the page. Same session, same metadata, same webhook; only the UI mode
+  // differs. Limited to the two challenge tickets.
+  const embedded = body.embedded === true && EMBEDDED_TIERS.has(tier);
+  const buyerName = typeof body.name === 'string' ? body.name.replace(/\s+/g, ' ').trim().slice(0, 80) : '';
+
   const metadata = {
     funnel: cfg.funnel || 'braveworks-bp',
     brand: cfg.funnel || 'braveworks-bp',
@@ -176,6 +183,8 @@ export default async function handler(req, res) {
     ...(sid ? { sid } : {}),
     ...(tier === 'sprint-deposit' && Date.now() <= FASTTRACK_UNTIL ? { fasttrack: '1' } : {}),
     ...(body.distinctId ? { ph_distinct_id: String(body.distinctId).slice(0, 80) } : {}),
+    ...(buyerName ? { buyer_name: buyerName } : {}),
+    ...(embedded ? { entry: 'hero-form' } : {}),
   };
 
   try {
@@ -195,10 +204,15 @@ export default async function handler(req, res) {
       ...(cfg.mode === 'payment' ? { customer_creation: 'always' } : {}),
       phone_number_collection: { enabled: true },
       allow_promotion_codes: false,
-      success_url: `${cfg.origin || siteUrl}${cfg.success}${sid && cfg.offer === 'engine-blueprint' ? `&sid=${sid}` : ''}`,
-      cancel_url: `${cfg.origin || siteUrl}${cfg.cancel || (tier.startsWith('sprint-balance') ? '/sprint-balance' : '/allin#tiers')}${sid && cfg.offer === 'engine-blueprint' ? `?sid=${sid}` : ''}`,
+      ...(embedded
+        ? { ui_mode: 'embedded', return_url: `${cfg.origin || siteUrl}${cfg.success}` }
+        : {
+          success_url: `${cfg.origin || siteUrl}${cfg.success}${sid && cfg.offer === 'engine-blueprint' ? `&sid=${sid}` : ''}`,
+          cancel_url: `${cfg.origin || siteUrl}${cfg.cancel || (tier.startsWith('sprint-balance') ? '/sprint-balance' : '/allin#tiers')}${sid && cfg.offer === 'engine-blueprint' ? `?sid=${sid}` : ''}`,
+        }),
       ...(email ? { customer_email: email } : {}),
     });
+    if (embedded) return res.status(200).json({ clientSecret: session.client_secret });
     return res.status(200).json({ url: session.url });
   } catch (err) {
     console.error('create-hosted-checkout error:', tier, err.message);
