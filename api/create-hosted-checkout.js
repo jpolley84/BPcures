@@ -182,7 +182,9 @@ export default async function handler(req, res) {
     const session = await stripe.checkout.sessions.create({
       mode: cfg.mode,
       ...(cfg.mode === 'subscription' ? { subscription_data: { metadata } } : {}),
-      payment_method_configuration: PM_CONFIG_CARD_NO_LINK,
+      // 2026-12-08 (Joel): Klarna on the /vip checkout. Card + Klarna named outright, so Link stays off
+      // and no Stripe payment-method configuration is edited. Every other tier stays card only.
+      ...(VIP_TIERS.has(tier) ? { payment_method_types: ['card', 'klarna'] } : { payment_method_configuration: PM_CONFIG_CARD_NO_LINK }),
       // A tier may override what the buyer reads on Stripe's page. The $97 price's
       // product still describes the Sept 22-24 three-day cohort, so the VIP sale
       // sends its own name/description at the same amount (no Stripe object edited).
